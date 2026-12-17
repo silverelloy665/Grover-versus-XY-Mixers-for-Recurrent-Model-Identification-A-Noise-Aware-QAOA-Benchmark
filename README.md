@@ -34,7 +34,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | :--- | :--- | :--- |
 | **Phase 0** | Project initialization, environment verification, reproducibility baseline, Git setup | **Completed** (CP-00) |
 | **Phase 1** | Weak-form mathematical modelling & switching Duffing oscillator data generation | **Completed** (CP-01) |
-| **Phase 2** | Classical optimization, exact brute-force / MILP ground-truth verification | Proposed |
+| **Phase 2** | Classical optimization, exact exhaustive & dynamic programming ground-truth reference | **Completed** (CP-02) |
 | **Phase 3** | QUBO & Ising Hamiltonian construction for structured model selection | Proposed |
 | **Phase 4** | Implementation of One-Hot (XY), Domain-Wall, and Binary (Grover) QAOA circuits | Proposed |
 | **Phase 5** | Ideal statevector and Qiskit Aer noisy simulation benchmarks | Proposed |
@@ -43,12 +43,12 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 
 ## Current Development Status
 
-### Completed (CP-00 & CP-01)
+### Completed (CP-00 to CP-02)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
+- **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
 
 ### Proposed / Not Yet Implemented
-- Classical ground-truth solver (exact enumeration / MILP) and transition-regularized model selection.
 - QUBO/Ising Hamiltonian builders for structured model selection.
 - Quantum circuits, constraint-preserving mixers, transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
 - Benchmark figures and comparative hardware results.
@@ -60,9 +60,11 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 ├── configs/                        # Experiment, simulator, and backend configurations (planned)
 ├── data/                           # Generated datasets (gitignored except .gitkeep)
 ├── docs/                           # Mathematical derivations and research notes
-│   └── cp01_weak_form_modelling.md
+│   ├── cp01_weak_form_modelling.md
+│   └── cp02_classical_reference.md
 ├── experiments/                    # Reproducible benchmark scripts
-│   └── cp01_duffing_weak_form.py
+│   ├── cp01_duffing_weak_form.py
+│   └── cp02_classical_reference.py
 ├── results/                        # Simulation/hardware outputs and figures (gitignored except .gitkeep)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -72,10 +74,16 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── data_generation.py
 │       │   ├── duffing.py
 │       │   └── weak_form.py
+│       ├── optimisation/           # Exact classical reference solvers (CP-02)
+│       │   ├── __init__.py
+│       │   ├── exact_solver.py
+│       │   └── objective.py
 │       └── __init__.py
 ├── tests/                          # Automated unit and verification tests
 │   ├── test_duffing.py
 │   ├── test_environment.py
+│   ├── test_exact_solver.py
+│   ├── test_objective.py
 │   ├── test_reproducibility.py
 │   └── test_weak_form.py
 ├── .gitignore
@@ -112,10 +120,11 @@ pip install -e . --no-deps
 
 ### Verification
 
-Run the full test suite and the CP-01 reproducible benchmark:
+Run the full test suite and the CP-01 / CP-02 reproducible benchmarks:
 
 ```powershell
 pytest
 $env:PYTHONPATH = "src"
 python experiments/cp01_duffing_weak_form.py
+python experiments/cp02_classical_reference.py
 ```
