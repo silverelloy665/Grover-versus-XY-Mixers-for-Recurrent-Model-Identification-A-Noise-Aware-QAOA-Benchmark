@@ -1,0 +1,73 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+build/
+dist/
+develop-eggs/
+eggs/
+.eggs/
+*.egg-info/
+*.egg
+MANIFEST
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+.conda/
+
+# Testing & linters
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+.hypothesis/
+
+# Jupyter & notebooks
+.ipynb_checkpoints/
+
+# Generated datasets, simulation dumps, and experiment outputs
+data/*
+!data/.gitkeep
+results/*
+!results/.gitkeep
+*.npy
+*.npz
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.parquet
+logs/
+*.log
+
+# Credentials, API keys, and IBM Quantum runtime configs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+apikey.json
+qiskit-ibm.json
+*credentials*.json
+*secrets*.json
+.qiskit/
+
+# OS & editor artifacts
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

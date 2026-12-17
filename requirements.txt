@@ -1,0 +1,8 @@
+# Verified core scientific and quantum software stack (Python 3.13.12)
+qiskit==2.3.1
+qiskit-aer==0.17.2
+qiskit-ibm-runtime==0.45.1
+numpy==2.4.3
+scipy==1.17.1
+matplotlib==3.10.8
+pytest==9.1.1

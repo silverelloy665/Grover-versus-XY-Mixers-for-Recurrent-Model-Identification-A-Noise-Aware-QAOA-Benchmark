@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "qaoa-model-selection"
+version = "0.1.0"
+description = "Constraint-Preserving QAOA for Structured Model Selection in Nonlinear Dynamical Systems"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "qiskit>=2.3.1,<2.4",
+    "qiskit-aer>=0.17.2,<0.18",
+    "qiskit-ibm-runtime>=0.45.1,<0.46",
+    "numpy>=2.4.3,<2.5",
+    "scipy>=1.17.1,<1.18",
+    "matplotlib>=3.10.8,<3.11",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.1.1,<10",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-ra"
