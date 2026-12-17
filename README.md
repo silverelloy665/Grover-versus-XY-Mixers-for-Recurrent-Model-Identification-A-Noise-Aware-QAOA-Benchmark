@@ -32,8 +32,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 
 | Phase | Planned Focus | Status |
 | :--- | :--- | :--- |
-| **Phase 0** | Project initialization, environment verification, reproducibility baseline, Git setup | **Completed** (Checkpoint 1) |
-| **Phase 1** | Weak-form mathematical modelling & switching Duffing oscillator data generation | Proposed |
+| **Phase 0** | Project initialization, environment verification, reproducibility baseline, Git setup | **Completed** (CP-00) |
+| **Phase 1** | Weak-form mathematical modelling & switching Duffing oscillator data generation | **Completed** (CP-01) |
 | **Phase 2** | Classical optimization, exact brute-force / MILP ground-truth verification | Proposed |
 | **Phase 3** | QUBO & Ising Hamiltonian construction for structured model selection | Proposed |
 | **Phase 4** | Implementation of One-Hot (XY), Domain-Wall, and Binary (Grover) QAOA circuits | Proposed |
@@ -43,16 +43,15 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 
 ## Current Development Status
 
-### Completed (Checkpoint 1)
-- Inspected and verified the local Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`).
-- Established a clean `src`-layout repository structure (`src/qaoa_model_selection`), `tests/`, and isolated directories for configurations, datasets, documentation, experiments, and results.
-- Configured dependency specifications (`pyproject.toml`, `requirements.txt`), `.gitignore` (covering virtual environments, generated datasets, outputs, and credentials), and initial environment smoke tests.
+### Completed (CP-00 & CP-01)
+- **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
+- **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 
 ### Proposed / Not Yet Implemented
-- Switching Duffing oscillator simulator and weak-form residual formulation.
-- Classical ground-truth solver and QUBO/Hamiltonian builders.
-- Quantum circuits, mixers, transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
-- Experimental datasets, benchmark figures, and comparative results.
+- Classical ground-truth solver (exact enumeration / MILP) and transition-regularized model selection.
+- QUBO/Ising Hamiltonian builders for structured model selection.
+- Quantum circuits, constraint-preserving mixers, transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
+- Benchmark figures and comparative hardware results.
 
 ## Repository Structure
 
@@ -60,14 +59,25 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 .
 ├── configs/                        # Experiment, simulator, and backend configurations (planned)
 ├── data/                           # Generated datasets (gitignored except .gitkeep)
-├── docs/                           # Mathematical derivations and research notes (planned)
-├── experiments/                    # Reproducible benchmark scripts (planned)
+├── docs/                           # Mathematical derivations and research notes
+│   └── cp01_weak_form_modelling.md
+├── experiments/                    # Reproducible benchmark scripts
+│   └── cp01_duffing_weak_form.py
 ├── results/                        # Simulation/hardware outputs and figures (gitignored except .gitkeep)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
+│       ├── dynamics/               # Switching Duffing & weak-form reconstruction (CP-01)
+│       │   ├── __init__.py
+│       │   ├── candidate_models.py
+│       │   ├── data_generation.py
+│       │   ├── duffing.py
+│       │   └── weak_form.py
 │       └── __init__.py
 ├── tests/                          # Automated unit and verification tests
-│   └── test_environment.py
+│   ├── test_duffing.py
+│   ├── test_environment.py
+│   ├── test_reproducibility.py
+│   └── test_weak_form.py
 ├── .gitignore
 ├── pyproject.toml
 ├── requirements.txt
@@ -102,8 +112,10 @@ pip install -e . --no-deps
 
 ### Verification
 
-Run the Checkpoint 1 verification suite:
+Run the full test suite and the CP-01 reproducible benchmark:
 
 ```powershell
 pytest
+$env:PYTHONPATH = "src"
+python experiments/cp01_duffing_weak_form.py
 ```
