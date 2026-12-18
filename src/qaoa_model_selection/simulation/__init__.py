@@ -1,5 +1,28 @@
-"""Ideal simulation utilities for QAOA model-selection circuits."""
+"""Ideal and backend-noise simulation utilities for QAOA model selection."""
 
+from qaoa_model_selection.simulation.noise_model import (
+    BackendNoiseModelBundle,
+    DiagnosticCircuitResult,
+    MANIFEST_SCHEMA_VERSION,
+    PREFERRED_BACKEND_NAME,
+    RETIRED_BACKENDS,
+    SNAPSHOT_SCHEMA_VERSION,
+    build_backend_noise_model,
+    build_noise_model_manifest,
+    compute_manifest_sha256,
+    compute_snapshot_sha256,
+    extract_calibration_snapshot,
+    inspect_noise_model,
+    load_calibration_snapshot,
+    parse_diagnostic_summary,
+    retrieve_ibm_backend,
+    run_diagnostic_validation,
+    save_calibration_snapshot,
+    save_noise_model_manifest,
+    select_connected_physical_pair,
+    validate_calibration_snapshot,
+    validate_noise_model_manifest,
+)
 from qaoa_model_selection.simulation.statevector import (
     IdealQAOASimulationResult,
     evaluate_qaoa_statevector,
@@ -7,7 +30,28 @@ from qaoa_model_selection.simulation.statevector import (
 )
 
 __all__ = [
+    "BackendNoiseModelBundle",
+    "DiagnosticCircuitResult",
     "IdealQAOASimulationResult",
+    "MANIFEST_SCHEMA_VERSION",
+    "PREFERRED_BACKEND_NAME",
+    "RETIRED_BACKENDS",
+    "SNAPSHOT_SCHEMA_VERSION",
+    "build_backend_noise_model",
+    "build_noise_model_manifest",
+    "compute_manifest_sha256",
+    "compute_snapshot_sha256",
     "evaluate_qaoa_statevector",
+    "extract_calibration_snapshot",
+    "inspect_noise_model",
+    "load_calibration_snapshot",
+    "parse_diagnostic_summary",
     "reduced_feasible_subspace_evolution",
+    "retrieve_ibm_backend",
+    "run_diagnostic_validation",
+    "save_calibration_snapshot",
+    "save_noise_model_manifest",
+    "select_connected_physical_pair",
+    "validate_calibration_snapshot",
+    "validate_noise_model_manifest",
 ]
