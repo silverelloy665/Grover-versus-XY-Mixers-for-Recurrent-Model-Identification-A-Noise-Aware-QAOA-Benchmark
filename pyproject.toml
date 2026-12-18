@@ -28,4 +28,6 @@ where = ["src"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = ["src"]
-addopts = "-ra"
+# Use Python stream capture rather than OS fd duplication so Windows C++ DLLs
+# (e.g., qiskit_aer.backends.controller_wrappers) never encounter invalid std handles.
+addopts = "-ra --capture=sys"

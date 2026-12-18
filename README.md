@@ -101,7 +101,6 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   └── objective.py
 │       └── __init__.py
 ├── tests/                          # Automated unit and verification tests
-│   ├── conftest.py
 │   ├── test_binary_grover_mixer.py
 │   ├── test_cost_layers.py
 │   ├── test_domain_wall_mixer.py
