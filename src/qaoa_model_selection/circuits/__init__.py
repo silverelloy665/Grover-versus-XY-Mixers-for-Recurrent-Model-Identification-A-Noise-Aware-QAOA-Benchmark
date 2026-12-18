@@ -1,4 +1,4 @@
-"""Quantum circuit builders for state preparation, switching oracles, and cost layers."""
+"""Quantum circuit builders for preparation, cost layers, switching oracles, and mixers."""
 
 from qaoa_model_selection.circuits.cost_layers import (
     CostLayerArtifact,
@@ -8,6 +8,20 @@ from qaoa_model_selection.circuits.cost_layers import (
     build_domain_wall_cost_layer,
     build_one_hot_cost_layer,
     measure_cost_layer_resources,
+)
+from qaoa_model_selection.circuits.mixers import (
+    MixerArtifact,
+    StageResourceMetrics,
+    apply_domain_wall_transition,
+    binary_grover_hamiltonian_matrix,
+    build_binary_grover_mixer,
+    build_domain_wall_mixer,
+    build_mixer,
+    build_one_hot_xy_mixer,
+    build_preparation_plus_mixer_circuit,
+    exact_hamiltonian_evolution,
+    measure_stage_resources,
+    path_graph_hamiltonian_matrix,
 )
 from qaoa_model_selection.circuits.preparation import (
     PreparationCircuitArtifact,
@@ -29,20 +43,32 @@ from qaoa_model_selection.circuits.switching_oracles import (
 __all__ = [
     "CostLayerArtifact",
     "CostLayerResourceMetrics",
+    "MixerArtifact",
     "PreparationCircuitArtifact",
     "PreparationResourceMetrics",
+    "StageResourceMetrics",
     "apply_binary_xor_equality_oracle",
     "apply_domain_wall_switching_interaction",
+    "apply_domain_wall_transition",
     "apply_one_hot_switching_interaction",
+    "binary_grover_hamiltonian_matrix",
     "build_binary_cost_layer",
+    "build_binary_grover_mixer",
     "build_binary_switching_oracle_circuit",
     "build_cost_layer",
     "build_domain_wall_cost_layer",
+    "build_domain_wall_mixer",
     "build_initial_state_circuit",
+    "build_mixer",
     "build_one_hot_cost_layer",
+    "build_one_hot_xy_mixer",
+    "build_preparation_plus_mixer_circuit",
     "build_single_window_preparation_gate",
+    "exact_hamiltonian_evolution",
     "measure_cost_layer_resources",
     "measure_preparation_resources",
+    "measure_stage_resources",
+    "path_graph_hamiltonian_matrix",
     "prepare_binary_initial_state",
     "prepare_domain_wall_initial_state",
     "prepare_one_hot_initial_state",

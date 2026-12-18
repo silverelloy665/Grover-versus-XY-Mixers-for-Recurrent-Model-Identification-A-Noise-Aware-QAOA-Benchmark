@@ -36,22 +36,23 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | **Phase 1** | Weak-form mathematical modelling & switching Duffing oscillator data generation | **Completed** (CP-01) |
 | **Phase 2** | Classical optimization, exact exhaustive & dynamic programming ground-truth reference | **Completed** (CP-02) |
 | **Phase 3** | Encodings, unitary initial-state preparation, exact cost Hamiltonians & switching oracles | **Completed** (CP-03 & CP-04) |
-| **Phase 4** | Implementation of One-Hot (XY), Domain-Wall, and Binary (Grover) QAOA circuits | Proposed |
+| **Phase 4** | Constraint-preserving QAOA mixers (CP-05); complete QAOA loop & variational optimization (Proposed) | **Partial** (CP-05) |
 | **Phase 5** | Ideal statevector and Qiskit Aer noisy simulation benchmarks | Proposed |
 | **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez` and `ibm_marrakesh`) | Proposed |
 | **Phase 7** | Comparative statistical analysis, ablation studies, and publication preparation | Proposed |
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-04)
+### Completed (CP-00 to CP-05)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
 - **CP-03**: Implemented one-hot (`5` qubits/window), domain-wall (`4` qubits/window), and binary (`3` qubits/window) encodings with documented Qiskit bit ordering (`src/qaoa_model_selection/encodings/`) and canonical unitary `StatePreparation` circuits retaining $U$ and $U^\dagger$ (`src/qaoa_model_selection/circuits/preparation.py`), verified via statevector and resource benchmarks ([`docs/cp03_encodings_and_state_preparation.md`](docs/cp03_encodings_and_state_preparation.md), [`experiments/cp03_state_preparation.py`](experiments/cp03_state_preparation.py)).
 - **CP-04**: Implemented exact cost-layer circuits and switching oracles (`src/qaoa_model_selection/circuits/cost_layers.py` and `switching_oracles.py`) for one-hot, domain-wall, and binary encodings (including the 64-pair direct XOR equality oracle), verified against live CP-01 raw costs across all 25 feasible pairs ([`docs/cp04_cost_hamiltonians.md`](docs/cp04_cost_hamiltonians.md), [`experiments/cp04_cost_layer_verification.py`](experiments/cp04_cost_layer_verification.py)).
+- **CP-05**: Implemented and verified the one-hot XY path mixer, domain-wall conditional-`RX` path mixer, and binary rank-one Grover-style mixer (`src/qaoa_model_selection/circuits/mixers.py`), confirming unitarity, zero feasible-subspace leakage, product-formula approximation errors, and 3-stage resource counts ([`docs/cp05_constraint_preserving_mixers.md`](docs/cp05_constraint_preserving_mixers.md), [`experiments/cp05_mixer_verification.py`](experiments/cp05_mixer_verification.py)).
 
 ### Proposed / Not Yet Implemented
-- QAOA constraint-preserving mixers (XY, domain-wall, Grover-style) and variational optimization.
+- Complete $p$-depth QAOA circuits and variational parameter optimization.
 - Transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
 - Benchmark figures and comparative hardware results.
 
@@ -65,18 +66,21 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp01_weak_form_modelling.md
 │   ├── cp02_classical_reference.md
 │   ├── cp03_encodings_and_state_preparation.md
-│   └── cp04_cost_hamiltonians.md
+│   ├── cp04_cost_hamiltonians.md
+│   └── cp05_constraint_preserving_mixers.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
 │   ├── cp03_state_preparation.py
-│   └── cp04_cost_layer_verification.py
+│   ├── cp04_cost_layer_verification.py
+│   └── cp05_mixer_verification.py
 ├── results/                        # Simulation/hardware outputs and figures (gitignored except .gitkeep)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
-│       ├── circuits/               # Preparation, switching oracles, cost layers (CP-03/04)
+│       ├── circuits/               # Preparation, switching oracles, cost layers, mixers (CP-03 to CP-05)
 │       │   ├── __init__.py
 │       │   ├── cost_layers.py
+│       │   ├── mixers.py
 │       │   ├── preparation.py
 │       │   └── switching_oracles.py
 │       ├── dynamics/               # Switching Duffing & weak-form reconstruction (CP-01)
@@ -98,12 +102,16 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       └── __init__.py
 ├── tests/                          # Automated unit and verification tests
 │   ├── conftest.py
+│   ├── test_binary_grover_mixer.py
 │   ├── test_cost_layers.py
+│   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
 │   ├── test_environment.py
 │   ├── test_exact_solver.py
+│   ├── test_mixer_invariance.py
 │   ├── test_objective.py
+│   ├── test_one_hot_mixer.py
 │   ├── test_qubit_counts.py
 │   ├── test_reproducibility.py
 │   ├── test_state_preparation.py
@@ -143,13 +151,14 @@ pip install -e . --no-deps
 
 ### Verification
 
-Run the full test suite and the CP-01 through CP-04 reproducible benchmarks:
+Run the full test suite and the CP-01 through CP-05 reproducible benchmarks:
 
 ```powershell
-pytest
+python -m pytest -v
 $env:PYTHONPATH = "src"
 python experiments/cp01_duffing_weak_form.py
 python experiments/cp02_classical_reference.py
 python experiments/cp03_state_preparation.py
 python experiments/cp04_cost_layer_verification.py
+python experiments/cp05_mixer_verification.py
 ```
