@@ -36,14 +36,14 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | **Phase 1** | Weak-form mathematical modelling & switching Duffing oscillator data generation | **Completed** (CP-01) |
 | **Phase 2** | Classical optimization, exact exhaustive & dynamic programming ground-truth reference | **Completed** (CP-02) |
 | **Phase 3** | Encodings, unitary initial-state preparation, exact cost Hamiltonians & switching oracles | **Completed** (CP-03 & CP-04) |
-| **Phase 4** | Constraint-preserving QAOA mixers & full $p$-layer circuit integration (CP-05 & CP-06); variational optimization (Proposed) | **Partial** (CP-05 & CP-06) |
-| **Phase 5** | Ideal statevector verification (CP-06); Qiskit Aer noisy simulation benchmarks (Proposed) | **Partial** (CP-06) |
+| **Phase 4** | Constraint-preserving QAOA mixers, full $p$-layer circuit integration, & variational optimization (CP-05–CP-07) | **Completed** (CP-05–CP-07) |
+| **Phase 5** | Ideal statevector verification & benchmarking (CP-06–CP-07); Qiskit Aer noisy simulation benchmarks (Proposed) | **Partial** (CP-06–CP-07) |
 | **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez` and `ibm_marrakesh`) | Proposed |
 | **Phase 7** | Comparative statistical analysis, ablation studies, and publication preparation | Proposed |
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-06)
+### Completed (CP-00 to CP-07)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
@@ -51,10 +51,10 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-04**: Implemented exact cost-layer circuits and switching oracles (`src/qaoa_model_selection/circuits/cost_layers.py` and `switching_oracles.py`) for one-hot, domain-wall, and binary encodings (including the 64-pair direct XOR equality oracle), verified against live CP-01 raw costs across all 25 feasible pairs ([`docs/cp04_cost_hamiltonians.md`](docs/cp04_cost_hamiltonians.md), [`experiments/cp04_cost_layer_verification.py`](experiments/cp04_cost_layer_verification.py)).
 - **CP-05**: Implemented and verified the one-hot XY path mixer (first-order even–odd product-formula approximation), domain-wall conditional-`RX` path mixer (first-order even–odd product-formula approximation), and binary rank-one Grover-style mixer (`src/qaoa_model_selection/circuits/mixers.py`), confirming unitarity, zero feasible-subspace leakage, product-formula approximation errors, and pre-routing 3-stage resource counts ([`docs/cp05_constraint_preserving_mixers.md`](docs/cp05_constraint_preserving_mixers.md), [`experiments/cp05_mixer_verification.py`](experiments/cp05_mixer_verification.py)).
 - **CP-06**: Integrated full $p$-layer QAOA circuits (`src/qaoa_model_selection/circuits/qaoa.py`) and ideal `Statevector` verification (`src/qaoa_model_selection/simulation/statevector.py`) across $p = 0, 1, 2$ for all three encodings, cross-checked against an independent $25$-dimensional reduced feasible-subspace solver ([`docs/cp06_full_qaoa_statevector.md`](docs/cp06_full_qaoa_statevector.md), [`experiments/cp06_qaoa_statevector.py`](experiments/cp06_qaoa_statevector.py)).
+- **CP-07**: Implemented controlled COBYLA variational optimization (`src/qaoa_model_selection/optimisation/qaoa_optimizer.py`) over normalized $[0, 2\pi]$ cost and mixer spectral-width parameterizations with 8 matched restarts across $p = 1, 2$ and ideal-statevector verification of one-hot/domain-wall equivalence ([`docs/cp07_variational_optimization.md`](docs/cp07_variational_optimization.md), [`experiments/cp07_variational_optimization.py`](experiments/cp07_variational_optimization.py)).
 
 ### Proposed / Not Yet Implemented
-- Variational parameter optimization for $p$-depth QAOA circuits.
-- Transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
+- Transpilation pipelines, Aer noise models, finite-shot simulation, and IBM Quantum runtime runners.
 - Benchmark figures and comparative hardware results.
 
 ## Repository Structure
@@ -69,14 +69,16 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp03_encodings_and_state_preparation.md
 │   ├── cp04_cost_hamiltonians.md
 │   ├── cp05_constraint_preserving_mixers.md
-│   └── cp06_full_qaoa_statevector.md
+│   ├── cp06_full_qaoa_statevector.md
+│   └── cp07_variational_optimization.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
 │   ├── cp03_state_preparation.py
 │   ├── cp04_cost_layer_verification.py
 │   ├── cp05_mixer_verification.py
-│   └── cp06_qaoa_statevector.py
+│   ├── cp06_qaoa_statevector.py
+│   └── cp07_variational_optimization.py
 ├── results/                        # Simulation/hardware outputs and figures (gitignored except .gitkeep)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -99,10 +101,11 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── binary_grover.py
 │       │   ├── domain_wall.py
 │       │   └── one_hot.py
-│       ├── optimisation/           # Exact classical reference solvers (CP-02)
+│       ├── optimisation/           # Exact classical reference & QAOA optimizers (CP-02, CP-07)
 │       │   ├── __init__.py
 │       │   ├── exact_solver.py
-│       │   └── objective.py
+│       │   ├── objective.py
+│       │   └── qaoa_optimizer.py
 │       ├── simulation/             # Ideal statevector QAOA evaluation (CP-06)
 │       │   ├── __init__.py
 │       │   └── statevector.py
@@ -118,7 +121,9 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_mixer_invariance.py
 │   ├── test_objective.py
 │   ├── test_one_hot_mixer.py
+│   ├── test_path_mixer_equivalence.py
 │   ├── test_qaoa_circuit.py
+│   ├── test_qaoa_optimizer.py
 │   ├── test_qaoa_statevector.py
 │   ├── test_qubit_counts.py
 │   ├── test_reproducibility.py
@@ -170,4 +175,5 @@ python experiments/cp03_state_preparation.py
 python experiments/cp04_cost_layer_verification.py
 python experiments/cp05_mixer_verification.py
 python experiments/cp06_qaoa_statevector.py
+python experiments/cp07_variational_optimization.py
 ```
