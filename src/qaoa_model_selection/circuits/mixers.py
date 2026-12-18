@@ -33,7 +33,7 @@ class MixerArtifact:
         circuit: Measurement-free, reset-free unitary Qiskit mixer circuit.
         beta: Mixer rotation angle ``beta``.
         num_windows: Number of observation windows ``L``.
-        trotter_steps: Product-formula repetition count (``1`` for exact Grover).
+        trotter_steps: Product-formula repetition count (``1`` for the rank-one Grover-style mixer).
         method: Mixer construction identifier.
         interaction_structure: Human-readable summary of qubit connectivity/gates.
     """
@@ -259,12 +259,12 @@ def build_domain_wall_mixer(
     num_windows: int = 2,
     trotter_steps: int = 1,
 ) -> MixerArtifact:
-    """Build the domain-wall path mixer from conditional bit-flip rotations.
+    """Build the domain-wall path mixer as a first-order product-formula approximation.
 
     Uses an even-odd product formula over the ``n = M - 1`` domain-wall
-    transitions (even transitions ``0, 2, ...`` followed by odd ``1, 3, ...``),
-    connecting ``|w_0> <-> |w_1> <-> ... <-> |w_{M-1}>`` without leaving the
-    monotonic ``q_1 >= q_2 >= ... >= q_n`` subspace.
+    transitions (even transitions ``0, 2, ...`` followed by odd ``1, 3, ...``)
+    to approximate ``exp(-i * beta * H_M^DW)`` while preserving the monotonic
+    ``q_1 >= q_2 >= ... >= q_n`` subspace without leakage.
     """
     beta_val = _validate_mixer_params(beta, num_windows, trotter_steps)
     registers, circuit = _allocate_window_circuit(
@@ -300,7 +300,7 @@ def build_binary_grover_mixer(
     num_windows: int = 2,
     preparation_artifact: PreparationCircuitArtifact | None = None,
 ) -> MixerArtifact:
-    """Build the exact binary Grover-style mixer ``U exp(-i*beta*|000><000|) U^dagger``.
+    """Build the rank-one binary Grover-style mixer ``U exp(-i*beta*|000><000|) U^dagger``.
 
     Reuses the canonical CP-03 preparation unitary ``U`` and its inverse
     ``U^dagger`` where ``U|000> = |s_5>``. Circuit application order (left-to-right):

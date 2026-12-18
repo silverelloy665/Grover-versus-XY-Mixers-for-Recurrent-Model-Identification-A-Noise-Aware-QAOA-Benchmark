@@ -81,9 +81,9 @@ python experiments/cp04_cost_layer_verification.py
 
 - **Phase & energy equivalence**: Across $\theta \in \{0.1, 0.37, 0.8\}$ and all $25$ feasible pairs, all three circuits matched $e^{-i\theta C(i, j)}$ (after restoring $c_0$) to maximum error $\le 4.441 \times 10^{-15}$, remained strictly diagonal and unitary ($U_C^\dagger U_C = I$), and emitted zero switching phases when $\gamma_s = 0$.
 - **64-pair binary XOR oracle**: Verified at $\theta = 0.37$ across all $64$ input pairs (valid and invalid) with max error $1.110 \times 10^{-16}$.
-- **Resource measurements** (`qiskit == 2.3.1`, `transpile(..., basis_gates=['u', 'cx'], optimization_level=0)`):
+- **Pre-routing logical resource measurements** (`qiskit == 2.3.1`, `transpile(..., basis_gates=['u', 'cx'], optimization_level=0)`; not routed hardware costs):
 
-| Encoding | Logical Qubits | Abstract Depth | Abstract Gate Counts | Pre-Decomp `cp` / `cx` / `mcphase` | Decomposed Depth | Decomposed `{u, cx}` Counts | Two-Qubit (`cx`) Gates |
+| Encoding | Logical Qubits | Abstract Depth | Abstract Gate Counts | Pre-Decomp `cp` / `cx` / `mcphase` | Pre-Routing `{u, cx}` Depth | Pre-Routing `{u, cx}` Counts | Pre-Routing Two-Qubit (`cx`) Gates |
 | :--- | :---: | :---: | :--- | :---: | :---: | :--- | :---: |
 | `one_hot` | `10` | `2` | `p: 10, cp: 5` (15) | `5 / 0 / 0` | `6` | `u: 25, cx: 10` | `10` |
 | `domain_wall` | `8` | `6` | `p: 10, cp: 10` (20) | `10 / 0 / 0` | `19` | `u: 40, cx: 20` | `20` |
@@ -91,7 +91,7 @@ python experiments/cp04_cost_layer_verification.py
 
 ## 5. Known Limitations
 
-1. **Logical pre-routing counts only**: Reported depths and CNOT counts reflect unrouted logical decomposition into `['u', 'cx']`; physical swap overhead on sparse hardware topologies (`ibm_fez`, `ibm_marrakesh`) is not yet measured.
+1. **Logical pre-routing estimates only**: Reported depths and CNOT counts reflect unrouted logical decomposition into `['u', 'cx']`; routed two-qubit counts on heavy-hex hardware topologies (`ibm_fez`, `ibm_marrakesh`) are typically 2–3× higher than pre-routing estimates and are not yet measured.
 2. **Feasible-subspace validity assumption**: One-hot and domain-wall cost expressions match $C(i, j)$ on their feasible subspaces and rely on future constraint-preserving mixers to remain inside those subspaces.
 3. **Binary $M = 5$ polynomial**: `build_binary_cost_layer` implements the explicit 5-model `(a, b, c, bc)` polynomial for $M = 5$ on 3 qubits/window.
 4. **Mixers deferred**: XY, domain-wall, and Grover-style mixers are not implemented in CP-04.

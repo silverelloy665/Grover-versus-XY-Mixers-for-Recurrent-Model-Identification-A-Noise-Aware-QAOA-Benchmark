@@ -83,9 +83,9 @@ $env:PYTHONPATH = "src"
 python experiments/cp03_state_preparation.py
 ```
 
-Measured pre-transpilation results (`StatePreparation` decomposed to elementary `{u, cx}` gates for gate-level visibility; no hardware transpilation applied):
+Measured pre-routing logical resource results (`StatePreparation` decomposed to elementary `{u, cx}` gates for gate-level visibility; these are **pre-routing estimates**, not routed heavy-hex hardware costs):
 
-| Encoding | $L$ | Logical Qubits | Abstract Depth | Abstract Ops | Elementary `{u, cx}` Depth | Elementary Ops | Two-Qubit (`cx`) Gates | Unitary Error $\|U^\dagger U - I\|_\infty$ | Round-Trip $\|U^\dagger U|0\rangle - |0\rangle\|_2$ |
+| Encoding | $L$ | Logical Qubits | Abstract Depth | Abstract Ops | Pre-Routing `{u, cx}` Depth | Pre-Routing `{u, cx}` Ops | Pre-Routing Two-Qubit (`cx`) Gates | Unitary Error $\|U^\dagger U - I\|_\infty$ | Round-Trip $\|U^\dagger U|0\rangle - |0\rangle\|_2$ |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | `one_hot` | 1 | `5` | `1` | `state_preparation: 1` | `53` | `u: 31, cx: 26` | `26` | `5.44e-15` | `5.26e-15` |
 | `one_hot` | 2 | `10` | `1` | `state_preparation: 2` | `53` | `u: 62, cx: 52` | `52` | `5.44e-15` | `5.26e-15` |
@@ -99,5 +99,5 @@ All six configurations verified exact normalization (`1.000000000000`), exact fe
 ## 5. Known Limitations
 
 1. **Generic `StatePreparation` synthesis overhead**: Because `StatePreparation` uses general isometry synthesis, the 5-qubit one-hot and 4-qubit domain-wall preparation baselines consume `26` and `11` `cx` gates per window, respectively. Hand-optimized $W$-state and domain-wall ladder circuits may reduce preparation gate counts in future optimization work, and any such improvement must be benchmarked against these baseline metrics.
-2. **Pre-transpilation metrics only**: Reported gate counts and depths reflect logical `{u, cx}` decomposition before layout, routing, or native basis transpilation on physical quantum hardware.
+2. **Pre-routing logical metrics only**: Reported gate counts and depths are unrouted `{u, cx}` estimates before layout, routing, or native basis transpilation. Routed two-qubit gate counts on heavy-hex topologies are typically 2–3× higher than pre-routing estimates and are not hardware costs.
 3. **Scope boundary**: Cost Hamiltonians, switching penalties, QAOA mixers, parameter optimization, and noise simulation are intentionally deferred to subsequent checkpoints.
