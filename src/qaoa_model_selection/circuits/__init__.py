@@ -33,6 +33,10 @@ from qaoa_model_selection.circuits.preparation import (
     prepare_domain_wall_initial_state,
     prepare_one_hot_initial_state,
 )
+from qaoa_model_selection.circuits.qaoa import (
+    QAOACircuitArtifact,
+    build_qaoa_circuit,
+)
 from qaoa_model_selection.circuits.switching_oracles import (
     apply_binary_xor_equality_oracle,
     apply_domain_wall_switching_interaction,
@@ -46,6 +50,7 @@ __all__ = [
     "MixerArtifact",
     "PreparationCircuitArtifact",
     "PreparationResourceMetrics",
+    "QAOACircuitArtifact",
     "StageResourceMetrics",
     "apply_binary_xor_equality_oracle",
     "apply_domain_wall_switching_interaction",
@@ -63,6 +68,7 @@ __all__ = [
     "build_one_hot_cost_layer",
     "build_one_hot_xy_mixer",
     "build_preparation_plus_mixer_circuit",
+    "build_qaoa_circuit",
     "build_single_window_preparation_gate",
     "exact_hamiltonian_evolution",
     "measure_cost_layer_resources",
