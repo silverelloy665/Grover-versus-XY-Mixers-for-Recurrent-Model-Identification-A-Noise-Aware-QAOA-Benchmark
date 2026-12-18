@@ -40,6 +40,7 @@ data/*
 !data/.gitkeep
 results/*
 !results/.gitkeep
+!results/cp09_noisy_qaoa.json
 *.npy
 *.npz
 *.h5

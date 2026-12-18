@@ -16,6 +16,7 @@ This module implements CP-08 infrastructure for:
 
 from __future__ import annotations
 
+from collections import deque
 from dataclasses import dataclass
 from datetime import datetime, timezone
 import hashlib
@@ -25,9 +26,13 @@ from pathlib import Path
 import platform
 from typing import Any, Mapping, Sequence
 
+import numpy as np
 import qiskit
 from qiskit import QuantumCircuit, transpile
-from qiskit.providers import BackendV2
+from qiskit.circuit import Delay, IfElseOp, Instruction, Measure, Parameter, Reset
+from qiskit.circuit.library import CXGate, CZGate, ECRGate, IGate, RZGate, SXGate, XGate
+from qiskit.providers import BackendV2, Options
+from qiskit.transpiler import InstructionProperties, QubitProperties, Target
 import qiskit_aer
 from qiskit_aer import AerSimulator
 from qiskit_aer.noise import NoiseModel
@@ -944,3 +949,365 @@ def parse_diagnostic_summary(results: Sequence[DiagnosticCircuitResult]) -> dict
             "metrics": dict(res.metrics),
         }
     return summary
+
+
+class FrozenSnapshotBackend(BackendV2):
+    """Offline ``BackendV2`` reconstructed solely from a frozen CP-08 calibration snapshot."""
+
+    def __init__(
+        self,
+        *,
+        target: Target,
+        name: str,
+        backend_version: str,
+        coupling_map_edges: Sequence[tuple[int, int]] | None = None,
+    ) -> None:
+        super().__init__(name=name, backend_version=backend_version)
+        self._target = target
+        self._coupling_map_edges = list(coupling_map_edges) if coupling_map_edges else None
+
+    @property
+    def target(self) -> Target:
+        return self._target
+
+    @property
+    def max_circuits(self) -> int | None:
+        return None
+
+    @classmethod
+    def _default_options(cls) -> Options:
+        return Options()
+
+    def run(self, run_input: Any, **options: Any) -> Any:
+        raise NotImplementedError(
+            "FrozenSnapshotBackend is an offline calibration model only and cannot execute jobs."
+        )
+
+
+def _to_json_clean(value: Any) -> Any:
+    if isinstance(value, Mapping):
+        return {str(k): _to_json_clean(v) for k, v in sorted(value.items(), key=lambda x: str(x[0]))}
+    if isinstance(value, np.ndarray):
+        return [_to_json_clean(v) for v in value.tolist()]
+    if isinstance(value, (list, tuple)):
+        return [_to_json_clean(v) for v in value]
+    if isinstance(value, np.generic):
+        return _to_json_clean(value.item())
+    if isinstance(value, float):
+        if not math.isfinite(value):
+            raise ValueError(f"Non-finite float encountered in noise model: {value!r}")
+        return float(value)
+    if isinstance(value, complex):
+        return {"real": float(value.real), "imag": float(value.imag)}
+    return value
+
+
+def compute_noise_model_sha256(noise_model: NoiseModel) -> str:
+    """Compute a deterministic SHA-256 hash of an Aer ``NoiseModel``.
+
+    Strips random per-entry ``id`` UUIDs produced internally by Qiskit Aer's
+    ``to_dict()`` and sorts error records canonically so identical snapshots
+    produce identical hashes across runs.
+    """
+    nm_dict = noise_model.to_dict()
+    cleaned_errors: list[dict[str, Any]] = []
+    for entry in nm_dict.get("errors", []):
+        clean_entry = {k: _to_json_clean(v) for k, v in entry.items() if k != "id"}
+        cleaned_errors.append(clean_entry)
+
+    cleaned_errors.sort(
+        key=lambda e: (
+            str(e.get("type", "")),
+            tuple(str(op) for op in e.get("operations", [])),
+            tuple(tuple(int(q) for q in qargs) for qargs in e.get("gate_qubits", [])),
+        )
+    )
+    payload = {
+        "basis_gates": sorted(str(g) for g in noise_model.basis_gates),
+        "custom_noise_passes": [
+            type(p).__name__ for p in getattr(noise_model, "_custom_noise_passes", [])
+        ],
+        "errors": cleaned_errors,
+    }
+    return hashlib.sha256(_canonical_json_bytes(payload)).hexdigest()
+
+
+def build_backend_from_snapshot(snapshot: Mapping[str, Any]) -> FrozenSnapshotBackend:
+    """Reconstruct an offline ``FrozenSnapshotBackend`` from a validated snapshot."""
+    validate_calibration_snapshot(snapshot, verify_hash=True)
+
+    num_qubits = int(snapshot["num_qubits"])
+    dt_seconds = snapshot.get("dt_seconds")
+
+    qprops: list[QubitProperties] = []
+    for q_entry in snapshot["qubits"]:
+        qprops.append(
+            QubitProperties(
+                t1=q_entry.get("t1_seconds"),
+                t2=q_entry.get("t2_seconds"),
+                frequency=q_entry.get("frequency_hz"),
+            )
+        )
+
+    target = Target(num_qubits=num_qubits, dt=dt_seconds, qubit_properties=qprops)
+
+    std_ops: dict[str, Any] = {
+        "cx": CXGate(),
+        "cz": CZGate(),
+        "ecr": ECRGate(),
+        "id": IGate(),
+        "rz": RZGate(Parameter("theta")),
+        "sx": SXGate(),
+        "x": XGate(),
+        "measure": Measure(),
+        "reset": Reset(),
+        "delay": Delay(Parameter("duration")),
+    }
+
+    by_op: dict[str, dict[tuple[int, ...], InstructionProperties]] = {}
+    for g_entry in snapshot["gates"]:
+        op_name = str(g_entry["gate"])
+        qargs = tuple(int(q) for q in g_entry["qubits"])
+        prop = InstructionProperties(
+            duration=g_entry.get("duration_seconds"),
+            error=g_entry.get("error"),
+        )
+        by_op.setdefault(op_name, {})[qargs] = prop
+
+    for op_name in snapshot["native_basis_gates"]:
+        op_str = str(op_name)
+        if op_str == "if_else":
+            target.add_instruction(IfElseOp, name="if_else")
+            continue
+        prop_map = by_op.get(op_str, {})
+        if op_str in std_ops:
+            target.add_instruction(std_ops[op_str], prop_map, name=op_str)
+        else:
+            inferred_qubits = len(next(iter(prop_map.keys()))) if prop_map else 1
+            target.add_instruction(
+                Instruction(op_str, inferred_qubits, 0, []),
+                prop_map,
+                name=op_str,
+            )
+
+    edges = [(int(e[0]), int(e[1])) for e in snapshot.get("coupling_map", [])]
+    return FrozenSnapshotBackend(
+        target=target,
+        name=str(snapshot["backend_name"]),
+        backend_version=str(snapshot["backend_version"]),
+        coupling_map_edges=edges,
+    )
+
+
+def reconstruct_frozen_backend_and_noise_model(
+    snapshot_path: str | Path,
+    *,
+    manifest_path: str | Path | None = None,
+    simulation_method: str = "density_matrix",
+) -> tuple[FrozenSnapshotBackend, BackendNoiseModelBundle, dict[str, Any], str]:
+    """Reconstruct a frozen backend and Aer noise model purely offline.
+
+    Never instantiates ``QiskitRuntimeService`` or queries a live IBM backend.
+    Optionally checks full inspection parity against a CP-08 manifest JSON.
+    """
+    snapshot = load_calibration_snapshot(snapshot_path, verify_hash=True)
+    frozen_backend = build_backend_from_snapshot(snapshot)
+    bundle = build_backend_noise_model(frozen_backend, simulation_method=simulation_method)
+    noise_sha256 = compute_noise_model_sha256(bundle.noise_model)
+
+    if manifest_path is not None:
+        manifest_data = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
+        validate_noise_model_manifest(
+            manifest_data,
+            expected_snapshot_sha256=snapshot["snapshot_sha256"],
+        )
+        expected_insp = manifest_data["noise_model_inspection"]
+        keys_to_check = (
+            "is_ideal",
+            "basis_gates",
+            "noise_instructions",
+            "noise_qubit_count",
+            "total_error_entries",
+            "quantum_error_entries",
+            "one_qubit_quantum_error_entries",
+            "two_qubit_quantum_error_entries",
+            "readout_error_entries",
+            "quantum_errors_by_operation",
+            "readout_errors_by_operation",
+            "custom_noise_passes",
+            "has_one_qubit_gate_errors",
+            "has_two_qubit_gate_errors",
+            "has_readout_errors",
+            "has_thermal_relaxation",
+        )
+        for key in keys_to_check:
+            if bundle.inspection[key] != expected_insp[key]:
+                raise ValueError(
+                    f"Reconstructed noise model mismatch vs manifest on {key!r}: "
+                    f"got {bundle.inspection[key]!r}, expected {expected_insp[key]!r}."
+                )
+
+    return frozen_backend, bundle, snapshot, noise_sha256
+
+
+def _is_subgraph_connected(
+    nodes: Sequence[int],
+    adj: Mapping[int, set[int]],
+) -> bool:
+    if not nodes:
+        return False
+    allowed = set(nodes)
+    visited = {nodes[0]}
+    queue = deque([nodes[0]])
+    while queue:
+        curr = queue.popleft()
+        for nxt in adj.get(curr, ()):
+            if nxt in allowed and nxt not in visited:
+                visited.add(nxt)
+                queue.append(nxt)
+    return len(visited) == len(allowed)
+
+
+def select_connected_prefix_subgraph(
+    snapshot: Mapping[str, Any],
+    *,
+    max_qubits: int = 10,
+    start_qubit: int | None = None,
+    require_calibrated_qubits: bool = True,
+) -> tuple[int, ...]:
+    """Deterministically select an ordered ``max_qubits`` connected physical subgraph.
+
+    Uses breadth-first search (BFS) with ascending neighbor index tie-breaking so
+    every prefix ``result[:k]`` (for ``1 <= k <= max_qubits``) forms a connected
+    subgraph of the frozen coupling map. If ``require_calibrated_qubits`` is True,
+    candidate qubits must have finite ``t1_seconds``, ``t2_seconds``, and
+    ``readout_error`` in the snapshot.
+    """
+    if max_qubits < 1:
+        raise ValueError(f"max_qubits must be >= 1, got {max_qubits}.")
+    num_qubits = int(snapshot["num_qubits"])
+    if max_qubits > num_qubits:
+        raise ValueError(
+            f"Requested max_qubits={max_qubits} exceeds backend num_qubits={num_qubits}."
+        )
+
+    calibrated_set: set[int] = set()
+    for q_entry in snapshot["qubits"]:
+        q_idx = int(q_entry["qubit"])
+        if not require_calibrated_qubits or (
+            q_entry.get("t1_seconds") is not None
+            and q_entry.get("t2_seconds") is not None
+            and q_entry.get("readout_error") is not None
+        ):
+            calibrated_set.add(q_idx)
+
+    adj: dict[int, set[int]] = {q: set() for q in range(num_qubits)}
+    for u, v in snapshot["coupling_map"]:
+        u_i, v_i = int(u), int(v)
+        adj[u_i].add(v_i)
+        adj[v_i].add(u_i)
+
+    root = (
+        int(start_qubit)
+        if start_qubit is not None
+        else min(calibrated_set) if calibrated_set else 0
+    )
+    if root not in calibrated_set:
+        raise ValueError(
+            f"Start qubit {root} does not satisfy calibration requirements ({require_calibrated_qubits=})."
+        )
+
+    ordered: list[int] = []
+    seen = {root}
+    queue = deque([root])
+    while queue and len(ordered) < max_qubits:
+        curr = queue.popleft()
+        ordered.append(curr)
+        for nxt in sorted(adj[curr]):
+            if nxt not in seen and nxt in calibrated_set:
+                seen.add(nxt)
+                queue.append(nxt)
+
+    if len(ordered) < max_qubits:
+        raise ValueError(
+            f"Could not find {max_qubits} connected calibrated qubits starting from {root}; "
+            f"found only {len(ordered)}."
+        )
+
+    for k in range(1, max_qubits + 1):
+        if not _is_subgraph_connected(ordered[:k], adj):
+            raise RuntimeError(f"Internal error: prefix length {k} ({ordered[:k]}) is disconnected.")
+
+    return tuple(ordered)
+
+
+def audit_transpiled_gate_calibration(
+    compiled_circuit: QuantumCircuit,
+    snapshot: Mapping[str, Any],
+) -> dict[str, Any]:
+    """Audit every instruction in a compiled circuit against frozen calibration coverage.
+
+    Categorizes every executed physical instruction as either:
+    - ``calibrated_noisy``: finite error and duration present in snapshot,
+    - ``virtual_zero_error``: virtual gate (e.g., ``rz``) with documented zero duration/error,
+    - ``uncalibrated_or_missing``: missing calibration fields on an active instruction.
+    """
+    gate_lookup: dict[tuple[str, tuple[int, ...]], Mapping[str, Any]] = {}
+    for g_entry in snapshot["gates"]:
+        key = (str(g_entry["gate"]), tuple(int(q) for q in g_entry["qubits"]))
+        gate_lookup[key] = g_entry
+
+    qubit_lookup = {int(q["qubit"]): q for q in snapshot["qubits"]}
+
+    calibrated_noisy: dict[str, int] = {}
+    virtual_zero_error: dict[str, int] = {}
+    uncalibrated: list[dict[str, Any]] = []
+    used_qubits: set[int] = set()
+
+    for inst in compiled_circuit.data:
+        op_name = str(inst.operation.name)
+        if op_name == "barrier":
+            continue
+        qargs = tuple(compiled_circuit.find_bit(q).index for q in inst.qubits)
+        used_qubits.update(qargs)
+
+        g_rec = gate_lookup.get((op_name, qargs))
+        if g_rec is None:
+            uncalibrated.append({"gate": op_name, "qubits": list(qargs), "reason": "not_in_snapshot"})
+            continue
+
+        err = g_rec.get("error")
+        dur = g_rec.get("duration_seconds")
+        if op_name == "rz" and err == 0.0 and dur == 0.0:
+            virtual_zero_error[op_name] = virtual_zero_error.get(op_name, 0) + 1
+        elif err is not None and dur is not None:
+            calibrated_noisy[op_name] = calibrated_noisy.get(op_name, 0) + 1
+        else:
+            uncalibrated.append(
+                {
+                    "gate": op_name,
+                    "qubits": list(qargs),
+                    "error": err,
+                    "duration_seconds": dur,
+                    "reason": "missing_calibration_field",
+                }
+            )
+
+    missing_qubit_relaxation = [
+        q
+        for q in sorted(used_qubits)
+        if qubit_lookup[q].get("t1_seconds") is None
+        or qubit_lookup[q].get("t2_seconds") is None
+        or qubit_lookup[q].get("readout_error") is None
+    ]
+
+    return {
+        "all_used_instructions_covered": (
+            len(uncalibrated) == 0 and len(missing_qubit_relaxation) == 0
+        ),
+        "used_physical_qubits": sorted(used_qubits),
+        "calibrated_noisy_counts": dict(sorted(calibrated_noisy.items())),
+        "virtual_zero_error_counts": dict(sorted(virtual_zero_error.items())),
+        "uncalibrated_instructions": uncalibrated,
+        "qubits_missing_relaxation_or_readout": missing_qubit_relaxation,
+    }
