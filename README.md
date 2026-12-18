@@ -35,7 +35,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | **Phase 0** | Project initialization, environment verification, reproducibility baseline, Git setup | **Completed** (CP-00) |
 | **Phase 1** | Weak-form mathematical modelling & switching Duffing oscillator data generation | **Completed** (CP-01) |
 | **Phase 2** | Classical optimization, exact exhaustive & dynamic programming ground-truth reference | **Completed** (CP-02) |
-| **Phase 3** | QUBO & Ising Hamiltonian construction for structured model selection | Proposed |
+| **Phase 3** | Quantum state encodings & unitary initial-state preparation (CP-03); QUBO/Ising Hamiltonians (Proposed) | **Partial** (CP-03) |
 | **Phase 4** | Implementation of One-Hot (XY), Domain-Wall, and Binary (Grover) QAOA circuits | Proposed |
 | **Phase 5** | Ideal statevector and Qiskit Aer noisy simulation benchmarks | Proposed |
 | **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez` and `ibm_marrakesh`) | Proposed |
@@ -43,14 +43,15 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-02)
+### Completed (CP-00 to CP-03)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
+- **CP-03**: Implemented one-hot (`5` qubits/window), domain-wall (`4` qubits/window), and binary (`3` qubits/window) encodings with documented Qiskit bit ordering (`src/qaoa_model_selection/encodings/`) and canonical unitary `StatePreparation` circuits retaining $U$ and $U^\dagger$ (`src/qaoa_model_selection/circuits/preparation.py`), verified via statevector and resource benchmarks ([`docs/cp03_encodings_and_state_preparation.md`](docs/cp03_encodings_and_state_preparation.md), [`experiments/cp03_state_preparation.py`](experiments/cp03_state_preparation.py)).
 
 ### Proposed / Not Yet Implemented
-- QUBO/Ising Hamiltonian builders for structured model selection.
-- Quantum circuits, constraint-preserving mixers, transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
+- Cost Hamiltonians, switching oracles, and QAOA constraint-preserving mixers.
+- Transpilation pipelines, Aer noise models, and IBM Quantum runtime runners.
 - Benchmark figures and comparative hardware results.
 
 ## Repository Structure
@@ -61,19 +62,30 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 ├── data/                           # Generated datasets (gitignored except .gitkeep)
 ├── docs/                           # Mathematical derivations and research notes
 │   ├── cp01_weak_form_modelling.md
-│   └── cp02_classical_reference.md
+│   ├── cp02_classical_reference.md
+│   └── cp03_encodings_and_state_preparation.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
-│   └── cp02_classical_reference.py
+│   ├── cp02_classical_reference.py
+│   └── cp03_state_preparation.py
 ├── results/                        # Simulation/hardware outputs and figures (gitignored except .gitkeep)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
+│       ├── circuits/               # Unitary state-preparation circuits (CP-03)
+│       │   ├── __init__.py
+│       │   └── preparation.py
 │       ├── dynamics/               # Switching Duffing & weak-form reconstruction (CP-01)
 │       │   ├── __init__.py
 │       │   ├── candidate_models.py
 │       │   ├── data_generation.py
 │       │   ├── duffing.py
 │       │   └── weak_form.py
+│       ├── encodings/              # One-hot, domain-wall, binary encodings (CP-03)
+│       │   ├── __init__.py
+│       │   ├── base.py
+│       │   ├── binary_grover.py
+│       │   ├── domain_wall.py
+│       │   └── one_hot.py
 │       ├── optimisation/           # Exact classical reference solvers (CP-02)
 │       │   ├── __init__.py
 │       │   ├── exact_solver.py
@@ -81,10 +93,13 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       └── __init__.py
 ├── tests/                          # Automated unit and verification tests
 │   ├── test_duffing.py
+│   ├── test_encodings.py
 │   ├── test_environment.py
 │   ├── test_exact_solver.py
 │   ├── test_objective.py
+│   ├── test_qubit_counts.py
 │   ├── test_reproducibility.py
+│   ├── test_state_preparation.py
 │   └── test_weak_form.py
 ├── .gitignore
 ├── pyproject.toml
@@ -120,11 +135,12 @@ pip install -e . --no-deps
 
 ### Verification
 
-Run the full test suite and the CP-01 / CP-02 reproducible benchmarks:
+Run the full test suite and the CP-01 through CP-03 reproducible benchmarks:
 
 ```powershell
 pytest
 $env:PYTHONPATH = "src"
 python experiments/cp01_duffing_weak_form.py
 python experiments/cp02_classical_reference.py
+python experiments/cp03_state_preparation.py
 ```
