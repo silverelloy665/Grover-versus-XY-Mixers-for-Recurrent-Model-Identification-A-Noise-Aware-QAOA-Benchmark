@@ -8,7 +8,10 @@ import math
 from pathlib import Path
 
 from qiskit import qpy
+import qiskit.quantum_info as qi
 from qiskit_aer import AerSimulator
+from qiskit_aer.noise import NoiseModel
+import qiskit_aer.noise.device.models as aer_device_models
 
 from qaoa_model_selection.circuits import build_qaoa_circuit
 from qaoa_model_selection.dynamics import generate_switching_duffing_benchmark
@@ -31,6 +34,8 @@ from qaoa_model_selection.simulation.matched_validation import (
 )
 from qaoa_model_selection.simulation.noise_ablation import (
     CP11_2_RESULTS_REL_PATH,
+    CP12_DOCS_REL_PATH,
+    CP12_RESULTS_REL_PATH,
     VARIANT_SPECS,
     _run_variant_worker,
     audit_baseline_noise_channels,
@@ -38,6 +43,7 @@ from qaoa_model_selection.simulation.noise_ablation import (
     verify_ablation_channel_isolation,
 )
 from qaoa_model_selection.simulation.noise_model import (
+    build_backend_from_snapshot,
     compute_noise_model_sha256,
     load_calibration_snapshot,
 )
@@ -57,6 +63,7 @@ def test_baseline_noise_hash_reproducibility_and_ablation_channel_isolation() ->
     snap_path = REPO_ROOT / EXPECTED_CP10_SNAPSHOT_REL
     snap_before = hashlib.sha256(snap_path.read_bytes()).hexdigest()
     snap = load_calibration_snapshot(snap_path, verify_hash=True)
+    snap_mem_before = json.dumps(snap, sort_keys=True)
 
     models = {}
     metas = {}
@@ -66,13 +73,21 @@ def test_baseline_noise_hash_reproducibility_and_ablation_channel_isolation() ->
         models[vid] = nm
         metas[vid] = meta
 
+    assert json.dumps(snap, sort_keys=True) == snap_mem_before
     assert metas["baseline"]["noise_model_sha256"] == EXPECTED_CP10_NOISE_MODEL_SHA256
     assert compute_noise_model_sha256(models["baseline"]) == EXPECTED_CP10_NOISE_MODEL_SHA256
     assert models["ideal"] is None
 
+    # Confirm baseline channel contents exactly match direct Aer NoiseModel.from_backend(backend)
+    backend = build_backend_from_snapshot(snap)
+    nm_direct = NoiseModel.from_backend(backend)
+    assert compute_noise_model_sha256(models["baseline"]) == compute_noise_model_sha256(nm_direct)
+
     # Confirm baseline hash unaffected & every ablation disables ONLY its intended component
     checks = verify_ablation_channel_isolation(models)
     assert all(checks.values())
+    assert checks["superop_depol_then_relax_equals_baseline"]
+    assert checks["all_754_residual_depol_entries_verified"]
     assert snap_before == hashlib.sha256(snap_path.read_bytes()).hexdigest()
 
     # Check channel audit on actual QPY circuits
@@ -81,6 +96,65 @@ def test_baseline_noise_hash_reproducibility_and_ablation_channel_isolation() ->
     audit = audit_baseline_noise_channels(snap, models["baseline"], circs)
     assert audit["baseline_noise_model_sha256"] == EXPECTED_CP10_NOISE_MODEL_SHA256
     assert audit["channels"]["thermal_relaxation_and_delays"]["delay_count_in_submitted_qpy_circuits"] == 0
+
+
+def test_thermal_isolation_preserves_residual_depol_and_detects_legacy_inflation() -> None:
+    """Ensure removing thermal relaxation preserves exact baseline residual Pauli channels."""
+    import numpy as np
+
+    snap = load_calibration_snapshot(REPO_ROOT / EXPECTED_CP10_SNAPSHOT_REL, verify_hash=True)
+    backend = build_backend_from_snapshot(snap)
+    target = backend.target
+
+    nm_base, _ = build_ablation_noise_model(snap, "baseline")
+    nm_no_th, _ = build_ablation_noise_model(snap, "no_thermal_relaxation")
+    nm_gate_only, _ = build_ablation_noise_model(snap, "gate_only")
+    nm_th_only, _ = build_ablation_noise_model(snap, "thermal_only")
+    nm_legacy_no_th = NoiseModel.from_backend(backend, gate_error=True, readout_error=True, thermal_relaxation=False)
+    assert nm_base is not None and nm_no_th is not None and nm_gate_only is not None and nm_th_only is not None
+
+    active_sample_ops = [("sx", (140,)), ("sx", (141,)), ("x", (140,)), ("cz", (140, 141)), ("cz", (123, 124))]
+    for op_name, qubits in active_sample_ops:
+        prop = target[op_name][qubits]
+        rparams = {
+            q: (target.qubit_properties[q].t1, target.qubit_properties[q].t2, target.qubit_properties[q].frequency)
+            for q in qubits
+        }
+        expected_relax = aer_device_models._device_thermal_relaxation_error(
+            qubits=qubits, gate_time=prop.duration, relax_params=rparams, temperature=0
+        )
+        expected_depol = aer_device_models._device_depolarizing_error(
+            qubits=qubits, error_param=prop.error, relax_error=expected_relax
+        )
+        assert expected_relax is not None and expected_depol is not None
+
+        qe_no_th = nm_no_th._local_quantum_errors[op_name][qubits]
+        qe_gate_only = nm_gate_only._local_quantum_errors[op_name][qubits]
+        qe_th_only = nm_th_only._local_quantum_errors[op_name][qubits]
+        qe_base = nm_base._local_quantum_errors[op_name][qubits]
+        qe_legacy = nm_legacy_no_th._local_quantum_errors[op_name][qubits]
+
+        # Exact residual depolarizing SuperOp equality (tolerance 1e-14)
+        s_exp_dep = qi.SuperOp(expected_depol.to_quantumchannel())
+        s_no_th = qi.SuperOp(qe_no_th.to_quantumchannel())
+        s_gate = qi.SuperOp(qe_gate_only.to_quantumchannel())
+        assert np.max(np.abs(s_no_th.data - s_exp_dep.data)) < 1e-14
+        assert np.max(np.abs(s_gate.data - s_exp_dep.data)) < 1e-14
+
+        # Verify Pauli identity branch probability p_I matches residual depol, NOT legacy full-infidelity inflation
+        p_error_residual = 1.0 - float(qe_no_th.probabilities[0])
+        p_error_expected = 1.0 - float(expected_depol.probabilities[0])
+        p_error_legacy = 1.0 - float(qe_legacy.probabilities[0])
+        assert math.isclose(p_error_residual, p_error_expected, abs_tol=1e-15)
+        assert p_error_legacy > p_error_residual * 1.25  # Regression proof of CP-12 inflation defect
+
+        # Exact SuperOp composition check: depol first, then thermal relaxation second
+        s_composed = s_no_th.compose(qi.SuperOp(qe_th_only.to_quantumchannel()))
+        s_base = qi.SuperOp(qe_base.to_quantumchannel())
+        assert np.max(np.abs(s_composed.data - s_base.data)) < 1e-12
+
+    # Confirm baseline hash cannot drift after constructing all variants
+    assert compute_noise_model_sha256(nm_base) == EXPECTED_CP10_NOISE_MODEL_SHA256
 
 
 def test_seeded_ablation_simulation_decoding_tvd_and_baseline_ideal_parity() -> None:
@@ -225,6 +299,8 @@ def test_source_artifact_immutability() -> None:
         CP11_RESULTS_REL_PATH,
         CP11_1_RESULTS_REL_PATH,
         CP11_2_RESULTS_REL_PATH,
+        CP12_RESULTS_REL_PATH,
+        CP12_DOCS_REL_PATH,
     )
     before = {rel: hashlib.sha256((REPO_ROOT / rel).read_bytes()).hexdigest() for rel in protected}
     snap = load_calibration_snapshot(REPO_ROOT / EXPECTED_CP10_SNAPSHOT_REL, verify_hash=True)

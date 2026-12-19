@@ -50,6 +50,7 @@ results/*
 !results/cp11_1_statistical_audit.json
 !results/cp11_2_reporting_consistency_audit.json
 !results/cp12_noise_component_ablation.json
+!results/cp12_1_thermal_isolation_audit.json
 *.npy
 *.npz
 *.h5
