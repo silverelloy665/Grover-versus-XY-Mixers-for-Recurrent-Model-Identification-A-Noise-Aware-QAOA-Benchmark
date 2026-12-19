@@ -205,6 +205,18 @@ def test_execution_approval_gate_enforces_strict_checks() -> None:
             approved_manifest_hash=valid_hash,
         )
 
+    # Reject already-submitted manifest.
+    already_submitted = copy.deepcopy(manifest)
+    already_submitted["submission_plan"]["submitted"] = True
+    already_submitted["manifest_sha256"] = compute_preflight_manifest_sha256(already_submitted)
+    with pytest.raises(ValueError, match="already been submitted"):
+        validate_execution_approval(
+            already_submitted,
+            circuits,
+            approved=True,
+            approved_manifest_hash=already_submitted["manifest_sha256"],
+        )
+
     # Reject unvalidated circuit.
     failed_manifest = copy.deepcopy(manifest)
     failed_manifest["circuits"][0]["noiseless_equivalence_gate"]["passed"] = False

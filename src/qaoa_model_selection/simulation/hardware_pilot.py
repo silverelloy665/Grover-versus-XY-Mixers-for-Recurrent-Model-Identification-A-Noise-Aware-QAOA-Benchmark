@@ -122,6 +122,7 @@ def extract_sanitized_usage_summary(service: QiskitRuntimeService) -> dict[str, 
     usage_raw = service.usage() or {}
     # Strictly omit instance_id (contains CRN) and plan_id.
     usage_summary: dict[str, Any] = {
+        "usage_checked_utc": datetime.now(timezone.utc).isoformat(),
         "instances": sanitized_instances,
         "usage_consumed_seconds": usage_raw.get("usage_consumed_seconds"),
         "usage_limit_seconds": usage_raw.get("usage_limit_seconds"),
@@ -454,11 +455,24 @@ def run_preflight_stage(
     repo_root: Path | None = None,
     backend_name: str = PREFERRED_BACKEND_NAME,
     shots_per_circuit: int = DEFAULT_PILOT_SHOTS,
+    timestamped_artifacts: bool | None = None,
+    previous_manifest_path: str | Path | None = None,
 ) -> tuple[dict[str, Any], list[QuantumCircuit]]:
     """Run complete CP-10 preflight without submitting any QPU job."""
     root = repo_root or Path(__file__).resolve().parents[2]
     if shots_per_circuit <= 0:
         raise ValueError(f"shots_per_circuit must be positive, got {shots_per_circuit}.")
+
+    default_preflight = root / "results/cp10_qpu_preflight.json"
+    use_timestamped = (
+        timestamped_artifacts if timestamped_artifacts is not None else default_preflight.exists()
+    )
+    prev_manifest_file: Path | None = None
+    if previous_manifest_path is not None:
+        p_cand = Path(previous_manifest_path)
+        prev_manifest_file = p_cand if p_cand.is_absolute() else (root / p_cand)
+    elif default_preflight.exists():
+        prev_manifest_file = default_preflight
 
     # 1. Connect read-only to IBM Runtime and retrieve live backend + usage.
     service = QiskitRuntimeService()
@@ -470,7 +484,7 @@ def run_preflight_stage(
     status_obj = backend.status()
     usage_summary = extract_sanitized_usage_summary(service)
 
-    # 2. Capture fresh calibration snapshot (never overwriting CP-08).
+    # 2. Capture fresh calibration snapshot (never overwriting CP-08 or prior CP-10 snapshots).
     cp10_snapshot = extract_calibration_snapshot(backend)
     utc_stamp = _compact_utc_stamp(cp10_snapshot["retrieval_timestamp_utc"])
     cp10_snap_rel = f"configs/backend_snapshots/{backend_name}_calibration_cp10_{utc_stamp}.json"
@@ -478,7 +492,31 @@ def run_preflight_stage(
     save_calibration_snapshot(cp10_snapshot, cp10_snap_path)
 
     cp08_snapshot = load_calibration_snapshot(root / CP08_SNAPSHOT_REL_PATH, verify_hash=True)
-    cal_comparison = compare_calibration_snapshots(cp08_snapshot, cp10_snapshot)
+    cal_comparison_cp08 = compare_calibration_snapshots(cp08_snapshot, cp10_snapshot)
+
+    cal_comparison_prev: dict[str, Any] | None = None
+    supersedes_info: dict[str, Any] | None = None
+    if prev_manifest_file is not None and prev_manifest_file.exists():
+        prev_manifest = json.loads(prev_manifest_file.read_text(encoding="utf-8"))
+        prev_snap_rel = prev_manifest["calibration_snapshot"]["snapshot_file"]
+        prev_snap = load_calibration_snapshot(root / prev_snap_rel, verify_hash=True)
+        cal_comparison_prev = compare_calibration_snapshots(prev_snap, cp10_snapshot)
+        try:
+            prev_rel_display = str(prev_manifest_file.relative_to(root)).replace("\\", "/")
+        except ValueError:
+            prev_rel_display = str(prev_manifest_file).replace("\\", "/")
+        supersedes_info = {
+            "superseded_manifest_file": prev_rel_display,
+            "superseded_manifest_sha256": prev_manifest["manifest_sha256"],
+            "superseded_snapshot_file": prev_snap_rel,
+            "superseded_snapshot_sha256": prev_snap["snapshot_sha256"],
+            "superseded_calibration_last_update_utc": prev_snap["calibration_last_update_utc"],
+            "reason": (
+                f"Live {backend_name} calibration updated from "
+                f"{prev_snap['calibration_last_update_utc']} to "
+                f"{cp10_snapshot['calibration_last_update_utc']}."
+            ),
+        }
 
     # Construct local Aer reference noise model from fresh CP-10 snapshot offline.
     _, cp10_bundle, _, cp10_noise_sha256 = reconstruct_frozen_backend_and_noise_model(
@@ -579,17 +617,29 @@ def run_preflight_stage(
                 }
             )
 
-    qpy_rel = "results/cp10_compiled_circuits.qpy"
+    qpy_rel = (
+        f"results/cp10_compiled_circuits_{utc_stamp}.qpy"
+        if use_timestamped
+        else "results/cp10_compiled_circuits.qpy"
+    )
     qpy_path = root / qpy_rel
     qpy_path.parent.mkdir(parents=True, exist_ok=True)
     with qpy_path.open("wb") as f_qpy:
         qpy.dump(compiled_circuits, f_qpy)
     qpy_file_sha256 = hashlib.sha256(qpy_path.read_bytes()).hexdigest()
 
+    preflight_rel = (
+        f"results/cp10_qpu_preflight_{utc_stamp}.json"
+        if use_timestamped
+        else "results/cp10_qpu_preflight.json"
+    )
+
     sampler_opts = build_sampler_v2_options(shots=shots_per_circuit)
     manifest: dict[str, Any] = {
         "schema_version": PREFLIGHT_SCHEMA_VERSION,
         "preflight_created_utc": datetime.now(timezone.utc).isoformat(),
+        "preflight_manifest_file": preflight_rel,
+        "supersedes_manifest": supersedes_info,
         "software_versions": collect_software_versions(),
         "backend": {
             "backend_name": cp10_snapshot["backend_name"],
@@ -610,7 +660,8 @@ def run_preflight_stage(
             "calibration_availability": cp10_snapshot["calibration_availability"],
             "cp10_local_aer_noise_model_sha256": cp10_noise_sha256,
             "cp10_local_aer_noise_inspection": cp10_bundle.inspection,
-            "comparison_vs_cp08": cal_comparison,
+            "comparison_vs_cp08": cal_comparison_cp08,
+            "comparison_vs_previous_cp10": cal_comparison_prev,
         },
         "usage_budget": usage_summary,
         "problem": {
@@ -658,7 +709,7 @@ def run_preflight_stage(
     manifest["manifest_sha256"] = compute_preflight_manifest_sha256(manifest)
     _assert_sanitized_text(manifest)
 
-    preflight_path = root / "results/cp10_qpu_preflight.json"
+    preflight_path = root / preflight_rel
     preflight_path.write_text(
         json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8"
     )
@@ -694,6 +745,8 @@ def validate_execution_approval(
         )
 
     plan = manifest["submission_plan"]
+    if bool(plan.get("submitted", False)):
+        raise ValueError("Manifest indicates this job has already been submitted.")
     if int(plan["shots_per_circuit"]) != int(expected_shots):
         raise ValueError(
             f"Shot count mismatch: expected {expected_shots}, manifest has {plan['shots_per_circuit']}."
@@ -928,12 +981,14 @@ def analyze_hardware_results(
 def execute_approved_qpu_job(
     *,
     repo_root: Path | None = None,
+    preflight_json: str | Path = "results/cp10_qpu_preflight.json",
     approved: bool = False,
     approved_manifest_hash: str | None = None,
 ) -> dict[str, Any]:
     """Submit the single approved 9-circuit job-mode SamplerV2 run to ``ibm_fez``."""
     root = repo_root or Path(__file__).resolve().parents[2]
-    preflight_path = root / "results/cp10_qpu_preflight.json"
+    p_path = Path(preflight_json)
+    preflight_path = p_path if p_path.is_absolute() else (root / p_path)
     if not preflight_path.exists():
         raise FileNotFoundError(f"Preflight manifest not found at {preflight_path}.")
 
@@ -965,6 +1020,33 @@ def execute_approved_qpu_job(
     backend = retrieve_ibm_backend(backend_name)
     if bool(getattr(backend.configuration(), "simulator", False)):
         raise RuntimeError(f"Refusing execution: {backend_name!r} reports simulator=True.")
+    live_ver = str(getattr(backend, "backend_version", "unavailable"))
+    expected_ver = str(manifest["backend"]["backend_version"])
+    if live_ver != expected_ver:
+        raise RuntimeError(
+            f"Backend version changed since preflight: live={live_ver!r} != expected={expected_ver!r}."
+        )
+    live_props = backend.properties()
+    live_cal_utc = (
+        live_props.last_update_date.astimezone(timezone.utc).isoformat()
+        if live_props is not None and getattr(live_props, "last_update_date", None) is not None
+        else None
+    )
+    expected_cal_utc = manifest["calibration_snapshot"]["calibration_last_update_utc"]
+    if live_cal_utc != expected_cal_utc:
+        raise RuntimeError(
+            f"Calibration update timestamp changed since preflight: live={live_cal_utc!r} "
+            f"!= expected={expected_cal_utc!r}."
+        )
+    usage_now = extract_sanitized_usage_summary(service)
+    rem_sec = usage_now.get("usage_remaining_seconds")
+    if bool(usage_now.get("usage_limit_reached", False)) or (
+        rem_sec is not None and float(rem_sec) <= 0.0
+    ):
+        raise RuntimeError(
+            f"Insufficient IBM QPU allocation remaining: {rem_sec}s "
+            f"(limit_reached={usage_now.get('usage_limit_reached')})."
+        )
 
     sampler_opts = SamplerOptions()
     sampler_opts.default_shots = shots

@@ -35,14 +35,20 @@ def _print_preflight_summary(manifest: dict[str, Any]) -> None:
     print(f"Layout decision:    {layout['selection_decision']}")
     print(f"10Q Subgraph:       {layout['ordered_10q_prefix']}")
     print(f"Instances:          {usage['instances']}")
+    usage_checked = usage.get("usage_checked_utc", "unavailable")
     print(
-        f"QPU usage (UTC period {usage['usage_period']}): "
+        f"QPU usage (checked {usage_checked}, period {usage['usage_period']}): "
         f"consumed={usage['usage_consumed_seconds']}s / limit={usage['usage_limit_seconds']}s "
         f"(remaining={usage['usage_remaining_seconds']}s, limit_reached={usage['usage_limit_reached']})"
     )
+    if manifest.get("supersedes_manifest"):
+        sup = manifest["supersedes_manifest"]
+        print(f"Supersedes:         {sup['superseded_manifest_file']} ({sup['superseded_manifest_sha256'][:16]}...)")
     print(f"Sampler API:        {plan['sampler_api']} | mode={plan['execution_mode']} | session={plan['session_used']}")
     print(f"Sampler options:    {plan['sampler_options']}")
+    print(f"QPY bundle:         {plan['compiled_qpy_file']} (sha256={plan['compiled_qpy_sha256']})")
     print(f"Proposed PUBs:      {plan['num_circuits']} circuits x {plan['shots_per_circuit']} shots = {plan['total_shots']} total shots")
+    print(f"Manifest file:      {manifest.get('preflight_manifest_file', 'results/cp10_qpu_preflight.json')}")
     print(f"Manifest SHA-256:   {manifest['manifest_sha256']}")
     print("")
     print("--- Compiled Circuits & Noiseless Validation Gate ---")
@@ -59,7 +65,7 @@ def _print_preflight_summary(manifest: dict[str, Any]) -> None:
             f"| sha={rec['compiled_circuit_sha256'][:12]}..."
         )
     print("")
-    print("Preflight manifest written to results/cp10_qpu_preflight.json")
+    print(f"Preflight manifest written to {manifest.get('preflight_manifest_file', 'results/cp10_qpu_preflight.json')}")
     print("STOPPING BEFORE QPU SUBMISSION. Explicit approval of Manifest SHA-256 is required to execute.")
 
 
@@ -90,8 +96,14 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p_pre = sub.add_parser("preflight", help="Retrieve fresh calibration, compile & validate 9 circuits, and stop.")
     p_pre.add_argument("--backend", default=PREFERRED_BACKEND_NAME)
     p_pre.add_argument("--shots", type=int, default=DEFAULT_PILOT_SHOTS)
+    p_pre.add_argument("--previous-manifest", default=None)
 
     p_exec = sub.add_parser("execute", help="Submit pre-approved 9-circuit job to physical IBM QPU.")
+    p_exec.add_argument(
+        "--preflight-json",
+        default="results/cp10_qpu_preflight.json",
+        help="Path to the approved preflight manifest JSON.",
+    )
     p_exec.add_argument(
         "--approve",
         action="store_true",
@@ -120,11 +132,13 @@ def main() -> None:
             repo_root=root,
             backend_name=args.backend,
             shots_per_circuit=args.shots,
+            previous_manifest_path=args.previous_manifest,
         )
         _print_preflight_summary(manifest)
     elif args.command == "execute":
         analysis = execute_approved_qpu_job(
             repo_root=root,
+            preflight_json=args.preflight_json,
             approved=bool(args.approve),
             approved_manifest_hash=args.manifest_hash,
         )
