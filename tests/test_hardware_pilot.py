@@ -25,11 +25,13 @@ from qaoa_model_selection.simulation.hardware_pilot import (
     DEFAULT_PILOT_SHOTS,
     PREFERRED_PHYSICAL_SUBGRAPH_10Q,
     analyze_hardware_results,
+    audit_candidate_layouts_from_snapshot,
     build_sampler_v2_options,
     compare_calibration_snapshots,
     compute_circuit_sha256,
     compute_preflight_manifest_sha256,
     estimate_circuit_duration_seconds,
+    evaluate_10q_layout_calibration,
     load_and_verify_cp07_parameters,
     select_or_validate_physical_subgraph,
     validate_execution_approval,
@@ -320,3 +322,23 @@ def test_cli_approve_flag_defaults_false() -> None:
     parser = build_arg_parser()
     ns = parser.parse_args(["execute", "--manifest-hash", "abc123"])
     assert ns.approve is False
+
+
+def test_offline_layout_calibration_audit_finds_cleaner_subgraph() -> None:
+    snap_path = (
+        REPO_ROOT / "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json"
+    )
+    if not snap_path.exists():
+        pytest.skip("CP-10.2 snapshot not found.")
+    snap = load_calibration_snapshot(snap_path, verify_hash=True)
+    audit = audit_candidate_layouts_from_snapshot(snap, top_k=5)
+    existing = audit["existing_layout"]
+    best = audit["best_candidate"]
+
+    assert existing["missing_calibration_values"] == 0
+    assert best["missing_calibration_values"] == 0
+    assert best["composite_error_score"] < existing["composite_error_score"]
+    assert best["full_10"]["max_readout_error"] < existing["full_10"]["max_readout_error"]
+    assert best["full_10"]["max_cz_error"] < existing["full_10"]["max_cz_error"]
+    ev_check = evaluate_10q_layout_calibration(snap, best["layout"], label="check")
+    assert math.isclose(ev_check["composite_error_score"], best["composite_error_score"])

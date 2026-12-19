@@ -30,6 +30,7 @@ from qaoa_model_selection.optimisation import solve_exhaustive
 from qaoa_model_selection.simulation.noise_model import (
     PREFERRED_BACKEND_NAME,
     _is_subgraph_connected,
+    build_backend_from_snapshot,
     compute_noise_model_sha256,
     extract_calibration_snapshot,
     load_calibration_snapshot,
@@ -459,7 +460,7 @@ def run_preflight_stage(
     previous_manifest_path: str | Path | None = None,
 ) -> tuple[dict[str, Any], list[QuantumCircuit]]:
     """Run complete CP-10 preflight without submitting any QPU job."""
-    root = repo_root or Path(__file__).resolve().parents[2]
+    root = repo_root or Path(__file__).resolve().parents[3]
     if shots_per_circuit <= 0:
         raise ValueError(f"shots_per_circuit must be positive, got {shots_per_circuit}.")
 
@@ -804,7 +805,7 @@ def analyze_hardware_results(
     repo_root: Path | None = None,
 ) -> dict[str, Any]:
     """Analyze saved QPU counts offline against CP-06/07 ideal and CP-09 Aer results."""
-    root = repo_root or Path(__file__).resolve().parents[2]
+    root = repo_root or Path(__file__).resolve().parents[3]
     problem = manifest["problem"]
     raw_costs = np.asarray(problem["raw_cost_matrix"], dtype=np.float64)
     gamma_s = float(problem["switching_penalty"])
@@ -986,7 +987,7 @@ def execute_approved_qpu_job(
     approved_manifest_hash: str | None = None,
 ) -> dict[str, Any]:
     """Submit the single approved 9-circuit job-mode SamplerV2 run to ``ibm_fez``."""
-    root = repo_root or Path(__file__).resolve().parents[2]
+    root = repo_root or Path(__file__).resolve().parents[3]
     p_path = Path(preflight_json)
     preflight_path = p_path if p_path.is_absolute() else (root / p_path)
     if not preflight_path.exists():
@@ -1093,3 +1094,434 @@ def execute_approved_qpu_job(
     out_path = root / "results/cp10_qpu_hardware_results.json"
     out_path.write_text(json.dumps(analysis, indent=2, allow_nan=False) + "\n", encoding="utf-8")
     return analysis
+
+
+def _prefix_metrics_from_snapshot(
+    prefix: Sequence[int],
+    qmap: Mapping[int, Mapping[str, Any]],
+    adj: Mapping[int, set[int]],
+    sym_cz: Mapping[tuple[int, int], float],
+) -> dict[str, Any]:
+    sub = [int(q) for q in prefix]
+    sub_set = set(sub)
+    if not _is_subgraph_connected(sub, adj):
+        raise ValueError(f"Prefix of length {len(sub)} ({sub}) is not connected.")
+
+    ros = [(float(qmap[q]["readout_error"]), q) for q in sub]
+    t1s = [(float(qmap[q]["t1_seconds"]) * 1e6, q) for q in sub]
+    t2s = [(float(qmap[q]["t2_seconds"]) * 1e6, q) for q in sub]
+    edges = [
+        (sym_cz[(u, v)], (u, v))
+        for u in sub
+        for v in adj[u]
+        if v in sub_set and u < v and (u, v) in sym_cz
+    ]
+    mean_ro = sum(x[0] for x in ros) / len(ros)
+    max_ro, worst_q = max(ros)
+    mean_cz = sum(x[0] for x in edges) / len(edges)
+    max_cz, worst_e = max(edges)
+    return {
+        "qubits": sub,
+        "num_edges": len(edges),
+        "mean_readout_error": float(mean_ro),
+        "max_readout_error": float(max_ro),
+        "worst_readout_qubit": int(worst_q),
+        "mean_cz_error": float(mean_cz),
+        "max_cz_error": float(max_cz),
+        "worst_cz_edge": [int(worst_e[0]), int(worst_e[1])],
+        "median_t1_us": float(median(x[0] for x in t1s)),
+        "median_t2_us": float(median(x[0] for x in t2s)),
+        "min_t1_us": float(min(t1s)[0]),
+        "min_t1_qubit": int(min(t1s)[1]),
+        "min_t2_us": float(min(t2s)[0]),
+        "min_t2_qubit": int(min(t2s)[1]),
+    }
+
+
+def evaluate_10q_layout_calibration(
+    snapshot: Mapping[str, Any],
+    seq: Sequence[int],
+    label: str = "candidate",
+) -> dict[str, Any]:
+    """Evaluate a connected 10-qubit prefix layout using snapshot calibration metrics only."""
+    ordered = [int(q) for q in seq]
+    if len(ordered) != 10 or len(set(ordered)) != 10:
+        raise ValueError(f"Expected 10 unique qubits, got {ordered}.")
+
+    n_qubits = int(snapshot["num_qubits"])
+    qmap = {int(q["qubit"]): q for q in snapshot["qubits"]}
+    adj: dict[int, set[int]] = {q: set() for q in range(n_qubits)}
+    for u, v in snapshot["coupling_map"]:
+        adj[int(u)].add(int(v))
+        adj[int(v)].add(int(u))
+
+    cz_raw: dict[tuple[int, int], float | None] = {
+        (int(g["qubits"][0]), int(g["qubits"][1])): g.get("error")
+        for g in snapshot["gates"]
+        if g.get("gate") == "cz"
+    }
+
+    missing_count = 0
+    sym_cz: dict[tuple[int, int], float] = {}
+    ordered_set = set(ordered)
+    for q in ordered:
+        q_rec = qmap[q]
+        if (
+            q_rec.get("t1_seconds") is None
+            or q_rec.get("t2_seconds") is None
+            or q_rec.get("readout_error") is None
+        ):
+            missing_count += 1
+    for u in ordered:
+        for v in adj[u]:
+            if v in ordered_set and u < v:
+                e1, e2 = cz_raw.get((u, v)), cz_raw.get((v, u))
+                if e1 is None or e2 is None:
+                    missing_count += 1
+                else:
+                    sym_cz[(u, v)] = 0.5 * (float(e1) + float(e2))
+
+    if missing_count > 0:
+        raise ValueError(
+            f"Candidate {label!r} ({ordered}) has {missing_count} missing calibration fields."
+        )
+
+    m6 = _prefix_metrics_from_snapshot(ordered[:6], qmap, adj, sym_cz)
+    m8 = _prefix_metrics_from_snapshot(ordered[:8], qmap, adj, sym_cz)
+    m10 = _prefix_metrics_from_snapshot(ordered[:10], qmap, adj, sym_cz)
+
+    composite_score = (
+        m10["mean_readout_error"]
+        + 2.0 * m10["mean_cz_error"]
+        + m10["max_readout_error"]
+        + 2.0 * m10["max_cz_error"]
+    )
+    prefix6_score = m6["mean_readout_error"] + 2.0 * m6["mean_cz_error"]
+    prefix8_score = m8["mean_readout_error"] + 2.0 * m8["mean_cz_error"]
+
+    return {
+        "label": label,
+        "layout": ordered,
+        "missing_calibration_values": missing_count,
+        "composite_error_score": float(composite_score),
+        "prefix_6_error_score": float(prefix6_score),
+        "prefix_8_error_score": float(prefix8_score),
+        "prefix_6": m6,
+        "prefix_8": m8,
+        "full_10": m10,
+    }
+
+
+def audit_candidate_layouts_from_snapshot(
+    snapshot: Mapping[str, Any],
+    *,
+    existing_layout: Sequence[int] = PREFERRED_PHYSICAL_SUBGRAPH_10Q,
+    min_t1_seconds: float = 55.0e-6,
+    min_t2_seconds: float = 55.0e-6,
+    top_k: int = 10,
+) -> dict[str, Any]:
+    """Deterministically rank candidate 10-qubit connected-prefix layouts from calibration only."""
+    n_qubits = int(snapshot["num_qubits"])
+    qmap = {int(q["qubit"]): q for q in snapshot["qubits"]}
+    adj: dict[int, set[int]] = {q: set() for q in range(n_qubits)}
+    for u, v in snapshot["coupling_map"]:
+        adj[int(u)].add(int(v))
+        adj[int(v)].add(int(u))
+
+    cz_raw: dict[tuple[int, int], float | None] = {
+        (int(g["qubits"][0]), int(g["qubits"][1])): g.get("error")
+        for g in snapshot["gates"]
+        if g.get("gate") == "cz"
+    }
+
+    def _sym_cz(u: int, v: int) -> float | None:
+        e1, e2 = cz_raw.get((u, v)), cz_raw.get((v, u))
+        if e1 is None or e2 is None:
+            return None
+        return 0.5 * (float(e1) + float(e2))
+
+    eligible = {
+        q
+        for q in range(n_qubits)
+        if qmap[q].get("t1_seconds") is not None
+        and qmap[q].get("t2_seconds") is not None
+        and qmap[q].get("readout_error") is not None
+        and float(qmap[q]["t1_seconds"]) >= min_t1_seconds
+        and float(qmap[q]["t2_seconds"]) >= min_t2_seconds
+    }
+
+    existing_eval = evaluate_10q_layout_calibration(
+        snapshot, existing_layout, label="existing_cp09_cp10"
+    )
+
+    candidates: list[dict[str, Any]] = [existing_eval]
+    # 1. Greedy Prim expansion from every coherence-eligible physical root.
+    for root in sorted(eligible):
+        seq = [root]
+        seen = {root}
+        while len(seq) < 10:
+            best: tuple[float, int] | None = None
+            for u in seq:
+                for w in sorted(adj[u]):
+                    if w in seen or w not in eligible:
+                        continue
+                    ce = _sym_cz(u, w)
+                    if ce is None:
+                        continue
+                    step_cost = (
+                        float(qmap[w]["readout_error"])
+                        + 2.0 * ce
+                        + 2.5e-5 / float(qmap[w]["t2_seconds"])
+                    )
+                    cand = (step_cost, w)
+                    if best is None or cand < best:
+                        best = cand
+            if best is None:
+                break
+            seq.append(best[1])
+            seen.add(best[1])
+        if len(seq) == 10:
+            candidates.append(evaluate_10q_layout_calibration(snapshot, seq, label=f"prim_root_{root}"))
+
+    # 2. Deterministic BFS from lowest-readout eligible roots.
+    from collections import deque
+
+    for root in sorted(eligible, key=lambda q: (float(qmap[q]["readout_error"]), q))[:10]:
+        seq = []
+        vis = {root}
+        dq = deque([root])
+        while dq and len(seq) < 10:
+            u = dq.popleft()
+            seq.append(u)
+            for w in sorted(adj[u]):
+                if w in eligible and w not in vis and _sym_cz(u, w) is not None:
+                    vis.add(w)
+                    dq.append(w)
+        if len(seq) == 10:
+            candidates.append(evaluate_10q_layout_calibration(snapshot, seq, label=f"bfs_root_{root}"))
+
+    # Deduplicate exact ordered sequences, preserving lowest-cost/lexicographic winner per unordered set.
+    by_order: dict[tuple[int, ...], dict[str, Any]] = {}
+    for c in candidates:
+        key_ord = tuple(c["layout"])
+        if key_ord not in by_order:
+            by_order[key_ord] = c
+
+    ranked = sorted(
+        by_order.values(),
+        key=lambda d: (
+            round(d["composite_error_score"], 12),
+            round(d["prefix_6_error_score"], 12),
+            round(d["prefix_8_error_score"], 12),
+            d["layout"],
+        ),
+    )
+
+    # Also keep one best representative per distinct 10-qubit unordered set for diversity comparison.
+    by_set: dict[frozenset[int], dict[str, Any]] = {}
+    for c in ranked:
+        skey = frozenset(c["layout"])
+        if skey not in by_set:
+            by_set[skey] = c
+    diverse_top = list(by_set.values())[:top_k]
+
+    return {
+        "criterion_description": (
+            "Coherence-filtered (T1 >= 55 us, T2 >= 55 us, zero missing values) greedy Prim + BFS "
+            "connected-prefix search ranked by composite_error_score = "
+            "mean_ro + 2*mean_cz + max_ro + 2*max_cz, tie-broken by 6Q-prefix and 8Q-prefix error scores."
+        ),
+        "min_t1_seconds_filter": min_t1_seconds,
+        "min_t2_seconds_filter": min_t2_seconds,
+        "existing_layout": existing_eval,
+        "best_candidate": ranked[0],
+        "top_distinct_regions": diverse_top,
+    }
+
+
+def rebuild_manifest_with_audited_layout_from_snapshot(
+    *,
+    snapshot_path: str | Path,
+    previous_manifest_path: str | Path,
+    new_layout: Sequence[int],
+    layout_audit_summary: Mapping[str, Any],
+    output_tag: str = "layout142",
+    repo_root: Path | None = None,
+) -> tuple[dict[str, Any], list[QuantumCircuit]]:
+    """Recompile and revalidate all 9 circuits offline using an audited 10Q layout."""
+    root = repo_root or Path(__file__).resolve().parents[3]
+    snap_p = Path(snapshot_path)
+    abs_snap = snap_p if snap_p.is_absolute() else (root / snap_p)
+    snapshot = load_calibration_snapshot(abs_snap, verify_hash=True)
+
+    prev_p = Path(previous_manifest_path)
+    abs_prev = prev_p if prev_p.is_absolute() else (root / prev_p)
+    prev_manifest = json.loads(abs_prev.read_text(encoding="utf-8"))
+
+    # Reconstruct exact BackendV2 offline from the CP-10.2 snapshot (no live IBM query).
+    frozen_backend = build_backend_from_snapshot(snapshot)
+    ordered_layout = tuple(int(q) for q in new_layout)
+    if len(ordered_layout) != 10 or len(set(ordered_layout)) != 10:
+        raise ValueError(f"new_layout must contain 10 unique physical qubits, got {ordered_layout}.")
+
+    dataset = generate_switching_duffing_benchmark()
+    raw_costs = dataset.cost_result.raw_costs
+    labels = dataset.cost_result.candidate_labels
+    gamma_s = 0.05
+    ex_ref = solve_exhaustive(raw_costs, switching_penalty=gamma_s, candidate_labels=labels)
+    assert ex_ref.best_labels is not None and ex_ref.second_best_labels is not None
+    param_map, param_verification = load_and_verify_cp07_parameters(repo_root=root)
+
+    encodings = (OneHotEncoding(), DomainWallEncoding(), BinaryGroverEncoding())
+    compiled_circuits: list[QuantumCircuit] = []
+    circuit_records: list[dict[str, Any]] = []
+
+    for enc in encodings:
+        for p_depth in (0, 1, 2):
+            p_rec = param_map[(enc.name, p_depth)]
+            art = build_qaoa_circuit(
+                enc,
+                raw_costs,
+                gamma_s,
+                p_rec["circuit_gammas"],
+                p_rec["circuit_betas"],
+                trotter_steps=1,
+            )
+            sv_ref = evaluate_qaoa_statevector(art)
+            compiled_art = compile_qaoa_circuit_for_backend(
+                art,
+                backend=frozen_backend,
+                physical_qubits_prefix=ordered_layout,
+                snapshot=snapshot,
+                optimization_level=1,
+                seed_transpiler=42,
+            )
+            eq_gate = validate_compiled_circuit_equivalence(
+                compiled_art,
+                encoding=enc,
+                ideal_sv_result=sv_ref,
+                num_windows=2,
+                atol=1e-10,
+            )
+            duration_s = estimate_circuit_duration_seconds(
+                compiled_art.compiled_circuit, snapshot
+            )
+            final_layout = (
+                [int(q) for q in compiled_art.compiled_circuit.layout.final_index_layout()]
+                if compiled_art.compiled_circuit.layout is not None
+                else list(compiled_art.initial_layout)
+            )
+            circuit_hash = compute_circuit_sha256(compiled_art.compiled_circuit)
+            compiled_circuits.append(compiled_art.compiled_circuit)
+            circuit_records.append(
+                {
+                    "pub_index": len(circuit_records),
+                    "circuit_id": f"{enc.name}_p{p_depth}",
+                    "encoding_name": enc.name,
+                    "depth_p": p_depth,
+                    "parameters": p_rec,
+                    "ideal_statevector_reference": {
+                        "expected_cost": float(sv_ref.expected_objective),
+                        "optimality_gap": float(sv_ref.expected_objective_gap),
+                        "optimal_probability": float(sv_ref.optimal_assignment_probability),
+                        "runner_up_probability": float(
+                            sv_ref.feasible_distribution[ex_ref.second_best_labels]
+                        ),
+                        "feasible_probability": float(sv_ref.feasible_probability),
+                        "invalid_probability": float(sv_ref.invalid_probability),
+                    },
+                    "physical_qubits": list(compiled_art.physical_qubits),
+                    "initial_layout": list(compiled_art.initial_layout),
+                    "final_layout": final_layout,
+                    "clbit_to_physical_qubit": {
+                        str(k): v for k, v in sorted(compiled_art.clbit_to_physical_qubit.items())
+                    },
+                    "compiled_width": compiled_art.compiled_width,
+                    "active_physical_qubits": len(compiled_art.physical_qubits),
+                    "transpiled_depth": compiled_art.transpiled_depth,
+                    "one_qubit_gate_count": compiled_art.one_qubit_gate_count,
+                    "two_qubit_gate_count": compiled_art.two_qubit_gate_count,
+                    "cz_count": compiled_art.cz_count,
+                    "swap_count": compiled_art.swap_count,
+                    "decomposed_gate_counts": compiled_art.decomposed_gate_counts,
+                    "estimated_duration_seconds": duration_s,
+                    "calibration_audit": compiled_art.calibration_audit,
+                    "noiseless_equivalence_gate": eq_gate,
+                    "compiled_circuit_sha256": circuit_hash,
+                }
+            )
+
+    utc_stamp = _compact_utc_stamp(snapshot["retrieval_timestamp_utc"])
+    qpy_rel = f"results/cp10_compiled_circuits_{utc_stamp}_{output_tag}.qpy"
+    qpy_path = root / qpy_rel
+    qpy_path.parent.mkdir(parents=True, exist_ok=True)
+    with qpy_path.open("wb") as f_qpy:
+        qpy.dump(compiled_circuits, f_qpy)
+    qpy_file_sha256 = hashlib.sha256(qpy_path.read_bytes()).hexdigest()
+
+    preflight_rel = f"results/cp10_qpu_preflight_{utc_stamp}_{output_tag}.json"
+    shots = int(prev_manifest["submission_plan"]["shots_per_circuit"])
+
+    manifest: dict[str, Any] = {
+        "schema_version": PREFLIGHT_SCHEMA_VERSION,
+        "preflight_created_utc": datetime.now(timezone.utc).isoformat(),
+        "preflight_manifest_file": preflight_rel,
+        "supersedes_manifest": {
+            "superseded_manifest_file": prev_manifest.get(
+                "preflight_manifest_file", str(previous_manifest_path)
+            ),
+            "superseded_manifest_sha256": prev_manifest["manifest_sha256"],
+            "superseded_snapshot_file": prev_manifest["calibration_snapshot"]["snapshot_file"],
+            "superseded_snapshot_sha256": prev_manifest["calibration_snapshot"]["snapshot_sha256"],
+            "superseded_calibration_last_update_utc": prev_manifest["calibration_snapshot"][
+                "calibration_last_update_utc"
+            ],
+            "reason": (
+                f"CP-10.3 layout calibration audit selected {list(ordered_layout)} over "
+                f"{list(prev_manifest['physical_layout']['ordered_10q_prefix'])} on the same "
+                f"{snapshot['calibration_last_update_utc']} calibration snapshot."
+            ),
+        },
+        "software_versions": collect_software_versions(),
+        "backend": dict(prev_manifest["backend"]),
+        "calibration_snapshot": dict(prev_manifest["calibration_snapshot"]),
+        "usage_budget": dict(prev_manifest["usage_budget"]),
+        "problem": dict(prev_manifest["problem"]),
+        "cp07_parameter_verification": param_verification,
+        "physical_layout": {
+            "selection_decision": "updated_via_cp10_3_calibration_audit",
+            "ordered_10q_prefix": list(ordered_layout),
+            "encoding_initial_layouts": {
+                "one_hot": list(ordered_layout[:10]),
+                "domain_wall": list(ordered_layout[:8]),
+                "binary_grover": list(ordered_layout[:6]),
+            },
+            "layout_audit": dict(layout_audit_summary),
+        },
+        "transpiler_settings": {
+            "optimization_level": 1,
+            "seed_transpiler": 42,
+            "native_basis_gates": list(snapshot["native_basis_gates"]),
+            "target_source": "reconstructed_cp10_2_snapshot_target",
+        },
+        "submission_plan": {
+            "sampler_api": "qiskit_ibm_runtime.SamplerV2(mode=backend)",
+            "execution_mode": "job_mode",
+            "session_used": False,
+            "num_circuits": len(circuit_records),
+            "shots_per_circuit": shots,
+            "total_shots": len(circuit_records) * shots,
+            "sampler_options": build_sampler_v2_options(shots=shots),
+            "compiled_qpy_file": qpy_rel,
+            "compiled_qpy_sha256": qpy_file_sha256,
+            "pub_order": [rec["circuit_id"] for rec in circuit_records],
+            "submitted": False,
+        },
+        "circuits": circuit_records,
+    }
+    manifest["manifest_sha256"] = compute_preflight_manifest_sha256(manifest)
+    _assert_sanitized_text(manifest)
+
+    out_path = root / preflight_rel
+    out_path.write_text(json.dumps(manifest, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    return manifest, compiled_circuits
