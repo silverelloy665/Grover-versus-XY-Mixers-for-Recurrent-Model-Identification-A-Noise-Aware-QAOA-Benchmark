@@ -41,6 +41,11 @@ data/*
 results/*
 !results/.gitkeep
 !results/cp09_noisy_qaoa.json
+!results/cp10_qpu_preflight.json
+!results/cp10_qpu_preflight_20261219T154053Z.json
+!results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json
+!results/cp10_submitted_job_receipt.json
+!results/cp10_qpu_hardware_results.json
 *.npy
 *.npz
 *.h5

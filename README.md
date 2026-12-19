@@ -38,12 +38,12 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | **Phase 3** | Encodings, unitary initial-state preparation, exact cost Hamiltonians & switching oracles | **Completed** (CP-03 & CP-04) |
 | **Phase 4** | Constraint-preserving QAOA mixers, full $p$-layer circuit integration, & variational optimization (CP-05–CP-07) | **Completed** (CP-05–CP-07) |
 | **Phase 5** | Ideal statevector verification & benchmarking (CP-06–CP-07); Qiskit Aer device noise infrastructure (CP-08) & frozen-calibration noisy QAOA benchmarks (CP-09) | **Completed** (CP-06–CP-09) |
-| **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez`; `ibm_marrakesh` retired Dec 2026) | Proposed |
+| **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez`; `ibm_marrakesh` retired Dec 2026) | **Completed** (CP-10 Pilot) |
 | **Phase 7** | Comparative statistical analysis, ablation studies, and publication preparation | Proposed |
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-09)
+### Completed (CP-00 to CP-10)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
@@ -54,9 +54,10 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-07**: Implemented controlled COBYLA variational optimization (`src/qaoa_model_selection/optimisation/qaoa_optimizer.py`) over normalized $[0, 2\pi]$ cost and mixer spectral-width parameterizations with 8 matched restarts across $p = 1, 2$ and ideal-statevector verification of one-hot/domain-wall equivalence ([`docs/cp07_variational_optimization.md`](docs/cp07_variational_optimization.md), [`experiments/cp07_variational_optimization.py`](experiments/cp07_variational_optimization.py)).
 - **CP-08**: Implemented read-only IBM Quantum backend calibration snapshot retrieval (`ibm_fez` v1.3.37, SHA-256 verified), Qiskit Aer backend-derived `NoiseModel` / manifest construction (`src/qaoa_model_selection/simulation/noise_model.py`), and 4-circuit `density_matrix` diagnostic validation (`configs/backend_snapshots/`, [`docs/cp08_backend_noise_model.md`](docs/cp08_backend_noise_model.md), [`experiments/cp08_backend_noise_model.py`](experiments/cp08_backend_noise_model.py)).
 - **CP-09**: Implemented purely offline frozen-calibration `NoiseModel` reconstruction, deterministic `10`-qubit connected-prefix physical subgraph selection, compiled-circuit noiseless correctness gating, and `8192`-shot × `10`-seed Aer `density_matrix` benchmarks across all three encodings at $p = 0, 1, 2$ (`src/qaoa_model_selection/simulation/noisy_benchmark.py`, [`docs/cp09_noisy_qaoa.md`](docs/cp09_noisy_qaoa.md), [`experiments/cp09_noisy_qaoa.py`](experiments/cp09_noisy_qaoa.py), [`results/cp09_noisy_qaoa.json`](results/cp09_noisy_qaoa.json)).
+- **CP-10**: Executed the approved 9-circuit, `2,048`-shot/circuit (`18,432` total shots, `8` quantum seconds) `SamplerV2` job-mode hardware pilot on `ibm_fez` (`job_id = dcjahae3bgfs73doqkgg`) on the calibration-audited `[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]` layout (`src/qaoa_model_selection/simulation/hardware_pilot.py`, [`docs/cp10_physical_qpu_validation.md`](docs/cp10_physical_qpu_validation.md), [`experiments/cp10_qpu_hardware_pilot.py`](experiments/cp10_qpu_hardware_pilot.py), [`results/cp10_qpu_hardware_results.json`](results/cp10_qpu_hardware_results.json)).
 
 ### Proposed / Not Yet Implemented
-- IBM Quantum QPU execution (`ibm_fez`), comparative hardware-vs-simulation analysis, and publication figures.
+- Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
 
 ## Repository Structure
 
@@ -74,7 +75,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp06_full_qaoa_statevector.md
 │   ├── cp07_variational_optimization.md
 │   ├── cp08_backend_noise_model.md
-│   └── cp09_noisy_qaoa.md
+│   ├── cp09_noisy_qaoa.md
+│   └── cp10_physical_qpu_validation.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
@@ -84,8 +86,9 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp06_qaoa_statevector.py
 │   ├── cp07_variational_optimization.py
 │   ├── cp08_backend_noise_model.py
-│   └── cp09_noisy_qaoa.py
-├── results/                        # Simulation/hardware outputs (cp09_noisy_qaoa.json tracked)
+│   ├── cp09_noisy_qaoa.py
+│   └── cp10_qpu_hardware_pilot.py
+├── results/                        # Simulation/hardware JSONs (CP-09/CP-10 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
 │       ├── circuits/               # Preparation, oracles, cost layers, mixers, full QAOA (CP-03 to CP-06)
@@ -112,8 +115,9 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── exact_solver.py
 │       │   ├── objective.py
 │       │   └── qaoa_optimizer.py
-│       ├── simulation/             # Ideal statevector & frozen-calibration noisy benchmarks (CP-06, CP-08, CP-09)
+│       ├── simulation/             # Ideal, frozen-noise & hardware pilot utilities (CP-06, CP-08–CP-10)
 │       │   ├── __init__.py
+│       │   ├── hardware_pilot.py
 │       │   ├── noise_model.py
 │       │   ├── noisy_benchmark.py
 │       │   └── statevector.py
@@ -126,6 +130,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_encodings.py
 │   ├── test_environment.py
 │   ├── test_exact_solver.py
+│   ├── test_hardware_pilot.py
 │   ├── test_mixer_invariance.py
 │   ├── test_noise_model.py
 │   ├── test_noisy_benchmark.py
@@ -190,4 +195,6 @@ python experiments/cp07_variational_optimization.py
 python experiments/cp08_backend_noise_model.py
 # Offline frozen-calibration noisy QAOA benchmark (8192 shots x 10 seeds):
 python experiments/cp09_noisy_qaoa.py
+# Offline analysis of saved CP-10 ibm_fez QPU counts (no hardware submission):
+python experiments/cp10_qpu_hardware_pilot.py analyze --preflight-json results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json --hardware-json results/cp10_qpu_hardware_results.json
 ```

@@ -1059,6 +1059,26 @@ def execute_approved_qpu_job(
     submitted_utc = datetime.now(timezone.utc).isoformat()
     job = sampler.run(compiled_circuits, shots=shots)
     job_id = str(job.job_id())
+    initial_status = str(job.status())
+    receipt = {
+        "job_id": job_id,
+        "backend_name": backend_name,
+        "submission_timestamp_utc": submitted_utc,
+        "shots_per_circuit": shots,
+        "num_pubs": len(compiled_circuits),
+        "total_shots": shots * len(compiled_circuits),
+        "manifest_sha256": str(manifest["manifest_sha256"]),
+        "initial_job_status": initial_status,
+    }
+    _assert_sanitized_text(receipt)
+    receipt_path = root / "results/cp10_submitted_job_receipt.json"
+    receipt_path.write_text(json.dumps(receipt, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    print(
+        f"SUBMITTED_QPU_JOB: job_id={job_id} backend={backend_name} pubs={len(compiled_circuits)} "
+        f"shots={shots} manifest={manifest['manifest_sha256']} initial_status={initial_status} "
+        f"utc={submitted_utc}",
+        flush=True,
+    )
     result = job.result()
     retrieved_utc = datetime.now(timezone.utc).isoformat()
 

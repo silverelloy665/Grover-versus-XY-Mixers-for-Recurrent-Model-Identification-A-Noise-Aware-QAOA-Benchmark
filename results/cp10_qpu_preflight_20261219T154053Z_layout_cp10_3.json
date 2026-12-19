@@ -1,0 +1,2448 @@
+{
+  "schema_version": "1.0.0",
+  "preflight_created_utc": "2026-12-19T15:49:41.770313+00:00",
+  "preflight_manifest_file": "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json",
+  "supersedes_manifest": {
+    "superseded_manifest_file": "results/cp10_qpu_preflight_20261219T154053Z.json",
+    "superseded_manifest_sha256": "5e7af9cc5d71dd229e70bafe3c7157284f98f63e5f92f245cab4c0770ba5327d",
+    "superseded_snapshot_file": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json",
+    "superseded_snapshot_sha256": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+    "superseded_calibration_last_update_utc": "2026-12-19T15:26:11+00:00",
+    "reason": "CP-10.3 layout calibration audit selected [140, 141, 142, 143, 144, 145, 136, 123, 124, 122] over [0, 1, 2, 3, 4, 16, 5, 23, 6, 22] on the same 2026-12-19T15:26:11+00:00 calibration snapshot."
+  },
+  "software_versions": {
+    "python": "3.13.12",
+    "qiskit": "2.3.1",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.45.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "pytest": "9.1.1"
+  },
+  "backend": {
+    "backend_name": "ibm_fez",
+    "backend_version": "1.3.37",
+    "is_simulator": false,
+    "operational": true,
+    "status_msg": "active",
+    "pending_jobs": 0,
+    "num_qubits": 156,
+    "native_basis_gates": [
+      "cz",
+      "delay",
+      "id",
+      "if_else",
+      "measure",
+      "measure_2",
+      "measure_reset",
+      "measure_reset_2",
+      "reset",
+      "reset_2",
+      "rz",
+      "sx",
+      "x",
+      "xslow"
+    ],
+    "dt_seconds": 4e-09
+  },
+  "calibration_snapshot": {
+    "snapshot_file": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json",
+    "snapshot_sha256": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+    "retrieval_timestamp_utc": "2026-12-19T15:40:53.805432+00:00",
+    "calibration_last_update_utc": "2026-12-19T15:26:11+00:00",
+    "calibration_availability": {
+      "total_qubits": 156,
+      "missing_t1_qubits": 0,
+      "missing_t2_qubits": 1,
+      "missing_frequency_qubits": 156,
+      "missing_readout_error_qubits": 0,
+      "total_1q_2q_gate_entries": 2224,
+      "missing_gate_error_entries": 780,
+      "missing_gate_duration_entries": 156
+    },
+    "cp10_local_aer_noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+    "cp10_local_aer_noise_inspection": {
+      "is_ideal": false,
+      "basis_gates": [
+        "cz",
+        "delay",
+        "id",
+        "if_else",
+        "measure",
+        "measure_2",
+        "measure_reset",
+        "measure_reset_2",
+        "reset",
+        "reset_2",
+        "rz",
+        "sx",
+        "x",
+        "xslow"
+      ],
+      "noise_instructions": [
+        "cz",
+        "id",
+        "measure",
+        "measure_2",
+        "measure_reset",
+        "measure_reset_2",
+        "reset",
+        "reset_2",
+        "sx",
+        "x",
+        "xslow"
+      ],
+      "noise_qubit_count": 156,
+      "total_error_entries": 1912,
+      "quantum_error_entries": 1756,
+      "one_qubit_quantum_error_entries": 1404,
+      "two_qubit_quantum_error_entries": 352,
+      "readout_error_entries": 156,
+      "quantum_errors_by_operation": {
+        "cz": 352,
+        "id": 156,
+        "measure_2": 156,
+        "measure_reset": 156,
+        "measure_reset_2": 156,
+        "reset": 156,
+        "reset_2": 156,
+        "sx": 156,
+        "x": 156,
+        "xslow": 156
+      },
+      "readout_errors_by_operation": {
+        "measure": 156
+      },
+      "custom_noise_passes": [
+        "RelaxationNoisePass"
+      ],
+      "has_one_qubit_gate_errors": true,
+      "has_two_qubit_gate_errors": true,
+      "has_readout_errors": true,
+      "has_thermal_relaxation": true,
+      "serialization": {
+        "to_dict_available": true,
+        "from_dict_deprecated_in_aer_0_17": true,
+        "roundtrip_reliable": false,
+        "reproducibility_strategy": "Version-controlled calibration snapshot JSON + AerSimulator.from_backend(backend) construction manifest."
+      }
+    },
+    "comparison_vs_cp08": {
+      "cp08_backend_version": "1.3.37",
+      "cp10_backend_version": "1.3.37",
+      "cp08_calibration_last_update_utc": "2026-12-18T05:52:52+00:00",
+      "cp10_calibration_last_update_utc": "2026-12-19T15:26:11+00:00",
+      "basis_gates_identical": true,
+      "added_basis_gates": [],
+      "removed_basis_gates": [],
+      "coupling_map_identical": true,
+      "coupling_edges_added_count": 0,
+      "coupling_edges_removed_count": 0,
+      "device_wide_medians": {
+        "cp08_t1_seconds": 0.000157038603932496,
+        "cp10_t1_seconds": 0.0001392034447221365,
+        "cp08_t2_seconds": 0.00010452632865241334,
+        "cp10_t2_seconds": 9.82053430963294e-05,
+        "cp08_readout_error": 0.01104736328125,
+        "cp10_readout_error": 0.011962890625,
+        "cp08_cz_error": 0.002463929319164504,
+        "cp10_cz_error": 0.0024222511227600246
+      },
+      "focus_subgraph_qubits": [
+        {
+          "qubit": 0,
+          "cp08_t1_seconds": 4.981334093076944e-05,
+          "cp10_t1_seconds": 5.2932347909013746e-05,
+          "cp08_t2_seconds": 4.7958004000578606e-05,
+          "cp10_t2_seconds": 5.063643647206279e-05,
+          "cp08_readout_error": 0.0189208984375,
+          "cp10_readout_error": 0.017578125
+        },
+        {
+          "qubit": 1,
+          "cp08_t1_seconds": 0.00017451548757884517,
+          "cp10_t1_seconds": 0.000172318688825096,
+          "cp08_t2_seconds": 0.00026048824573268004,
+          "cp10_t2_seconds": 0.00025288687933036993,
+          "cp08_readout_error": 0.01953125,
+          "cp10_readout_error": 0.02392578125
+        },
+        {
+          "qubit": 2,
+          "cp08_t1_seconds": 0.00022922040585119,
+          "cp10_t1_seconds": 0.00020361105166318667,
+          "cp08_t2_seconds": 0.00012987978751155662,
+          "cp10_t2_seconds": 0.00013193404182083008,
+          "cp08_readout_error": 0.0048828125,
+          "cp10_readout_error": 0.0048828125
+        },
+        {
+          "qubit": 3,
+          "cp08_t1_seconds": 0.00024462063309996,
+          "cp10_t1_seconds": 0.00012660791424177058,
+          "cp08_t2_seconds": 0.00012065634744798693,
+          "cp10_t2_seconds": 0.00013900784468200042,
+          "cp08_readout_error": 0.0364990234375,
+          "cp10_readout_error": 0.03955078125
+        },
+        {
+          "qubit": 4,
+          "cp08_t1_seconds": 0.00017520741986959306,
+          "cp10_t1_seconds": 0.00013477147226467027,
+          "cp08_t2_seconds": 0.00016157955826403544,
+          "cp10_t2_seconds": 0.00012291042503415718,
+          "cp08_readout_error": 0.00341796875,
+          "cp10_readout_error": 0.00439453125
+        },
+        {
+          "qubit": 16,
+          "cp08_t1_seconds": 0.0001718479445607871,
+          "cp10_t1_seconds": 9.557050917286948e-05,
+          "cp08_t2_seconds": 0.00012924300946028138,
+          "cp10_t2_seconds": 8.88359747779951e-05,
+          "cp08_readout_error": 0.0068359375,
+          "cp10_readout_error": 0.01318359375
+        },
+        {
+          "qubit": 5,
+          "cp08_t1_seconds": 0.00020241747792987516,
+          "cp10_t1_seconds": 0.0001815865461764858,
+          "cp08_t2_seconds": 0.00015193816747227564,
+          "cp10_t2_seconds": 0.00019391197034625878,
+          "cp08_readout_error": 0.005126953125,
+          "cp10_readout_error": 0.00732421875
+        },
+        {
+          "qubit": 23,
+          "cp08_t1_seconds": 0.0001620002586211478,
+          "cp10_t1_seconds": 9.490306601801322e-05,
+          "cp08_t2_seconds": 0.00014292146693133164,
+          "cp10_t2_seconds": 8.357851573877214e-05,
+          "cp08_readout_error": 0.0074462890625,
+          "cp10_readout_error": 0.01416015625
+        },
+        {
+          "qubit": 6,
+          "cp08_t1_seconds": 0.0002540376404564682,
+          "cp10_t1_seconds": 0.00016706737491748355,
+          "cp08_t2_seconds": 0.00013656401379320146,
+          "cp10_t2_seconds": 0.00012493292748070646,
+          "cp08_readout_error": 0.00341796875,
+          "cp10_readout_error": 0.001953125
+        },
+        {
+          "qubit": 22,
+          "cp08_t1_seconds": 0.0001914586202183717,
+          "cp10_t1_seconds": 0.00019243574848312346,
+          "cp08_t2_seconds": 0.0001383526618545801,
+          "cp10_t2_seconds": 0.00012861727692602416,
+          "cp08_readout_error": 0.005126953125,
+          "cp10_readout_error": 0.056640625
+        }
+      ],
+      "focus_subgraph_cz_edges": [
+        {
+          "edge": [
+            0,
+            1
+          ],
+          "cp08_cz_error": 0.0076983587781952745,
+          "cp10_cz_error": 0.007658895257613985
+        },
+        {
+          "edge": [
+            1,
+            2
+          ],
+          "cp08_cz_error": 0.0022000990448251823,
+          "cp10_cz_error": 0.0023199485927526686
+        },
+        {
+          "edge": [
+            2,
+            3
+          ],
+          "cp08_cz_error": 0.0017719848666669646,
+          "cp10_cz_error": 0.0019022210132993989
+        },
+        {
+          "edge": [
+            3,
+            4
+          ],
+          "cp08_cz_error": 0.0018111400174140035,
+          "cp10_cz_error": 0.0016946469619369964
+        },
+        {
+          "edge": [
+            3,
+            16
+          ],
+          "cp08_cz_error": 0.002116154295119188,
+          "cp10_cz_error": 0.0019363218232848478
+        },
+        {
+          "edge": [
+            4,
+            5
+          ],
+          "cp08_cz_error": 0.0025723925211139087,
+          "cp10_cz_error": 0.004400927663214843
+        },
+        {
+          "edge": [
+            5,
+            6
+          ],
+          "cp08_cz_error": 0.011842300951406287,
+          "cp10_cz_error": 0.008500784257387511
+        },
+        {
+          "edge": [
+            16,
+            23
+          ],
+          "cp08_cz_error": 0.0025646172720486526,
+          "cp10_cz_error": 0.00225023684083428
+        },
+        {
+          "edge": [
+            22,
+            23
+          ],
+          "cp08_cz_error": 0.0021617051637563556,
+          "cp10_cz_error": 0.0017450484013880052
+        }
+      ]
+    },
+    "comparison_vs_previous_cp10": {
+      "cp08_backend_version": "1.3.37",
+      "cp10_backend_version": "1.3.37",
+      "cp08_calibration_last_update_utc": "2026-12-19T10:00:40+00:00",
+      "cp10_calibration_last_update_utc": "2026-12-19T15:26:11+00:00",
+      "basis_gates_identical": true,
+      "added_basis_gates": [],
+      "removed_basis_gates": [],
+      "coupling_map_identical": true,
+      "coupling_edges_added_count": 0,
+      "coupling_edges_removed_count": 0,
+      "device_wide_medians": {
+        "cp08_t1_seconds": 0.0001392034447221365,
+        "cp10_t1_seconds": 0.0001392034447221365,
+        "cp08_t2_seconds": 9.82053430963294e-05,
+        "cp10_t2_seconds": 9.82053430963294e-05,
+        "cp08_readout_error": 0.0113525390625,
+        "cp10_readout_error": 0.011962890625,
+        "cp08_cz_error": 0.002457402255234914,
+        "cp10_cz_error": 0.0024222511227600246
+      },
+      "focus_subgraph_qubits": [
+        {
+          "qubit": 0,
+          "cp08_t1_seconds": 5.2932347909013746e-05,
+          "cp10_t1_seconds": 5.2932347909013746e-05,
+          "cp08_t2_seconds": 5.063643647206279e-05,
+          "cp10_t2_seconds": 5.063643647206279e-05,
+          "cp08_readout_error": 0.016357421875,
+          "cp10_readout_error": 0.017578125
+        },
+        {
+          "qubit": 1,
+          "cp08_t1_seconds": 0.000172318688825096,
+          "cp10_t1_seconds": 0.000172318688825096,
+          "cp08_t2_seconds": 0.00025288687933036993,
+          "cp10_t2_seconds": 0.00025288687933036993,
+          "cp08_readout_error": 0.02392578125,
+          "cp10_readout_error": 0.02392578125
+        },
+        {
+          "qubit": 2,
+          "cp08_t1_seconds": 0.00020361105166318667,
+          "cp10_t1_seconds": 0.00020361105166318667,
+          "cp08_t2_seconds": 0.00013193404182083008,
+          "cp10_t2_seconds": 0.00013193404182083008,
+          "cp08_readout_error": 0.00439453125,
+          "cp10_readout_error": 0.0048828125
+        },
+        {
+          "qubit": 3,
+          "cp08_t1_seconds": 0.00012660791424177058,
+          "cp10_t1_seconds": 0.00012660791424177058,
+          "cp08_t2_seconds": 0.00013900784468200042,
+          "cp10_t2_seconds": 0.00013900784468200042,
+          "cp08_readout_error": 0.0355224609375,
+          "cp10_readout_error": 0.03955078125
+        },
+        {
+          "qubit": 4,
+          "cp08_t1_seconds": 0.00013477147226467027,
+          "cp10_t1_seconds": 0.00013477147226467027,
+          "cp08_t2_seconds": 0.00012291042503415718,
+          "cp10_t2_seconds": 0.00012291042503415718,
+          "cp08_readout_error": 0.00439453125,
+          "cp10_readout_error": 0.00439453125
+        },
+        {
+          "qubit": 16,
+          "cp08_t1_seconds": 9.557050917286948e-05,
+          "cp10_t1_seconds": 9.557050917286948e-05,
+          "cp08_t2_seconds": 8.88359747779951e-05,
+          "cp10_t2_seconds": 8.88359747779951e-05,
+          "cp08_readout_error": 0.0093994140625,
+          "cp10_readout_error": 0.01318359375
+        },
+        {
+          "qubit": 5,
+          "cp08_t1_seconds": 0.0001815865461764858,
+          "cp10_t1_seconds": 0.0001815865461764858,
+          "cp08_t2_seconds": 0.00019391197034625878,
+          "cp10_t2_seconds": 0.00019391197034625878,
+          "cp08_readout_error": 0.0069580078125,
+          "cp10_readout_error": 0.00732421875
+        },
+        {
+          "qubit": 23,
+          "cp08_t1_seconds": 9.490306601801322e-05,
+          "cp10_t1_seconds": 9.490306601801322e-05,
+          "cp08_t2_seconds": 8.357851573877214e-05,
+          "cp10_t2_seconds": 8.357851573877214e-05,
+          "cp08_readout_error": 0.01708984375,
+          "cp10_readout_error": 0.01416015625
+        },
+        {
+          "qubit": 6,
+          "cp08_t1_seconds": 0.00016706737491748355,
+          "cp10_t1_seconds": 0.00016706737491748355,
+          "cp08_t2_seconds": 0.00012493292748070646,
+          "cp10_t2_seconds": 0.00012493292748070646,
+          "cp08_readout_error": 0.0025634765625,
+          "cp10_readout_error": 0.001953125
+        },
+        {
+          "qubit": 22,
+          "cp08_t1_seconds": 0.00019243574848312346,
+          "cp10_t1_seconds": 0.00019243574848312346,
+          "cp08_t2_seconds": 0.00012861727692602416,
+          "cp10_t2_seconds": 0.00012861727692602416,
+          "cp08_readout_error": 0.0040283203125,
+          "cp10_readout_error": 0.056640625
+        }
+      ],
+      "focus_subgraph_cz_edges": [
+        {
+          "edge": [
+            0,
+            1
+          ],
+          "cp08_cz_error": 0.008000460892260891,
+          "cp10_cz_error": 0.007658895257613985
+        },
+        {
+          "edge": [
+            1,
+            2
+          ],
+          "cp08_cz_error": 0.0022932125568764505,
+          "cp10_cz_error": 0.0023199485927526686
+        },
+        {
+          "edge": [
+            2,
+            3
+          ],
+          "cp08_cz_error": 0.001881656915448754,
+          "cp10_cz_error": 0.0019022210132993989
+        },
+        {
+          "edge": [
+            3,
+            4
+          ],
+          "cp08_cz_error": 0.0024584772708427793,
+          "cp10_cz_error": 0.0016946469619369964
+        },
+        {
+          "edge": [
+            3,
+            16
+          ],
+          "cp08_cz_error": 0.0019866371209543154,
+          "cp10_cz_error": 0.0019363218232848478
+        },
+        {
+          "edge": [
+            4,
+            5
+          ],
+          "cp08_cz_error": 0.0026524530054841955,
+          "cp10_cz_error": 0.004400927663214843
+        },
+        {
+          "edge": [
+            5,
+            6
+          ],
+          "cp08_cz_error": 0.010048412129872258,
+          "cp10_cz_error": 0.008500784257387511
+        },
+        {
+          "edge": [
+            16,
+            23
+          ],
+          "cp08_cz_error": 0.002848135369566296,
+          "cp10_cz_error": 0.00225023684083428
+        },
+        {
+          "edge": [
+            22,
+            23
+          ],
+          "cp08_cz_error": 0.00386699593365461,
+          "cp10_cz_error": 0.0017450484013880052
+        }
+      ]
+    }
+  },
+  "usage_budget": {
+    "usage_checked_utc": "2026-12-19T15:40:53.805269+00:00",
+    "instances": [
+      {
+        "name": "open-instance",
+        "plan": "open",
+        "pricing_type": "free",
+        "tags": []
+      }
+    ],
+    "usage_consumed_seconds": 0,
+    "usage_limit_seconds": 600,
+    "usage_remaining_seconds": 600,
+    "usage_consumed_ru": 0,
+    "usage_limit_ru": 10,
+    "usage_limit_reached": false,
+    "usage_period": {
+      "start_time": "2026-11-21T15:40:53.319Z",
+      "end_time": "2026-12-19T15:40:53.319Z"
+    },
+    "pre_submission_qpu_time_uncertainty": "Exact QPU execution seconds depend on IBM Runtime control-plane execution, rep_delay, and hardware reset overhead and are only finalized in job metrics after completion."
+  },
+  "problem": {
+    "true_regime_labels": [
+      "B",
+      "D"
+    ],
+    "candidate_labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "switching_penalty": 0.05,
+    "raw_cost_matrix": [
+      [
+        9.44322669840325,
+        2.350811089084833e-05,
+        7.81910695806178,
+        27.81942108293484,
+        2.003633077155796
+      ],
+      [
+        6.41712924750626,
+        2.6163768531534735,
+        8.619366584698074,
+        8.412836175961644e-05,
+        0.5709138762874222
+      ]
+    ],
+    "classical_optimum_labels": [
+      "B",
+      "D"
+    ],
+    "classical_min_cost": 0.050107636472650464,
+    "classical_runner_up_labels": [
+      "B",
+      "E"
+    ],
+    "classical_runner_up_cost": 0.620937384398313,
+    "classical_optimality_gap": 0.5708297479256625
+  },
+  "cp07_parameter_verification": {
+    "cp09_artifact": "results/cp09_noisy_qaoa.json",
+    "cp07_artifact_present": true,
+    "cp07_parity_verified": true,
+    "max_circuit_angle_diff": 0.0
+  },
+  "physical_layout": {
+    "selection_decision": "updated_via_cp10_3_calibration_audit",
+    "ordered_10q_prefix": [
+      140,
+      141,
+      142,
+      143,
+      144,
+      145,
+      136,
+      123,
+      124,
+      122
+    ],
+    "encoding_initial_layouts": {
+      "one_hot": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "domain_wall": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "binary_grover": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ]
+    },
+    "layout_audit": {
+      "criterion_description": "Coherence-filtered (T1 >= 55 us, T2 >= 55 us, zero missing values) greedy Prim + BFS connected-prefix search ranked by composite_error_score = mean_ro + 2*mean_cz + max_ro + 2*max_cz, tie-broken by 6Q-prefix and 8Q-prefix error scores.",
+      "min_t1_seconds_filter": 5.5e-05,
+      "min_t2_seconds_filter": 5.5e-05,
+      "existing_layout": {
+        "label": "existing_cp09_cp10",
+        "layout": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          16,
+          5,
+          23,
+          6,
+          22
+        ],
+        "missing_calibration_values": 0,
+        "composite_error_score": 0.09920357536182225,
+        "prefix_6_error_score": 0.023457417626221826,
+        "prefix_8_error_score": 0.021957342329410576,
+        "prefix_6": {
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            16
+          ],
+          "num_edges": 5,
+          "mean_readout_error": 0.017252604166666668,
+          "max_readout_error": 0.03955078125,
+          "worst_readout_qubit": 3,
+          "mean_cz_error": 0.0031024067297775793,
+          "max_cz_error": 0.007658895257613985,
+          "worst_cz_edge": [
+            0,
+            1
+          ],
+          "median_t1_us": 130.6896932532204,
+          "median_t2_us": 127.42223342749364,
+          "min_t1_us": 52.93234790901375,
+          "min_t1_qubit": 0,
+          "min_t2_us": 50.63643647206279,
+          "min_t2_qubit": 0
+        },
+        "prefix_8": {
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            16,
+            5,
+            23
+          ],
+          "num_edges": 7,
+          "mean_readout_error": 0.015625,
+          "max_readout_error": 0.03955078125,
+          "worst_readout_qubit": 3,
+          "mean_cz_error": 0.0031661711647052886,
+          "max_cz_error": 0.007658895257613985,
+          "worst_cz_edge": [
+            0,
+            1
+          ],
+          "median_t1_us": 130.6896932532204,
+          "median_t2_us": 127.42223342749364,
+          "min_t1_us": 52.93234790901375,
+          "min_t1_qubit": 0,
+          "min_t2_us": 50.63643647206279,
+          "min_t2_qubit": 0
+        },
+        "full_10": {
+          "qubits": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            16,
+            5,
+            23,
+            6,
+            22
+          ],
+          "num_edges": 9,
+          "mean_readout_error": 0.018359375,
+          "max_readout_error": 0.056640625,
+          "worst_readout_qubit": 22,
+          "mean_cz_error": 0.0036010034235236152,
+          "max_cz_error": 0.008500784257387511,
+          "worst_cz_edge": [
+            5,
+            6
+          ],
+          "median_t1_us": 150.9194235910769,
+          "median_t2_us": 126.77510220336532,
+          "min_t1_us": 52.93234790901375,
+          "min_t1_qubit": 0,
+          "min_t2_us": 50.63643647206279,
+          "min_t2_qubit": 0
+        }
+      },
+      "best_candidate": {
+        "label": "prim_root_140",
+        "layout": [
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          136,
+          123,
+          124,
+          122
+        ],
+        "missing_calibration_values": 0,
+        "composite_error_score": 0.050472607513166665,
+        "prefix_6_error_score": 0.014357545512809078,
+        "prefix_8_error_score": 0.01713764582835968,
+        "prefix_6": {
+          "qubits": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145
+          ],
+          "num_edges": 5,
+          "mean_readout_error": 0.010498046875,
+          "max_readout_error": 0.01953125,
+          "worst_readout_qubit": 141,
+          "mean_cz_error": 0.001929749318904539,
+          "max_cz_error": 0.0021088674054884904,
+          "worst_cz_edge": [
+            143,
+            144
+          ],
+          "median_t1_us": 140.04464186222432,
+          "median_t2_us": 142.69438921139886,
+          "min_t1_us": 85.68004317278796,
+          "min_t1_qubit": 140,
+          "min_t2_us": 98.2053430963294,
+          "min_t2_qubit": 140
+        },
+        "prefix_8": {
+          "qubits": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            136,
+            123
+          ],
+          "num_edges": 7,
+          "mean_readout_error": 0.01300048828125,
+          "max_readout_error": 0.02783203125,
+          "worst_readout_qubit": 123,
+          "mean_cz_error": 0.002068578773554839,
+          "max_cz_error": 0.0028968524977438515,
+          "worst_cz_edge": [
+            123,
+            136
+          ],
+          "median_t1_us": 117.96916637933664,
+          "median_t2_us": 124.63827446601758,
+          "min_t1_us": 85.68004317278796,
+          "min_t1_qubit": 140,
+          "min_t2_us": 95.71628791964909,
+          "min_t2_qubit": 136
+        },
+        "full_10": {
+          "qubits": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            136,
+            123,
+            124,
+            122
+          ],
+          "num_edges": 9,
+          "mean_readout_error": 0.0115234375,
+          "max_readout_error": 0.02783203125,
+          "worst_readout_qubit": 123,
+          "mean_cz_error": 0.00228499913815175,
+          "max_cz_error": 0.003273570243431584,
+          "worst_cz_edge": [
+            123,
+            124
+          ],
+          "median_t1_us": 117.96916637933664,
+          "median_t2_us": 124.63827446601758,
+          "min_t1_us": 85.68004317278796,
+          "min_t1_qubit": 140,
+          "min_t2_us": 63.4084108596856,
+          "min_t2_qubit": 122
+        }
+      },
+      "top_distinct_regions": [
+        {
+          "label": "prim_root_140",
+          "layout": [
+            140,
+            141,
+            142,
+            143,
+            144,
+            145,
+            136,
+            123,
+            124,
+            122
+          ],
+          "missing_calibration_values": 0,
+          "composite_error_score": 0.050472607513166665,
+          "prefix_6_error_score": 0.014357545512809078,
+          "prefix_8_error_score": 0.01713764582835968,
+          "prefix_6": {
+            "qubits": [
+              140,
+              141,
+              142,
+              143,
+              144,
+              145
+            ],
+            "num_edges": 5,
+            "mean_readout_error": 0.010498046875,
+            "max_readout_error": 0.01953125,
+            "worst_readout_qubit": 141,
+            "mean_cz_error": 0.001929749318904539,
+            "max_cz_error": 0.0021088674054884904,
+            "worst_cz_edge": [
+              143,
+              144
+            ],
+            "median_t1_us": 140.04464186222432,
+            "median_t2_us": 142.69438921139886,
+            "min_t1_us": 85.68004317278796,
+            "min_t1_qubit": 140,
+            "min_t2_us": 98.2053430963294,
+            "min_t2_qubit": 140
+          },
+          "prefix_8": {
+            "qubits": [
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              136,
+              123
+            ],
+            "num_edges": 7,
+            "mean_readout_error": 0.01300048828125,
+            "max_readout_error": 0.02783203125,
+            "worst_readout_qubit": 123,
+            "mean_cz_error": 0.002068578773554839,
+            "max_cz_error": 0.0028968524977438515,
+            "worst_cz_edge": [
+              123,
+              136
+            ],
+            "median_t1_us": 117.96916637933664,
+            "median_t2_us": 124.63827446601758,
+            "min_t1_us": 85.68004317278796,
+            "min_t1_qubit": 140,
+            "min_t2_us": 95.71628791964909,
+            "min_t2_qubit": 136
+          },
+          "full_10": {
+            "qubits": [
+              140,
+              141,
+              142,
+              143,
+              144,
+              145,
+              136,
+              123,
+              124,
+              122
+            ],
+            "num_edges": 9,
+            "mean_readout_error": 0.0115234375,
+            "max_readout_error": 0.02783203125,
+            "worst_readout_qubit": 123,
+            "mean_cz_error": 0.00228499913815175,
+            "max_cz_error": 0.003273570243431584,
+            "worst_cz_edge": [
+              123,
+              124
+            ],
+            "median_t1_us": 117.96916637933664,
+            "median_t2_us": 124.63827446601758,
+            "min_t1_us": 85.68004317278796,
+            "min_t1_qubit": 140,
+            "min_t2_us": 63.4084108596856,
+            "min_t2_qubit": 122
+          }
+        },
+        {
+          "label": "prim_root_101",
+          "layout": [
+            101,
+            116,
+            121,
+            120,
+            122,
+            123,
+            124,
+            136,
+            143,
+            144
+          ],
+          "missing_calibration_values": 0,
+          "composite_error_score": 0.0642667919467439,
+          "prefix_6_error_score": 0.023335266265072797,
+          "prefix_8_error_score": 0.021421747914494978,
+          "prefix_6": {
+            "qubits": [
+              101,
+              116,
+              121,
+              120,
+              122,
+              123
+            ],
+            "num_edges": 5,
+            "mean_readout_error": 0.018798828125,
+            "max_readout_error": 0.03759765625,
+            "worst_readout_qubit": 101,
+            "mean_cz_error": 0.002268219070036398,
+            "max_cz_error": 0.0028113705850502935,
+            "worst_cz_edge": [
+              122,
+              123
+            ],
+            "median_t1_us": 150.5801330623777,
+            "median_t2_us": 153.33390132758979,
+            "min_t1_us": 109.16807105624726,
+            "min_t1_qubit": 123,
+            "min_t2_us": 63.4084108596856,
+            "min_t2_qubit": 122
+          },
+          "prefix_8": {
+            "qubits": [
+              101,
+              116,
+              121,
+              120,
+              122,
+              123,
+              124,
+              136
+            ],
+            "num_edges": 7,
+            "mean_readout_error": 0.01641845703125,
+            "max_readout_error": 0.03759765625,
+            "worst_readout_qubit": 101,
+            "mean_cz_error": 0.0025016454416224893,
+            "max_cz_error": 0.003273570243431584,
+            "worst_cz_edge": [
+              123,
+              124
+            ],
+            "median_t1_us": 129.6164303411775,
+            "median_t2_us": 140.77377529645912,
+            "min_t1_us": 101.53000559321275,
+            "min_t1_qubit": 136,
+            "min_t2_us": 63.4084108596856,
+            "min_t2_qubit": 122
+          },
+          "full_10": {
+            "qubits": [
+              101,
+              116,
+              121,
+              120,
+              122,
+              123,
+              124,
+              136,
+              143,
+              144
+            ],
+            "num_edges": 9,
+            "mean_readout_error": 0.01533203125,
+            "max_readout_error": 0.03759765625,
+            "worst_readout_qubit": 101,
+            "mean_cz_error": 0.00239498197994036,
+            "max_cz_error": 0.003273570243431584,
+            "worst_cz_edge": [
+              123,
+              124
+            ],
+            "median_t1_us": 148.67143344896988,
+            "median_t2_us": 153.33390132758979,
+            "min_t1_us": 101.53000559321275,
+            "min_t1_qubit": 136,
+            "min_t2_us": 63.4084108596856,
+            "min_t2_qubit": 122
+          }
+        },
+        {
+          "label": "bfs_root_4",
+          "layout": [
+            4,
+            3,
+            5,
+            2,
+            16,
+            6,
+            1,
+            23,
+            22,
+            24
+          ],
+          "missing_calibration_values": 0,
+          "composite_error_score": 0.09656511097167134,
+          "prefix_6_error_score": 0.019255471104316104,
+          "prefix_8_error_score": 0.020244757043631587,
+          "prefix_6": {
+            "qubits": [
+              4,
+              3,
+              5,
+              2,
+              16,
+              6
+            ],
+            "num_edges": 5,
+            "mean_readout_error": 0.011881510416666666,
+            "max_readout_error": 0.03955078125,
+            "worst_readout_qubit": 3,
+            "mean_cz_error": 0.0036869803438247194,
+            "max_cz_error": 0.008500784257387511,
+            "worst_cz_edge": [
+              5,
+              6
+            ],
+            "median_t1_us": 150.9194235910769,
+            "median_t2_us": 128.43348465076826,
+            "min_t1_us": 95.57050917286948,
+            "min_t1_qubit": 16,
+            "min_t2_us": 88.83597477799509,
+            "min_t2_qubit": 16
+          },
+          "prefix_8": {
+            "qubits": [
+              4,
+              3,
+              5,
+              2,
+              16,
+              6,
+              1,
+              23
+            ],
+            "num_edges": 7,
+            "mean_readout_error": 0.013671875,
+            "max_readout_error": 0.03955078125,
+            "worst_readout_qubit": 3,
+            "mean_cz_error": 0.0032864410218157924,
+            "max_cz_error": 0.008500784257387511,
+            "worst_cz_edge": [
+              5,
+              6
+            ],
+            "median_t1_us": 150.9194235910769,
+            "median_t2_us": 128.43348465076826,
+            "min_t1_us": 94.90306601801322,
+            "min_t1_qubit": 23,
+            "min_t2_us": 83.57851573877214,
+            "min_t2_qubit": 23
+          },
+          "full_10": {
+            "qubits": [
+              4,
+              3,
+              5,
+              2,
+              16,
+              6,
+              1,
+              23,
+              22,
+              24
+            ],
+            "num_edges": 9,
+            "mean_readout_error": 0.017041015625,
+            "max_readout_error": 0.056640625,
+            "worst_readout_qubit": 22,
+            "mean_cz_error": 0.0029409509159481575,
+            "max_cz_error": 0.008500784257387511,
+            "worst_cz_edge": [
+              5,
+              6
+            ],
+            "median_t1_us": 153.57459942894576,
+            "median_t2_us": 130.27565937342712,
+            "min_t1_us": 94.90306601801322,
+            "min_t1_qubit": 23,
+            "min_t2_us": 83.57851573877214,
+            "min_t2_qubit": 23
+          }
+        },
+        {
+          "label": "existing_cp09_cp10",
+          "layout": [
+            0,
+            1,
+            2,
+            3,
+            4,
+            16,
+            5,
+            23,
+            6,
+            22
+          ],
+          "missing_calibration_values": 0,
+          "composite_error_score": 0.09920357536182225,
+          "prefix_6_error_score": 0.023457417626221826,
+          "prefix_8_error_score": 0.021957342329410576,
+          "prefix_6": {
+            "qubits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              16
+            ],
+            "num_edges": 5,
+            "mean_readout_error": 0.017252604166666668,
+            "max_readout_error": 0.03955078125,
+            "worst_readout_qubit": 3,
+            "mean_cz_error": 0.0031024067297775793,
+            "max_cz_error": 0.007658895257613985,
+            "worst_cz_edge": [
+              0,
+              1
+            ],
+            "median_t1_us": 130.6896932532204,
+            "median_t2_us": 127.42223342749364,
+            "min_t1_us": 52.93234790901375,
+            "min_t1_qubit": 0,
+            "min_t2_us": 50.63643647206279,
+            "min_t2_qubit": 0
+          },
+          "prefix_8": {
+            "qubits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              16,
+              5,
+              23
+            ],
+            "num_edges": 7,
+            "mean_readout_error": 0.015625,
+            "max_readout_error": 0.03955078125,
+            "worst_readout_qubit": 3,
+            "mean_cz_error": 0.0031661711647052886,
+            "max_cz_error": 0.007658895257613985,
+            "worst_cz_edge": [
+              0,
+              1
+            ],
+            "median_t1_us": 130.6896932532204,
+            "median_t2_us": 127.42223342749364,
+            "min_t1_us": 52.93234790901375,
+            "min_t1_qubit": 0,
+            "min_t2_us": 50.63643647206279,
+            "min_t2_qubit": 0
+          },
+          "full_10": {
+            "qubits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              16,
+              5,
+              23,
+              6,
+              22
+            ],
+            "num_edges": 9,
+            "mean_readout_error": 0.018359375,
+            "max_readout_error": 0.056640625,
+            "worst_readout_qubit": 22,
+            "mean_cz_error": 0.0036010034235236152,
+            "max_cz_error": 0.008500784257387511,
+            "worst_cz_edge": [
+              5,
+              6
+            ],
+            "median_t1_us": 150.9194235910769,
+            "median_t2_us": 126.77510220336532,
+            "min_t1_us": 52.93234790901375,
+            "min_t1_qubit": 0,
+            "min_t2_us": 50.63643647206279,
+            "min_t2_qubit": 0
+          }
+        },
+        {
+          "label": "prim_root_109",
+          "layout": [
+            109,
+            110,
+            111,
+            118,
+            129,
+            130,
+            131,
+            132,
+            138,
+            151
+          ],
+          "missing_calibration_values": 0,
+          "composite_error_score": 0.10257201414696543,
+          "prefix_6_error_score": 0.013738781209719017,
+          "prefix_8_error_score": 0.021366951730495156,
+          "prefix_6": {
+            "qubits": [
+              109,
+              110,
+              111,
+              118,
+              129,
+              130
+            ],
+            "num_edges": 5,
+            "mean_readout_error": 0.009358723958333334,
+            "max_readout_error": 0.021484375,
+            "worst_readout_qubit": 129,
+            "mean_cz_error": 0.0021900286256928414,
+            "max_cz_error": 0.0024143573534510243,
+            "worst_cz_edge": [
+              129,
+              130
+            ],
+            "median_t1_us": 171.22619136325108,
+            "median_t2_us": 87.3542554298788,
+            "min_t1_us": 79.16291658229629,
+            "min_t1_qubit": 129,
+            "min_t2_us": 56.19915270281515,
+            "min_t2_qubit": 118
+          },
+          "prefix_8": {
+            "qubits": [
+              109,
+              110,
+              111,
+              118,
+              129,
+              130,
+              131,
+              132
+            ],
+            "num_edges": 7,
+            "mean_readout_error": 0.0172119140625,
+            "max_readout_error": 0.07861328125,
+            "worst_readout_qubit": 131,
+            "mean_cz_error": 0.0020775188339975776,
+            "max_cz_error": 0.0024143573534510243,
+            "worst_cz_edge": [
+              129,
+              130
+            ],
+            "median_t1_us": 171.22619136325108,
+            "median_t2_us": 116.0836900743368,
+            "min_t1_us": 79.16291658229629,
+            "min_t1_qubit": 129,
+            "min_t2_us": 56.19915270281515,
+            "min_t2_qubit": 118
+          },
+          "full_10": {
+            "qubits": [
+              109,
+              110,
+              111,
+              118,
+              129,
+              130,
+              131,
+              132,
+              138,
+              151
+            ],
+            "num_edges": 9,
+            "mean_readout_error": 0.014892578125,
+            "max_readout_error": 0.07861328125,
+            "worst_readout_qubit": 131,
+            "mean_cz_error": 0.00211872003253169,
+            "max_cz_error": 0.0024143573534510243,
+            "worst_cz_edge": [
+              129,
+              130
+            ],
+            "median_t1_us": 157.01501122891005,
+            "median_t2_us": 103.73181596376673,
+            "min_t1_us": 67.51341816946226,
+            "min_t1_qubit": 151,
+            "min_t2_us": 56.19915270281515,
+            "min_t2_qubit": 118
+          }
+        }
+      ]
+    }
+  },
+  "transpiler_settings": {
+    "optimization_level": 1,
+    "seed_transpiler": 42,
+    "native_basis_gates": [
+      "cz",
+      "delay",
+      "id",
+      "if_else",
+      "measure",
+      "measure_2",
+      "measure_reset",
+      "measure_reset_2",
+      "reset",
+      "reset_2",
+      "rz",
+      "sx",
+      "x",
+      "xslow"
+    ],
+    "target_source": "reconstructed_cp10_2_snapshot_target"
+  },
+  "submission_plan": {
+    "sampler_api": "qiskit_ibm_runtime.SamplerV2(mode=backend)",
+    "execution_mode": "job_mode",
+    "session_used": false,
+    "num_circuits": 9,
+    "shots_per_circuit": 2048,
+    "total_shots": 18432,
+    "sampler_options": {
+      "default_shots": 2048,
+      "dynamical_decoupling": {
+        "enable": false
+      },
+      "twirling": {
+        "enable_gates": false,
+        "enable_measure": false
+      }
+    },
+    "compiled_qpy_file": "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy",
+    "compiled_qpy_sha256": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+    "pub_order": [
+      "one_hot_p0",
+      "one_hot_p1",
+      "one_hot_p2",
+      "domain_wall_p0",
+      "domain_wall_p1",
+      "domain_wall_p2",
+      "binary_grover_p0",
+      "binary_grover_p1",
+      "binary_grover_p2"
+    ],
+    "submitted": false
+  },
+  "circuits": [
+    {
+      "pub_index": 0,
+      "circuit_id": "one_hot_p0",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "parameters": {
+        "source": "unoptimized_uniform_initial_state",
+        "best_restart_index": null,
+        "normalized_gammas": [],
+        "normalized_betas": [],
+        "circuit_gammas": [],
+        "circuit_betas": []
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 13.10185640293457,
+        "optimality_gap": 13.05174876646192,
+        "optimal_probability": 0.03999999999999946,
+        "runner_up_probability": 0.03999999999999976,
+        "feasible_probability": 0.9999999999999905,
+        "invalid_probability": 8.926616459346136e-30
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "final_layout": [
+        141,
+        142,
+        140,
+        144,
+        145,
+        136,
+        123,
+        143,
+        124,
+        122
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 141,
+        "1": 142,
+        "2": 140,
+        "3": 144,
+        "4": 145,
+        "5": 136,
+        "6": 123,
+        "7": 143,
+        "8": 124,
+        "9": 122
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 10,
+      "transpiled_depth": 343,
+      "one_qubit_gate_count": 489,
+      "two_qubit_gate_count": 130,
+      "cz_count": 130,
+      "swap_count": 26,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 130,
+        "measure": 10,
+        "rz": 209,
+        "sx": 280
+      },
+      "estimated_duration_seconds": 1.088800000000001e-05,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          122,
+          123,
+          124,
+          136,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 130,
+          "measure": 10,
+          "sx": 280
+        },
+        "virtual_zero_error_counts": {
+          "rz": 209
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 1.0894063429134349e-15,
+        "compiled_feasible_probability": 1.0000000000000082,
+        "compiled_invalid_probability": 1.4539203338277198e-29,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "e0536aa6a51faa58005457cd1dc9b0cc0bd19eadab71532f7af146c2fee424c1"
+    },
+    {
+      "pub_index": 1,
+      "circuit_id": "one_hot_p1",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "parameters": {
+        "source": "reproduced_cp07_cobyla_seed42",
+        "best_restart_index": 1,
+        "normalized_gammas": [
+          6.283185307179586
+        ],
+        "normalized_betas": [
+          6.283185307179586
+        ],
+        "circuit_gammas": [
+          0.17243174840050648
+        ],
+        "circuit_betas": [
+          0.9068996821171087
+        ]
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 13.099000570713535,
+        "optimality_gap": 13.048892934240884,
+        "optimal_probability": 0.025250949897626312,
+        "runner_up_probability": 0.011311660173117922,
+        "feasible_probability": 0.9999999999999908,
+        "invalid_probability": 8.926616459346139e-30
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "final_layout": [
+        143,
+        140,
+        141,
+        142,
+        136,
+        145,
+        144,
+        123,
+        122,
+        124
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 143,
+        "1": 140,
+        "2": 141,
+        "3": 142,
+        "4": 136,
+        "5": 145,
+        "6": 144,
+        "7": 123,
+        "8": 122,
+        "9": 124
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 10,
+      "transpiled_depth": 488,
+      "one_qubit_gate_count": 800,
+      "two_qubit_gate_count": 213,
+      "cz_count": 213,
+      "swap_count": 45,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 213,
+        "measure": 10,
+        "rz": 335,
+        "sx": 460,
+        "x": 5
+      },
+      "estimated_duration_seconds": 1.5608000000000017e-05,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          122,
+          123,
+          124,
+          136,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 213,
+          "measure": 10,
+          "sx": 460,
+          "x": 5
+        },
+        "virtual_zero_error_counts": {
+          "rz": 335
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 3.219646771412954e-15,
+        "compiled_feasible_probability": 1.0000000000000164,
+        "compiled_invalid_probability": 1.7770261958372207e-29,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "7a58acd03dd5925061dcca0aff8cf64d52f2e1a6ee85d1ae037e3d01e51fdb4c"
+    },
+    {
+      "pub_index": 2,
+      "circuit_id": "one_hot_p2",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "parameters": {
+        "source": "reproduced_cp07_cobyla_seed42",
+        "best_restart_index": 2,
+        "normalized_gammas": [
+          3.8876585345619126,
+          3.390402714267964
+        ],
+        "normalized_betas": [
+          2.748285454776963,
+          6.283185307179586
+        ],
+        "circuit_gammas": [
+          0.10669043256334781,
+          0.09304405953697244
+        ],
+        "circuit_betas": [
+          0.3966808367813531,
+          0.9068996821171087
+        ]
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 8.158551831567296,
+        "optimality_gap": 8.108444195094645,
+        "optimal_probability": 0.04014483156968202,
+        "runner_up_probability": 0.029835716428541565,
+        "feasible_probability": 0.9999999999999907,
+        "invalid_probability": 8.926616459346138e-30
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123,
+        124,
+        122
+      ],
+      "final_layout": [
+        123,
+        136,
+        140,
+        141,
+        144,
+        124,
+        122,
+        143,
+        142,
+        145
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 123,
+        "1": 136,
+        "2": 140,
+        "3": 141,
+        "4": 144,
+        "5": 124,
+        "6": 122,
+        "7": 143,
+        "8": 142,
+        "9": 145
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 10,
+      "transpiled_depth": 601,
+      "one_qubit_gate_count": 1080,
+      "two_qubit_gate_count": 284,
+      "cz_count": 284,
+      "swap_count": 60,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 284,
+        "measure": 10,
+        "rz": 448,
+        "sx": 626,
+        "x": 6
+      },
+      "estimated_duration_seconds": 1.9819999999999963e-05,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          122,
+          123,
+          124,
+          136,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 284,
+          "measure": 10,
+          "sx": 626,
+          "x": 6
+        },
+        "virtual_zero_error_counts": {
+          "rz": 448
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 5.218048215738236e-15,
+        "compiled_feasible_probability": 1.0000000000000238,
+        "compiled_invalid_probability": 1.405059535895484e-29,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "e726b7205b2addd414e6b460d184dd2ad370e52ce72846c4bc1130fe5c0cb799"
+    },
+    {
+      "pub_index": 3,
+      "circuit_id": "domain_wall_p0",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "parameters": {
+        "source": "unoptimized_uniform_initial_state",
+        "best_restart_index": null,
+        "normalized_gammas": [],
+        "normalized_betas": [],
+        "circuit_gammas": [],
+        "circuit_betas": []
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 13.101856402934626,
+        "optimality_gap": 13.051748766461975,
+        "optimal_probability": 0.039999999999999786,
+        "runner_up_probability": 0.03999999999999975,
+        "feasible_probability": 0.9999999999999934,
+        "invalid_probability": 1.922042348788729e-30
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "final_layout": [
+        141,
+        142,
+        140,
+        123,
+        144,
+        143,
+        145,
+        136
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 141,
+        "1": 142,
+        "2": 140,
+        "3": 123,
+        "4": 144,
+        "5": 143,
+        "6": 145,
+        "7": 136
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 8,
+      "transpiled_depth": 161,
+      "one_qubit_gate_count": 221,
+      "two_qubit_gate_count": 55,
+      "cz_count": 55,
+      "swap_count": 11,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 55,
+        "measure": 8,
+        "rz": 97,
+        "sx": 124
+      },
+      "estimated_duration_seconds": 5.908000000000003e-06,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          123,
+          136,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 55,
+          "measure": 8,
+          "sx": 124
+        },
+        "virtual_zero_error_counts": {
+          "rz": 97
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 6.453171330633722e-16,
+        "compiled_feasible_probability": 1.0000000000000064,
+        "compiled_invalid_probability": 2.91896884810812e-30,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "82e7d948295b13910aeebd05a4cea052d5b5ab14e14e36354fcac08bb8d75290"
+    },
+    {
+      "pub_index": 4,
+      "circuit_id": "domain_wall_p1",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "parameters": {
+        "source": "reproduced_cp07_cobyla_seed42",
+        "best_restart_index": 1,
+        "normalized_gammas": [
+          6.283185307179586
+        ],
+        "normalized_betas": [
+          6.283185307179586
+        ],
+        "circuit_gammas": [
+          0.17243174840050648
+        ],
+        "circuit_betas": [
+          0.9068996821171087
+        ]
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 13.099000570713558,
+        "optimality_gap": 13.048892934240907,
+        "optimal_probability": 0.025250949897626242,
+        "runner_up_probability": 0.011311660173117933,
+        "feasible_probability": 0.9999999999999933,
+        "invalid_probability": 1.9249855857700752e-30
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "final_layout": [
+        140,
+        141,
+        143,
+        142,
+        144,
+        145,
+        123,
+        136
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 140,
+        "1": 141,
+        "2": 143,
+        "3": 142,
+        "4": 144,
+        "5": 145,
+        "6": 123,
+        "7": 136
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 8,
+      "transpiled_depth": 464,
+      "one_qubit_gate_count": 733,
+      "two_qubit_gate_count": 202,
+      "cz_count": 202,
+      "swap_count": 40,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 202,
+        "measure": 8,
+        "rz": 311,
+        "sx": 420,
+        "x": 2
+      },
+      "estimated_duration_seconds": 1.526400000000002e-05,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          123,
+          136,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 202,
+          "measure": 8,
+          "sx": 420,
+          "x": 2
+        },
+        "virtual_zero_error_counts": {
+          "rz": 311
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 3.164135620181696e-15,
+        "compiled_feasible_probability": 1.0000000000000195,
+        "compiled_invalid_probability": 5.298947157868488e-30,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "3fc238a9bd86f59d9e945ec0a17afb0179a198d594d78e117aeeb204371014fd"
+    },
+    {
+      "pub_index": 5,
+      "circuit_id": "domain_wall_p2",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "parameters": {
+        "source": "reproduced_cp07_cobyla_seed42",
+        "best_restart_index": 7,
+        "normalized_gammas": [
+          3.887710223612048,
+          3.390342276833944
+        ],
+        "normalized_betas": [
+          2.748319474935061,
+          6.283185307179586
+        ],
+        "circuit_gammas": [
+          0.10669185108482257,
+          0.0930424009304047
+        ],
+        "circuit_betas": [
+          0.39668574716821203,
+          0.9068996821171087
+        ]
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 8.158551832413035,
+        "optimality_gap": 8.108444195940384,
+        "optimal_probability": 0.04014486851670516,
+        "runner_up_probability": 0.029835374516833022,
+        "feasible_probability": 0.9999999999999938,
+        "invalid_probability": 1.9346628898040447e-30
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145,
+        136,
+        123
+      ],
+      "final_layout": [
+        140,
+        141,
+        143,
+        142,
+        145,
+        144,
+        123,
+        136
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 140,
+        "1": 141,
+        "2": 143,
+        "3": 142,
+        "4": 145,
+        "5": 144,
+        "6": 123,
+        "7": 136
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 8,
+      "transpiled_depth": 719,
+      "one_qubit_gate_count": 1218,
+      "two_qubit_gate_count": 337,
+      "cz_count": 337,
+      "swap_count": 65,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 337,
+        "measure": 8,
+        "rz": 524,
+        "sx": 690,
+        "x": 4
+      },
+      "estimated_duration_seconds": 2.3167999999999897e-05,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          123,
+          136,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 337,
+          "measure": 8,
+          "sx": 690,
+          "x": 4
+        },
+        "virtual_zero_error_counts": {
+          "rz": 524
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 6.050715484207103e-15,
+        "compiled_feasible_probability": 1.0000000000000364,
+        "compiled_invalid_probability": 7.31819472940476e-30,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "0c10fa9acc7e90321fc82c2318d20d1b30081d51a1ff8071ba6ba5d1cfb78534"
+    },
+    {
+      "pub_index": 6,
+      "circuit_id": "binary_grover_p0",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "parameters": {
+        "source": "unoptimized_uniform_initial_state",
+        "best_restart_index": null,
+        "normalized_gammas": [],
+        "normalized_betas": [],
+        "circuit_gammas": [],
+        "circuit_betas": []
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 13.101856402934715,
+        "optimality_gap": 13.051748766462064,
+        "optimal_probability": 0.03999999999999995,
+        "runner_up_probability": 0.040000000000000015,
+        "feasible_probability": 1.0000000000000004,
+        "invalid_probability": 2.4635887772833246e-32
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "final_layout": [
+        140,
+        142,
+        141,
+        144,
+        143,
+        145
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 140,
+        "1": 142,
+        "2": 141,
+        "3": 144,
+        "4": 143,
+        "5": 145
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 6,
+      "transpiled_depth": 23,
+      "one_qubit_gate_count": 53,
+      "two_qubit_gate_count": 10,
+      "cz_count": 10,
+      "swap_count": 2,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 10,
+        "measure": 6,
+        "rz": 25,
+        "sx": 28
+      },
+      "estimated_duration_seconds": 2.192e-06,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 10,
+          "measure": 6,
+          "sx": 28
+        },
+        "virtual_zero_error_counts": {
+          "rz": 25
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 1.0408340855860843e-16,
+        "compiled_feasible_probability": 1.0000000000000007,
+        "compiled_invalid_probability": 1.277493406236359e-31,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "a19b2973a619a7892e0cad25ec8ccce08808ab99f239f2abdd2bedd448c4ddb0"
+    },
+    {
+      "pub_index": 7,
+      "circuit_id": "binary_grover_p1",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "parameters": {
+        "source": "reproduced_cp07_cobyla_seed42",
+        "best_restart_index": 5,
+        "normalized_gammas": [
+          8.875684548060595e-19
+        ],
+        "normalized_betas": [
+          0.5719799947727875
+        ],
+        "circuit_gammas": [
+          2.435786515996359e-20
+        ],
+        "circuit_betas": [
+          0.28598999738639375
+        ]
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 13.101856402934706,
+        "optimality_gap": 13.051748766462055,
+        "optimal_probability": 0.0399999999999999,
+        "runner_up_probability": 0.040000000000000015,
+        "feasible_probability": 1.0000000000000002,
+        "invalid_probability": 2.005013442728637e-31
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "final_layout": [
+        140,
+        142,
+        141,
+        143,
+        145,
+        144
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 140,
+        "1": 142,
+        "2": 141,
+        "3": 143,
+        "4": 145,
+        "5": 144
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 6,
+      "transpiled_depth": 175,
+      "one_qubit_gate_count": 337,
+      "two_qubit_gate_count": 106,
+      "cz_count": 106,
+      "swap_count": 24,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 106,
+        "measure": 6,
+        "rz": 124,
+        "sx": 213
+      },
+      "estimated_duration_seconds": 7.392000000000006e-06,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 106,
+          "measure": 6,
+          "sx": 213
+        },
+        "virtual_zero_error_counts": {
+          "rz": 124
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 5.620504062164855e-16,
+        "compiled_feasible_probability": 1.000000000000009,
+        "compiled_invalid_probability": 7.720293487305347e-31,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "19c3cfa6c1e47b8dee775169b609004864db882a2840182936231a8afc051b31"
+    },
+    {
+      "pub_index": 8,
+      "circuit_id": "binary_grover_p2",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "parameters": {
+        "source": "reproduced_cp07_cobyla_seed42",
+        "best_restart_index": 2,
+        "normalized_gammas": [
+          6.283185307179586,
+          6.283185307179586
+        ],
+        "normalized_betas": [
+          2.364285567249819,
+          6.283185307179586
+        ],
+        "circuit_gammas": [
+          0.17243174840050648,
+          0.17243174840050648
+        ],
+        "circuit_betas": [
+          1.1821427836249094,
+          3.141592653589793
+        ]
+      },
+      "ideal_statevector_reference": {
+        "expected_cost": 5.604156564743544,
+        "optimality_gap": 5.554048928270894,
+        "optimal_probability": 0.1406556883786703,
+        "runner_up_probability": 0.12949213910556953,
+        "feasible_probability": 0.9999999999999999,
+        "invalid_probability": 1.5941160140113894e-31
+      },
+      "physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "initial_layout": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "final_layout": [
+        140,
+        142,
+        141,
+        144,
+        143,
+        145
+      ],
+      "clbit_to_physical_qubit": {
+        "0": 140,
+        "1": 142,
+        "2": 141,
+        "3": 144,
+        "4": 143,
+        "5": 145
+      },
+      "compiled_width": 156,
+      "active_physical_qubits": 6,
+      "transpiled_depth": 457,
+      "one_qubit_gate_count": 718,
+      "two_qubit_gate_count": 208,
+      "cz_count": 208,
+      "swap_count": 44,
+      "decomposed_gate_counts": {
+        "barrier": 1,
+        "cz": 208,
+        "measure": 6,
+        "rz": 293,
+        "sx": 425
+      },
+      "estimated_duration_seconds": 1.5056000000000016e-05,
+      "calibration_audit": {
+        "all_used_instructions_covered": true,
+        "used_physical_qubits": [
+          140,
+          141,
+          142,
+          143,
+          144,
+          145
+        ],
+        "calibrated_noisy_counts": {
+          "cz": 208,
+          "measure": 6,
+          "sx": 425
+        },
+        "virtual_zero_error_counts": {
+          "rz": 293
+        },
+        "uncalibrated_instructions": [],
+        "qubits_missing_relaxation_or_readout": []
+      },
+      "noiseless_equivalence_gate": {
+        "passed": true,
+        "max_feasible_probability_diff": 3.552713678800501e-15,
+        "compiled_feasible_probability": 1.0000000000000184,
+        "compiled_invalid_probability": 1.5877893082997555e-30,
+        "tolerance": 1e-10
+      },
+      "compiled_circuit_sha256": "20e15e6a8f0f6cbc5b19a51a311d4aed034f4dd5940602f5e4a656abcdb007ff"
+    }
+  ],
+  "manifest_sha256": "8d6c9c0e8a49124d12913ce17d14eae915c76b5f4df919aba591da190599c4f6"
+}

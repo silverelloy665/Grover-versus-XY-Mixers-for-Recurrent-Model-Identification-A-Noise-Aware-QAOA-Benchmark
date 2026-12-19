@@ -1,0 +1,10 @@
+{
+  "job_id": "dcjahae3bgfs73doqkgg",
+  "backend_name": "ibm_fez",
+  "submission_timestamp_utc": "2026-12-19T15:54:16.467325+00:00",
+  "shots_per_circuit": 2048,
+  "num_pubs": 9,
+  "total_shots": 18432,
+  "manifest_sha256": "8d6c9c0e8a49124d12913ce17d14eae915c76b5f4df919aba591da190599c4f6",
+  "initial_job_status": "QUEUED"
+}
