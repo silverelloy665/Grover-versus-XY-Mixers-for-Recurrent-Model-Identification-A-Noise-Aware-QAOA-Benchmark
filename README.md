@@ -57,7 +57,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-10**: Executed the approved 9-circuit, `2,048`-shot/circuit (`18,432` total shots, `8` quantum seconds) `SamplerV2` job-mode hardware pilot on `ibm_fez` (`job_id = dcjahae3bgfs73doqkgg`) on the calibration-audited `[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]` layout (`src/qaoa_model_selection/simulation/hardware_pilot.py`, [`docs/cp10_physical_qpu_validation.md`](docs/cp10_physical_qpu_validation.md), [`experiments/cp10_qpu_hardware_pilot.py`](experiments/cp10_qpu_hardware_pilot.py), [`results/cp10_qpu_hardware_results.json`](results/cp10_qpu_hardware_results.json)).
 - **CP-11 / CP-11.1 / CP-11.2**: Performed purely offline matched-calibration Aer (`density_matrix`, `10` seeds `2000..2009` × `2,048` shots) validation against immutable `ibm_fez` QPU counts using the exact December 19 snapshot (`ibm_fez_calibration_cp10_20261219T154053Z.json`) and exact submitted QPY circuits, plus estimand-consistent two-sample bootstrap / Newcombe–Wilson / pooled-score statistical auditing (`src/qaoa_model_selection/simulation/matched_validation.py`, `statistical_audit.py`, `reporting_audit.py`, [`docs/cp11_matched_calibration_validation.md`](docs/cp11_matched_calibration_validation.md), [`experiments/cp11_matched_calibration_validation.py`](experiments/cp11_matched_calibration_validation.py), [`experiments/cp11_1_statistical_audit.py`](experiments/cp11_1_statistical_audit.py), [`experiments/cp11_2_reporting_consistency_audit.py`](experiments/cp11_2_reporting_consistency_audit.py), [`results/cp11_matched_calibration_validation.json`](results/cp11_matched_calibration_validation.json), [`results/cp11_1_statistical_audit.json`](results/cp11_1_statistical_audit.json), [`results/cp11_2_reporting_consistency_audit.json`](results/cp11_2_reporting_consistency_audit.json)).
 - **CP-12 / CP-12.1 / CP-12.2**: Conducted controlled 9-variant noise-component sensitivity and non-additivity ablation across all 9 QPY circuits (`2,048` shots × `10` matched seeds `2000..2009` per variant), corrected thermal-channel isolation in CP-12.1, and completed the statistical consistency, estimand-reconciliation, and scientific claims audit in CP-12.2 (`src/qaoa_model_selection/simulation/noise_ablation.py`, `cp12_2_audit.py`, [`docs/cp12_noise_component_ablation.md`](docs/cp12_noise_component_ablation.md), [`docs/cp12_1_thermal_isolation_audit.md`](docs/cp12_1_thermal_isolation_audit.md), [`docs/cp12_2_statistical_consistency_audit.md`](docs/cp12_2_statistical_consistency_audit.md), [`experiments/cp12_2_statistical_consistency_audit.py`](experiments/cp12_2_statistical_consistency_audit.py), [`results/cp12_2_statistical_consistency_audit.json`](results/cp12_2_statistical_consistency_audit.json)).
-- **CP-13**: Constructed the reproducible 75-instance (`25` true two-window Duffing sequences × `3` noise realizations) multi-instance generalization benchmark preserving CP-01 (`B -> D`, `seed = 42`) and CP-02 exact DP/exhaustive references, with leakage-free grouped `15` train (`45` instances) / `10` held-out test (`30` instances) splits (`src/qaoa_model_selection/dynamics/multi_instance.py`, [`data/multi_instance_cp13/manifest.json`](data/multi_instance_cp13/manifest.json), [`results/cp13_multi_instance_audit.json`](results/cp13_multi_instance_audit.json), [`docs/cp13_multi_instance_dataset.md`](docs/cp13_multi_instance_dataset.md), [`experiments/cp13_multi_instance_dataset.py`](experiments/cp13_multi_instance_dataset.py)).
+- **CP-13 / CP-13.1**: Constructed the reproducible 75-instance (`25` true two-window Duffing sequences × `3` noise realizations) multi-instance generalization benchmark preserving CP-01 (`B -> D`, `seed = 42`) and CP-02 exact DP/exhaustive references, with leakage-free grouped `15` train (`45` instances) / `10` held-out test (`30` instances) splits, and clarified grouped whole-sequence vs. marginal window-level accuracies and held-out split limitations in CP-13.1 (`src/qaoa_model_selection/dynamics/multi_instance.py`, `multi_instance_audit.py`, [`data/multi_instance_cp13/manifest.json`](data/multi_instance_cp13/manifest.json), [`results/cp13_multi_instance_audit.json`](results/cp13_multi_instance_audit.json), [`docs/cp13_multi_instance_dataset.md`](docs/cp13_multi_instance_dataset.md), [`experiments/cp13_multi_instance_dataset.py`](experiments/cp13_multi_instance_dataset.py), [`experiments/cp13_1_reporting_audit.py`](experiments/cp13_1_reporting_audit.py)).
 
 ### Proposed / Not Yet Implemented
 - Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
@@ -102,7 +102,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp12_noise_component_ablation.py
 │   ├── cp12_1_thermal_isolation_audit.py
 │   ├── cp12_2_statistical_consistency_audit.py
-│   └── cp13_multi_instance_dataset.py
+│   ├── cp13_multi_instance_dataset.py
+│   └── cp13_1_reporting_audit.py
 ├── results/                        # Simulation/hardware JSONs (CP-09–CP-12 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -119,6 +120,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── data_generation.py
 │       │   ├── duffing.py
 │       │   ├── multi_instance.py
+│       │   ├── multi_instance_audit.py
 │       │   └── weak_form.py
 │       ├── encodings/              # One-hot, domain-wall, binary encodings (CP-03)
 │       │   ├── __init__.py
@@ -148,6 +150,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_cost_layers.py
 │   ├── test_cp12_2_statistical_consistency.py
 │   ├── test_cp13_multi_instance_dataset.py
+│   ├── test_cp13_1_reporting_audit.py
 │   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
@@ -238,4 +241,6 @@ python experiments/cp12_1_thermal_isolation_audit.py
 python experiments/cp12_2_statistical_consistency_audit.py
 # Offline CP-13 multi-instance Duffing generalization benchmark (75 instances, train=45 / test=30):
 python experiments/cp13_multi_instance_dataset.py
+# Offline CP-13.1 recovery-metric clarification & split-composition audit:
+python experiments/cp13_1_reporting_audit.py
 ```

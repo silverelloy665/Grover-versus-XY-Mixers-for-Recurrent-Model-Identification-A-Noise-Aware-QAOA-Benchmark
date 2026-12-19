@@ -31,6 +31,12 @@ from qaoa_model_selection.dynamics.multi_instance import (
     deterministic_instance_seed,
     generate_and_audit_cp13_dataset,
 )
+from qaoa_model_selection.dynamics.multi_instance_audit import (
+    EXPECTED_CP13_ARRAYS_SHA256,
+    EXPECTED_CP13_MANIFEST_SHA256,
+    compute_cp13_clarified_recovery_metrics,
+    run_cp13_1_reporting_audit,
+)
 from qaoa_model_selection.dynamics.weak_form import (
     ReconstructionCostResult,
     TestFunctionBasis,
@@ -53,6 +59,8 @@ __all__ = [
     "CandidateModel",
     "DuffingConfig",
     "DuffingTrajectory",
+    "EXPECTED_CP13_ARRAYS_SHA256",
+    "EXPECTED_CP13_MANIFEST_SHA256",
     "ObservationConfig",
     "ObservationWindow",
     "ReconstructionCostResult",
@@ -64,10 +72,12 @@ __all__ = [
     "assign_grouped_train_test_split",
     "build_polynomial_bump_basis",
     "compute_reconstruction_cost_matrix",
+    "compute_cp13_clarified_recovery_metrics",
     "compute_window_weak_residuals",
     "default_candidate_library",
     "deterministic_instance_seed",
     "generate_and_audit_cp13_dataset",
     "generate_switching_duffing_benchmark",
+    "run_cp13_1_reporting_audit",
     "simulate_switching_duffing",
 ]
