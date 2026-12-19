@@ -1,0 +1,481 @@
+{
+  "schema_version": "1.0.0",
+  "timestamp_utc": "2026-12-19T18:33:31.087992+00:00",
+  "dataset_summary": {
+    "num_true_sequences": 25,
+    "realizations_per_sequence": 3,
+    "total_instances": 75,
+    "train_instances": 45,
+    "test_instances": 30
+  },
+  "manifest_relpath": "data/multi_instance_cp13/manifest.json",
+  "manifest_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+  "arrays_relpath": "data/multi_instance_cp13/dataset_arrays.npz",
+  "arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+  "integrity_checks": {
+    "exact_sequence_count_25": true,
+    "exact_realizations_per_sequence": true,
+    "exact_instance_count": true,
+    "unique_instance_ids": true,
+    "unique_seeds": true,
+    "cp01_reference_preserved": true,
+    "all_dp_exhaustive_agree": true,
+    "all_raw_costs_finite": true,
+    "all_raw_costs_nonnegative": true,
+    "disjoint_groups": true,
+    "train_group_count": 15,
+    "test_group_count": 10,
+    "train_w0_full_coverage": true,
+    "train_w1_full_coverage": true,
+    "test_w0_full_coverage": true,
+    "test_w1_full_coverage": true,
+    "anchor_in_train": true
+  },
+  "split_config": {
+    "split_seed": 202613,
+    "selection_attempts_used": 1,
+    "anchor_train_sequence": [
+      "B",
+      "D"
+    ],
+    "train_sequences": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "C"
+      ],
+      [
+        "D",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ],
+      [
+        "D",
+        "C"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "E",
+        "A"
+      ],
+      [
+        "E",
+        "C"
+      ],
+      [
+        "E",
+        "D"
+      ],
+      [
+        "E",
+        "E"
+      ]
+    ],
+    "test_sequences": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "E"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "D",
+        "D"
+      ],
+      [
+        "E",
+        "B"
+      ]
+    ],
+    "split_by_sequence": {
+      "A->A": "train",
+      "A->B": "train",
+      "A->C": "train",
+      "A->D": "test",
+      "A->E": "test",
+      "B->A": "test",
+      "B->B": "test",
+      "B->C": "test",
+      "B->D": "train",
+      "B->E": "train",
+      "C->A": "train",
+      "C->B": "test",
+      "C->C": "train",
+      "C->D": "test",
+      "C->E": "test",
+      "D->A": "train",
+      "D->B": "train",
+      "D->C": "train",
+      "D->D": "test",
+      "D->E": "train",
+      "E->A": "train",
+      "E->B": "test",
+      "E->C": "train",
+      "E->D": "train",
+      "E->E": "train"
+    },
+    "leakage_checks": {
+      "disjoint_groups": true,
+      "train_group_count": 15,
+      "test_group_count": 10,
+      "train_w0_full_coverage": true,
+      "train_w1_full_coverage": true,
+      "test_w0_full_coverage": true,
+      "test_w1_full_coverage": true,
+      "anchor_in_train": true
+    }
+  },
+  "recovery_statistics": {
+    "overall": {
+      "recovered": 69,
+      "total": 75,
+      "rate": 0.92
+    },
+    "train": {
+      "recovered": 39,
+      "total": 45,
+      "rate": 0.8666666666666667
+    },
+    "test_held_out": {
+      "recovered": 30,
+      "total": 30,
+      "rate": 1.0
+    },
+    "by_true_window_0": {
+      "A": {
+        "recovered": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "B": {
+        "recovered": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "C": {
+        "recovered": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "D": {
+        "recovered": 12,
+        "total": 15,
+        "rate": 0.8
+      },
+      "E": {
+        "recovered": 12,
+        "total": 15,
+        "rate": 0.8
+      }
+    },
+    "by_true_window_1": {
+      "A": {
+        "recovered": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "B": {
+        "recovered": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "C": {
+        "recovered": 15,
+        "total": 15,
+        "rate": 1.0
+      },
+      "D": {
+        "recovered": 12,
+        "total": 15,
+        "rate": 0.8
+      },
+      "E": {
+        "recovered": 12,
+        "total": 15,
+        "rate": 0.8
+      }
+    },
+    "by_true_sequence": {
+      "A->A": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "A->B": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "A->C": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "A->D": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "A->E": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "B->A": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "B->B": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "B->C": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "B->D": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "B->E": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "C->A": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "C->B": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "C->C": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "C->D": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "C->E": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "D->A": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "D->B": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "D->C": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "D->D": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "D->E": {
+        "recovered": 0,
+        "total": 3,
+        "rate": 0.0,
+        "split": "train"
+      },
+      "E->A": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "E->B": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "test"
+      },
+      "E->C": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      },
+      "E->D": {
+        "recovered": 0,
+        "total": 3,
+        "rate": 0.0,
+        "split": "train"
+      },
+      "E->E": {
+        "recovered": 3,
+        "total": 3,
+        "rate": 1.0,
+        "split": "train"
+      }
+    }
+  },
+  "gap_and_cost_statistics": {
+    "optimality_gap_stats": {
+      "count": 75,
+      "min": 0.007938714247663237,
+      "p25": 0.14560155798802915,
+      "median": 0.5708297479256625,
+      "p75": 1.9985697872392825,
+      "max": 61.60544763217994,
+      "mean": 3.7836694831437514,
+      "std": 12.044808423549199,
+      "count_gap_lt_0_05": 6,
+      "count_gap_lt_0_01": 3,
+      "instances_gap_lt_0_05": [
+        "cp13_D_E_r0",
+        "cp13_D_E_r1",
+        "cp13_D_E_r2",
+        "cp13_E_D_r0",
+        "cp13_E_D_r1",
+        "cp13_E_D_r2"
+      ],
+      "instances_gap_lt_0_01": [
+        "cp13_D_E_r0",
+        "cp13_D_E_r1",
+        "cp13_D_E_r2"
+      ]
+    },
+    "optimal_objective_stats": {
+      "min": 1.5241623638013691e-05,
+      "median": 0.050066458746217506,
+      "max": 0.05027066441026271,
+      "mean": 0.038989305633195234
+    },
+    "raw_cost_matrix_stats": {
+      "all_finite": true,
+      "all_nonnegative": true,
+      "shape": [
+        75,
+        2,
+        5
+      ],
+      "min": 7.819530803510985e-07,
+      "p50": 7.816574796273306,
+      "p95": 611.4363696317558,
+      "max": 4634.411470540397
+    },
+    "non_recovered_instances": [
+      "cp13_D_E_r0",
+      "cp13_D_E_r1",
+      "cp13_D_E_r2",
+      "cp13_E_D_r0",
+      "cp13_E_D_r1",
+      "cp13_E_D_r2"
+    ]
+  },
+  "protected_historical_hashes": {
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+    "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+    "results/cp10_qpu_hardware_results.json": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+    "results/cp10_submitted_job_receipt.json": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+    "results/cp09_noisy_qaoa.json": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+    "docs/cp09_noisy_qaoa.md": "368988fbac0f4bbf0bf68e7a3809dd04b2a18eea1c3911637f0c0cadb2dd14b6",
+    "results/cp11_matched_calibration_validation.json": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+    "results/cp11_1_statistical_audit.json": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+    "results/cp11_2_reporting_consistency_audit.json": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+    "results/cp12_noise_component_ablation.json": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+    "docs/cp12_noise_component_ablation.md": "a71bd78478dbc45b0f059552047d86dc41d881d4121afc2bb25484d22fb4c119",
+    "results/cp12_1_thermal_isolation_audit.json": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+    "docs/cp12_1_thermal_isolation_audit.md": "03ff108082e5e042788a290deed9da2e0915e252b20a271f71f4a603d0806a86",
+    "results/cp12_2_statistical_consistency_audit.json": "76e95eef986b136a2929dac17c7bbda7cc0cc73c02ba08c431c5857c28810a37",
+    "docs/cp12_2_statistical_consistency_audit.md": "a242098d673cbfad15d3a70adbf01b015d0b1cf75a32d8b145fe7d6856741f97",
+    "experiments/cp01_duffing_weak_form.py": "f1f5a7c3baf0f136898ea01481eca9d90abc3c312baf0b2bf8517f37f0f73096",
+    "experiments/cp02_classical_reference.py": "99cb65bf692f5430db09e60a389fba40bc896b68482bc7dd056f599ca7783b3a"
+  },
+  "scope_limitations": "Descriptive multi-instance dataset and classical exact reference foundation only. 75 synthetic Duffing instances at fixed sigma=0.01 and gamma_s=0.05 do not by themselves establish universal QAOA generalization, hardware performance, or quantum advantage."
+}

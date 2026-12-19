@@ -1,0 +1,4033 @@
+{
+  "schema_version": "1.0.0",
+  "dataset_version": "1.0.0",
+  "generated_utc": "2026-12-19T18:33:31.077096+00:00",
+  "generation_method": "piecewise_DOP853_duffing_plus_weak_form_polynomial_bump_reconstruction",
+  "num_true_sequences": 25,
+  "realizations_per_sequence": 3,
+  "total_instances": 75,
+  "candidate_models": [
+    {
+      "label": "A",
+      "alpha": 0.2,
+      "beta": 0.3,
+      "identifier": "soft_hardening",
+      "description": "Weak linear stiffness with mild cubic hardening."
+    },
+    {
+      "label": "B",
+      "alpha": 1.0,
+      "beta": 1.5,
+      "identifier": "moderate_hardening",
+      "description": "Classical moderate hardening Duffing oscillator."
+    },
+    {
+      "label": "C",
+      "alpha": -1.0,
+      "beta": 1.0,
+      "identifier": "bistable_double_well",
+      "description": "Bistable double-well Duffing oscillator."
+    },
+    {
+      "label": "D",
+      "alpha": 2.5,
+      "beta": 3.5,
+      "identifier": "strong_hardening",
+      "description": "Stiff linear restoring force with strong cubic nonlinearity."
+    },
+    {
+      "label": "E",
+      "alpha": 4.5,
+      "beta": 0.4,
+      "identifier": "linear_dominated_stiff",
+      "description": "High linear stiffness with weak cubic nonlinearity."
+    }
+  ],
+  "duffing_base_config": {
+    "t_start": 0.0,
+    "t_end": 20.0,
+    "switching_times": [
+      10.0
+    ],
+    "x0": 0.5,
+    "v0": 0.0,
+    "delta": 0.2,
+    "forcing_amplitude": 2.5,
+    "forcing_frequency": 1.4,
+    "samples_per_segment": 1001,
+    "solver_method": "DOP853",
+    "rtol": 1e-09,
+    "atol": 1e-11
+  },
+  "observation_config": {
+    "noise_std": 0.01,
+    "measurement_variable": "position_only_x_t"
+  },
+  "weak_form_config": {
+    "n_test_functions": 8,
+    "polynomial_order": 4,
+    "support_fraction": 0.45,
+    "normalize_test_functions": true,
+    "quadrature": "trapezoid",
+    "aggregation": "mse",
+    "normalization": "row_max"
+  },
+  "seed_generation_rule": {
+    "cp01_reference": "B->D, realization 0 uses exact CP-01 seed=42.",
+    "general_formula": "seed = 13000 + 10 * sequence_index + realization_index (for all other realizations).",
+    "sequence_ordering": "Lexicographic cartesian product of candidate labels A..E (index 0..24)."
+  },
+  "split_config": {
+    "split_seed": 202613,
+    "selection_attempts_used": 1,
+    "anchor_train_sequence": [
+      "B",
+      "D"
+    ],
+    "train_sequences": [
+      [
+        "A",
+        "A"
+      ],
+      [
+        "A",
+        "B"
+      ],
+      [
+        "A",
+        "C"
+      ],
+      [
+        "B",
+        "D"
+      ],
+      [
+        "B",
+        "E"
+      ],
+      [
+        "C",
+        "A"
+      ],
+      [
+        "C",
+        "C"
+      ],
+      [
+        "D",
+        "A"
+      ],
+      [
+        "D",
+        "B"
+      ],
+      [
+        "D",
+        "C"
+      ],
+      [
+        "D",
+        "E"
+      ],
+      [
+        "E",
+        "A"
+      ],
+      [
+        "E",
+        "C"
+      ],
+      [
+        "E",
+        "D"
+      ],
+      [
+        "E",
+        "E"
+      ]
+    ],
+    "test_sequences": [
+      [
+        "A",
+        "D"
+      ],
+      [
+        "A",
+        "E"
+      ],
+      [
+        "B",
+        "A"
+      ],
+      [
+        "B",
+        "B"
+      ],
+      [
+        "B",
+        "C"
+      ],
+      [
+        "C",
+        "B"
+      ],
+      [
+        "C",
+        "D"
+      ],
+      [
+        "C",
+        "E"
+      ],
+      [
+        "D",
+        "D"
+      ],
+      [
+        "E",
+        "B"
+      ]
+    ],
+    "split_by_sequence": {
+      "A->A": "train",
+      "A->B": "train",
+      "A->C": "train",
+      "A->D": "test",
+      "A->E": "test",
+      "B->A": "test",
+      "B->B": "test",
+      "B->C": "test",
+      "B->D": "train",
+      "B->E": "train",
+      "C->A": "train",
+      "C->B": "test",
+      "C->C": "train",
+      "C->D": "test",
+      "C->E": "test",
+      "D->A": "train",
+      "D->B": "train",
+      "D->C": "train",
+      "D->D": "test",
+      "D->E": "train",
+      "E->A": "train",
+      "E->B": "test",
+      "E->C": "train",
+      "E->D": "train",
+      "E->E": "train"
+    },
+    "leakage_checks": {
+      "disjoint_groups": true,
+      "train_group_count": 15,
+      "test_group_count": 10,
+      "train_w0_full_coverage": true,
+      "train_w1_full_coverage": true,
+      "test_w0_full_coverage": true,
+      "test_w1_full_coverage": true,
+      "anchor_in_train": true
+    }
+  },
+  "switching_penalty": 0.05,
+  "objective_definition": "C(s0, s1) = D[0, s0] + D[1, s1] + gamma_s * 1(s0 != s1)",
+  "classical_solver_reference": {
+    "primary": "CP-02 exact dynamic programming O(L * M^2)",
+    "cross_check": "CP-02 exhaustive enumeration over all M^L = 25 assignments"
+  },
+  "storage": {
+    "arrays_relpath": "data/multi_instance_cp13/dataset_arrays.npz",
+    "arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "array_shapes": {
+      "t": [
+        2001
+      ],
+      "x_clean_by_sequence": [
+        25,
+        2001
+      ],
+      "x_observed": [
+        75,
+        2001
+      ],
+      "raw_costs": [
+        75,
+        2,
+        5
+      ]
+    }
+  },
+  "software_versions": {
+    "python": "3.13.12",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  },
+  "integrity_checks": {
+    "exact_sequence_count_25": true,
+    "exact_realizations_per_sequence": true,
+    "exact_instance_count": true,
+    "unique_instance_ids": true,
+    "unique_seeds": true,
+    "cp01_reference_preserved": true,
+    "all_dp_exhaustive_agree": true,
+    "all_raw_costs_finite": true,
+    "all_raw_costs_nonnegative": true,
+    "disjoint_groups": true,
+    "train_group_count": 15,
+    "test_group_count": 10,
+    "train_w0_full_coverage": true,
+    "train_w1_full_coverage": true,
+    "test_w0_full_coverage": true,
+    "test_w1_full_coverage": true,
+    "anchor_in_train": true
+  },
+  "instances": [
+    {
+      "instance_id": "cp13_A_A_r0",
+      "sequence_index": 0,
+      "realization_index": 0,
+      "true_labels": [
+        "A",
+        "A"
+      ],
+      "true_sequence_key": "A->A",
+      "split": "train",
+      "seed": 13000,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        0
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "runner_up_assignment": [
+        0,
+        2
+      ],
+      "runner_up_labels": [
+        "A",
+        "C"
+      ],
+      "optimal_cost": 7.162225463372578e-05,
+      "runner_up_cost": 61.41144838345462,
+      "optimality_gap": 61.41137676119999,
+      "strict_optimality_gap": 61.41137676119999,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.403392736472843e-05,
+      "raw_cost_max": 3186.164896298702,
+      "x_observed_sha256": "e8f5587503b4fe7ae2ca539117c914d33b820f3ab220cb26122e3a49e5c5069c",
+      "raw_costs_sha256": "008f04e33a5565ee87aa977713bb847f3828674ffa91e2ba6b63c288bc88fa31"
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "sequence_index": 0,
+      "realization_index": 1,
+      "true_labels": [
+        "A",
+        "A"
+      ],
+      "true_sequence_key": "A->A",
+      "split": "train",
+      "seed": 13001,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        0
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "runner_up_assignment": [
+        0,
+        2
+      ],
+      "runner_up_labels": [
+        "A",
+        "C"
+      ],
+      "optimal_cost": 6.0932227117285914e-05,
+      "runner_up_cost": 61.576808008562274,
+      "optimality_gap": 61.57674707633516,
+      "strict_optimality_gap": 61.57674707633516,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 6.631185427092109e-06,
+      "raw_cost_max": 3177.6550674521072,
+      "x_observed_sha256": "40a02276839c62f6840016062bccb03d2389761d27dadb9109f1d057213139a0",
+      "raw_costs_sha256": "eed4f1900d4064196da7802ea77f9f66bde49f7c11f32792a83b5039ec0e050b"
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "sequence_index": 0,
+      "realization_index": 2,
+      "true_labels": [
+        "A",
+        "A"
+      ],
+      "true_sequence_key": "A->A",
+      "split": "train",
+      "seed": 13002,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        0
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "runner_up_assignment": [
+        0,
+        2
+      ],
+      "runner_up_labels": [
+        "A",
+        "C"
+      ],
+      "optimal_cost": 3.540880350239153e-05,
+      "runner_up_cost": 61.605483040983444,
+      "optimality_gap": 61.60544763217994,
+      "strict_optimality_gap": 61.60544763217994,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.265894290978358e-05,
+      "raw_cost_max": 3188.6296409975844,
+      "x_observed_sha256": "83f6ca421c3e13a9664dabf6cd1fa2ee9dbe07a80baca65a714b024d440c74a4",
+      "raw_costs_sha256": "f0138d80335166981a37db582f85f91368fa254c2fd6fb0ffdf238c016dc6c90"
+    },
+    {
+      "instance_id": "cp13_A_B_r0",
+      "sequence_index": 1,
+      "realization_index": 0,
+      "true_labels": [
+        "A",
+        "B"
+      ],
+      "true_sequence_key": "A->B",
+      "split": "train",
+      "seed": 13010,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        1
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "B"
+      ],
+      "runner_up_assignment": [
+        0,
+        4
+      ],
+      "runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "optimal_cost": 0.05018768714094877,
+      "runner_up_cost": 2.2820062401651904,
+      "optimality_gap": 2.2318185530242416,
+      "strict_optimality_gap": 2.2318185530242416,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.5219631101325232e-05,
+      "raw_cost_max": 3187.427086868774,
+      "x_observed_sha256": "2e0e4ed7c8d7987541d17a88e2445d4b1dcc785ffc218efdea4778d8939c41d1",
+      "raw_costs_sha256": "f07614e7a1a822497b464d4e1e38ecebde719000e8f38c9bbfde017677276129"
+    },
+    {
+      "instance_id": "cp13_A_B_r1",
+      "sequence_index": 1,
+      "realization_index": 1,
+      "true_labels": [
+        "A",
+        "B"
+      ],
+      "true_sequence_key": "A->B",
+      "split": "train",
+      "seed": 13011,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        1
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "B"
+      ],
+      "runner_up_assignment": [
+        0,
+        4
+      ],
+      "runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "optimal_cost": 0.050066458746217506,
+      "runner_up_cost": 2.2981683569418148,
+      "optimality_gap": 2.248101898195597,
+      "strict_optimality_gap": 2.248101898195597,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.964827346851211e-06,
+      "raw_cost_max": 3182.921008628817,
+      "x_observed_sha256": "65a1c8c6db19513388e668b3e0618b9a7e0ab17cf8482dc2089bc7e3722b9fe8",
+      "raw_costs_sha256": "abbc46c93b54418e043d634521fdbb6bdeb365106f07f771c31469dbb699ca6e"
+    },
+    {
+      "instance_id": "cp13_A_B_r2",
+      "sequence_index": 1,
+      "realization_index": 2,
+      "true_labels": [
+        "A",
+        "B"
+      ],
+      "true_sequence_key": "A->B",
+      "split": "train",
+      "seed": 13012,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        1
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "B"
+      ],
+      "runner_up_assignment": [
+        0,
+        4
+      ],
+      "runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "optimal_cost": 0.050013044793461,
+      "runner_up_cost": 2.2884079490444043,
+      "optimality_gap": 2.2383949042509435,
+      "strict_optimality_gap": 2.2383949042509435,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.8378055303473465e-06,
+      "raw_cost_max": 3179.273175569926,
+      "x_observed_sha256": "b3a9ee403f9aa8b74233c079c4f6f70b00c5a0bbd94023ef8e4c1f24d94dcbcd",
+      "raw_costs_sha256": "15bf0e8b12a6a0bf1a95bc5cdc8cf0c7cfd0601361a1e07af26a6a8b9448fee2"
+    },
+    {
+      "instance_id": "cp13_A_C_r0",
+      "sequence_index": 2,
+      "realization_index": 0,
+      "true_labels": [
+        "A",
+        "C"
+      ],
+      "true_sequence_key": "A->C",
+      "split": "train",
+      "seed": 13020,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        2
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "C"
+      ],
+      "runner_up_assignment": [
+        0,
+        0
+      ],
+      "runner_up_labels": [
+        "A",
+        "A"
+      ],
+      "optimal_cost": 0.050071996849303746,
+      "runner_up_cost": 1.4702833390088796,
+      "optimality_gap": 1.420211342159576,
+      "strict_optimality_gap": 1.420211342159576,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.3004779048508394e-05,
+      "raw_cost_max": 3181.158783709472,
+      "x_observed_sha256": "bdd91d344aa616c6bf290476c69aea75f63025318d7ccda73c201641dab14b40",
+      "raw_costs_sha256": "d944f65f48fb0ae148ef842dfb0b8d4ca6377c4175b3bb88cc2e06c3410eecd6"
+    },
+    {
+      "instance_id": "cp13_A_C_r1",
+      "sequence_index": 2,
+      "realization_index": 1,
+      "true_labels": [
+        "A",
+        "C"
+      ],
+      "true_sequence_key": "A->C",
+      "split": "train",
+      "seed": 13021,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        2
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "C"
+      ],
+      "runner_up_assignment": [
+        0,
+        0
+      ],
+      "runner_up_labels": [
+        "A",
+        "A"
+      ],
+      "optimal_cost": 0.05005954660716219,
+      "runner_up_cost": 1.4707554360673707,
+      "optimality_gap": 1.4206958894602084,
+      "strict_optimality_gap": 1.4206958894602084,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.104124155515684e-05,
+      "raw_cost_max": 3182.0382883844886,
+      "x_observed_sha256": "b152d1aeab15300d31f360db9ff42848d29013344302fb5878bfdb53291bbaec",
+      "raw_costs_sha256": "9bee7f1c53e04f10b0c683d1c52536640a17c9978928a1b5651806debc989832"
+    },
+    {
+      "instance_id": "cp13_A_C_r2",
+      "sequence_index": 2,
+      "realization_index": 2,
+      "true_labels": [
+        "A",
+        "C"
+      ],
+      "true_sequence_key": "A->C",
+      "split": "train",
+      "seed": 13022,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        2
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "C"
+      ],
+      "runner_up_assignment": [
+        0,
+        0
+      ],
+      "runner_up_labels": [
+        "A",
+        "A"
+      ],
+      "optimal_cost": 0.05003838494762643,
+      "runner_up_cost": 1.4703354397288078,
+      "optimality_gap": 1.4202970547811813,
+      "strict_optimality_gap": 1.4202970547811813,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.3845859926264286e-05,
+      "raw_cost_max": 3178.4971200325863,
+      "x_observed_sha256": "a549c040d9d8218ffa3551f08691a525fd6cd125f605aa8672ccb6302041962b",
+      "raw_costs_sha256": "fb7e6dae92594318661a0c6664333859c1615056e8ced0c19be3dcf4f3f82bb2"
+    },
+    {
+      "instance_id": "cp13_A_D_r0",
+      "sequence_index": 3,
+      "realization_index": 0,
+      "true_labels": [
+        "A",
+        "D"
+      ],
+      "true_sequence_key": "A->D",
+      "split": "test",
+      "seed": 13030,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        3
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "runner_up_assignment": [
+        0,
+        4
+      ],
+      "runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "optimal_cost": 0.050088535137063545,
+      "runner_up_cost": 1.164206254584716,
+      "optimality_gap": 1.1141177194476526,
+      "strict_optimality_gap": 1.1141177194476526,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 7.415563762053285e-06,
+      "raw_cost_max": 3182.1498409837377,
+      "x_observed_sha256": "30b3bb252e4df6692fbf0c9df230ef0932a86b0c62fb07578ea91bc8103541d4",
+      "raw_costs_sha256": "3b80242d2f96e8b337e097ff328b0669daa21a4e3c33d7e8d7181363337c3c8e"
+    },
+    {
+      "instance_id": "cp13_A_D_r1",
+      "sequence_index": 3,
+      "realization_index": 1,
+      "true_labels": [
+        "A",
+        "D"
+      ],
+      "true_sequence_key": "A->D",
+      "split": "test",
+      "seed": 13031,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        3
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "runner_up_assignment": [
+        0,
+        4
+      ],
+      "runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "optimal_cost": 0.050084933748108955,
+      "runner_up_cost": 1.1648223778222924,
+      "optimality_gap": 1.1147374440741835,
+      "strict_optimality_gap": 1.1147374440741835,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.4279538493968443e-05,
+      "raw_cost_max": 3185.12051123286,
+      "x_observed_sha256": "29ef98c90f783e5e9b836f6fdc10fa7c7e4a6c1cfa102eb615687fe9b9d61b63",
+      "raw_costs_sha256": "fa3497931defef11066bdf5f02f45c92c8485cc893be808be8c064d359d00aa1"
+    },
+    {
+      "instance_id": "cp13_A_D_r2",
+      "sequence_index": 3,
+      "realization_index": 2,
+      "true_labels": [
+        "A",
+        "D"
+      ],
+      "true_sequence_key": "A->D",
+      "split": "test",
+      "seed": 13032,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        3
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "runner_up_assignment": [
+        0,
+        4
+      ],
+      "runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "optimal_cost": 0.050051808335443114,
+      "runner_up_cost": 1.1667169124253343,
+      "optimality_gap": 1.1166651040898912,
+      "strict_optimality_gap": 1.1166651040898912,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.1416864822515152e-06,
+      "raw_cost_max": 3184.5081859269344,
+      "x_observed_sha256": "7258ef933abe2fbbafcf39b0e80183de2bb1700008bc013139230a0423f37c96",
+      "raw_costs_sha256": "c06ca6f9156cd7996e3f9b985dd137e98985e8eaa1b83a0f44fe8ace05040436"
+    },
+    {
+      "instance_id": "cp13_A_E_r0",
+      "sequence_index": 4,
+      "realization_index": 0,
+      "true_labels": [
+        "A",
+        "E"
+      ],
+      "true_sequence_key": "A->E",
+      "split": "test",
+      "seed": 13040,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        4
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "runner_up_assignment": [
+        0,
+        1
+      ],
+      "runner_up_labels": [
+        "A",
+        "B"
+      ],
+      "optimal_cost": 0.05005508283833936,
+      "runner_up_cost": 1.119543741015944,
+      "optimality_gap": 1.0694886581776046,
+      "strict_optimality_gap": 1.0694886581776046,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.6170174785260774e-05,
+      "raw_cost_max": 3179.6249855411966,
+      "x_observed_sha256": "b81d106f505840af1f5be2a129ef7068be32a7f21fb8ba537d94cfa74c5b13d2",
+      "raw_costs_sha256": "938dbd47d3184bea2a983ad59c61121eb98d5f0e27a074e9e5574a0e1634af4b"
+    },
+    {
+      "instance_id": "cp13_A_E_r1",
+      "sequence_index": 4,
+      "realization_index": 1,
+      "true_labels": [
+        "A",
+        "E"
+      ],
+      "true_sequence_key": "A->E",
+      "split": "test",
+      "seed": 13041,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        4
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "runner_up_assignment": [
+        0,
+        1
+      ],
+      "runner_up_labels": [
+        "A",
+        "B"
+      ],
+      "optimal_cost": 0.050069361575471746,
+      "runner_up_cost": 1.122921345215556,
+      "optimality_gap": 1.0728519836400843,
+      "strict_optimality_gap": 1.0728519836400843,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.9560614225975484e-05,
+      "raw_cost_max": 3178.964438121331,
+      "x_observed_sha256": "d3fbf9439bfb85499becd5bbe7203be13c68c869109de40de7c92b5f1311a613",
+      "raw_costs_sha256": "a2b53df58fa6e35036a51a3f44a27130c6054e2dc6ad36c69ade81c80d59fb28"
+    },
+    {
+      "instance_id": "cp13_A_E_r2",
+      "sequence_index": 4,
+      "realization_index": 2,
+      "true_labels": [
+        "A",
+        "E"
+      ],
+      "true_sequence_key": "A->E",
+      "split": "test",
+      "seed": 13042,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        0,
+        4
+      ],
+      "dp_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        0,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "runner_up_assignment": [
+        0,
+        1
+      ],
+      "runner_up_labels": [
+        "A",
+        "B"
+      ],
+      "optimal_cost": 0.0500825656885536,
+      "runner_up_cost": 1.1306530501931065,
+      "optimality_gap": 1.080570484504553,
+      "strict_optimality_gap": 1.080570484504553,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.452307824890362e-05,
+      "raw_cost_max": 3190.0783600639315,
+      "x_observed_sha256": "f03512660b9c3c1599ea3ebc393e0d5ed080fcb6ab84461c8c7de3bf38947de0",
+      "raw_costs_sha256": "976e319db49da1f1ca89f84ba19b6ff419c691d2ad27065cf00457d53c4a81f4"
+    },
+    {
+      "instance_id": "cp13_B_A_r0",
+      "sequence_index": 5,
+      "realization_index": 0,
+      "true_labels": [
+        "B",
+        "A"
+      ],
+      "true_sequence_key": "B->A",
+      "split": "test",
+      "seed": 13050,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        0
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "A"
+      ],
+      "runner_up_assignment": [
+        4,
+        0
+      ],
+      "runner_up_labels": [
+        "E",
+        "A"
+      ],
+      "optimal_cost": 0.050111647956645716,
+      "runner_up_cost": 2.03657972386494,
+      "optimality_gap": 1.9864680759082944,
+      "strict_optimality_gap": 1.9864680759082944,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.574945234375512e-05,
+      "raw_cost_max": 4587.206268015148,
+      "x_observed_sha256": "ef4dce93ebfa794c43590e30d2b5641add64093dd492de570a58966e771f6b82",
+      "raw_costs_sha256": "61aa7cea93c212beb4481a61d865a6dd94a59852a93adffebde9bac0648f5e57"
+    },
+    {
+      "instance_id": "cp13_B_A_r1",
+      "sequence_index": 5,
+      "realization_index": 1,
+      "true_labels": [
+        "B",
+        "A"
+      ],
+      "true_sequence_key": "B->A",
+      "split": "test",
+      "seed": 13051,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        0
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "A"
+      ],
+      "runner_up_assignment": [
+        4,
+        0
+      ],
+      "runner_up_labels": [
+        "E",
+        "A"
+      ],
+      "optimal_cost": 0.050116367120449624,
+      "runner_up_cost": 2.038930851005721,
+      "optimality_gap": 1.9888144838852715,
+      "strict_optimality_gap": 1.9888144838852715,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.968934694896811e-05,
+      "raw_cost_max": 4584.573807159378,
+      "x_observed_sha256": "4f7e6398c9288dda8722410c3abdacbe435863c3c53e8a23b0bb8a9e52facaa4",
+      "raw_costs_sha256": "ca76566a7027f2f8e86cd5a9641c66ad7e024acce243b5bb33432ed9f5141e65"
+    },
+    {
+      "instance_id": "cp13_B_A_r2",
+      "sequence_index": 5,
+      "realization_index": 2,
+      "true_labels": [
+        "B",
+        "A"
+      ],
+      "true_sequence_key": "B->A",
+      "split": "test",
+      "seed": 13052,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        0
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "A"
+      ],
+      "runner_up_assignment": [
+        4,
+        0
+      ],
+      "runner_up_labels": [
+        "E",
+        "A"
+      ],
+      "optimal_cost": 0.05002669352442221,
+      "runner_up_cost": 2.045874807944079,
+      "optimality_gap": 1.995848114419657,
+      "strict_optimality_gap": 1.995848114419657,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 7.637894728549037e-06,
+      "raw_cost_max": 4590.471513604855,
+      "x_observed_sha256": "fc7dbf5495a537e497e9d0182d81f4554d8ae437723214d505deb95af39edd96",
+      "raw_costs_sha256": "2a5370ab91a14fcb74136da58abbaa68fd89253f55bcd5baaca307aae8276109"
+    },
+    {
+      "instance_id": "cp13_B_B_r0",
+      "sequence_index": 6,
+      "realization_index": 0,
+      "true_labels": [
+        "B",
+        "B"
+      ],
+      "true_sequence_key": "B->B",
+      "split": "test",
+      "seed": 13060,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        1
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "runner_up_assignment": [
+        4,
+        1
+      ],
+      "runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "optimal_cost": 4.80739027455386e-05,
+      "runner_up_cost": 2.0402367089211952,
+      "optimality_gap": 2.0401886350184495,
+      "strict_optimality_gap": 2.0401886350184495,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.8898291595203656e-05,
+      "raw_cost_max": 27.66870663438406,
+      "x_observed_sha256": "9ed181dc39b8f01771b19677a714ea68a906bf2d030136624714612d08a2f217",
+      "raw_costs_sha256": "7f8f89c866a25b5d574caded0bfaf536019bec86f5df6f71225c7c82d92f517f"
+    },
+    {
+      "instance_id": "cp13_B_B_r1",
+      "sequence_index": 6,
+      "realization_index": 1,
+      "true_labels": [
+        "B",
+        "B"
+      ],
+      "true_sequence_key": "B->B",
+      "split": "test",
+      "seed": 13061,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        1
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "runner_up_assignment": [
+        4,
+        1
+      ],
+      "runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "optimal_cost": 0.00026987291599831327,
+      "runner_up_cost": 2.043338059468953,
+      "optimality_gap": 2.0430681865529547,
+      "strict_optimality_gap": 2.0430681865529547,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 9.538166254625843e-05,
+      "raw_cost_max": 27.678255928061866,
+      "x_observed_sha256": "1e7477eab4a4bfaf4f0f907dd76cff45336cc69c6d8e402b9d40f68a1d6f3c39",
+      "raw_costs_sha256": "e7dc7421ad1c1f3dd71b16f2596258d48649cab58f826e401cf54290dfaf36c5"
+    },
+    {
+      "instance_id": "cp13_B_B_r2",
+      "sequence_index": 6,
+      "realization_index": 2,
+      "true_labels": [
+        "B",
+        "B"
+      ],
+      "true_sequence_key": "B->B",
+      "split": "test",
+      "seed": 13062,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        1
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "runner_up_assignment": [
+        4,
+        1
+      ],
+      "runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "optimal_cost": 0.00011925621601940238,
+      "runner_up_cost": 2.0355947589963077,
+      "optimality_gap": 2.0354755027802884,
+      "strict_optimality_gap": 2.0354755027802884,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 5.094958243467458e-05,
+      "raw_cost_max": 27.71426391988329,
+      "x_observed_sha256": "33f88165bb13c37374e9f35665af0accb76309bfdf71c1a9b935e1e5111e67f3",
+      "raw_costs_sha256": "38cde4136ca35c30f1ee9f29b90d30ee960eb073c0571c8db29eaeef94c6130c"
+    },
+    {
+      "instance_id": "cp13_B_C_r0",
+      "sequence_index": 7,
+      "realization_index": 0,
+      "true_labels": [
+        "B",
+        "C"
+      ],
+      "true_sequence_key": "B->C",
+      "split": "test",
+      "seed": 13070,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        2
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "runner_up_assignment": [
+        4,
+        2
+      ],
+      "runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "optimal_cost": 0.050056084485570265,
+      "runner_up_cost": 2.0344766830653747,
+      "optimality_gap": 1.9844205985798045,
+      "strict_optimality_gap": 1.9844205985798045,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.0524044068890887e-05,
+      "raw_cost_max": 417.6121198161868,
+      "x_observed_sha256": "54e27e1104db91bae0c6af9a44c5e3f744061740576dc6ebaaa6865c45c1a678",
+      "raw_costs_sha256": "02cce46d64aa8866d909fb0394970cc2bf640b396b4b350ee4b1e0d0f4567658"
+    },
+    {
+      "instance_id": "cp13_B_C_r1",
+      "sequence_index": 7,
+      "realization_index": 1,
+      "true_labels": [
+        "B",
+        "C"
+      ],
+      "true_sequence_key": "B->C",
+      "split": "test",
+      "seed": 13071,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        2
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "runner_up_assignment": [
+        4,
+        2
+      ],
+      "runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "optimal_cost": 0.05016753123744226,
+      "runner_up_cost": 2.0414689373585877,
+      "optimality_gap": 1.9913014061211454,
+      "strict_optimality_gap": 1.9913014061211454,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 4.724680082637881e-05,
+      "raw_cost_max": 416.3562875072179,
+      "x_observed_sha256": "c62f640e8ef9064fed7859a89500deed406bd215dbb66db4af534249b57f0299",
+      "raw_costs_sha256": "41599188492f194bdeda49b8a22f4e52368611b5333b407283fb808e9808a8b4"
+    },
+    {
+      "instance_id": "cp13_B_C_r2",
+      "sequence_index": 7,
+      "realization_index": 2,
+      "true_labels": [
+        "B",
+        "C"
+      ],
+      "true_sequence_key": "B->C",
+      "split": "test",
+      "seed": 13072,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        2
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "runner_up_assignment": [
+        4,
+        2
+      ],
+      "runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "optimal_cost": 0.05027066441026271,
+      "runner_up_cost": 2.0515621244691706,
+      "optimality_gap": 2.001291460058908,
+      "strict_optimality_gap": 2.001291460058908,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 4.916886694098503e-05,
+      "raw_cost_max": 417.14964963270324,
+      "x_observed_sha256": "ebcab30a367edef39d9113549f5121343ff5f0ba257172bc93d6f80217a5d7f3",
+      "raw_costs_sha256": "27adeab7964de630ec5f6b2dcffafb4b4f0d7b77b01c0a68b52929eafe3eb54e"
+    },
+    {
+      "instance_id": "cp13_B_D_r0",
+      "sequence_index": 8,
+      "realization_index": 0,
+      "true_labels": [
+        "B",
+        "D"
+      ],
+      "true_sequence_key": "B->D",
+      "split": "train",
+      "seed": 42,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": true,
+      "dp_optimal_assignment": [
+        1,
+        3
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "D"
+      ],
+      "runner_up_assignment": [
+        1,
+        4
+      ],
+      "runner_up_labels": [
+        "B",
+        "E"
+      ],
+      "optimal_cost": 0.050107636472650464,
+      "runner_up_cost": 0.620937384398313,
+      "optimality_gap": 0.5708297479256625,
+      "strict_optimality_gap": 0.5708297479256625,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.350811089084833e-05,
+      "raw_cost_max": 27.81942108293484,
+      "x_observed_sha256": "6711f6f8f12831679d9d277ebfd9b9c5e62955937a8ea68a579ce6e3893c8817",
+      "raw_costs_sha256": "ec0433d2484aba0dbbedba030366476cda69817d51a37cb3ae180204dd65fbd5"
+    },
+    {
+      "instance_id": "cp13_B_D_r1",
+      "sequence_index": 8,
+      "realization_index": 1,
+      "true_labels": [
+        "B",
+        "D"
+      ],
+      "true_sequence_key": "B->D",
+      "split": "train",
+      "seed": 13081,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        3
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "D"
+      ],
+      "runner_up_assignment": [
+        1,
+        4
+      ],
+      "runner_up_labels": [
+        "B",
+        "E"
+      ],
+      "optimal_cost": 0.050134449140320544,
+      "runner_up_cost": 0.6196843528757285,
+      "optimality_gap": 0.569549903735408,
+      "strict_optimality_gap": 0.569549903735408,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.2246396912969323e-05,
+      "raw_cost_max": 27.772104081911984,
+      "x_observed_sha256": "b07f0ae93aafeb5737a6655bbd9e0ccc40ead24719441e405f97b843b3a20531",
+      "raw_costs_sha256": "4d15d389fcd94ec2fe61dc97364686353d0a731499610d06213bd063fd3d1ad0"
+    },
+    {
+      "instance_id": "cp13_B_D_r2",
+      "sequence_index": 8,
+      "realization_index": 2,
+      "true_labels": [
+        "B",
+        "D"
+      ],
+      "true_sequence_key": "B->D",
+      "split": "train",
+      "seed": 13082,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        3
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "D"
+      ],
+      "runner_up_assignment": [
+        1,
+        4
+      ],
+      "runner_up_labels": [
+        "B",
+        "E"
+      ],
+      "optimal_cost": 0.050242763222178737,
+      "runner_up_cost": 0.6311555066410062,
+      "optimality_gap": 0.5809127434188275,
+      "strict_optimality_gap": 0.5809127434188275,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 6.506050054495275e-05,
+      "raw_cost_max": 27.867797607909033,
+      "x_observed_sha256": "9f8b20d0ea0f46c96de218aab0958f8bf0b7d877a0936814108f32c7e3f60cbb",
+      "raw_costs_sha256": "956dd31d6b389e2d3479b77705e815cdb4690486d22c95d8df97e50f1e0a6ce0"
+    },
+    {
+      "instance_id": "cp13_B_E_r0",
+      "sequence_index": 9,
+      "realization_index": 0,
+      "true_labels": [
+        "B",
+        "E"
+      ],
+      "true_sequence_key": "B->E",
+      "split": "train",
+      "seed": 13090,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        4
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "E"
+      ],
+      "runner_up_assignment": [
+        1,
+        3
+      ],
+      "runner_up_labels": [
+        "B",
+        "D"
+      ],
+      "optimal_cost": 0.05013778191310847,
+      "runner_up_cost": 0.6895089148900679,
+      "optimality_gap": 0.6393711329769595,
+      "strict_optimality_gap": 0.6393711329769595,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.9217697285566183e-05,
+      "raw_cost_max": 27.8618191988393,
+      "x_observed_sha256": "d0b451c1bc573b60b515a102d5f4f14257695a240a37f195bba8598ec6b6a677",
+      "raw_costs_sha256": "37a4575b1506f04248cf18073da046d3d335a4baaedb98817b2b2d690f2d72ac"
+    },
+    {
+      "instance_id": "cp13_B_E_r1",
+      "sequence_index": 9,
+      "realization_index": 1,
+      "true_labels": [
+        "B",
+        "E"
+      ],
+      "true_sequence_key": "B->E",
+      "split": "train",
+      "seed": 13091,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        4
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "E"
+      ],
+      "runner_up_assignment": [
+        1,
+        3
+      ],
+      "runner_up_labels": [
+        "B",
+        "D"
+      ],
+      "optimal_cost": 0.0501484091694986,
+      "runner_up_cost": 0.6777405550672071,
+      "optimality_gap": 0.6275921458977085,
+      "strict_optimality_gap": 0.6275921458977085,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.8039058521407267e-06,
+      "raw_cost_max": 27.805458693333254,
+      "x_observed_sha256": "c93095790a3716203a32e693e40583c3fd2857a2085b759573baf67ac5d0f15f",
+      "raw_costs_sha256": "3b492e554da954ea2b03243e402b9b3f79dc758d57ad2ad2b182e7895316a558"
+    },
+    {
+      "instance_id": "cp13_B_E_r2",
+      "sequence_index": 9,
+      "realization_index": 2,
+      "true_labels": [
+        "B",
+        "E"
+      ],
+      "true_sequence_key": "B->E",
+      "split": "train",
+      "seed": 13092,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        1,
+        4
+      ],
+      "dp_optimal_labels": [
+        "B",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        1,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "B",
+        "E"
+      ],
+      "runner_up_assignment": [
+        1,
+        3
+      ],
+      "runner_up_labels": [
+        "B",
+        "D"
+      ],
+      "optimal_cost": 0.05003075454591433,
+      "runner_up_cost": 0.6776260985378919,
+      "optimality_gap": 0.6275953439919776,
+      "strict_optimality_gap": 0.6275953439919776,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 5.80031151586267e-06,
+      "raw_cost_max": 27.879036952779387,
+      "x_observed_sha256": "aeabdbac96281e470ad9f80d30e03952fb5e81d00880213c45c0e83c3196eed1",
+      "raw_costs_sha256": "1cc2b2bb996b7919f2a4e62cc3998f5909b2aefd8d204bbd6b1af657a3b50a58"
+    },
+    {
+      "instance_id": "cp13_C_A_r0",
+      "sequence_index": 10,
+      "realization_index": 0,
+      "true_labels": [
+        "C",
+        "A"
+      ],
+      "true_sequence_key": "C->A",
+      "split": "train",
+      "seed": 13100,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        0
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "A"
+      ],
+      "runner_up_assignment": [
+        0,
+        0
+      ],
+      "runner_up_labels": [
+        "A",
+        "A"
+      ],
+      "optimal_cost": 0.05016600535302412,
+      "runner_up_cost": 8.108942082327916,
+      "optimality_gap": 8.058776076974892,
+      "strict_optimality_gap": 8.058776076974892,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 5.932286359495716e-05,
+      "raw_cost_max": 4634.411470540397,
+      "x_observed_sha256": "e996183667f9709e64c6ddb00dc55d84ae56e44693b8d06389e09ab072561e82",
+      "raw_costs_sha256": "ae5966904820349bfabd5615d951a06e10085494f98a62f2c90ec2c7ebcfed56"
+    },
+    {
+      "instance_id": "cp13_C_A_r1",
+      "sequence_index": 10,
+      "realization_index": 1,
+      "true_labels": [
+        "C",
+        "A"
+      ],
+      "true_sequence_key": "C->A",
+      "split": "train",
+      "seed": 13101,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        0
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "A"
+      ],
+      "runner_up_assignment": [
+        0,
+        0
+      ],
+      "runner_up_labels": [
+        "A",
+        "A"
+      ],
+      "optimal_cost": 0.05012661767615677,
+      "runner_up_cost": 8.098536390687055,
+      "optimality_gap": 8.0484097730109,
+      "strict_optimality_gap": 8.0484097730109,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.6084658670361963e-05,
+      "raw_cost_max": 4630.081528880684,
+      "x_observed_sha256": "202b891fe632ece8fd82636757e15f28e392ed8a8938c591894243dd5d4e7b5c",
+      "raw_costs_sha256": "12640113fbc83292e63db33af34cc60eba565551592ec84cc9a12837523bd4f2"
+    },
+    {
+      "instance_id": "cp13_C_A_r2",
+      "sequence_index": 10,
+      "realization_index": 2,
+      "true_labels": [
+        "C",
+        "A"
+      ],
+      "true_sequence_key": "C->A",
+      "split": "train",
+      "seed": 13102,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        0
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "A"
+      ],
+      "runner_up_assignment": [
+        0,
+        0
+      ],
+      "runner_up_labels": [
+        "A",
+        "A"
+      ],
+      "optimal_cost": 0.050108384339786795,
+      "runner_up_cost": 8.097386938604608,
+      "optimality_gap": 8.047278554264821,
+      "strict_optimality_gap": 8.047278554264821,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.63272529899922e-05,
+      "raw_cost_max": 4626.8336734514205,
+      "x_observed_sha256": "e41248a7e90b6b22a2590efd41bc83bf20b06ac3e7982e73cadabe343971e9fe",
+      "raw_costs_sha256": "840dcbc8ce6c33362c896813d99e83b8deb174b0a8a3f34bd229fcf553b51413"
+    },
+    {
+      "instance_id": "cp13_C_B_r0",
+      "sequence_index": 11,
+      "realization_index": 0,
+      "true_labels": [
+        "C",
+        "B"
+      ],
+      "true_sequence_key": "C->B",
+      "split": "test",
+      "seed": 13110,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        1
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "B"
+      ],
+      "runner_up_assignment": [
+        2,
+        4
+      ],
+      "runner_up_labels": [
+        "C",
+        "E"
+      ],
+      "optimal_cost": 0.05025299679541327,
+      "runner_up_cost": 2.542361805854726,
+      "optimality_gap": 2.492108809059313,
+      "strict_optimality_gap": 2.492108809059313,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.3475512576370731e-05,
+      "raw_cost_max": 361.7857946371788,
+      "x_observed_sha256": "7086e1cc5989fd2889c07d6eef23409025c157170fbfa0341ed788280884738c",
+      "raw_costs_sha256": "865db7600f09ac90a23ddbfe0790b5f124a0ba4c3233777cdd659e1cfce29075"
+    },
+    {
+      "instance_id": "cp13_C_B_r1",
+      "sequence_index": 11,
+      "realization_index": 1,
+      "true_labels": [
+        "C",
+        "B"
+      ],
+      "true_sequence_key": "C->B",
+      "split": "test",
+      "seed": 13111,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        1
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "B"
+      ],
+      "runner_up_assignment": [
+        2,
+        4
+      ],
+      "runner_up_labels": [
+        "C",
+        "E"
+      ],
+      "optimal_cost": 0.05023114678883025,
+      "runner_up_cost": 2.5368672416922857,
+      "optimality_gap": 2.4866360949034556,
+      "strict_optimality_gap": 2.4866360949034556,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 7.717955667735352e-05,
+      "raw_cost_max": 361.4883864385183,
+      "x_observed_sha256": "433c903f4704d32d70555d95b8f23610d1b1bec00e9e705162d57fea06be71bd",
+      "raw_costs_sha256": "5b617c48e97f77155ac9082c60d707df5fa5e0dc32dc8187486f17efcd936698"
+    },
+    {
+      "instance_id": "cp13_C_B_r2",
+      "sequence_index": 11,
+      "realization_index": 2,
+      "true_labels": [
+        "C",
+        "B"
+      ],
+      "true_sequence_key": "C->B",
+      "split": "test",
+      "seed": 13112,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        1
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "B"
+      ],
+      "runner_up_assignment": [
+        2,
+        4
+      ],
+      "runner_up_labels": [
+        "C",
+        "E"
+      ],
+      "optimal_cost": 0.05018510596906146,
+      "runner_up_cost": 2.5341717259298937,
+      "optimality_gap": 2.4839866199608323,
+      "strict_optimality_gap": 2.4839866199608323,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 6.489588773777643e-05,
+      "raw_cost_max": 361.27408685270643,
+      "x_observed_sha256": "1e0bb014327604aadbb80165575cf54f63aea12f180fcc51b95443a5ee2e6cb3",
+      "raw_costs_sha256": "2f261e690e587adcee77c7739eea54af9d4529bb28702917a275ce632251b3af"
+    },
+    {
+      "instance_id": "cp13_C_C_r0",
+      "sequence_index": 12,
+      "realization_index": 0,
+      "true_labels": [
+        "C",
+        "C"
+      ],
+      "true_sequence_key": "C->C",
+      "split": "train",
+      "seed": 13120,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        2
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "C"
+      ],
+      "runner_up_assignment": [
+        2,
+        0
+      ],
+      "runner_up_labels": [
+        "C",
+        "A"
+      ],
+      "optimal_cost": 0.00018411685776612715,
+      "runner_up_cost": 7.526892867999407,
+      "optimality_gap": 7.526708751141641,
+      "strict_optimality_gap": 7.526708751141641,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.061726095344167e-05,
+      "raw_cost_max": 439.9251747568601,
+      "x_observed_sha256": "c473e822910262f02cd81a3d0025f8706fa245d533b3d835d7da4e0414af5325",
+      "raw_costs_sha256": "24bf8a1079237733f1ba64d4a4c1308a4f3349144f1b3fae8cca2182cdc2ff87"
+    },
+    {
+      "instance_id": "cp13_C_C_r1",
+      "sequence_index": 12,
+      "realization_index": 1,
+      "true_labels": [
+        "C",
+        "C"
+      ],
+      "true_sequence_key": "C->C",
+      "split": "train",
+      "seed": 13121,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        2
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "C"
+      ],
+      "runner_up_assignment": [
+        2,
+        0
+      ],
+      "runner_up_labels": [
+        "C",
+        "A"
+      ],
+      "optimal_cost": 0.00012405334676072793,
+      "runner_up_cost": 7.531275707267074,
+      "optimality_gap": 7.531151653920314,
+      "strict_optimality_gap": 7.531151653920314,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.7288644154303505e-05,
+      "raw_cost_max": 439.7523055373551,
+      "x_observed_sha256": "386d4a98595ecc10d1a7aae8644c91b6650c28b68bcae91bda43b4222453f03e",
+      "raw_costs_sha256": "09d2fd5c5ac8a4780e9569009c93fe8222a6bb15747dd38515be962e627d0dd2"
+    },
+    {
+      "instance_id": "cp13_C_C_r2",
+      "sequence_index": 12,
+      "realization_index": 2,
+      "true_labels": [
+        "C",
+        "C"
+      ],
+      "true_sequence_key": "C->C",
+      "split": "train",
+      "seed": 13122,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        2
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "C"
+      ],
+      "runner_up_assignment": [
+        2,
+        0
+      ],
+      "runner_up_labels": [
+        "C",
+        "A"
+      ],
+      "optimal_cost": 7.38217699952277e-05,
+      "runner_up_cost": 7.529768027495869,
+      "optimality_gap": 7.529694205725874,
+      "strict_optimality_gap": 7.529694205725874,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.6830661711298486e-05,
+      "raw_cost_max": 439.8728165412507,
+      "x_observed_sha256": "bbdab2c595254887c4a8a4d9f871d878dca0c347f233497e57ddfea5d95d5d82",
+      "raw_costs_sha256": "c1720ed897266ceeb71d1b6662913ef8df1ff64f7c046eae5758a383ec8d7862"
+    },
+    {
+      "instance_id": "cp13_C_D_r0",
+      "sequence_index": 13,
+      "realization_index": 0,
+      "true_labels": [
+        "C",
+        "D"
+      ],
+      "true_sequence_key": "C->D",
+      "split": "test",
+      "seed": 13130,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        3
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "D"
+      ],
+      "runner_up_assignment": [
+        2,
+        4
+      ],
+      "runner_up_labels": [
+        "C",
+        "E"
+      ],
+      "optimal_cost": 0.050179972402080324,
+      "runner_up_cost": 0.25208580060654356,
+      "optimality_gap": 0.20190582820446323,
+      "strict_optimality_gap": 0.20190582820446323,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 5.048249750556646e-05,
+      "raw_cost_max": 360.63427721532906,
+      "x_observed_sha256": "6371a887559a58eb17cd825373043f659d7489cff84fd309ba85595fe41145bc",
+      "raw_costs_sha256": "35270d47f58313d9523175401df29055e4a687d52e8bc3b2feae900ade20cba3"
+    },
+    {
+      "instance_id": "cp13_C_D_r1",
+      "sequence_index": 13,
+      "realization_index": 1,
+      "true_labels": [
+        "C",
+        "D"
+      ],
+      "true_sequence_key": "C->D",
+      "split": "test",
+      "seed": 13131,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        3
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "D"
+      ],
+      "runner_up_assignment": [
+        2,
+        4
+      ],
+      "runner_up_labels": [
+        "C",
+        "E"
+      ],
+      "optimal_cost": 0.050125541009131275,
+      "runner_up_cost": 0.24603062587247976,
+      "optimality_gap": 0.19590508486334848,
+      "strict_optimality_gap": 0.19590508486334848,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 6.245984630633695e-05,
+      "raw_cost_max": 361.80381363300046,
+      "x_observed_sha256": "9ccf849ecd567fee48344908a10be47a53429064a0f5ebe6ef4021d358cb7c5c",
+      "raw_costs_sha256": "bc1cab0202c6b534390bda84802c4ca364f590320e35959344111d1ab1610243"
+    },
+    {
+      "instance_id": "cp13_C_D_r2",
+      "sequence_index": 13,
+      "realization_index": 2,
+      "true_labels": [
+        "C",
+        "D"
+      ],
+      "true_sequence_key": "C->D",
+      "split": "test",
+      "seed": 13132,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        3
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "D"
+      ],
+      "runner_up_assignment": [
+        2,
+        4
+      ],
+      "runner_up_labels": [
+        "C",
+        "E"
+      ],
+      "optimal_cost": 0.05005361021981997,
+      "runner_up_cost": 0.2492700084388128,
+      "optimality_gap": 0.19921639821899284,
+      "strict_optimality_gap": 0.19921639821899284,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.1863460591824383e-05,
+      "raw_cost_max": 361.38350123922254,
+      "x_observed_sha256": "db325e82645850aa5a31d5f1e88436a823e8ce7d88bfed3071bdba7b25ca108e",
+      "raw_costs_sha256": "a56e7cf505b73c862483c56a1f3bfa573942147daf6e0ef7b6a9e9de945eca19"
+    },
+    {
+      "instance_id": "cp13_C_E_r0",
+      "sequence_index": 14,
+      "realization_index": 0,
+      "true_labels": [
+        "C",
+        "E"
+      ],
+      "true_sequence_key": "C->E",
+      "split": "test",
+      "seed": 13140,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        4
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "E"
+      ],
+      "runner_up_assignment": [
+        2,
+        3
+      ],
+      "runner_up_labels": [
+        "C",
+        "D"
+      ],
+      "optimal_cost": 0.05004846627907109,
+      "runner_up_cost": 0.43044909535430076,
+      "optimality_gap": 0.38040062907522965,
+      "strict_optimality_gap": 0.38040062907522965,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.530562937863618e-05,
+      "raw_cost_max": 361.9584949705512,
+      "x_observed_sha256": "bfde1854265526e033b3b987de6dce05ce861f83f3cf6214a5e70a4e16adae08",
+      "raw_costs_sha256": "e7c92f3d3584b75a2cf41199ba2166ee20df55dd83933455b9293c03933dbbb5"
+    },
+    {
+      "instance_id": "cp13_C_E_r1",
+      "sequence_index": 14,
+      "realization_index": 1,
+      "true_labels": [
+        "C",
+        "E"
+      ],
+      "true_sequence_key": "C->E",
+      "split": "test",
+      "seed": 13141,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        4
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "E"
+      ],
+      "runner_up_assignment": [
+        2,
+        3
+      ],
+      "runner_up_labels": [
+        "C",
+        "D"
+      ],
+      "optimal_cost": 0.050212912993753384,
+      "runner_up_cost": 0.4241987506306045,
+      "optimality_gap": 0.3739858376368511,
+      "strict_optimality_gap": 0.3739858376368511,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.2113612620784817e-05,
+      "raw_cost_max": 362.54306466618345,
+      "x_observed_sha256": "7e64bbccaca99d721b65a5d3639a8fa5401e233e9b992189a8a6eb90a5d2d27e",
+      "raw_costs_sha256": "b757886cfb5f14cc07f08652f484d134dbe86a5ac9187754e8d6ba56913f0cf2"
+    },
+    {
+      "instance_id": "cp13_C_E_r2",
+      "sequence_index": 14,
+      "realization_index": 2,
+      "true_labels": [
+        "C",
+        "E"
+      ],
+      "true_sequence_key": "C->E",
+      "split": "test",
+      "seed": 13142,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        2,
+        4
+      ],
+      "dp_optimal_labels": [
+        "C",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        2,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "C",
+        "E"
+      ],
+      "runner_up_assignment": [
+        2,
+        3
+      ],
+      "runner_up_labels": [
+        "C",
+        "D"
+      ],
+      "optimal_cost": 0.05006507525546239,
+      "runner_up_cost": 0.4259401342426167,
+      "optimality_gap": 0.3758750589871543,
+      "strict_optimality_gap": 0.3758750589871543,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 6.235058758888457e-06,
+      "raw_cost_max": 360.59196721674186,
+      "x_observed_sha256": "99eb40bca2fc6a49d0ce9443324d6910961bcbde678887d0a060292b4c7423fc",
+      "raw_costs_sha256": "a788ba122ab90041bca2fe29cb73a987413a487ee1b61fe20cd7bf9d3e252612"
+    },
+    {
+      "instance_id": "cp13_D_A_r0",
+      "sequence_index": 15,
+      "realization_index": 0,
+      "true_labels": [
+        "D",
+        "A"
+      ],
+      "true_sequence_key": "D->A",
+      "split": "train",
+      "seed": 13150,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        0
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "A"
+      ],
+      "runner_up_assignment": [
+        4,
+        0
+      ],
+      "runner_up_labels": [
+        "E",
+        "A"
+      ],
+      "optimal_cost": 0.050081922994114944,
+      "runner_up_cost": 0.19589463393859702,
+      "optimality_gap": 0.14581271094448206,
+      "strict_optimality_gap": 0.14581271094448206,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.90432973329504e-05,
+      "raw_cost_max": 4202.842406375377,
+      "x_observed_sha256": "81516d82694ecf32b3583a51896c415a21dc0a5e9f6e7db0481e356fd7df38e6",
+      "raw_costs_sha256": "091de7dc41e7060c680bb032311937e99e77169c959347e653badfb9023241f8"
+    },
+    {
+      "instance_id": "cp13_D_A_r1",
+      "sequence_index": 15,
+      "realization_index": 1,
+      "true_labels": [
+        "D",
+        "A"
+      ],
+      "true_sequence_key": "D->A",
+      "split": "train",
+      "seed": 13151,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        0
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "A"
+      ],
+      "runner_up_assignment": [
+        4,
+        0
+      ],
+      "runner_up_labels": [
+        "E",
+        "A"
+      ],
+      "optimal_cost": 0.05007972910753974,
+      "runner_up_cost": 0.19354347695128848,
+      "optimality_gap": 0.14346374784374874,
+      "strict_optimality_gap": 0.14346374784374874,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.7259243126547663e-05,
+      "raw_cost_max": 4199.341927663838,
+      "x_observed_sha256": "7540bebf530ae63fb01e455173a8944ba449ae9780b54b1aa8f410a99c5dcb74",
+      "raw_costs_sha256": "5fb05a5c053cb2ba1cdfe6879ca4369f1d8738832000ecfe753618256d794269"
+    },
+    {
+      "instance_id": "cp13_D_A_r2",
+      "sequence_index": 15,
+      "realization_index": 2,
+      "true_labels": [
+        "D",
+        "A"
+      ],
+      "true_sequence_key": "D->A",
+      "split": "train",
+      "seed": 13152,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        0
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "A"
+      ],
+      "runner_up_assignment": [
+        4,
+        0
+      ],
+      "runner_up_labels": [
+        "E",
+        "A"
+      ],
+      "optimal_cost": 0.05007560105228092,
+      "runner_up_cost": 0.19401806605831817,
+      "optimality_gap": 0.14394246500603725,
+      "strict_optimality_gap": 0.14394246500603725,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 9.451274285802463e-06,
+      "raw_cost_max": 4206.12198993819,
+      "x_observed_sha256": "bef88ad1dc34403c811f7032837a80fe4e1a43e89f8e1f017b15370048c9a877",
+      "raw_costs_sha256": "521ddca6344d61e3f574fe0c19c4a434f387e96e6cd98ad21354d18c3ba0d0bc"
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "sequence_index": 16,
+      "realization_index": 0,
+      "true_labels": [
+        "D",
+        "B"
+      ],
+      "true_sequence_key": "D->B",
+      "split": "train",
+      "seed": 13160,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        1
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "runner_up_assignment": [
+        4,
+        1
+      ],
+      "runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "optimal_cost": 0.05010827969831221,
+      "runner_up_cost": 0.19451572162237502,
+      "optimality_gap": 0.1444074419240628,
+      "strict_optimality_gap": 0.1444074419240628,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.1282093373995455e-05,
+      "raw_cost_max": 26.131885572840968,
+      "x_observed_sha256": "eb396e25e549e8269893c6666f87bf95b424253b3358108bf327c7e47a7754e7",
+      "raw_costs_sha256": "cdcbce66bdbb66c11ee0fe424fa9ff4d8c1c78bf0a581a57cfc9bb1b0e844c58"
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "sequence_index": 16,
+      "realization_index": 1,
+      "true_labels": [
+        "D",
+        "B"
+      ],
+      "true_sequence_key": "D->B",
+      "split": "train",
+      "seed": 13161,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        1
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "runner_up_assignment": [
+        4,
+        1
+      ],
+      "runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "optimal_cost": 0.05004388157680224,
+      "runner_up_cost": 0.19308865156900457,
+      "optimality_gap": 0.14304476999220234,
+      "strict_optimality_gap": 0.14304476999220234,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.542222852738201e-05,
+      "raw_cost_max": 26.160483173114947,
+      "x_observed_sha256": "9b5263dae09cbd7ede1ba42ace2e9d656e32a7a6c52303526825ec5e5beae051",
+      "raw_costs_sha256": "07de7d7bcde6ced3de7c78ee2628a51e332478987c2b0f4c953f46394d9d070c"
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "sequence_index": 16,
+      "realization_index": 2,
+      "true_labels": [
+        "D",
+        "B"
+      ],
+      "true_sequence_key": "D->B",
+      "split": "train",
+      "seed": 13162,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        1
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "runner_up_assignment": [
+        4,
+        1
+      ],
+      "runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "optimal_cost": 0.05004765309315138,
+      "runner_up_cost": 0.1938550190830995,
+      "optimality_gap": 0.14380736598994812,
+      "strict_optimality_gap": 0.14380736598994812,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.0871161037379747e-05,
+      "raw_cost_max": 26.085634742728857,
+      "x_observed_sha256": "db5b66948d13f1e0567154060f1ea8b59df4d7332b3bc922c332e080c5b0c72e",
+      "raw_costs_sha256": "6f2ede831d6cb8103f4399d17e55a43843f1478eb2384b20fbbac4898456882f"
+    },
+    {
+      "instance_id": "cp13_D_C_r0",
+      "sequence_index": 17,
+      "realization_index": 0,
+      "true_labels": [
+        "D",
+        "C"
+      ],
+      "true_sequence_key": "D->C",
+      "split": "train",
+      "seed": 13170,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        2
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "C"
+      ],
+      "runner_up_assignment": [
+        4,
+        2
+      ],
+      "runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "optimal_cost": 0.0501630990858012,
+      "runner_up_cost": 0.19561199952725328,
+      "optimality_gap": 0.1454489004414521,
+      "strict_optimality_gap": 0.1454489004414521,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 4.233945578579693e-05,
+      "raw_cost_max": 421.0839346584126,
+      "x_observed_sha256": "8176a553cb07662b75b45a1b368253ca7e27aa8b9cb6146e64731b78977e90bb",
+      "raw_costs_sha256": "449fa592443ede290286c2a989324776483b90d16182e0b57ae0f0edc716f00b"
+    },
+    {
+      "instance_id": "cp13_D_C_r1",
+      "sequence_index": 17,
+      "realization_index": 1,
+      "true_labels": [
+        "D",
+        "C"
+      ],
+      "true_sequence_key": "D->C",
+      "split": "train",
+      "seed": 13171,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        2
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "C"
+      ],
+      "runner_up_assignment": [
+        4,
+        2
+      ],
+      "runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "optimal_cost": 0.050086682374520144,
+      "runner_up_cost": 0.19450162223362327,
+      "optimality_gap": 0.14441493985910314,
+      "strict_optimality_gap": 0.14441493985910314,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.2216108594184485e-05,
+      "raw_cost_max": 420.3946527776558,
+      "x_observed_sha256": "f2b83ba0b194c7b6c086eae25d13e939d53b1d7e2c9c85f537126fd0756e324d",
+      "raw_costs_sha256": "2b31b3dffb70b9e5739039c4b8042150e8e9fd745e967bad0964352f86e7eec8"
+    },
+    {
+      "instance_id": "cp13_D_C_r2",
+      "sequence_index": 17,
+      "realization_index": 2,
+      "true_labels": [
+        "D",
+        "C"
+      ],
+      "true_sequence_key": "D->C",
+      "split": "train",
+      "seed": 13172,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        2
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "C"
+      ],
+      "runner_up_assignment": [
+        4,
+        2
+      ],
+      "runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "optimal_cost": 0.0500624099159959,
+      "runner_up_cost": 0.19581662545060208,
+      "optimality_gap": 0.14575421553460619,
+      "strict_optimality_gap": 0.14575421553460619,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 6.211030687945105e-06,
+      "raw_cost_max": 420.9067905549697,
+      "x_observed_sha256": "7909d4c5bc6f8dc1b9e74dfb8dd281d6463583e5fa74a37eb5b88a5767594799",
+      "raw_costs_sha256": "0a543e4ca5aecdc1222cb6c5b71696b452b643beea48d2886609cf262c14aac6"
+    },
+    {
+      "instance_id": "cp13_D_D_r0",
+      "sequence_index": 18,
+      "realization_index": 0,
+      "true_labels": [
+        "D",
+        "D"
+      ],
+      "true_sequence_key": "D->D",
+      "split": "test",
+      "seed": 13180,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        3
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "runner_up_assignment": [
+        3,
+        4
+      ],
+      "runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "optimal_cost": 0.00013237310580249272,
+      "runner_up_cost": 0.0671796749566464,
+      "optimality_gap": 0.0670473018508439,
+      "strict_optimality_gap": 0.0670473018508439,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.527658845109701e-05,
+      "raw_cost_max": 9.971496653035741,
+      "x_observed_sha256": "b2885dcf3396704da022c82c0576a5549c783e365551d060280041508875bc7d",
+      "raw_costs_sha256": "bd2debfc66d4c3af9e2d52575eec7ed13584846032e60c47235c4990236d0ddd"
+    },
+    {
+      "instance_id": "cp13_D_D_r1",
+      "sequence_index": 18,
+      "realization_index": 1,
+      "true_labels": [
+        "D",
+        "D"
+      ],
+      "true_sequence_key": "D->D",
+      "split": "test",
+      "seed": 13181,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        3
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "runner_up_assignment": [
+        3,
+        4
+      ],
+      "runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "optimal_cost": 6.286240960344365e-05,
+      "runner_up_cost": 0.06719231793289372,
+      "optimality_gap": 0.06712945552329028,
+      "strict_optimality_gap": 0.06712945552329028,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.7760790173462728e-05,
+      "raw_cost_max": 9.973826235071801,
+      "x_observed_sha256": "c0abaae99d488f1a3c58d38ecf971bfdc6719d8f1f5b202fbf008f36f590321a",
+      "raw_costs_sha256": "cc50719945e273f7c2db62ea86949f8bc3d84f16c394b04217d9592f9e94fdf7"
+    },
+    {
+      "instance_id": "cp13_D_D_r2",
+      "sequence_index": 18,
+      "realization_index": 2,
+      "true_labels": [
+        "D",
+        "D"
+      ],
+      "true_sequence_key": "D->D",
+      "split": "test",
+      "seed": 13182,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        3
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "runner_up_assignment": [
+        3,
+        4
+      ],
+      "runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "optimal_cost": 6.586018599190423e-05,
+      "runner_up_cost": 0.06844054658087792,
+      "optimality_gap": 0.06837468639488602,
+      "strict_optimality_gap": 0.06837468639488602,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 1.4086235334028286e-05,
+      "raw_cost_max": 9.978157239361845,
+      "x_observed_sha256": "754a726894707e332c43b6c14e417ec2ed2b6136d44407bfb92a59a1f50925a1",
+      "raw_costs_sha256": "be62f0742ae7b42a15a6a615a4c685f7585f5a3c20d0dbbd4e7e4fdeedb4096c"
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "sequence_index": 19,
+      "realization_index": 0,
+      "true_labels": [
+        "D",
+        "E"
+      ],
+      "true_sequence_key": "D->E",
+      "split": "train",
+      "seed": 13190,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        3
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "runner_up_assignment": [
+        3,
+        4
+      ],
+      "runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "optimal_cost": 0.04156303179125405,
+      "runner_up_cost": 0.050014703709800205,
+      "optimality_gap": 0.008451671918546157,
+      "strict_optimality_gap": 0.008451671918546157,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": false,
+      "raw_cost_min": 1.5742884828200273e-06,
+      "raw_cost_max": 9.976501182981286,
+      "x_observed_sha256": "14898cf36b29e1f9db2fdd523408e032eda43dde4e5b108709a25c509b363897",
+      "raw_costs_sha256": "0ee41aff662d6aa2c398d779897d9d5b9e2288a1f17b1c1086f1986642cf2f81"
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "sequence_index": 19,
+      "realization_index": 1,
+      "true_labels": [
+        "D",
+        "E"
+      ],
+      "true_sequence_key": "D->E",
+      "split": "train",
+      "seed": 13191,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        3
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "runner_up_assignment": [
+        3,
+        4
+      ],
+      "runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "optimal_cost": 0.04209297101892738,
+      "runner_up_cost": 0.05003168526659062,
+      "optimality_gap": 0.007938714247663237,
+      "strict_optimality_gap": 0.007938714247663237,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": false,
+      "raw_cost_min": 5.32449694931032e-06,
+      "raw_cost_max": 9.978367848504373,
+      "x_observed_sha256": "0b2cd691dd812ff72f7cc019754c40eb9ec707b4cfa72ef22825743a31fb148f",
+      "raw_costs_sha256": "715bf97633cde6835243e7547e61d58a69846fe5841569e9b0cb9d725dc94a1e"
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "sequence_index": 19,
+      "realization_index": 2,
+      "true_labels": [
+        "D",
+        "E"
+      ],
+      "true_sequence_key": "D->E",
+      "split": "train",
+      "seed": 13192,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        3,
+        3
+      ],
+      "dp_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "exhaustive_optimal_assignment": [
+        3,
+        3
+      ],
+      "exhaustive_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "runner_up_assignment": [
+        3,
+        4
+      ],
+      "runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "optimal_cost": 0.04200383413528232,
+      "runner_up_cost": 0.050039239196416854,
+      "optimality_gap": 0.008035405061134537,
+      "strict_optimality_gap": 0.008035405061134537,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": false,
+      "raw_cost_min": 2.627225134058612e-06,
+      "raw_cost_max": 9.971496330587563,
+      "x_observed_sha256": "d2401c7cafb53a55b13d06d85f379051d15317b6dcaa425cbb4359e595f3768d",
+      "raw_costs_sha256": "9164fb58d706412a772267ae0c759a5c293b63529de708b5c5b6881da698ce6f"
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "sequence_index": 20,
+      "realization_index": 0,
+      "true_labels": [
+        "E",
+        "A"
+      ],
+      "true_sequence_key": "E->A",
+      "split": "train",
+      "seed": 13200,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        0
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "runner_up_assignment": [
+        3,
+        0
+      ],
+      "runner_up_labels": [
+        "D",
+        "A"
+      ],
+      "optimal_cost": 0.05026043344550538,
+      "runner_up_cost": 0.29168841217264085,
+      "optimality_gap": 0.24142797872713548,
+      "strict_optimality_gap": 0.24142797872713548,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 4.3907326783408884e-05,
+      "raw_cost_max": 4396.6895664418835,
+      "x_observed_sha256": "38f97ca44676d6bf85b4a307ea730eb4aa5966f22e1fe11c04c1e649421639e2",
+      "raw_costs_sha256": "d5a8be014f1b38d57f90db7dedcb056d0b8bd11090bd78439b1c97ca3a0e667e"
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "sequence_index": 20,
+      "realization_index": 1,
+      "true_labels": [
+        "E",
+        "A"
+      ],
+      "true_sequence_key": "E->A",
+      "split": "train",
+      "seed": 13201,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        0
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "runner_up_assignment": [
+        3,
+        0
+      ],
+      "runner_up_labels": [
+        "D",
+        "A"
+      ],
+      "optimal_cost": 0.050042375869428384,
+      "runner_up_cost": 0.2910309202049569,
+      "optimality_gap": 0.24098854433552852,
+      "strict_optimality_gap": 0.24098854433552852,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 7.267903016078379e-06,
+      "raw_cost_max": 4404.454422803434,
+      "x_observed_sha256": "4f6337c789bfecd07dc668fffb5d7e4bfd2ab60a75bf6ddb6ef0a4b1b9c5a1ce",
+      "raw_costs_sha256": "800b27058d08f81952b876ed9acb9f6b902d2db1c6237955b1ca07ec65dfa425"
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "sequence_index": 20,
+      "realization_index": 2,
+      "true_labels": [
+        "E",
+        "A"
+      ],
+      "true_sequence_key": "E->A",
+      "split": "train",
+      "seed": 13202,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        0
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        0
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "runner_up_assignment": [
+        3,
+        0
+      ],
+      "runner_up_labels": [
+        "D",
+        "A"
+      ],
+      "optimal_cost": 0.05009807869032226,
+      "runner_up_cost": 0.2878926720368692,
+      "optimality_gap": 0.23779459334654693,
+      "strict_optimality_gap": 0.23779459334654693,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 4.1585082164854255e-05,
+      "raw_cost_max": 4391.8347703177815,
+      "x_observed_sha256": "16bcc585602c5a7d510f871149db3cd15da93f694a76fa07192b09c9c909cbfa",
+      "raw_costs_sha256": "48d66cfcfc9af62e63ede00dda080bfa1a8dedf6fa8d4a0c30f19e578f8f334a"
+    },
+    {
+      "instance_id": "cp13_E_B_r0",
+      "sequence_index": 21,
+      "realization_index": 0,
+      "true_labels": [
+        "E",
+        "B"
+      ],
+      "true_sequence_key": "E->B",
+      "split": "test",
+      "seed": 13210,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        1
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "B"
+      ],
+      "runner_up_assignment": [
+        3,
+        1
+      ],
+      "runner_up_labels": [
+        "D",
+        "B"
+      ],
+      "optimal_cost": 0.05008565615826574,
+      "runner_up_cost": 0.2953758727760335,
+      "optimality_gap": 0.24529021661776776,
+      "strict_optimality_gap": 0.24529021661776776,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.8840533039364704e-05,
+      "raw_cost_max": 25.589008782357475,
+      "x_observed_sha256": "e976138ed2f39ac02fcdd3316936759d6442e3d205319f6a9a01be5a384b73a2",
+      "raw_costs_sha256": "8ecc3d809c89644a40e1b014107755d9c2b9a0cd232ab5cca3544f6bb0bc4447"
+    },
+    {
+      "instance_id": "cp13_E_B_r1",
+      "sequence_index": 21,
+      "realization_index": 1,
+      "true_labels": [
+        "E",
+        "B"
+      ],
+      "true_sequence_key": "E->B",
+      "split": "test",
+      "seed": 13211,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        1
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "B"
+      ],
+      "runner_up_assignment": [
+        3,
+        1
+      ],
+      "runner_up_labels": [
+        "D",
+        "B"
+      ],
+      "optimal_cost": 0.05024364560549961,
+      "runner_up_cost": 0.2974533248166293,
+      "optimality_gap": 0.24720967921112968,
+      "strict_optimality_gap": 0.24720967921112968,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 3.103033878686081e-05,
+      "raw_cost_max": 25.605551801830444,
+      "x_observed_sha256": "ecb1ba866fc71912fdba5e9022c9b9f276779e945e8ee3acc12472416edf8175",
+      "raw_costs_sha256": "9eb86bee931b1a0be810a085799e841bece3247595cac85d6d69305bf97f1c03"
+    },
+    {
+      "instance_id": "cp13_E_B_r2",
+      "sequence_index": 21,
+      "realization_index": 2,
+      "true_labels": [
+        "E",
+        "B"
+      ],
+      "true_sequence_key": "E->B",
+      "split": "test",
+      "seed": 13212,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        1
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "B"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        1
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "B"
+      ],
+      "runner_up_assignment": [
+        3,
+        1
+      ],
+      "runner_up_labels": [
+        "D",
+        "B"
+      ],
+      "optimal_cost": 0.0500290490954486,
+      "runner_up_cost": 0.2894604709325436,
+      "optimality_gap": 0.23943142183709504,
+      "strict_optimality_gap": 0.23943142183709504,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.4954047434944167e-06,
+      "raw_cost_max": 25.47373104629149,
+      "x_observed_sha256": "39d123918d18cd55ccc00aa0415f4c2c3ebbd59f1cb265e50a18bf16946c1678",
+      "raw_costs_sha256": "afca068c6c29593a2624a2f0cb9a9f6fa385fe120fe831effb91e8f99748b370"
+    },
+    {
+      "instance_id": "cp13_E_C_r0",
+      "sequence_index": 22,
+      "realization_index": 0,
+      "true_labels": [
+        "E",
+        "C"
+      ],
+      "true_sequence_key": "E->C",
+      "split": "train",
+      "seed": 13220,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        2
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "C"
+      ],
+      "runner_up_assignment": [
+        3,
+        2
+      ],
+      "runner_up_labels": [
+        "D",
+        "C"
+      ],
+      "optimal_cost": 0.05016114577733036,
+      "runner_up_cost": 0.29275835738838585,
+      "optimality_gap": 0.2425972116110555,
+      "strict_optimality_gap": 0.2425972116110555,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 7.3673060261887895e-06,
+      "raw_cost_max": 424.7285966542174,
+      "x_observed_sha256": "23bebe8face8da460cad5d3ee30482cadcd52b49b422b129dc0e8b5a292219fb",
+      "raw_costs_sha256": "deea3bc6da7ff08729f26e9a517a3577402a8d83a45fdffa66a02c2f1599d104"
+    },
+    {
+      "instance_id": "cp13_E_C_r1",
+      "sequence_index": 22,
+      "realization_index": 1,
+      "true_labels": [
+        "E",
+        "C"
+      ],
+      "true_sequence_key": "E->C",
+      "split": "train",
+      "seed": 13221,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        2
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "C"
+      ],
+      "runner_up_assignment": [
+        3,
+        2
+      ],
+      "runner_up_labels": [
+        "D",
+        "C"
+      ],
+      "optimal_cost": 0.05009612683732473,
+      "runner_up_cost": 0.29522865525279157,
+      "optimality_gap": 0.24513252841546684,
+      "strict_optimality_gap": 0.24513252841546684,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 5.074318031810806e-06,
+      "raw_cost_max": 424.90911648527475,
+      "x_observed_sha256": "b161f466d50aebff0c3ae6dd89842e5e8a27967a8cc1819f36b2f48bbd929a39",
+      "raw_costs_sha256": "5ad1c2f9a3f600007a4700e12b514f5f8db64ef7263151747a1090c71d8ee7bb"
+    },
+    {
+      "instance_id": "cp13_E_C_r2",
+      "sequence_index": 22,
+      "realization_index": 2,
+      "true_labels": [
+        "E",
+        "C"
+      ],
+      "true_sequence_key": "E->C",
+      "split": "train",
+      "seed": 13222,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        2
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "C"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        2
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "C"
+      ],
+      "runner_up_assignment": [
+        3,
+        2
+      ],
+      "runner_up_labels": [
+        "D",
+        "C"
+      ],
+      "optimal_cost": 0.050168817588613315,
+      "runner_up_cost": 0.2932092845947735,
+      "optimality_gap": 0.24304046700616022,
+      "strict_optimality_gap": 0.24304046700616022,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.6386663909908584e-06,
+      "raw_cost_max": 426.4259646836201,
+      "x_observed_sha256": "0e5f8725b6950f0409094e74c38b3595195551662ac714de157827f14ae36e0a",
+      "raw_costs_sha256": "8a3d1e59f527fee96aad4c5afc2f95ffbd68ffe10bfa449f6c2585c3e5fb656c"
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "sequence_index": 23,
+      "realization_index": 0,
+      "true_labels": [
+        "E",
+        "D"
+      ],
+      "true_sequence_key": "E->D",
+      "split": "train",
+      "seed": 13230,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        4
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "runner_up_assignment": [
+        4,
+        3
+      ],
+      "runner_up_labels": [
+        "E",
+        "D"
+      ],
+      "optimal_cost": 0.031561074448657064,
+      "runner_up_cost": 0.05009733525458867,
+      "optimality_gap": 0.018536260805931605,
+      "strict_optimality_gap": 0.018536260805931605,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": false,
+      "raw_cost_min": 2.9328427037410893e-05,
+      "raw_cost_max": 10.647415376881796,
+      "x_observed_sha256": "3794a32a8ecdfd57b2bb27d639cf794b83355824d27d4da72f76800985874595",
+      "raw_costs_sha256": "12c1e37d7a7dd7792fc9c4b13da23fae25c3ab25ec561b93e042b1d90fc9a70e"
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "sequence_index": 23,
+      "realization_index": 1,
+      "true_labels": [
+        "E",
+        "D"
+      ],
+      "true_sequence_key": "E->D",
+      "split": "train",
+      "seed": 13231,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        4
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "runner_up_assignment": [
+        4,
+        3
+      ],
+      "runner_up_labels": [
+        "E",
+        "D"
+      ],
+      "optimal_cost": 0.03015267044506698,
+      "runner_up_cost": 0.05002594790359486,
+      "optimality_gap": 0.01987327745852788,
+      "strict_optimality_gap": 0.01987327745852788,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": false,
+      "raw_cost_min": 4.64741146438703e-06,
+      "raw_cost_max": 10.651345939702743,
+      "x_observed_sha256": "44dfe90e648fc346f367738b2c35c37855bc4056be31f94cd7a262c507350027",
+      "raw_costs_sha256": "488b0ed76d09d01cb2829e7da876f0db757d0235e29bfb7418c5e91302bff68f"
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "sequence_index": 23,
+      "realization_index": 2,
+      "true_labels": [
+        "E",
+        "D"
+      ],
+      "true_sequence_key": "E->D",
+      "split": "train",
+      "seed": 13232,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        4
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "runner_up_assignment": [
+        4,
+        3
+      ],
+      "runner_up_labels": [
+        "E",
+        "D"
+      ],
+      "optimal_cost": 0.02935733578861648,
+      "runner_up_cost": 0.05008410070183373,
+      "optimality_gap": 0.02072676491321725,
+      "strict_optimality_gap": 0.02072676491321725,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": false,
+      "raw_cost_min": 2.577259129550914e-05,
+      "raw_cost_max": 10.652407802759477,
+      "x_observed_sha256": "6842968a6ed5b0cb57bde2213186aafc373da892c41ea58282a17020ffe11c74",
+      "raw_costs_sha256": "e6703b8946ca6c78cb17494d3dbbc6f6c0b329c77258a3c5a3982e60635d363b"
+    },
+    {
+      "instance_id": "cp13_E_E_r0",
+      "sequence_index": 24,
+      "realization_index": 0,
+      "true_labels": [
+        "E",
+        "E"
+      ],
+      "true_sequence_key": "E->E",
+      "split": "train",
+      "seed": 13240,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        4
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "runner_up_assignment": [
+        4,
+        3
+      ],
+      "runner_up_labels": [
+        "E",
+        "D"
+      ],
+      "optimal_cost": 4.7323151140451304e-05,
+      "runner_up_cost": 0.08310208495998303,
+      "optimality_gap": 0.08305476180884258,
+      "strict_optimality_gap": 0.08305476180884258,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.3633775169360107e-05,
+      "raw_cost_max": 10.647296116424211,
+      "x_observed_sha256": "a4f0a4fab3525a5c67eb581947d36a366562d43079eb66fb002b60092f5426e8",
+      "raw_costs_sha256": "301891f64f445e6c84fda2dd48edb2e936b5230fa989497d69f9cea07325ca02"
+    },
+    {
+      "instance_id": "cp13_E_E_r1",
+      "sequence_index": 24,
+      "realization_index": 1,
+      "true_labels": [
+        "E",
+        "E"
+      ],
+      "true_sequence_key": "E->E",
+      "split": "train",
+      "seed": 13241,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        4
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "runner_up_assignment": [
+        4,
+        3
+      ],
+      "runner_up_labels": [
+        "E",
+        "D"
+      ],
+      "optimal_cost": 4.557343711123655e-05,
+      "runner_up_cost": 0.0824375549706704,
+      "optimality_gap": 0.08239198153355916,
+      "strict_optimality_gap": 0.08239198153355916,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 2.2401946975929514e-05,
+      "raw_cost_max": 10.649913734182071,
+      "x_observed_sha256": "82a33ddc2990525848742a42e8f39dc15e8489d7a72b3961459b6152a62ac3d4",
+      "raw_costs_sha256": "106bd500a1bbd5481b947b947b916bddbab51145d5017c0df50f980b9ff821e4"
+    },
+    {
+      "instance_id": "cp13_E_E_r2",
+      "sequence_index": 24,
+      "realization_index": 2,
+      "true_labels": [
+        "E",
+        "E"
+      ],
+      "true_sequence_key": "E->E",
+      "split": "train",
+      "seed": 13242,
+      "noise_std": 0.01,
+      "switching_penalty": 0.05,
+      "is_cp01_reference": false,
+      "dp_optimal_assignment": [
+        4,
+        4
+      ],
+      "dp_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "exhaustive_optimal_assignment": [
+        4,
+        4
+      ],
+      "exhaustive_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "runner_up_assignment": [
+        4,
+        3
+      ],
+      "runner_up_labels": [
+        "E",
+        "D"
+      ],
+      "optimal_cost": 1.5241623638013691e-05,
+      "runner_up_cost": 0.0843676345048643,
+      "optimality_gap": 0.08435239288122628,
+      "strict_optimality_gap": 0.08435239288122628,
+      "num_optimal": 1,
+      "dp_exhaustive_agree": true,
+      "true_sequence_recovered": true,
+      "raw_cost_min": 7.819530803510985e-07,
+      "raw_cost_max": 10.648618102816279,
+      "x_observed_sha256": "77c7f808d4339ab2796bea2b763092cd52ca78aa2458f753e46effd965b66927",
+      "raw_costs_sha256": "8cd93e43b5200af8b0031ab1e5d8cf5ac2d9adb071ec0b9de6d2ba7b3b2605b3"
+    }
+  ]
+}

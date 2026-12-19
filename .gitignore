@@ -38,6 +38,8 @@ htmlcov/
 # Generated datasets, simulation dumps, and experiment outputs
 data/*
 !data/.gitkeep
+!data/multi_instance_cp13/
+!data/multi_instance_cp13/*
 results/*
 !results/.gitkeep
 !results/cp09_noisy_qaoa.json
@@ -52,6 +54,7 @@ results/*
 !results/cp12_noise_component_ablation.json
 !results/cp12_1_thermal_isolation_audit.json
 !results/cp12_2_statistical_consistency_audit.json
+!results/cp13_multi_instance_audit.json
 *.npy
 *.npz
 *.h5
