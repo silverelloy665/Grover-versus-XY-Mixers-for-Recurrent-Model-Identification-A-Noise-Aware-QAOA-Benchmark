@@ -55,7 +55,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-08**: Implemented read-only IBM Quantum backend calibration snapshot retrieval (`ibm_fez` v1.3.37, SHA-256 verified), Qiskit Aer backend-derived `NoiseModel` / manifest construction (`src/qaoa_model_selection/simulation/noise_model.py`), and 4-circuit `density_matrix` diagnostic validation (`configs/backend_snapshots/`, [`docs/cp08_backend_noise_model.md`](docs/cp08_backend_noise_model.md), [`experiments/cp08_backend_noise_model.py`](experiments/cp08_backend_noise_model.py)).
 - **CP-09**: Implemented purely offline frozen-calibration `NoiseModel` reconstruction, deterministic `10`-qubit connected-prefix physical subgraph selection, compiled-circuit noiseless correctness gating, and `8192`-shot × `10`-seed Aer `density_matrix` benchmarks across all three encodings at $p = 0, 1, 2$ (`src/qaoa_model_selection/simulation/noisy_benchmark.py`, [`docs/cp09_noisy_qaoa.md`](docs/cp09_noisy_qaoa.md), [`experiments/cp09_noisy_qaoa.py`](experiments/cp09_noisy_qaoa.py), [`results/cp09_noisy_qaoa.json`](results/cp09_noisy_qaoa.json)).
 - **CP-10**: Executed the approved 9-circuit, `2,048`-shot/circuit (`18,432` total shots, `8` quantum seconds) `SamplerV2` job-mode hardware pilot on `ibm_fez` (`job_id = dcjahae3bgfs73doqkgg`) on the calibration-audited `[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]` layout (`src/qaoa_model_selection/simulation/hardware_pilot.py`, [`docs/cp10_physical_qpu_validation.md`](docs/cp10_physical_qpu_validation.md), [`experiments/cp10_qpu_hardware_pilot.py`](experiments/cp10_qpu_hardware_pilot.py), [`results/cp10_qpu_hardware_results.json`](results/cp10_qpu_hardware_results.json)).
-- **CP-11 / CP-11.1**: Performed purely offline matched-calibration Aer (`density_matrix`, `10` seeds `2000..2009` × `2,048` shots) validation against immutable `ibm_fez` QPU counts using the exact December 19 snapshot (`ibm_fez_calibration_cp10_20261219T154053Z.json`) and exact submitted QPY circuits, plus estimand-consistent two-sample bootstrap / Newcombe–Wilson statistical auditing (`src/qaoa_model_selection/simulation/matched_validation.py`, `statistical_audit.py`, [`docs/cp11_matched_calibration_validation.md`](docs/cp11_matched_calibration_validation.md), [`experiments/cp11_matched_calibration_validation.py`](experiments/cp11_matched_calibration_validation.py), [`experiments/cp11_1_statistical_audit.py`](experiments/cp11_1_statistical_audit.py), [`results/cp11_matched_calibration_validation.json`](results/cp11_matched_calibration_validation.json), [`results/cp11_1_statistical_audit.json`](results/cp11_1_statistical_audit.json)).
+- **CP-11 / CP-11.1 / CP-11.2**: Performed purely offline matched-calibration Aer (`density_matrix`, `10` seeds `2000..2009` × `2,048` shots) validation against immutable `ibm_fez` QPU counts using the exact December 19 snapshot (`ibm_fez_calibration_cp10_20261219T154053Z.json`) and exact submitted QPY circuits, plus estimand-consistent two-sample bootstrap / Newcombe–Wilson / pooled-score statistical auditing (`src/qaoa_model_selection/simulation/matched_validation.py`, `statistical_audit.py`, `reporting_audit.py`, [`docs/cp11_matched_calibration_validation.md`](docs/cp11_matched_calibration_validation.md), [`experiments/cp11_matched_calibration_validation.py`](experiments/cp11_matched_calibration_validation.py), [`experiments/cp11_1_statistical_audit.py`](experiments/cp11_1_statistical_audit.py), [`experiments/cp11_2_reporting_consistency_audit.py`](experiments/cp11_2_reporting_consistency_audit.py), [`results/cp11_matched_calibration_validation.json`](results/cp11_matched_calibration_validation.json), [`results/cp11_1_statistical_audit.json`](results/cp11_1_statistical_audit.json), [`results/cp11_2_reporting_consistency_audit.json`](results/cp11_2_reporting_consistency_audit.json)).
 
 ### Proposed / Not Yet Implemented
 - Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
@@ -91,7 +91,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp09_noisy_qaoa.py
 │   ├── cp10_qpu_hardware_pilot.py
 │   ├── cp11_matched_calibration_validation.py
-│   └── cp11_1_statistical_audit.py
+│   ├── cp11_1_statistical_audit.py
+│   └── cp11_2_reporting_consistency_audit.py
 ├── results/                        # Simulation/hardware JSONs (CP-09–CP-11 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -125,6 +126,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── matched_validation.py
 │       │   ├── noise_model.py
 │       │   ├── noisy_benchmark.py
+│       │   ├── reporting_audit.py
 │       │   ├── statevector.py
 │       │   └── statistical_audit.py
 │       └── __init__.py
@@ -148,6 +150,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_qaoa_optimizer.py
 │   ├── test_qaoa_statevector.py
 │   ├── test_qubit_counts.py
+│   ├── test_reporting_audit.py
 │   ├── test_reproducibility.py
 │   ├── test_state_preparation.py
 │   ├── test_statistical_audit.py
@@ -209,4 +212,6 @@ python experiments/cp10_qpu_hardware_pilot.py analyze --preflight-json results/c
 python experiments/cp11_matched_calibration_validation.py
 # Offline CP-11.1 statistical audit (estimand-consistent Method A / Method B TVD & Newcombe/bootstrap CIs):
 python experiments/cp11_1_statistical_audit.py
+# Offline CP-11.2 inference consistency and complete probability-interval audit:
+python experiments/cp11_2_reporting_consistency_audit.py
 ```

@@ -48,6 +48,7 @@ results/*
 !results/cp10_qpu_hardware_results.json
 !results/cp11_matched_calibration_validation.json
 !results/cp11_1_statistical_audit.json
+!results/cp11_2_reporting_consistency_audit.json
 *.npy
 *.npz
 *.h5

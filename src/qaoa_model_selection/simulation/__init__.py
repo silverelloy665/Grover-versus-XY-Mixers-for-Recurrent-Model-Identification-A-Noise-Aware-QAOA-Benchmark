@@ -80,6 +80,12 @@ from qaoa_model_selection.simulation.noisy_benchmark import (
     run_finite_shot_repetitions,
     validate_compiled_circuit_equivalence,
 )
+from qaoa_model_selection.simulation.reporting_audit import (
+    CP11_1_RESULTS_REL_PATH,
+    check_text_for_inference_inconsistency,
+    compute_two_proportion_inference,
+    run_cp11_2_reporting_audit,
+)
 from qaoa_model_selection.simulation.statistical_audit import (
     CP11_1_BOOTSTRAP_RESAMPLES,
     CP11_1_BOOTSTRAP_SEED,
@@ -98,6 +104,7 @@ __all__ = [
     "BackendNoiseModelBundle",
     "CP11_1_BOOTSTRAP_RESAMPLES",
     "CP11_1_BOOTSTRAP_SEED",
+    "CP11_1_RESULTS_REL_PATH",
     "CP11_SEED_SCHEDULE",
     "CP11_SHOTS_PER_REP",
     "DEFAULT_PILOT_SHOTS",
@@ -127,6 +134,7 @@ __all__ = [
     "build_noise_model_manifest",
     "build_sampler_v2_options",
     "build_transpiled_artifact_from_qpy",
+    "check_text_for_inference_inconsistency",
     "compare_calibration_snapshots",
     "compile_qaoa_circuit_for_backend",
     "compute_circuit_sha256",
@@ -139,6 +147,7 @@ __all__ = [
     "compute_partitioned_tvd",
     "compute_preflight_manifest_sha256",
     "compute_snapshot_sha256",
+    "compute_two_proportion_inference",
     "decode_bitstring_to_labels",
     "estimate_circuit_duration_seconds",
     "evaluate_10q_layout_calibration",
@@ -161,6 +170,7 @@ __all__ = [
     "reduced_feasible_subspace_evolution",
     "retrieve_ibm_backend",
     "run_cp11_1_statistical_audit",
+    "run_cp11_2_reporting_audit",
     "run_cp11_matched_validation",
     "run_diagnostic_validation",
     "run_finite_shot_repetitions",
