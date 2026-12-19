@@ -46,6 +46,7 @@ results/*
 !results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json
 !results/cp10_submitted_job_receipt.json
 !results/cp10_qpu_hardware_results.json
+!results/cp11_matched_calibration_validation.json
 *.npy
 *.npz
 *.h5
