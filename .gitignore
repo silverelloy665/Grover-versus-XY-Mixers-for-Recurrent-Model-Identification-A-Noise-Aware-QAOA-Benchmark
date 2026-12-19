@@ -57,6 +57,7 @@ results/*
 !results/cp13_multi_instance_audit.json
 *.npy
 *.npz
+!data/multi_instance_cp13/dataset_arrays.npz
 *.h5
 *.hdf5
 *.pkl
