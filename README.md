@@ -56,7 +56,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-09**: Implemented purely offline frozen-calibration `NoiseModel` reconstruction, deterministic `10`-qubit connected-prefix physical subgraph selection, compiled-circuit noiseless correctness gating, and `8192`-shot × `10`-seed Aer `density_matrix` benchmarks across all three encodings at $p = 0, 1, 2$ (`src/qaoa_model_selection/simulation/noisy_benchmark.py`, [`docs/cp09_noisy_qaoa.md`](docs/cp09_noisy_qaoa.md), [`experiments/cp09_noisy_qaoa.py`](experiments/cp09_noisy_qaoa.py), [`results/cp09_noisy_qaoa.json`](results/cp09_noisy_qaoa.json)).
 - **CP-10**: Executed the approved 9-circuit, `2,048`-shot/circuit (`18,432` total shots, `8` quantum seconds) `SamplerV2` job-mode hardware pilot on `ibm_fez` (`job_id = dcjahae3bgfs73doqkgg`) on the calibration-audited `[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]` layout (`src/qaoa_model_selection/simulation/hardware_pilot.py`, [`docs/cp10_physical_qpu_validation.md`](docs/cp10_physical_qpu_validation.md), [`experiments/cp10_qpu_hardware_pilot.py`](experiments/cp10_qpu_hardware_pilot.py), [`results/cp10_qpu_hardware_results.json`](results/cp10_qpu_hardware_results.json)).
 - **CP-11 / CP-11.1 / CP-11.2**: Performed purely offline matched-calibration Aer (`density_matrix`, `10` seeds `2000..2009` × `2,048` shots) validation against immutable `ibm_fez` QPU counts using the exact December 19 snapshot (`ibm_fez_calibration_cp10_20261219T154053Z.json`) and exact submitted QPY circuits, plus estimand-consistent two-sample bootstrap / Newcombe–Wilson / pooled-score statistical auditing (`src/qaoa_model_selection/simulation/matched_validation.py`, `statistical_audit.py`, `reporting_audit.py`, [`docs/cp11_matched_calibration_validation.md`](docs/cp11_matched_calibration_validation.md), [`experiments/cp11_matched_calibration_validation.py`](experiments/cp11_matched_calibration_validation.py), [`experiments/cp11_1_statistical_audit.py`](experiments/cp11_1_statistical_audit.py), [`experiments/cp11_2_reporting_consistency_audit.py`](experiments/cp11_2_reporting_consistency_audit.py), [`results/cp11_matched_calibration_validation.json`](results/cp11_matched_calibration_validation.json), [`results/cp11_1_statistical_audit.json`](results/cp11_1_statistical_audit.json), [`results/cp11_2_reporting_consistency_audit.json`](results/cp11_2_reporting_consistency_audit.json)).
-- **CP-12 / CP-12.1**: Conducted controlled 9-variant noise-component sensitivity and non-additivity ablation across all 9 QPY circuits (`2,048` shots × `10` matched seeds `2000..2009` per variant: `baseline`, `ideal`, `no_1q_error`, `no_cz_error`, `no_readout_error`, `no_thermal_relaxation`, `gate_only`, `readout_only`, `thermal_only`), then audited and corrected thermal channel isolation in CP-12.1 (`src/qaoa_model_selection/simulation/noise_ablation.py`, [`docs/cp12_noise_component_ablation.md`](docs/cp12_noise_component_ablation.md), [`docs/cp12_1_thermal_isolation_audit.md`](docs/cp12_1_thermal_isolation_audit.md), [`experiments/cp12_noise_component_ablation.py`](experiments/cp12_noise_component_ablation.py), [`experiments/cp12_1_thermal_isolation_audit.py`](experiments/cp12_1_thermal_isolation_audit.py), [`results/cp12_noise_component_ablation.json`](results/cp12_noise_component_ablation.json), [`results/cp12_1_thermal_isolation_audit.json`](results/cp12_1_thermal_isolation_audit.json)).
+- **CP-12 / CP-12.1 / CP-12.2**: Conducted controlled 9-variant noise-component sensitivity and non-additivity ablation across all 9 QPY circuits (`2,048` shots × `10` matched seeds `2000..2009` per variant), corrected thermal-channel isolation in CP-12.1, and completed the statistical consistency, estimand-reconciliation, and scientific claims audit in CP-12.2 (`src/qaoa_model_selection/simulation/noise_ablation.py`, `cp12_2_audit.py`, [`docs/cp12_noise_component_ablation.md`](docs/cp12_noise_component_ablation.md), [`docs/cp12_1_thermal_isolation_audit.md`](docs/cp12_1_thermal_isolation_audit.md), [`docs/cp12_2_statistical_consistency_audit.md`](docs/cp12_2_statistical_consistency_audit.md), [`experiments/cp12_2_statistical_consistency_audit.py`](experiments/cp12_2_statistical_consistency_audit.py), [`results/cp12_2_statistical_consistency_audit.json`](results/cp12_2_statistical_consistency_audit.json)).
 
 ### Proposed / Not Yet Implemented
 - Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
@@ -81,7 +81,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp10_physical_qpu_validation.md
 │   ├── cp11_matched_calibration_validation.md
 │   ├── cp12_noise_component_ablation.md
-│   └── cp12_1_thermal_isolation_audit.md
+│   ├── cp12_1_thermal_isolation_audit.md
+│   └── cp12_2_statistical_consistency_audit.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
@@ -97,7 +98,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp11_1_statistical_audit.py
 │   ├── cp11_2_reporting_consistency_audit.py
 │   ├── cp12_noise_component_ablation.py
-│   └── cp12_1_thermal_isolation_audit.py
+│   ├── cp12_1_thermal_isolation_audit.py
+│   └── cp12_2_statistical_consistency_audit.py
 ├── results/                        # Simulation/hardware JSONs (CP-09–CP-12 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -127,6 +129,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   └── qaoa_optimizer.py
 │       ├── simulation/             # Ideal, frozen-noise & hardware validation (CP-06, CP-08–CP-12)
 │       │   ├── __init__.py
+│       │   ├── cp12_2_audit.py
 │       │   ├── hardware_pilot.py
 │       │   ├── matched_validation.py
 │       │   ├── noise_ablation.py
@@ -139,6 +142,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 ├── tests/                          # Automated unit and verification tests
 │   ├── test_binary_grover_mixer.py
 │   ├── test_cost_layers.py
+│   ├── test_cp12_2_statistical_consistency.py
 │   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
@@ -225,4 +229,6 @@ python experiments/cp11_2_reporting_consistency_audit.py
 python experiments/cp12_noise_component_ablation.py
 # Offline CP-12.1 thermal-channel isolation audit & 4-variant rerun (2048 shots x 10 seeds 2000..2009):
 python experiments/cp12_1_thermal_isolation_audit.py
+# Offline CP-12.2 statistical consistency, estimand reconciliation & claims audit:
+python experiments/cp12_2_statistical_consistency_audit.py
 ```
