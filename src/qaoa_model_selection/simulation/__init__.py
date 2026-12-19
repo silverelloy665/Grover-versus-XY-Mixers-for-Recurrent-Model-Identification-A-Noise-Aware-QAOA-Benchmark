@@ -14,6 +14,14 @@ from qaoa_model_selection.simulation.cp12_2_audit import (
     detect_estimand_and_interval_mismatches,
     run_cp12_2_statistical_consistency_audit,
 )
+from qaoa_model_selection.simulation.cp14_protocol import (
+    CP14_PROTECTED_RELS,
+    CP14_PROTOCOL_DOCS_REL,
+    CP14_PROTOCOL_JSON_REL,
+    build_cp14_experimental_protocol,
+    compute_plan_resource_budget,
+    validate_cp14_protocol_consistency,
+)
 from qaoa_model_selection.simulation.hardware_pilot import (
     DEFAULT_PILOT_SHOTS,
     PREFERRED_PHYSICAL_SUBGRAPH_10Q,
@@ -145,6 +153,9 @@ __all__ = [
     "CP12_BOOTSTRAP_SEED",
     "CP12_DOCS_REL_PATH",
     "CP12_RESULTS_REL_PATH",
+    "CP14_PROTECTED_RELS",
+    "CP14_PROTOCOL_DOCS_REL",
+    "CP14_PROTOCOL_JSON_REL",
     "DEFAULT_PILOT_SHOTS",
     "DEFAULT_SEED_SCHEDULE",
     "DiagnosticCircuitResult",
@@ -178,6 +189,7 @@ __all__ = [
     "build_backend_from_snapshot",
     "build_backend_noise_model",
     "build_noise_model_manifest",
+    "build_cp14_experimental_protocol",
     "build_sampler_v2_options",
     "build_transpiled_artifact_from_qpy",
     "check_text_for_inference_inconsistency",
@@ -195,6 +207,7 @@ __all__ = [
     "compute_non_additivity_residuals_from_values",
     "compute_paired_repetition_diff_stats",
     "compute_partitioned_tvd",
+    "compute_plan_resource_budget",
     "compute_pooled_proportion",
     "compute_preflight_manifest_sha256",
     "compute_snapshot_sha256",
@@ -239,6 +252,7 @@ __all__ = [
     "summarize_snapshot_calibration_gaps",
     "validate_calibration_snapshot",
     "validate_compiled_circuit_equivalence",
+    "validate_cp14_protocol_consistency",
     "validate_execution_approval",
     "validate_noise_model_manifest",
     "verify_ablation_channel_isolation",

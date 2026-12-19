@@ -55,6 +55,7 @@ results/*
 !results/cp12_1_thermal_isolation_audit.json
 !results/cp12_2_statistical_consistency_audit.json
 !results/cp13_multi_instance_audit.json
+!results/cp14_experimental_protocol.json
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz

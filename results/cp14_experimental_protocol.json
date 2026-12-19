@@ -1,0 +1,461 @@
+{
+  "schema_version": "1.0.0",
+  "created_utc": "2026-12-19T18:50:55.829356+00:00",
+  "execution_status": {
+    "cp14_mode": "design_and_protocol_definition_only",
+    "qaoa_optimization_executed": false,
+    "aer_benchmark_executed": false,
+    "ibm_runtime_accessed": false,
+    "qpu_job_submitted": false,
+    "quantum_advantage_claimed": false
+  },
+  "dataset_reference": {
+    "manifest_relpath": "data/multi_instance_cp13/manifest.json",
+    "manifest_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "arrays_relpath": "data/multi_instance_cp13/dataset_arrays.npz",
+    "arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "audit_relpath": "results/cp13_multi_instance_audit.json",
+    "audit_sha256": "7735333c3cb98aceb4a9912fa9145fe2c2d4ffc6059656793c82e601bf45b152",
+    "num_true_sequences": 25,
+    "realizations_per_sequence": 3,
+    "total_instances": 75,
+    "train_instances": 45,
+    "train_sequence_groups": 15,
+    "held_out_instances": 30,
+    "held_out_sequence_groups": 10,
+    "split_seed": 202613,
+    "cp01_reference_instance": {
+      "instance_id": "cp13_B_D_r0",
+      "seed": 42,
+      "split": "train"
+    },
+    "non_recovered_classical_instances": [
+      "cp13_D_E_r0",
+      "cp13_D_E_r1",
+      "cp13_D_E_r2",
+      "cp13_E_D_r0",
+      "cp13_E_D_r1",
+      "cp13_E_D_r2"
+    ],
+    "held_out_difficulty_limitation": "The held-out split achieved 30/30 exact sequence recovery. However, the two true-sequence groups associated with the six observed identification failures (D->E and E->D) were assigned to training. Consequently, this result describes performance on the particular ten held-out groups and should not be interpreted as difficulty-balanced or universal generalization. The original grouped split is retained unchanged; a difficulty-stratified evaluation would require a separately pre-registered future dataset split."
+  },
+  "problem_formulation": {
+    "objective_formula": "C(i, j) = D[0, i] + D[1, j] + gamma_s * 1(i != j)",
+    "num_windows": 2,
+    "num_candidate_models": 5,
+    "candidate_labels": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E"
+    ],
+    "switching_penalty_gamma_s": 0.05,
+    "noise_std_sigma": 0.01,
+    "classical_reference_solver": "CP-02 exact dynamic programming O(L * M^2) verified against exhaustive 5^2 enumeration"
+  },
+  "encodings_and_mixers": [
+    {
+      "encoding_name": "one_hot",
+      "qubits_per_window": 5,
+      "total_logical_qubits_two_windows": 10,
+      "mixer_identifier": "first_order_xy_path_product_formula",
+      "mixer_description": "First-order even-odd product-formula approximation to path-graph mixer (one_hot).",
+      "spectral_width_total_delta": 6.9282032302755105,
+      "code_module_reference": "qaoa_model_selection.circuits.qaoa.build_qaoa_circuit"
+    },
+    {
+      "encoding_name": "domain_wall",
+      "qubits_per_window": 4,
+      "total_logical_qubits_two_windows": 8,
+      "mixer_identifier": "first_order_domain_wall_conditional_rx_product_formula",
+      "mixer_description": "First-order even-odd product-formula approximation to path-graph mixer (domain_wall).",
+      "spectral_width_total_delta": 6.9282032302755105,
+      "code_module_reference": "qaoa_model_selection.circuits.qaoa.build_qaoa_circuit"
+    },
+    {
+      "encoding_name": "binary_grover",
+      "qubits_per_window": 3,
+      "total_logical_qubits_two_windows": 6,
+      "mixer_identifier": "binary_rank_one_grover_projector",
+      "mixer_description": "Binary rank-one Grover-style projector mixer H_M = |s_5><s_5| (NOT Grover amplitude-amplification search).",
+      "spectral_width_total_delta": 2.0,
+      "code_module_reference": "qaoa_model_selection.circuits.qaoa.build_qaoa_circuit"
+    }
+  ],
+  "central_research_question": "Do the relative performance characteristics of one-hot XY, domain-wall path, and binary Grover-style rank-one projector mixers remain consistent across different underlying model sequences and noise realizations, and can their performance differences be explained by circuit resources and noise sensitivity?",
+  "research_hypotheses": [
+    {
+      "id": "H1",
+      "title": "Feasibility preservation (established invariant)",
+      "status": "established_implementation_property_verify_only",
+      "statement": "Under ideal Statevector evolution, all three mixers restrict amplitude to their 25-state feasible subspace (P_feas = 1.0 up to floating-point precision)."
+    },
+    {
+      "id": "H2",
+      "title": "Noisy feasibility separation",
+      "status": "testable_primary",
+      "statement": "Under the frozen CP-10 ibm_fez noise model at p >= 1, P_feas exhibits consistent between-encoding ordering (binary_grover vs. domain_wall vs. one_hot) across held-out sequence groups."
+    },
+    {
+      "id": "H3",
+      "title": "Solution quality decoupling from feasibility",
+      "status": "testable_primary",
+      "statement": "Higher noisy P_feas does not necessarily imply proportionally higher exact-optimum probability P* or lower conditional objective E[C | F] across varying instance landscapes."
+    },
+    {
+      "id": "H4",
+      "title": "Circuit-resource and noise-exposure dependence",
+      "status": "testable_exploratory_associational",
+      "statement": "Between-encoding differences associate with transpiled physical qubits, CZ count, 2Q depth, and snapshot CZ/readout error exposure; correlations are observational and do not prove causation."
+    },
+    {
+      "id": "H5",
+      "title": "Classical identifiability and optimization difficulty",
+      "status": "testable_exploratory",
+      "statement": "Classical optimality gap (Delta_gap = C_2 - C*), cost span R_C = C_max - C_min, and feasible-cost spread relate to P* concentration and transferability (including D->E and E->D failure cases)."
+    },
+    {
+      "id": "H6",
+      "title": "Grouped out-of-sample parameter transfer",
+      "status": "testable_primary",
+      "statement": "Normalized parameters learned exclusively on the 15 training sequence groups improve E[C | F] and P* over p = 0 uniform baselines when transferred zero-shot to the 10 held-out sequence groups (analyzed at sequence-group level)."
+    }
+  ],
+  "evaluation_hierarchy": {
+    "level_a_ideal": {
+      "backend": "qiskit.quantum_info.Statevector (noiseless exact)",
+      "optimization_performed_here": true,
+      "near_zero_cost_handling": "Because classical min_cost can be ~1.5e-5 (e.g. A->A, near zero), unscaled approximation ratios C/C* are ill-conditioned and MUST NOT be used. Report normalized objective gap Delta_norm = (E[C] - C_min) / (C_max - C_min) in [0, 1] and raw optimality gap E[C] - C*."
+    },
+    "level_b_frozen_aer": {
+      "simulator": "AerSimulator(method='density_matrix', enable_truncation=True)",
+      "frozen_calibration_snapshot": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json",
+      "frozen_calibration_sha256": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+      "frozen_noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+      "physical_layout": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        16,
+        5,
+        23,
+        6,
+        22
+      ],
+      "transpiler_options": {
+        "optimization_level": 1,
+        "seed_transpiler": 42,
+        "dynamical_decoupling": false,
+        "twirling": false
+      },
+      "historical_comparability_warning": "Do NOT pool CP-09 (2026-12-18 calibration 5f8f49ed..., 8192 shots) with CP-10/11/12 (2026-12-19 calibration b66e897b..., [140..122] layout, 2048 shots) without explicit separation."
+    },
+    "level_c_future_qpu": {
+      "status": "deferred_future_stage_requires_explicit_manifest_authorization",
+      "requires_explicit_user_approval": true,
+      "assumes_free_allocation": false,
+      "required_manifest_fields": [
+        "backend_name",
+        "fresh_calibration_snapshot_and_sha256",
+        "circuit_ids_and_pub_order",
+        "compiled_qpy_sha256",
+        "shots_per_circuit",
+        "num_jobs_and_mode (SamplerV2 job mode)",
+        "estimated_qpu_seconds_and_max_budget",
+        "verified_account_allocation_timestamp",
+        "retry_policy (zero blind retries)",
+        "expected_result_paths",
+        "explicit_stop_conditions"
+      ]
+    }
+  },
+  "train_test_and_transfer_protocol": {
+    "frozen_split_counts": {
+      "train_groups": 15,
+      "train_instances": 45,
+      "test_groups": 10,
+      "test_instances": 30
+    },
+    "primary_design": "train_group_equal_weight_zero_shot_parameter_transfer",
+    "primary_design_steps": [
+      "1. Optimize normalized (gamma_tilde, beta_tilde) in Level-A Statevector per training instance (45 instances).",
+      "2. Select one frozen shared normalized parameter policy per (encoding, p) minimizing equal-weighted (1/15 per group) mean normalized objective across the 15 training sequence groups (anchoring B->D to 1/15 group weight).",
+      "3. Freeze shared normalized angles and apply instance-specific denormalization (gamma_circuit = gamma_tilde / R_C, beta_circuit = beta_tilde / Delta_total) zero-shot to the 10 held-out test groups (30 instances) in Level A and Level B."
+    ],
+    "secondary_design": "per_instance_ideal_optimization_ceiling (evaluated separately as an in-sample oracle upper bound to measure transfer gap; never labeled held-out generalization).",
+    "alternatives_considered": [
+      "Raw B->D (CP-07) anchor transfer to all 75 instances (secondary comparator baseline).",
+      "Pure per-instance optimization across all 75 instances (rejected as primary because it precludes out-of-sample generalization claims).",
+      "Joint multi-instance COBYLA directly inside noisy Aer density_matrix (rejected due to shot-noise confounding and ~10^5-10^6 runtime cost)."
+    ]
+  },
+  "qaoa_optimization_config": {
+    "recommended_primary_depths": [
+      1,
+      2
+    ],
+    "zero_depth_baseline": 0,
+    "optimizer": "COBYLA",
+    "bounds_normalized": [
+      0.0,
+      6.283185307179586
+    ],
+    "rhobeg": 0.5,
+    "tol": 0.0001,
+    "trotter_steps": 1,
+    "restarts_plan_b_baseline": 8,
+    "max_evaluations_plan_b_baseline": 250,
+    "restarts_plan_a_conservative": 4,
+    "max_evaluations_plan_a_conservative": 200,
+    "seed_policy": "CP-07 B->D retains seed=42; per-instance restart seed = 42 + instance_index * 100 (deterministic, non-overlapping).",
+    "cost_normalization": "C_tilde = (C - C_min) / R_C where R_C = C_max - C_min; gamma_circuit = gamma_tilde / R_C.",
+    "mixer_normalization": "beta_circuit = beta_tilde / Delta_total (4*sqrt(3) for one_hot/domain_wall; 2 for binary_grover).",
+    "failed_restart_handling": "Retain all restarts in JSON (never drop eval-limit hits or non-converged restarts); select minimum best-objective finite restart for downstream evaluation.",
+    "optimization_vs_evaluation_separation": "Optimization executes exclusively in noiseless exact Statevector; noisy Aer evaluation runs strictly on frozen final angles with disjoint seed schedule 2000..2009."
+  },
+  "evaluation_metrics": {
+    "primary_metrics": {
+      "feasibility_probability": {
+        "formula": "P_feas = sum_{x in F} P(x)",
+        "zero_feas_handling": "Bounded in [0, 1]."
+      },
+      "optimal_solution_probability": {
+        "formula": "P* = sum_{x in argmin_F C(x)} P(x)",
+        "reference": "Exact CP-02 optimum."
+      },
+      "conditional_expected_cost": {
+        "formula": "E[C | F] = (sum_{x in F} P(x) C(x)) / P_feas",
+        "zero_feas_handling": "Undefined (NaN/null + flagged failure) if P_feas == 0; never substitute C_max or 0."
+      },
+      "full_space_tvd": {
+        "formula": "TVD_full(P, Q) = 0.5 * sum_{x in Omega} |P(x) - Q(x)|",
+        "references": [
+          "Level B vs Level A ideal",
+          "Level C QPU vs Level B baseline"
+        ]
+      }
+    },
+    "secondary_metrics": {
+      "runner_up_probability": "P_2 = P(x_2) where x_2 is CP-02 second-best assignment",
+      "normalized_expected_cost_gap": "Delta_norm = (E[C | F] - C_min) / R_C (replaces ill-defined C/C* ratio when C* ~ 0)",
+      "conditional_feasible_tvd": "TVD_cond(P, Q) = 0.5 * sum_{x in F} |P(x|F) - Q(x|F)| (kept strictly separate from TVD_full)",
+      "circuit_resources": [
+        "logical_qubits",
+        "physical_qubits",
+        "1q_gate_count",
+        "cz_gate_count",
+        "circuit_depth",
+        "2q_depth",
+        "calibration_error_exposure_estimate"
+      ],
+      "classical_identifiability": [
+        "optimality_gap",
+        "cost_span_R_C",
+        "true_sequence_recovered",
+        "cp02_optimal_assignment",
+        "near_optimal_count_within_0_05"
+      ]
+    }
+  },
+  "statistical_analysis_plan": {
+    "independent_generalization_unit": "true_two_window_sequence_group (N_train=15, N_test=10; 3 realizations nested per group, averaged per group before group-level inference).",
+    "pairing_unit": "Same (instance_id, seed_schedule) across the three encodings for encoding contrasts.",
+    "confidence_intervals": "Held-out between-encoding contrasts use paired group-level Student-t intervals (df = N_groups - 1 = 9 on test; or df = 14 on train) supplemented by two-sample Newcombe-Wilson / multinomial bootstrap (B=2000) for per-instance shot uncertainty.",
+    "primary_hypothesis_family_for_multiplicity": "Holm-Bonferroni / Benjamini-Hochberg FDR applied strictly to the pre-specified primary held-out family: 3 pairwise encoding contrasts x 2 depths (p=1, 2) x 3 primary metrics (P_feas, P*, E[C|F]) = 18 hypotheses evaluated on the 10 held-out sequence groups (exploratory subgroup/correlational analyses kept separate and unadjusted or flagged exploratory).",
+    "held_out_limitation_preserved": "All test-set reports must explicitly retain that D->E and E->D are absent from the 10 held-out groups; held-out generalization is conditional on these 10 realized groups rather than difficulty-balanced.",
+    "traceability_fields_required": [
+      "instance_id",
+      "encoding_name",
+      "depth_p",
+      "optimizer_config",
+      "seed",
+      "calibration_snapshot_sha256",
+      "compiled_circuit_sha256",
+      "shot_count",
+      "execution_id"
+    ]
+  },
+  "execution_plans": {
+    "plan_a_conservative": {
+      "plan_id": "Plan_A_Conservative",
+      "instances": {
+        "total": 30,
+        "train": 15,
+        "test": 15,
+        "train_sequence_groups": 5,
+        "test_sequence_groups": 5
+      },
+      "design": {
+        "num_encodings": 3,
+        "optimization_depths": [
+          1,
+          2
+        ],
+        "evaluation_depths": [
+          0,
+          1,
+          2
+        ],
+        "optimization_restarts": 4,
+        "max_evaluations_per_restart": 200,
+        "include_secondary_per_instance_test_optimization": false,
+        "aer_repetitions_per_circuit": 5,
+        "aer_shots_per_repetition": 2048,
+        "aer_shots_per_circuit_total": 10240
+      },
+      "level_a_ideal_statevector": {
+        "primary_train_optimization_runs": 90,
+        "primary_train_restarts": 360,
+        "primary_max_objective_evaluations": 72000,
+        "secondary_test_optimization_runs": 0,
+        "secondary_test_restarts": 0,
+        "secondary_max_objective_evaluations": 0,
+        "frozen_policy_evaluation_circuits": 270,
+        "combined_max_statevector_executions": 72270,
+        "assumption_ms_per_statevector_eval": 12.0,
+        "estimated_primary_runtime_minutes": 14.4,
+        "estimated_combined_runtime_minutes": 14.45,
+        "note": "Estimated classical runtime only (NOT measured runtime)."
+      },
+      "level_b_frozen_aer_density_matrix": {
+        "unique_transpiled_circuits": 270,
+        "aer_simulation_executions": 1350,
+        "shots_per_execution": 2048,
+        "total_aer_shots": 2764800,
+        "assumption_sec_per_aer_execution": 8.0,
+        "estimated_serial_runtime_hours": 3.0,
+        "note": "Estimated classical runtime only; serial wall-clock reduces linearly with multi-process workers."
+      },
+      "level_c_future_qpu_proposal": {
+        "authorized_in_cp14": false,
+        "qpu_circuit_count_range": [
+          9,
+          18
+        ],
+        "shots_per_circuit": 2048,
+        "total_qpu_shots_range": [
+          18432,
+          36864
+        ],
+        "note": "Strictly conditional on future account allocation check and explicit per-manifest user approval."
+      },
+      "train_groups_subset": [
+        "A->B",
+        "B->D",
+        "C->A",
+        "D->E",
+        "E->C"
+      ],
+      "test_groups_subset": [
+        "A->D",
+        "B->A",
+        "C->E",
+        "D->D",
+        "E->B"
+      ],
+      "purpose": "Protocol smoke & transfer validation on 30 instances before scaling to all 75 instances."
+    },
+    "plan_b_full_benchmark": {
+      "plan_id": "Plan_B_Full_Benchmark",
+      "instances": {
+        "total": 75,
+        "train": 45,
+        "test": 30,
+        "train_sequence_groups": 15,
+        "test_sequence_groups": 10
+      },
+      "design": {
+        "num_encodings": 3,
+        "optimization_depths": [
+          1,
+          2
+        ],
+        "evaluation_depths": [
+          0,
+          1,
+          2
+        ],
+        "optimization_restarts": 8,
+        "max_evaluations_per_restart": 250,
+        "include_secondary_per_instance_test_optimization": true,
+        "aer_repetitions_per_circuit": 10,
+        "aer_shots_per_repetition": 2048,
+        "aer_shots_per_circuit_total": 20480
+      },
+      "level_a_ideal_statevector": {
+        "primary_train_optimization_runs": 270,
+        "primary_train_restarts": 2160,
+        "primary_max_objective_evaluations": 540000,
+        "secondary_test_optimization_runs": 180,
+        "secondary_test_restarts": 1440,
+        "secondary_max_objective_evaluations": 360000,
+        "frozen_policy_evaluation_circuits": 675,
+        "combined_max_statevector_executions": 900675,
+        "assumption_ms_per_statevector_eval": 12.0,
+        "estimated_primary_runtime_minutes": 108.0,
+        "estimated_combined_runtime_minutes": 180.13,
+        "note": "Estimated classical runtime only (NOT measured runtime)."
+      },
+      "level_b_frozen_aer_density_matrix": {
+        "unique_transpiled_circuits": 675,
+        "aer_simulation_executions": 6750,
+        "shots_per_execution": 2048,
+        "total_aer_shots": 13824000,
+        "assumption_sec_per_aer_execution": 8.0,
+        "estimated_serial_runtime_hours": 15.0,
+        "note": "Estimated classical runtime only; serial wall-clock reduces linearly with multi-process workers."
+      },
+      "level_c_future_qpu_proposal": {
+        "authorized_in_cp14": false,
+        "qpu_circuit_count_range": [
+          15,
+          36
+        ],
+        "shots_per_circuit": 2048,
+        "total_qpu_shots_range": [
+          30720,
+          73728
+        ],
+        "note": "Strictly conditional on future account allocation check and explicit per-manifest user approval."
+      },
+      "purpose": "Complete 75-instance (45 train / 30 held-out) ideal and frozen-calibration Aer generalization benchmark."
+    }
+  },
+  "unresolved_design_questions": [
+    "Whether cross-instance transfer medoid vs. equal-weighted group centroid converges better at p=2 across heterogeneous cost spans R_C (to be verified on training split only in CP-15).",
+    "Actual remaining IBM Quantum Open Plan rolling allocation at the time of future Level-C authorization."
+  ],
+  "stop_conditions": [
+    "Any modification to CP-01/CP-02 equations, CP-13 arrays/manifest, or CP-09..CP-12.2 historical files.",
+    "Optimizing QAOA angles on held-out test instances and claiming held-out parameter generalization.",
+    "Comparing encodings with mismatched optimization restart/eval budgets without explicit justification.",
+    "Submitting QPU jobs without separate explicit user approval of exact manifest and QPY hashes."
+  ],
+  "protected_artifact_hashes": {
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+    "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+    "results/cp10_qpu_hardware_results.json": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+    "results/cp10_submitted_job_receipt.json": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+    "results/cp09_noisy_qaoa.json": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+    "docs/cp09_noisy_qaoa.md": "368988fbac0f4bbf0bf68e7a3809dd04b2a18eea1c3911637f0c0cadb2dd14b6",
+    "results/cp11_matched_calibration_validation.json": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+    "results/cp11_1_statistical_audit.json": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+    "results/cp11_2_reporting_consistency_audit.json": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+    "results/cp12_noise_component_ablation.json": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+    "docs/cp12_noise_component_ablation.md": "a71bd78478dbc45b0f059552047d86dc41d881d4121afc2bb25484d22fb4c119",
+    "results/cp12_1_thermal_isolation_audit.json": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+    "docs/cp12_1_thermal_isolation_audit.md": "03ff108082e5e042788a290deed9da2e0915e252b20a271f71f4a603d0806a86",
+    "results/cp12_2_statistical_consistency_audit.json": "76e95eef986b136a2929dac17c7bbda7cc0cc73c02ba08c431c5857c28810a37",
+    "docs/cp12_2_statistical_consistency_audit.md": "a242098d673cbfad15d3a70adbf01b015d0b1cf75a32d8b145fe7d6856741f97",
+    "experiments/cp01_duffing_weak_form.py": "f1f5a7c3baf0f136898ea01481eca9d90abc3c312baf0b2bf8517f37f0f73096",
+    "experiments/cp02_classical_reference.py": "99cb65bf692f5430db09e60a389fba40bc896b68482bc7dd056f599ca7783b3a",
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "results/cp13_multi_instance_audit.json": "7735333c3cb98aceb4a9912fa9145fe2c2d4ffc6059656793c82e601bf45b152",
+    "docs/cp13_multi_instance_dataset.md": "fae204468db800d0d78cabf2fca6d56be48fbc854f39cd9353810f001af792cb"
+  }
+}
