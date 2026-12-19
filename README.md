@@ -39,11 +39,11 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | **Phase 4** | Constraint-preserving QAOA mixers, full $p$-layer circuit integration, & variational optimization (CP-05–CP-07) | **Completed** (CP-05–CP-07) |
 | **Phase 5** | Ideal statevector verification & benchmarking (CP-06–CP-07); Qiskit Aer device noise infrastructure (CP-08) & frozen-calibration noisy QAOA benchmarks (CP-09) | **Completed** (CP-06–CP-09) |
 | **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez`; `ibm_marrakesh` retired Dec 2026) | **Completed** (CP-10 Pilot) |
-| **Phase 7** | Comparative statistical analysis, ablation studies, and publication preparation | Proposed |
+| **Phase 7** | Noise-component sensitivity & ablation (CP-12), multi-day hardware campaigns, and publication figures | CP-12 Completed; Rest Proposed |
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-11)
+### Completed (CP-00 to CP-12)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
@@ -56,6 +56,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-09**: Implemented purely offline frozen-calibration `NoiseModel` reconstruction, deterministic `10`-qubit connected-prefix physical subgraph selection, compiled-circuit noiseless correctness gating, and `8192`-shot × `10`-seed Aer `density_matrix` benchmarks across all three encodings at $p = 0, 1, 2$ (`src/qaoa_model_selection/simulation/noisy_benchmark.py`, [`docs/cp09_noisy_qaoa.md`](docs/cp09_noisy_qaoa.md), [`experiments/cp09_noisy_qaoa.py`](experiments/cp09_noisy_qaoa.py), [`results/cp09_noisy_qaoa.json`](results/cp09_noisy_qaoa.json)).
 - **CP-10**: Executed the approved 9-circuit, `2,048`-shot/circuit (`18,432` total shots, `8` quantum seconds) `SamplerV2` job-mode hardware pilot on `ibm_fez` (`job_id = dcjahae3bgfs73doqkgg`) on the calibration-audited `[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]` layout (`src/qaoa_model_selection/simulation/hardware_pilot.py`, [`docs/cp10_physical_qpu_validation.md`](docs/cp10_physical_qpu_validation.md), [`experiments/cp10_qpu_hardware_pilot.py`](experiments/cp10_qpu_hardware_pilot.py), [`results/cp10_qpu_hardware_results.json`](results/cp10_qpu_hardware_results.json)).
 - **CP-11 / CP-11.1 / CP-11.2**: Performed purely offline matched-calibration Aer (`density_matrix`, `10` seeds `2000..2009` × `2,048` shots) validation against immutable `ibm_fez` QPU counts using the exact December 19 snapshot (`ibm_fez_calibration_cp10_20261219T154053Z.json`) and exact submitted QPY circuits, plus estimand-consistent two-sample bootstrap / Newcombe–Wilson / pooled-score statistical auditing (`src/qaoa_model_selection/simulation/matched_validation.py`, `statistical_audit.py`, `reporting_audit.py`, [`docs/cp11_matched_calibration_validation.md`](docs/cp11_matched_calibration_validation.md), [`experiments/cp11_matched_calibration_validation.py`](experiments/cp11_matched_calibration_validation.py), [`experiments/cp11_1_statistical_audit.py`](experiments/cp11_1_statistical_audit.py), [`experiments/cp11_2_reporting_consistency_audit.py`](experiments/cp11_2_reporting_consistency_audit.py), [`results/cp11_matched_calibration_validation.json`](results/cp11_matched_calibration_validation.json), [`results/cp11_1_statistical_audit.json`](results/cp11_1_statistical_audit.json), [`results/cp11_2_reporting_consistency_audit.json`](results/cp11_2_reporting_consistency_audit.json)).
+- **CP-12**: Conducted controlled 9-variant noise-component sensitivity and non-additivity ablation across all 9 QPY circuits (`2,048` shots × `10` matched seeds `2000..2009` per variant: `baseline`, `ideal`, `no_1q_error`, `no_cz_error`, `no_readout_error`, `no_thermal_relaxation`, `gate_only`, `readout_only`, `thermal_only`), establishing CZ dominance at $p=2$ and sub-/super-additive component interactions (`src/qaoa_model_selection/simulation/noise_ablation.py`, [`docs/cp12_noise_component_ablation.md`](docs/cp12_noise_component_ablation.md), [`experiments/cp12_noise_component_ablation.py`](experiments/cp12_noise_component_ablation.py), [`results/cp12_noise_component_ablation.json`](results/cp12_noise_component_ablation.json)).
 
 ### Proposed / Not Yet Implemented
 - Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
@@ -78,7 +79,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp08_backend_noise_model.md
 │   ├── cp09_noisy_qaoa.md
 │   ├── cp10_physical_qpu_validation.md
-│   └── cp11_matched_calibration_validation.md
+│   ├── cp11_matched_calibration_validation.md
+│   └── cp12_noise_component_ablation.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
@@ -92,8 +94,9 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp10_qpu_hardware_pilot.py
 │   ├── cp11_matched_calibration_validation.py
 │   ├── cp11_1_statistical_audit.py
-│   └── cp11_2_reporting_consistency_audit.py
-├── results/                        # Simulation/hardware JSONs (CP-09–CP-11 artifacts tracked)
+│   ├── cp11_2_reporting_consistency_audit.py
+│   └── cp12_noise_component_ablation.py
+├── results/                        # Simulation/hardware JSONs (CP-09–CP-12 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
 │       ├── circuits/               # Preparation, oracles, cost layers, mixers, full QAOA (CP-03 to CP-06)
@@ -120,10 +123,11 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── exact_solver.py
 │       │   ├── objective.py
 │       │   └── qaoa_optimizer.py
-│       ├── simulation/             # Ideal, frozen-noise & hardware validation (CP-06, CP-08–CP-11)
+│       ├── simulation/             # Ideal, frozen-noise & hardware validation (CP-06, CP-08–CP-12)
 │       │   ├── __init__.py
 │       │   ├── hardware_pilot.py
 │       │   ├── matched_validation.py
+│       │   ├── noise_ablation.py
 │       │   ├── noise_model.py
 │       │   ├── noisy_benchmark.py
 │       │   ├── reporting_audit.py
@@ -141,6 +145,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_hardware_pilot.py
 │   ├── test_matched_validation.py
 │   ├── test_mixer_invariance.py
+│   ├── test_noise_ablation.py
 │   ├── test_noise_model.py
 │   ├── test_noisy_benchmark.py
 │   ├── test_objective.py
@@ -214,4 +219,6 @@ python experiments/cp11_matched_calibration_validation.py
 python experiments/cp11_1_statistical_audit.py
 # Offline CP-11.2 inference consistency and complete probability-interval audit:
 python experiments/cp11_2_reporting_consistency_audit.py
+# Offline CP-12 controlled 9-variant noise-component ablation (2048 shots x 10 seeds 2000..2009):
+python experiments/cp12_noise_component_ablation.py
 ```
