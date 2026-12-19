@@ -41,20 +41,28 @@ from qaoa_model_selection.encodings import (
 )
 from qaoa_model_selection.optimisation.qaoa_optimizer import (
     COBYLAOptimizerConfig,
+    compute_cost_normalization,
     mixer_spectral_width,
+    normalize_expected_cost,
+    normalized_to_circuit_angles,
+    optimize_qaoa_parameters,
 )
-from qaoa_model_selection.simulation.hardware_pilot import PREFERRED_PHYSICAL_SUBGRAPH_10Q
 from qaoa_model_selection.simulation.matched_validation import (
     CP11_SEED_SCHEDULE,
     CP11_SHOTS_PER_REP,
+    EXPECTED_CP10_MANIFEST_REL,
     EXPECTED_CP10_NOISE_MODEL_SHA256,
+    EXPECTED_CP10_QPY_REL,
+    EXPECTED_CP10_QPY_SHA256,
     EXPECTED_CP10_SNAPSHOT_REL,
     EXPECTED_CP10_SNAPSHOT_SHA256,
 )
 
 CP14_SCHEMA_VERSION = "1.0.0"
+CP14_AUDIT_REVISION = "CP-14.1"
 CP14_PROTOCOL_JSON_REL = "results/cp14_experimental_protocol.json"
 CP14_PROTOCOL_DOCS_REL = "docs/cp14_experimental_protocol.md"
+CP09_RESULTS_REL = "results/cp09_noisy_qaoa.json"
 CP14_PROTECTED_RELS: tuple[str, ...] = PROTECTED_HISTORICAL_RELS + (
     CP13_ARRAYS_REL,
     CP13_MANIFEST_REL,
@@ -88,29 +96,48 @@ def compute_plan_resource_budget(
     qpu_candidate_circuits_max: int,
     qpu_shots_per_circuit: int,
 ) -> dict[str, Any]:
-    """Compute exact, internally consistent resource arithmetic for an experimental plan."""
+    """Compute strictly unit-separated resource arithmetic for an experimental plan."""
     total_instances = int(num_train_instances + num_test_instances)
     n_opt_depths = len(opt_depths)
     n_eval_depths = len(eval_depths)
 
+    # 1. Optimizer objective evaluations (Statevector COBYLA)
     train_opt_problems = num_train_instances * num_encodings * n_opt_depths
     train_opt_restarts = train_opt_problems * restarts
-    train_max_statevector_evals = train_opt_restarts * max_evals_per_restart
+    train_max_optimizer_evals = train_opt_restarts * max_evals_per_restart
 
-    sec_test_opt_problems = (num_test_instances * num_encodings * n_opt_depths) if include_secondary_per_instance_test_opt else 0
+    sec_test_opt_problems = (
+        (num_test_instances * num_encodings * n_opt_depths)
+        if include_secondary_per_instance_test_opt
+        else 0
+    )
     sec_test_opt_restarts = sec_test_opt_problems * restarts
-    sec_test_max_statevector_evals = sec_test_opt_restarts * max_evals_per_restart
+    sec_test_max_optimizer_evals = sec_test_opt_restarts * max_evals_per_restart
+    combined_max_optimizer_evals = train_max_optimizer_evals + sec_test_max_optimizer_evals
 
-    level_a_transfer_circuits = total_instances * num_encodings * n_eval_depths
-    total_max_statevector_evals = train_max_statevector_evals + sec_test_max_statevector_evals + level_a_transfer_circuits
+    # 2. Unique circuit configurations (explicitly includes p=0, p=1, p=2 in eval_depths)
+    frozen_policy_eval_circuits_total = total_instances * num_encodings * n_eval_depths
+    frozen_policy_eval_circuits_train = num_train_instances * num_encodings * n_eval_depths
+    frozen_policy_eval_circuits_test = num_test_instances * num_encodings * n_eval_depths
+    frozen_policy_eval_circuits_per_depth = total_instances * num_encodings
+    secondary_oracle_eval_circuits_test = sec_test_opt_problems
 
-    level_b_circuits = total_instances * num_encodings * n_eval_depths
-    level_b_aer_executions = level_b_circuits * aer_seeds
-    level_b_total_shots = level_b_aer_executions * aer_shots_per_seed
+    # 3. Aer simulation runs & 4. Shots (primary frozen-policy evaluation over eval_depths)
+    level_b_unique_circuits = frozen_policy_eval_circuits_total
+    level_b_aer_runs = level_b_unique_circuits * aer_seeds
+    level_b_total_shots = level_b_aer_runs * aer_shots_per_seed
 
-    est_level_a_primary_minutes = (train_max_statevector_evals * assumed_ms_per_statevector_eval) / (1000.0 * 60.0)
-    est_level_a_with_sec_minutes = (total_max_statevector_evals * assumed_ms_per_statevector_eval) / (1000.0 * 60.0)
-    est_level_b_hours = (level_b_aer_executions * assumed_sec_per_aer_circuit_run) / 3600.0
+    # 5. Heuristic serial runtime estimates (NOT measured runtime; kept strictly by stage)
+    est_level_a_primary_opt_minutes = (
+        train_max_optimizer_evals * assumed_ms_per_statevector_eval
+    ) / (1000.0 * 60.0)
+    est_level_a_secondary_opt_minutes = (
+        sec_test_max_optimizer_evals * assumed_ms_per_statevector_eval
+    ) / (1000.0 * 60.0)
+    est_level_a_frozen_eval_minutes = (
+        frozen_policy_eval_circuits_total * assumed_ms_per_statevector_eval
+    ) / (1000.0 * 60.0)
+    est_level_b_serial_hours = (level_b_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
 
     return {
         "plan_id": plan_id,
@@ -125,6 +152,7 @@ def compute_plan_resource_budget(
             "num_encodings": int(num_encodings),
             "optimization_depths": list(opt_depths),
             "evaluation_depths": list(eval_depths),
+            "evaluation_depths_includes_p0": 0 in eval_depths,
             "optimization_restarts": int(restarts),
             "max_evaluations_per_restart": int(max_evals_per_restart),
             "include_secondary_per_instance_test_optimization": bool(include_secondary_per_instance_test_opt),
@@ -132,30 +160,52 @@ def compute_plan_resource_budget(
             "aer_shots_per_repetition": int(aer_shots_per_seed),
             "aer_shots_per_circuit_total": int(aer_seeds * aer_shots_per_seed),
         },
-        "level_a_ideal_statevector": {
-            "primary_train_optimization_runs": int(train_opt_problems),
+        "optimizer_objective_evaluations": {
+            "unit": "statevector_cobyla_objective_evaluations",
+            "primary_train_optimization_problems": int(train_opt_problems),
             "primary_train_restarts": int(train_opt_restarts),
-            "primary_max_objective_evaluations": int(train_max_statevector_evals),
-            "secondary_test_optimization_runs": int(sec_test_opt_problems),
-            "secondary_test_restarts": int(sec_test_opt_restarts),
-            "secondary_max_objective_evaluations": int(sec_test_max_statevector_evals),
-            "frozen_policy_evaluation_circuits": int(level_a_transfer_circuits),
-            "combined_max_statevector_executions": int(total_max_statevector_evals),
-            "assumption_ms_per_statevector_eval": float(assumed_ms_per_statevector_eval),
-            "estimated_primary_runtime_minutes": round(est_level_a_primary_minutes, 2),
-            "estimated_combined_runtime_minutes": round(est_level_a_with_sec_minutes, 2),
-            "note": "Estimated classical runtime only (NOT measured runtime).",
+            "primary_train_max_evaluations": int(train_max_optimizer_evals),
+            "secondary_test_oracle_problems": int(sec_test_opt_problems),
+            "secondary_test_oracle_restarts": int(sec_test_opt_restarts),
+            "secondary_test_oracle_max_evaluations": int(sec_test_max_optimizer_evals),
+            "combined_optimizer_max_evaluations": int(combined_max_optimizer_evals),
+            "note": "Count includes only COBYLA objective evaluations; never mixed with circuit configs or Aer shots.",
         },
-        "level_b_frozen_aer_density_matrix": {
-            "unique_transpiled_circuits": int(level_b_circuits),
-            "aer_simulation_executions": int(level_b_aer_executions),
-            "shots_per_execution": int(aer_shots_per_seed),
+        "unique_circuit_configurations": {
+            "unit": "unique_logical_and_transpiled_circuits",
+            "evaluation_depths_included": list(eval_depths),
+            "includes_p0_p1_p2": tuple(eval_depths) == (0, 1, 2),
+            "frozen_policy_eval_circuits_total": int(frozen_policy_eval_circuits_total),
+            "frozen_policy_eval_circuits_train": int(frozen_policy_eval_circuits_train),
+            "frozen_policy_eval_circuits_test": int(frozen_policy_eval_circuits_test),
+            "frozen_policy_eval_circuits_per_depth": int(frozen_policy_eval_circuits_per_depth),
+            "secondary_oracle_eval_circuits_test": int(secondary_oracle_eval_circuits_test),
+            "note": "Zero-shot Level A and Level B evaluate the exact same frozen-policy circuit set across p=0, 1, 2.",
+        },
+        "aer_simulation_runs": {
+            "unit": "aer_density_matrix_simulator_executions",
+            "unique_transpiled_circuits": int(level_b_unique_circuits),
+            "repetitions_per_circuit": int(aer_seeds),
+            "total_aer_runs": int(level_b_aer_runs),
+        },
+        "shots": {
+            "unit": "measurement_shots",
+            "shots_per_aer_run": int(aer_shots_per_seed),
+            "shots_per_unique_circuit": int(aer_seeds * aer_shots_per_seed),
             "total_aer_shots": int(level_b_total_shots),
-            "assumption_sec_per_aer_execution": float(assumed_sec_per_aer_circuit_run),
-            "estimated_serial_runtime_hours": round(est_level_b_hours, 2),
-            "note": "Estimated classical runtime only; serial wall-clock reduces linearly with multi-process workers.",
         },
-        "level_c_future_qpu_proposal": {
+        "estimated_serial_execution_time": {
+            "is_measured_runtime": False,
+            "is_heuristic_estimate": True,
+            "assumption_ms_per_statevector_eval": float(assumed_ms_per_statevector_eval),
+            "level_a_primary_optimizer_minutes": round(est_level_a_primary_opt_minutes, 2),
+            "level_a_secondary_oracle_optimizer_minutes": round(est_level_a_secondary_opt_minutes, 2),
+            "level_a_frozen_policy_eval_minutes": round(est_level_a_frozen_eval_minutes, 4),
+            "assumption_sec_per_aer_run": float(assumed_sec_per_aer_circuit_run),
+            "level_b_aer_serial_hours": round(est_level_b_serial_hours, 2),
+            "note": "Heuristic planning estimates ONLY (never measured runtimes); Level B scales linearly across workers.",
+        },
+        "potential_qpu_circuit_submissions": {
             "authorized_in_cp14": False,
             "qpu_circuit_count_range": [int(qpu_candidate_circuits_min), int(qpu_candidate_circuits_max)],
             "shots_per_circuit": int(qpu_shots_per_circuit),
@@ -163,7 +213,7 @@ def compute_plan_resource_budget(
                 int(qpu_candidate_circuits_min * qpu_shots_per_circuit),
                 int(qpu_candidate_circuits_max * qpu_shots_per_circuit),
             ],
-            "note": "Strictly conditional on future account allocation check and explicit per-manifest user approval.",
+            "note": "Deferred Level C only; strictly conditional on future allocation verification and explicit per-manifest approval.",
         },
     }
 
@@ -183,7 +233,22 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
 
     manifest = json.loads((root / CP13_MANIFEST_REL).read_text(encoding="utf-8"))
     cp13_audit = json.loads((root / CP13_AUDIT_RESULTS_REL).read_text(encoding="utf-8"))
-    cp10_manifest = json.loads((root / "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json").read_text(encoding="utf-8"))
+    cp10_manifest = json.loads((root / EXPECTED_CP10_MANIFEST_REL).read_text(encoding="utf-8"))
+    cp09_results = json.loads((root / CP09_RESULTS_REL).read_text(encoding="utf-8"))
+
+    # Derive authoritative CP-10.3 layout directly from the saved CP-10.3 preflight manifest
+    cp10_3_layout_block = cp10_manifest["physical_layout"]
+    cp10_3_ordered_10q = [int(q) for q in cp10_3_layout_block["ordered_10q_prefix"]]
+    cp10_3_encoding_layouts = {
+        enc_name: [int(q) for q in qubits]
+        for enc_name, qubits in cp10_3_layout_block["encoding_initial_layouts"].items()
+    }
+    cp09_historical_10q = [int(q) for q in cp09_results["physical_subgraph"]["ordered_10q_prefix"]]
+    cp09_historical_encoding_layouts = {
+        enc_name: [int(q) for q in qubits]
+        for enc_name, qubits in cp09_results["physical_subgraph"]["encoding_initial_layouts"].items()
+    }
+    assert cp10_3_ordered_10q != cp09_historical_10q
 
     # Confirm frozen CP-13 counts & splits directly from manifest
     instances = manifest["instances"]
@@ -253,6 +318,7 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
 
     protocol: dict[str, Any] = {
         "schema_version": CP14_SCHEMA_VERSION,
+        "audit_revision": CP14_AUDIT_REVISION,
         "created_utc": datetime.now(timezone.utc).isoformat(),
         "execution_status": {
             "cp14_mode": "design_and_protocol_definition_only",
@@ -323,6 +389,14 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
                 "title": "Noisy feasibility separation",
                 "status": "testable_primary",
                 "statement": "Under the frozen CP-10 ibm_fez noise model at p >= 1, P_feas exhibits consistent between-encoding ordering (binary_grover vs. domain_wall vs. one_hot) across held-out sequence groups.",
+                "operational_definition": {
+                    "comparison_unit": "Held-out true two-window sequence group mean of pooled-shot P_feas across its 3 noise realizations at depth p in {1, 2}.",
+                    "num_held_out_groups": 10,
+                    "plan_a_subset_groups": 5,
+                    "summary_statistic": "Kendall's coefficient of concordance W across the k=3 encodings (evaluated separately at p=1 and p=2), paired with pairwise group dominance counts and mean group differences Delta P_feas.",
+                    "tie_handling": "Average mid-ranks (scipy rankdata method='average') with standard tie-correction factor in Kendall's W; exact pairwise ties (|diff| <= 1e-12) scored 0.5 and reported explicitly as strict_win/tie/loss.",
+                    "uncertainty_reporting": "Paired group-level 95% Student-t CIs (df=9 for 10 held-out groups) for pairwise differences plus nonparametric group-cluster bootstrap (B=2000 resamples over held-out sequence groups) 95% percentile CI for Kendall's W and pairwise means.",
+                },
             },
             {
                 "id": "H3",
@@ -347,6 +421,13 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
                 "title": "Grouped out-of-sample parameter transfer",
                 "status": "testable_primary",
                 "statement": "Normalized parameters learned exclusively on the 15 training sequence groups improve E[C | F] and P* over p = 0 uniform baselines when transferred zero-shot to the 10 held-out sequence groups (analyzed at sequence-group level).",
+                "operational_definition": {
+                    "training_objective": "Minimize instance-normalized Statevector expected cost C_tilde = (E[C] - C_min) / R_C via COBYLA within [0, 2*pi]^{2p}; per-instance restart selection picks the finite restart with minimum final_normalized_cost (tie-broken by highest final_optimal_probability, then lowest restart_index).",
+                    "group_weighting_and_policy_criterion": "For candidate normalized parameters theta = (gamma_tilde, beta_tilde), score J_train(theta) = (1 / 15) * sum_{g in G_train} [(1 / 3) * sum_{i in g} C_tilde_i(gamma_tilde / R_{C,i}, beta_tilde / Delta_total)], giving each of the 15 training groups equal 1/15 weight. Candidate pool consists strictly of the 45 per-instance training-optimal vectors plus their group-balanced Euclidean centroid.",
+                    "policy_tie_breaking": "If two candidates lie within 1e-12 on J_train, select highest training group-weighted mean P*, then lowest source instance_index (with centroid prioritized before individual indices on exact tie).",
+                    "held_out_isolation": "The 30 held-out instances (10 groups) never influence restart selection, centroid calculation, candidate scoring, or tie-breaking.",
+                    "p0_comparison_and_evaluation": "Freeze selected policy theta* per (encoding, p in {1, 2}), denormalize per held-out instance (gamma_tilde / R_{C,j}, beta_tilde / Delta_total), and test paired group-level differences in E[C | F] and P* vs. matched encoding p=0 uniform baseline |psi_0> across the 10 held-out groups (paired Student-t CIs, df=9).",
+                },
             },
         ],
         "evaluation_hierarchy": {
@@ -362,9 +443,26 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
             "level_b_frozen_aer": {
                 "simulator": "AerSimulator(method='density_matrix', enable_truncation=True)",
                 "frozen_calibration_snapshot": EXPECTED_CP10_SNAPSHOT_REL,
-                "frozen_calibration_sha256": EXPECTED_CP10_SNAPSHOT_SHA256,
+                "frozen_calibration_canonical_sha256": EXPECTED_CP10_SNAPSHOT_SHA256,
+                "frozen_calibration_file_sha256": hashes_before[EXPECTED_CP10_SNAPSHOT_REL],
                 "frozen_noise_model_sha256": EXPECTED_CP10_NOISE_MODEL_SHA256,
-                "physical_layout": list(PREFERRED_PHYSICAL_SUBGRAPH_10Q),
+                "authoritative_qpy_reference": EXPECTED_CP10_QPY_REL,
+                "authoritative_qpy_sha256": EXPECTED_CP10_QPY_SHA256,
+                "authoritative_manifest_reference": EXPECTED_CP10_MANIFEST_REL,
+                "authoritative_physical_layout": {
+                    "source_artifact": EXPECTED_CP10_MANIFEST_REL,
+                    "selection_decision": cp10_3_layout_block["selection_decision"],
+                    "ordered_10q_prefix": cp10_3_ordered_10q,
+                    "encoding_initial_layouts": cp10_3_encoding_layouts,
+                },
+                "historical_superseded_cp09_layout": {
+                    "source_artifact": CP09_RESULTS_REL,
+                    "calibration_date_utc": cp09_results["frozen_calibration"]["calibration_last_update_utc"],
+                    "ordered_10q_prefix": cp09_historical_10q,
+                    "encoding_initial_layouts": cp09_historical_encoding_layouts,
+                    "status": "superseded_in_cp10_3_never_mix_without_explicit_label",
+                    "reason_superseded": cp10_manifest["supersedes_manifest"]["reason"],
+                },
                 "transpiler_options": {
                     "optimization_level": 1,
                     "seed_transpiler": 42,
@@ -372,8 +470,9 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
                     "twirling": False,
                 },
                 "historical_comparability_warning": (
-                    "Do NOT pool CP-09 (2026-12-18 calibration 5f8f49ed..., 8192 shots) with CP-10/11/12 "
-                    "(2026-12-19 calibration b66e897b..., [140..122] layout, 2048 shots) without explicit separation."
+                    "Do NOT pool CP-09 (2026-12-18 calibration 5f8f49ed..., layout [0,1,2,3,4,16,5,23,6,22], 8192 shots) "
+                    "with CP-10.3/11/12 (2026-12-19 calibration b66e897b..., authoritative layout [140,141,142,143,144,145,136,123,124,122], 2048 shots) "
+                    "without explicit separation."
                 ),
             },
             "level_c_future_qpu": {
@@ -423,8 +522,19 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
             "restarts_plan_a_conservative": 4,
             "max_evaluations_plan_a_conservative": 200,
             "seed_policy": "CP-07 B->D retains seed=42; per-instance restart seed = 42 + instance_index * 100 (deterministic, non-overlapping).",
-            "cost_normalization": "C_tilde = (C - C_min) / R_C where R_C = C_max - C_min; gamma_circuit = gamma_tilde / R_C.",
-            "mixer_normalization": "beta_circuit = beta_tilde / Delta_total (4*sqrt(3) for one_hot/domain_wall; 2 for binary_grover).",
+            "cost_normalization": "C_tilde = (<C> - C_min) / R_C where R_C = C_max - C_min over all 25 feasible states; gamma_circuit = gamma_tilde / R_C.",
+            "mixer_normalization": "beta_circuit = beta_tilde / Delta_total where Delta_total = L * Delta_local (4*sqrt(3) for one_hot/domain_wall; 2.0 for binary_grover; L=2 windows).",
+            "implementation_reference": {
+                "module": optimize_qaoa_parameters.__module__,
+                "functions": [
+                    compute_cost_normalization.__name__,
+                    normalize_expected_cost.__name__,
+                    mixer_spectral_width.__name__,
+                    normalized_to_circuit_angles.__name__,
+                    optimize_qaoa_parameters.__name__,
+                ],
+                "verified_match_cp07": True,
+            },
             "failed_restart_handling": "Retain all restarts in JSON (never drop eval-limit hits or non-converged restarts); select minimum best-objective finite restart for downstream evaluation.",
             "optimization_vs_evaluation_separation": "Optimization executes exclusively in noiseless exact Statevector; noisy Aer evaluation runs strictly on frozen final angles with disjoint seed schedule 2000..2009.",
         },
@@ -514,11 +624,13 @@ def validate_cp14_protocol_consistency(
     protocol_json_rel: str = CP14_PROTOCOL_JSON_REL,
     protocol_docs_rel: str = CP14_PROTOCOL_DOCS_REL,
 ) -> dict[str, Any]:
-    """Validate internal consistency across protocol JSON, Markdown doc, CP-13 manifest, and source code."""
+    """Validate internal consistency across protocol JSON, Markdown doc, CP-10.3/CP-13 manifests, and code."""
     root = repo_root or Path(__file__).resolve().parents[3]
     proto = json.loads((root / protocol_json_rel).read_text(encoding="utf-8"))
     md_text = (root / protocol_docs_rel).read_text(encoding="utf-8")
     manifest = json.loads((root / CP13_MANIFEST_REL).read_text(encoding="utf-8"))
+    cp10_manifest = json.loads((root / EXPECTED_CP10_MANIFEST_REL).read_text(encoding="utf-8"))
+    cp09_results = json.loads((root / CP09_RESULTS_REL).read_text(encoding="utf-8"))
 
     # 1. Execution strictly disabled
     exec_st = proto["execution_status"]
@@ -538,48 +650,142 @@ def validate_cp14_protocol_consistency(
         and ds_ref["total_instances"] == manifest["total_instances"] == 75
         and ds_ref["train_instances"] == 45
         and ds_ref["held_out_instances"] == 30
+        and ds_ref["train_sequence_groups"] == 15
+        and ds_ref["held_out_sequence_groups"] == 10
         and ds_ref["split_seed"] == manifest["split_config"]["split_seed"] == CP13_SPLIT_SEED
     )
 
-    # 3. Encodings match validated codebase
+    # 3. Encodings & spectral widths match validated CP-03/07 codebase
+    enc_objs = (OneHotEncoding(), DomainWallEncoding(), BinaryGroverEncoding())
     enc_names = [e["encoding_name"] for e in proto["encodings_and_mixers"]]
-    encodings_valid = enc_names == ["one_hot", "domain_wall", "binary_grover"]
+    encodings_valid = enc_names == ["one_hot", "domain_wall", "binary_grover"] and all(
+        math.isclose(
+            entry["spectral_width_total_delta"],
+            mixer_spectral_width(enc, num_windows=2)[1],
+            rel_tol=1e-12,
+            abs_tol=1e-12,
+        )
+        for entry, enc in zip(proto["encodings_and_mixers"], enc_objs)
+    )
 
-    # 4. Budget internal arithmetic verification for Plan A & Plan B
+    # 4. Authoritative CP-10.3 layout vs historical CP-09 layout
+    lb = proto["evaluation_hierarchy"]["level_b_frozen_aer"]
+    auth_layout = lb["authoritative_physical_layout"]
+    hist_layout = lb["historical_superseded_cp09_layout"]
+    layout_valid = (
+        "physical_layout" not in lb
+        and auth_layout["ordered_10q_prefix"] == cp10_manifest["physical_layout"]["ordered_10q_prefix"]
+        == [140, 141, 142, 143, 144, 145, 136, 123, 124, 122]
+        and auth_layout["encoding_initial_layouts"] == cp10_manifest["physical_layout"]["encoding_initial_layouts"]
+        and hist_layout["ordered_10q_prefix"] == cp09_results["physical_subgraph"]["ordered_10q_prefix"]
+        == [0, 1, 2, 3, 4, 16, 5, 23, 6, 22]
+        and auth_layout["ordered_10q_prefix"] != hist_layout["ordered_10q_prefix"]
+    )
+
+    # 5. Operationalized H2 & H6 and CP-07 parameter-normalization checks
+    hyps = {h["id"]: h for h in proto["research_hypotheses"]}
+    hypotheses_operationalized = (
+        "operational_definition" in hyps["H2"]
+        and "operational_definition" in hyps["H6"]
+        and hyps["H2"]["operational_definition"]["num_held_out_groups"] == 10
+        and "Kendall" in hyps["H2"]["operational_definition"]["summary_statistic"]
+        and "1 / 15" in hyps["H6"]["operational_definition"]["group_weighting_and_policy_criterion"]
+        and proto["qaoa_optimization_config"]["implementation_reference"]["verified_match_cp07"] is True
+    )
+
+    # 6. Unit-separated Plan A & Plan B budget verification
     pa = proto["execution_plans"]["plan_a_conservative"]
     pb = proto["execution_plans"]["plan_b_full_benchmark"]
     plan_a_consistent = (
         pa["instances"]["total"] == 30
-        and pa["level_a_ideal_statevector"]["primary_max_objective_evaluations"] == 15 * 3 * 2 * 4 * 200
-        and pa["level_b_frozen_aer_density_matrix"]["unique_transpiled_circuits"] == 30 * 3 * 3
-        and pa["level_b_frozen_aer_density_matrix"]["aer_simulation_executions"] == 270 * 5
-        and pa["level_b_frozen_aer_density_matrix"]["total_aer_shots"] == 1350 * 2048
+        and pa["instances"]["train"] == 15
+        and pa["instances"]["test"] == 15
+        and pa["instances"]["train_sequence_groups"] == 5
+        and pa["instances"]["test_sequence_groups"] == 5
+        and pa["optimizer_objective_evaluations"]["primary_train_optimization_problems"] == 15 * 3 * 2
+        and pa["optimizer_objective_evaluations"]["primary_train_restarts"] == 90 * 4
+        and pa["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 360 * 200
+        and pa["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 0
+        and pa["optimizer_objective_evaluations"]["combined_optimizer_max_evaluations"] == 72000
+        and pa["unique_circuit_configurations"]["includes_p0_p1_p2"] is True
+        and pa["unique_circuit_configurations"]["frozen_policy_eval_circuits_total"] == 30 * 3 * 3
+        and pa["unique_circuit_configurations"]["frozen_policy_eval_circuits_train"] == 135
+        and pa["unique_circuit_configurations"]["frozen_policy_eval_circuits_test"] == 135
+        and pa["aer_simulation_runs"]["unique_transpiled_circuits"] == 270
+        and pa["aer_simulation_runs"]["total_aer_runs"] == 270 * 5
+        and pa["shots"]["total_aer_shots"] == 1350 * 2048
+        and pa["estimated_serial_execution_time"]["is_measured_runtime"] is False
+        and pa["potential_qpu_circuit_submissions"]["authorized_in_cp14"] is False
     )
     plan_b_consistent = (
         pb["instances"]["total"] == 75
-        and pb["level_a_ideal_statevector"]["primary_max_objective_evaluations"] == 45 * 3 * 2 * 8 * 250
-        and pb["level_a_ideal_statevector"]["secondary_max_objective_evaluations"] == 30 * 3 * 2 * 8 * 250
-        and pb["level_b_frozen_aer_density_matrix"]["unique_transpiled_circuits"] == 75 * 3 * 3
-        and pb["level_b_frozen_aer_density_matrix"]["aer_simulation_executions"] == 675 * 10
-        and pb["level_b_frozen_aer_density_matrix"]["total_aer_shots"] == 6750 * 2048
+        and pb["instances"]["train"] == 45
+        and pb["instances"]["test"] == 30
+        and pb["instances"]["train_sequence_groups"] == 15
+        and pb["instances"]["test_sequence_groups"] == 10
+        and pb["optimizer_objective_evaluations"]["primary_train_optimization_problems"] == 45 * 3 * 2
+        and pb["optimizer_objective_evaluations"]["primary_train_restarts"] == 270 * 8
+        and pb["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 2160 * 250
+        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_problems"] == 30 * 3 * 2
+        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_restarts"] == 180 * 8
+        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 1440 * 250
+        and pb["optimizer_objective_evaluations"]["combined_optimizer_max_evaluations"] == 540000 + 360000
+        and pb["unique_circuit_configurations"]["includes_p0_p1_p2"] is True
+        and pb["unique_circuit_configurations"]["frozen_policy_eval_circuits_total"] == 75 * 3 * 3
+        and pb["unique_circuit_configurations"]["frozen_policy_eval_circuits_train"] == 405
+        and pb["unique_circuit_configurations"]["frozen_policy_eval_circuits_test"] == 270
+        and pb["unique_circuit_configurations"]["secondary_oracle_eval_circuits_test"] == 180
+        and pb["aer_simulation_runs"]["unique_transpiled_circuits"] == 675
+        and pb["aer_simulation_runs"]["total_aer_runs"] == 675 * 10
+        and pb["shots"]["total_aer_shots"] == 6750 * 2048
+        and pb["estimated_serial_execution_time"]["is_measured_runtime"] is False
+        and pb["potential_qpu_circuit_submissions"]["authorized_in_cp14"] is False
     )
 
-    # 5. Markdown agreement on critical configuration numbers
+    # 7. Markdown agreement across hashes, layouts, normalization, H2/H6, budgets, stats & limits
+    md_required_tokens = (
+        EXPECTED_CP13_ARRAYS_SHA256,
+        EXPECTED_CP13_MANIFEST_SHA256,
+        EXPECTED_CP10_SNAPSHOT_SHA256,
+        EXPECTED_CP10_NOISE_MODEL_SHA256,
+        "[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]",
+        "[0, 1, 2, 3, 4, 16, 5, 23, 6, 22]",
+        "A->B",
+        "B->D",
+        "C->A",
+        "D->E",
+        "E->C",
+        "A->D",
+        "B->A",
+        "C->E",
+        "D->D",
+        "E->B",
+        "Kendall",
+        "72,000",
+        "540,000",
+        "360,000",
+        "900,000",
+        "270",
+        "675",
+        "1,350",
+        "6,750",
+        "2,764,800",
+        "13,824,000",
+        "COBYLA",
+        "rhobeg = 0.5",
+        "tol = 1e-4",
+        "D->E",
+        "E->D",
+    )
     md_agreement = (
-        "75" in md_text
-        and "45" in md_text
-        and "30" in md_text
-        and "540,000" in md_text
-        and "13,824,000" in md_text
-        and "72,000" in md_text
-        and "2,764,800" in md_text
-        and "COBYLA" in md_text
+        all(tok in md_text for tok in md_required_tokens)
         and "sequence group" in md_text.lower()
-        and "D->E" in md_text
         and "no quantum advantage" in md_text.lower()
+        and "900,675" not in md_text
+        and "72,270" not in md_text
     )
 
-    # 6. Historical artifact immutability
+    # 8. Historical artifact immutability
     hashes_ok = all(
         _file_sha256(root / rel) == exp for rel, exp in proto["protected_artifact_hashes"].items()
     )
@@ -588,11 +794,13 @@ def validate_cp14_protocol_consistency(
         "execution_disabled": execution_disabled,
         "dataset_matches_manifest": dataset_matches_manifest,
         "encodings_valid": encodings_valid,
+        "layout_canonical_and_separated": layout_valid,
+        "hypotheses_and_cp07_verified": hypotheses_operationalized,
         "plan_a_budget_consistent": plan_a_consistent,
         "plan_b_budget_consistent": plan_b_consistent,
         "markdown_matches_protocol_json": md_agreement,
         "protected_hashes_preserved": hashes_ok,
     }
     if not all(checks.values()):
-        raise RuntimeError(f"CP-14 protocol consistency audit failed: {checks}")
+        raise RuntimeError(f"CP-14.1 protocol consistency audit failed: {checks}")
     return checks

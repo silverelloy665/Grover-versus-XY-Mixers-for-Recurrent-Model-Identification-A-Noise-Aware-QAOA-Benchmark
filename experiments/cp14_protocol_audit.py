@@ -1,4 +1,4 @@
-"""CP-14 multi-instance benchmark protocol generator and consistency audit."""
+"""CP-14 / CP-14.1 multi-instance benchmark protocol generator and consistency audit."""
 
 from __future__ import annotations
 
@@ -13,8 +13,10 @@ def main() -> None:
     checks = validate_cp14_protocol_consistency()
     pa = proto["execution_plans"]["plan_a_conservative"]
     pb = proto["execution_plans"]["plan_b_full_benchmark"]
+    lb = proto["evaluation_hierarchy"]["level_b_frozen_aer"]
 
-    print("=== CP-14 Multi-Instance QAOA Benchmark Protocol Audit ===")
+    print("=== CP-14.1 Multi-Instance QAOA Benchmark Protocol Audit ===")
+    print("Audit revision:", proto["audit_revision"])
     print("Execution status:", proto["execution_status"])
     print(
         f"Dataset: {proto['dataset_reference']['total_instances']} instances "
@@ -23,17 +25,24 @@ def main() -> None:
         f"manifest_sha256={proto['dataset_reference']['manifest_sha256']}"
     )
     print(
-        f"Plan A (Conservative): {pa['instances']['total']} instances (15 train / 15 test) | "
-        f"Level-A max evals={pa['level_a_ideal_statevector']['primary_max_objective_evaluations']:,} | "
-        f"Level-B Aer runs={pa['level_b_frozen_aer_density_matrix']['aer_simulation_executions']:,} "
-        f"({pa['level_b_frozen_aer_density_matrix']['total_aer_shots']:,} shots)"
+        f"Authoritative CP-10.3 layout: {lb['authoritative_physical_layout']['ordered_10q_prefix']} | "
+        f"Historical CP-09 layout (separate): {lb['historical_superseded_cp09_layout']['ordered_10q_prefix']}"
     )
     print(
-        f"Plan B (Full Benchmark): {pb['instances']['total']} instances (45 train / 30 test) | "
-        f"Level-A primary max evals={pb['level_a_ideal_statevector']['primary_max_objective_evaluations']:,} "
-        f"(+{pb['level_a_ideal_statevector']['secondary_max_objective_evaluations']:,} secondary test-oracle) | "
-        f"Level-B Aer runs={pb['level_b_frozen_aer_density_matrix']['aer_simulation_executions']:,} "
-        f"({pb['level_b_frozen_aer_density_matrix']['total_aer_shots']:,} shots)"
+        f"Plan A: {pa['instances']['total']} inst (15 train / 15 test) | "
+        f"Opt evals={pa['optimizer_objective_evaluations']['primary_train_max_evaluations']:,} | "
+        f"Circuits(p=0,1,2)={pa['unique_circuit_configurations']['frozen_policy_eval_circuits_total']:,} | "
+        f"Aer runs={pa['aer_simulation_runs']['total_aer_runs']:,} "
+        f"({pa['shots']['total_aer_shots']:,} shots)"
+    )
+    print(
+        f"Plan B: {pb['instances']['total']} inst (45 train / 30 test) | "
+        f"Opt evals={pb['optimizer_objective_evaluations']['primary_train_max_evaluations']:,} primary + "
+        f"{pb['optimizer_objective_evaluations']['secondary_test_oracle_max_evaluations']:,} secondary = "
+        f"{pb['optimizer_objective_evaluations']['combined_optimizer_max_evaluations']:,} | "
+        f"Circuits(p=0,1,2)={pb['unique_circuit_configurations']['frozen_policy_eval_circuits_total']:,} | "
+        f"Aer runs={pb['aer_simulation_runs']['total_aer_runs']:,} "
+        f"({pb['shots']['total_aer_shots']:,} shots)"
     )
     print("Consistency checks:", checks)
 
