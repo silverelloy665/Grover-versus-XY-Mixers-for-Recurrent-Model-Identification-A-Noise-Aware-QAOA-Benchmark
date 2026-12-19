@@ -47,6 +47,7 @@ results/*
 !results/cp10_submitted_job_receipt.json
 !results/cp10_qpu_hardware_results.json
 !results/cp11_matched_calibration_validation.json
+!results/cp11_1_statistical_audit.json
 *.npy
 *.npz
 *.h5

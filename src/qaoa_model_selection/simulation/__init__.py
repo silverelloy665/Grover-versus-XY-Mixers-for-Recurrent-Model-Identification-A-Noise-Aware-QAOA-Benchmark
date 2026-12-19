@@ -80,6 +80,14 @@ from qaoa_model_selection.simulation.noisy_benchmark import (
     run_finite_shot_repetitions,
     validate_compiled_circuit_equivalence,
 )
+from qaoa_model_selection.simulation.statistical_audit import (
+    CP11_1_BOOTSTRAP_RESAMPLES,
+    CP11_1_BOOTSTRAP_SEED,
+    compute_full_tvd_with_decomposition,
+    newcombe_wilson_diff_ci95,
+    run_cp11_1_statistical_audit,
+    run_two_sample_multinomial_bootstrap,
+)
 from qaoa_model_selection.simulation.statevector import (
     IdealQAOASimulationResult,
     evaluate_qaoa_statevector,
@@ -88,6 +96,8 @@ from qaoa_model_selection.simulation.statevector import (
 
 __all__ = [
     "BackendNoiseModelBundle",
+    "CP11_1_BOOTSTRAP_RESAMPLES",
+    "CP11_1_BOOTSTRAP_SEED",
     "CP11_SEED_SCHEDULE",
     "CP11_SHOTS_PER_REP",
     "DEFAULT_PILOT_SHOTS",
@@ -122,6 +132,7 @@ __all__ = [
     "compute_circuit_sha256",
     "compute_conditional_feasible_tvd",
     "compute_full_bitstring_tvd",
+    "compute_full_tvd_with_decomposition",
     "compute_ideal_vs_noisy_paired_comparison",
     "compute_manifest_sha256",
     "compute_noise_model_sha256",
@@ -143,15 +154,18 @@ __all__ = [
     "load_and_verify_cp07_parameters",
     "load_and_verify_cp10_artifacts",
     "load_calibration_snapshot",
+    "newcombe_wilson_diff_ci95",
     "parse_diagnostic_summary",
     "rebuild_manifest_with_audited_layout_from_snapshot",
     "reconstruct_frozen_backend_and_noise_model",
     "reduced_feasible_subspace_evolution",
     "retrieve_ibm_backend",
+    "run_cp11_1_statistical_audit",
     "run_cp11_matched_validation",
     "run_diagnostic_validation",
     "run_finite_shot_repetitions",
     "run_preflight_stage",
+    "run_two_sample_multinomial_bootstrap",
     "save_calibration_snapshot",
     "save_noise_model_manifest",
     "select_connected_physical_pair",
