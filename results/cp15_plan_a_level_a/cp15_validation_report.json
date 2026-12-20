@@ -1,0 +1,11 @@
+{
+  "all_checks_passed": true,
+  "problems_verified": 90,
+  "restarts_verified": 360,
+  "max_evals_per_restart_observed": 200,
+  "actual_cobyla_evaluations": 23834,
+  "h6_candidate_scoring_verified": 1440,
+  "selected_policies_verified": 6,
+  "zero_held_out_contamination": true,
+  "zero_aer_zero_qpu_verified": true
+}

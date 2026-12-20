@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0.0",
+  "execution_status": {
+    "statevector_optimization_executed": true,
+    "h6_candidate_scoring_executed": true,
+    "aer_benchmark_executed": false,
+    "ibm_runtime_accessed": false,
+    "qpu_execution_performed": false,
+    "held_out_instances_used": false,
+    "quantum_advantage_claimed": false
+  },
+  "optimizer_objective_evaluations": {
+    "unit": "statevector_cobyla_objective_evaluations",
+    "max_permitted_evaluations": 72000,
+    "actual_cobyla_evaluations": 23834,
+    "pre_post_bookkeeping_evaluations": 720,
+    "num_problems": 90,
+    "num_restarts": 360,
+    "successful_restarts": 323,
+    "eval_limit_hits": 37
+  },
+  "h6_candidate_scoring_evaluations": {
+    "unit": "statevector_h6_candidate_instance_evaluations",
+    "candidates_per_pair": 16,
+    "training_instances": 15,
+    "encoding_depth_pairs": 6,
+    "expected_evaluations": 1440,
+    "actual_evaluations": 1440
+  },
+  "aggregate_primary_statevector_evaluations": {
+    "max_permitted_plus_h6": 73440,
+    "actual_cobyla_plus_h6": 25274
+  },
+  "deferred_or_not_run_stages": {
+    "final_zero_shot_circuits_configured_plan_a": 270,
+    "aer_simulation_runs_executed": 0,
+    "aer_shots_executed": 0,
+    "secondary_oracle_evaluations_executed": 0,
+    "qpu_jobs_submitted": 0
+  },
+  "measured_runtime": {
+    "is_measured_runtime": true,
+    "workers_used": 8,
+    "cobyla_optimization_wall_seconds": 94.197,
+    "h6_candidate_scoring_wall_seconds": 9.99,
+    "total_cp15_wall_seconds": 104.574
+  },
+  "heuristic_runtime_estimate": {
+    "is_measured_runtime": false,
+    "assumption_ms_per_eval": 12.0,
+    "cobyla_max_estimate_minutes": 14.4,
+    "h6_scoring_estimate_seconds": 17.28,
+    "aggregate_estimate_minutes": 14.688
+  }
+}

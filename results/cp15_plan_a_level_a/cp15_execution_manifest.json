@@ -1,0 +1,212 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-15",
+  "title": "Plan A Level A Statevector Optimization and H6 Shared-Policy Selection",
+  "created_utc": "2026-12-20T12:44:49.893010+00:00",
+  "execution_status": {
+    "statevector_optimization_executed": true,
+    "h6_candidate_scoring_executed": true,
+    "aer_benchmark_executed": false,
+    "ibm_runtime_accessed": false,
+    "qpu_execution_performed": false,
+    "held_out_instances_used": false,
+    "quantum_advantage_claimed": false
+  },
+  "execution_boundary": "Authorized exclusively for Plan A training Statevector optimization (90 problems, 360 restarts, <=72,000 max COBYLA evals) and H6 training candidate scoring (1,440 evals). Zero Aer simulations, zero held-out evaluations, zero Plan B runs, zero IBM Runtime access, zero QPU jobs.",
+  "git_state_at_execution": {
+    "branch": "main",
+    "starting_head": "a8eb86ebc24d63374a6a8e79d06b9795cbcaa3c1"
+  },
+  "software_versions": {
+    "python": "3.13.12",
+    "qiskit": "2.3.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  },
+  "dataset_and_protocol_references": {
+    "cp13_arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "cp13_manifest_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "cp14_protocol_json_sha256": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92"
+  },
+  "plan_a_subset": {
+    "hash_salt": "CP14.2-PlanA-v1|",
+    "training_groups": [
+      "D->B",
+      "E->D",
+      "A->A",
+      "D->E",
+      "E->A"
+    ],
+    "training_instance_ids": [
+      "cp13_A_A_r0",
+      "cp13_A_A_r1",
+      "cp13_A_A_r2",
+      "cp13_D_B_r0",
+      "cp13_D_B_r1",
+      "cp13_D_B_r2",
+      "cp13_D_E_r0",
+      "cp13_D_E_r1",
+      "cp13_D_E_r2",
+      "cp13_E_A_r0",
+      "cp13_E_A_r1",
+      "cp13_E_A_r2",
+      "cp13_E_D_r0",
+      "cp13_E_D_r1",
+      "cp13_E_D_r2"
+    ],
+    "held_out_groups_excluded": [
+      "A->E",
+      "B->B",
+      "A->D",
+      "D->D",
+      "B->C"
+    ],
+    "held_out_instance_ids_excluded": [
+      "cp13_A_E_r0",
+      "cp13_A_E_r1",
+      "cp13_A_E_r2",
+      "cp13_B_B_r0",
+      "cp13_B_B_r1",
+      "cp13_B_B_r2",
+      "cp13_A_D_r0",
+      "cp13_A_D_r1",
+      "cp13_A_D_r2",
+      "cp13_D_D_r0",
+      "cp13_D_D_r1",
+      "cp13_D_D_r2",
+      "cp13_B_C_r0",
+      "cp13_B_C_r1",
+      "cp13_B_C_r2"
+    ]
+  },
+  "optimizer_config": {
+    "method": "COBYLA",
+    "encodings": [
+      "one_hot",
+      "domain_wall",
+      "binary_grover"
+    ],
+    "depths": [
+      1,
+      2
+    ],
+    "num_problems": 90,
+    "restarts_per_problem": 4,
+    "max_evaluations_per_restart": 200,
+    "rhobeg": 0.5,
+    "tol": 0.0001,
+    "trotter_steps": 1,
+    "bounds_normalized": [
+      0.0,
+      6.283185307179586
+    ],
+    "seed_rule": "seed = 42 for cp13_B_D_r0 else 42 + instance_index * 100; SeedSequence([seed, depth_p])",
+    "cp07_normalization": "C_tilde=(E[C]-C_min)/R_C; gamma_circuit=gamma_tilde/R_C; beta_circuit=beta_tilde/Delta_total"
+  },
+  "h6_policy_selection_config": {
+    "candidates_per_pair": 16,
+    "training_instances": 15,
+    "encoding_depth_pairs": 6,
+    "expected_candidate_scoring_evals": 1440,
+    "group_weighting": "equal 1/5 per training sequence group",
+    "tie_break_order": [
+      "1. Lowest J_train (tol=1e-12)",
+      "2. Highest group-weighted training P* (tol=1e-12)",
+      "3. Group-balanced centroid prioritized over individual-instance candidates",
+      "4. Lowest source_instance_index"
+    ]
+  },
+  "observed_counts_summary": {
+    "actual_cobyla_evaluations": 23834,
+    "max_permitted_cobyla_evaluations": 72000,
+    "actual_h6_candidate_scoring_evaluations": 1440,
+    "best_restart_summary_by_encoding_depth": [
+      {
+        "encoding_name": "one_hot",
+        "depth_p": 1,
+        "num_problems": 15,
+        "mean_best_normalized_cost": 0.2920595093012276,
+        "median_best_normalized_cost": 0.36692651916512586,
+        "mean_best_optimal_probability": 0.0429328672787843,
+        "mean_best_feasible_probability": 0.9999999999999908,
+        "successful_restarts": 60,
+        "eval_limit_hits": 0,
+        "total_cobyla_evaluations": 1116
+      },
+      {
+        "encoding_name": "one_hot",
+        "depth_p": 2,
+        "num_problems": 15,
+        "mean_best_normalized_cost": 0.14234058720350398,
+        "median_best_normalized_cost": 0.21264258279932868,
+        "mean_best_optimal_probability": 0.07874039918103108,
+        "mean_best_feasible_probability": 0.9999999999999909,
+        "successful_restarts": 44,
+        "eval_limit_hits": 16,
+        "total_cobyla_evaluations": 7810
+      },
+      {
+        "encoding_name": "domain_wall",
+        "depth_p": 1,
+        "num_problems": 15,
+        "mean_best_normalized_cost": 0.29205950929128416,
+        "median_best_normalized_cost": 0.36692651916512736,
+        "mean_best_optimal_probability": 0.04293286489853291,
+        "mean_best_feasible_probability": 0.9999999999999933,
+        "successful_restarts": 60,
+        "eval_limit_hits": 0,
+        "total_cobyla_evaluations": 1099
+      },
+      {
+        "encoding_name": "domain_wall",
+        "depth_p": 2,
+        "num_problems": 15,
+        "mean_best_normalized_cost": 0.14234058717950582,
+        "median_best_normalized_cost": 0.21264258287982502,
+        "mean_best_optimal_probability": 0.078740793244303,
+        "mean_best_feasible_probability": 0.9999999999999932,
+        "successful_restarts": 46,
+        "eval_limit_hits": 14,
+        "total_cobyla_evaluations": 7685
+      },
+      {
+        "encoding_name": "binary_grover",
+        "depth_p": 1,
+        "num_problems": 15,
+        "mean_best_normalized_cost": 0.3000009558313879,
+        "median_best_normalized_cost": 0.36692651916513014,
+        "mean_best_optimal_probability": 0.038351950211971596,
+        "mean_best_feasible_probability": 1.0000000000000002,
+        "successful_restarts": 60,
+        "eval_limit_hits": 0,
+        "total_cobyla_evaluations": 1233
+      },
+      {
+        "encoding_name": "binary_grover",
+        "depth_p": 2,
+        "num_problems": 15,
+        "mean_best_normalized_cost": 0.08573519674127712,
+        "median_best_normalized_cost": 0.07905379286092822,
+        "mean_best_optimal_probability": 0.10788313840721746,
+        "mean_best_feasible_probability": 0.9999999999999996,
+        "successful_restarts": 53,
+        "eval_limit_hits": 7,
+        "total_cobyla_evaluations": 4891
+      }
+    ]
+  },
+  "measured_runtime": {
+    "is_measured_runtime": true,
+    "workers_used": 8,
+    "cobyla_optimization_wall_seconds": 94.197,
+    "h6_candidate_scoring_wall_seconds": 9.99,
+    "total_cp15_wall_seconds": 104.574
+  },
+  "heuristic_runtime_estimate": {
+    "is_measured_runtime": false,
+    "assumption_ms_per_eval": 12.0,
+    "cobyla_max_estimate_minutes": 14.4,
+    "h6_scoring_estimate_seconds": 17.28,
+    "aggregate_estimate_minutes": 14.688
+  }
+}

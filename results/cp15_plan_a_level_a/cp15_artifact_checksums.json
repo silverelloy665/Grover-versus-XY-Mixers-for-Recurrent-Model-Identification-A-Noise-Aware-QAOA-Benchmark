@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp15_plan_a_level_a/cp15_execution_manifest.json": "a1566b037cf4111bd543d2db66726884f79c59ca3da403d073221c59f0dc1c8d",
+    "results/cp15_plan_a_level_a/cp15_primary_restarts.json": "60abca12ff8eca59f4fab9c9b26b121f1a0c07052aeb6d1c3fdc2bb4b8e77b8c",
+    "results/cp15_plan_a_level_a/cp15_best_restarts.json": "2155faf95586f101f463fe9cde41e039d179945c1fdaa56c32c92357da135a9f",
+    "results/cp15_plan_a_level_a/cp15_h6_candidates.json": "48a750acbe02c03dcb8e61e1046a9ad134be85d601e17d037da3117b65169f75",
+    "results/cp15_plan_a_level_a/cp15_h6_candidate_scoring.json": "0d548a8ed043643d3d7dcbc342e67e4a2c81416642459053841faad9b052a1f3",
+    "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+    "results/cp15_plan_a_level_a/cp15_resource_ledger.json": "3acb381842d3be57ed952d60ddddcf85f366985ec3610e99424c05ecc0dcf8e4",
+    "results/cp15_plan_a_level_a/cp15_validation_report.json": "1d5577e3d714d879761713da92040ee90d1aaa277ab92fdd0f957d1827e09d50"
+  }
+}

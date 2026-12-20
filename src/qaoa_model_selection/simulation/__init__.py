@@ -36,6 +36,12 @@ from qaoa_model_selection.simulation.cp14_protocol import (
     evaluate_h6_candidate_on_instance,
     validate_cp14_protocol_consistency,
 )
+from qaoa_model_selection.simulation.cp15_plan_a_level_a import (
+    CP15_RESULTS_DIR_REL,
+    load_and_verify_plan_a_training_data,
+    run_cp15_plan_a_level_a,
+    validate_cp15_outputs,
+)
 from qaoa_model_selection.simulation.hardware_pilot import (
     DEFAULT_PILOT_SHOTS,
     PREFERRED_PHYSICAL_SUBGRAPH_10Q,
@@ -171,6 +177,7 @@ __all__ = [
     "CP14_PROTECTED_RELS",
     "CP14_PROTOCOL_DOCS_REL",
     "CP14_PROTOCOL_JSON_REL",
+    "CP15_RESULTS_DIR_REL",
     "H2_BOOTSTRAP_RESAMPLES",
     "H2_BOOTSTRAP_SEED",
     "H2_TIE_TOLERANCE",
@@ -251,6 +258,7 @@ __all__ = [
     "inspect_noise_model",
     "load_and_verify_cp07_parameters",
     "load_and_verify_cp10_artifacts",
+    "load_and_verify_plan_a_training_data",
     "load_calibration_snapshot",
     "newcombe_wilson_diff_ci95",
     "package_oracle_diagnostic_output",
@@ -265,6 +273,7 @@ __all__ = [
     "run_cp12_1_thermal_isolation_audit",
     "run_cp12_2_statistical_consistency_audit",
     "run_cp12_noise_ablation",
+    "run_cp15_plan_a_level_a",
     "run_diagnostic_validation",
     "run_finite_shot_repetitions",
     "run_preflight_stage",
@@ -281,6 +290,7 @@ __all__ = [
     "validate_calibration_snapshot",
     "validate_compiled_circuit_equivalence",
     "validate_cp14_protocol_consistency",
+    "validate_cp15_outputs",
     "validate_execution_approval",
     "validate_noise_model_manifest",
     "verify_ablation_channel_isolation",

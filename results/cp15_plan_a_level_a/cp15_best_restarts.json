@@ -1,0 +1,5749 @@
+{
+  "schema_version": "1.0.0",
+  "best_restarts": [
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "sequence_group": "A->A",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 42,
+      "initial_point_seed_sequence": [
+        42,
+        1
+      ],
+      "initial_normalized_params": [
+        4.985724426630739,
+        1.5454038219811344
+      ],
+      "final_normalized_params": [
+        6.283135307179586,
+        1.2793056948401168e-20
+      ],
+      "final_normalized_gammas": [
+        6.283135307179586
+      ],
+      "final_normalized_betas": [
+        1.2793056948401168e-20
+      ],
+      "final_circuit_gammas": [
+        0.0010638623447600324
+      ],
+      "final_circuit_betas": [
+        1.8465187182294063e-21
+      ],
+      "final_expected_cost": 1415.258329118231,
+      "final_normalized_cost": 0.23963195039588098,
+      "final_optimal_probability": 0.03999999999999973,
+      "final_feasible_probability": 0.9999999999999906,
+      "actual_objective_evaluations": 11,
+      "scipy_nfev": 11,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.3310799000028055,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5905.966442112233,
+      "cost_min_c_min": 7.162225463372578e-05,
+      "cost_max_c_max": 5905.966513734488,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 7.162225463372578e-05,
+      "total_problem_cobyla_evals": 49
+    },
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "sequence_group": "A->A",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 42,
+      "initial_point_seed_sequence": [
+        42,
+        2
+      ],
+      "initial_normalized_params": [
+        5.750381025920899,
+        4.139848417840074,
+        3.9295150940163768,
+        5.640706944078562
+      ],
+      "final_normalized_params": [
+        5.94681547799777,
+        0.9039943529687248,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        5.94681547799777,
+        0.9039943529687248
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010069165709432862,
+        0.00015306459354777786
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 185.5203342357002,
+      "final_normalized_cost": 0.03141234621493978,
+      "final_optimal_probability": 0.11162623268481857,
+      "final_feasible_probability": 0.999999999999991,
+      "actual_objective_evaluations": 57,
+      "scipy_nfev": 57,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.560063499986427,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5905.966442112233,
+      "cost_min_c_min": 7.162225463372578e-05,
+      "cost_max_c_max": 5905.966513734488,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 7.162225463372578e-05,
+      "total_problem_cobyla_evals": 294
+    },
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "sequence_group": "A->A",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 42,
+      "initial_point_seed_sequence": [
+        42,
+        1
+      ],
+      "initial_normalized_params": [
+        4.985724426630739,
+        1.5454038219811344
+      ],
+      "final_normalized_params": [
+        5.783185307179586,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        5.783185307179586
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.0009792106616019417
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 1415.258329118238,
+      "final_normalized_cost": 0.23963195039588217,
+      "final_optimal_probability": 0.03999999999999981,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 16,
+      "scipy_nfev": 16,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.43195339999510907,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5905.966442112233,
+      "cost_min_c_min": 7.162225463372578e-05,
+      "cost_max_c_max": 5905.966513734488,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 7.162225463372578e-05,
+      "total_problem_cobyla_evals": 52
+    },
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "sequence_group": "A->A",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 42,
+      "initial_point_seed_sequence": [
+        42,
+        2
+      ],
+      "initial_normalized_params": [
+        5.750381025920899,
+        4.139848417840074,
+        3.9295150940163768,
+        5.640706944078562
+      ],
+      "final_normalized_params": [
+        5.946815478073958,
+        0.9039943529170522,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        5.946815478073958,
+        0.9039943529170522
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010069165709561865,
+        0.00015306459353902865
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 185.5203342357009,
+      "final_normalized_cost": 0.03141234621493989,
+      "final_optimal_probability": 0.11162623268909051,
+      "final_feasible_probability": 0.9999999999999939,
+      "actual_objective_evaluations": 57,
+      "scipy_nfev": 57,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.290464499994414,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5905.966442112233,
+      "cost_min_c_min": 7.162225463372578e-05,
+      "cost_max_c_max": 5905.966513734488,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 7.162225463372578e-05,
+      "total_problem_cobyla_evals": 269
+    },
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "sequence_group": "A->A",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 42,
+      "initial_point_seed_sequence": [
+        42,
+        1
+      ],
+      "initial_normalized_params": [
+        4.985724426630739,
+        1.5454038219811344
+      ],
+      "final_normalized_params": [
+        5.783185307179586,
+        3.3443599229673008e-18
+      ],
+      "final_normalized_gammas": [
+        5.783185307179586
+      ],
+      "final_normalized_betas": [
+        3.3443599229673008e-18
+      ],
+      "final_circuit_gammas": [
+        0.0009792106616019417
+      ],
+      "final_circuit_betas": [
+        1.6721799614836504e-18
+      ],
+      "final_expected_cost": 1415.2583291182455,
+      "final_normalized_cost": 0.23963195039588342,
+      "final_optimal_probability": 0.04000000000000007,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 17,
+      "scipy_nfev": 17,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.4360625999979675,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5905.966442112233,
+      "cost_min_c_min": 7.162225463372578e-05,
+      "cost_max_c_max": 5905.966513734488,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 7.162225463372578e-05,
+      "total_problem_cobyla_evals": 60
+    },
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "sequence_group": "A->A",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 42,
+      "initial_point_seed_sequence": [
+        42,
+        2
+      ],
+      "initial_normalized_params": [
+        3.2637667019896397,
+        0.8085870226807731,
+        1.4436846095885139,
+        5.01926806054103
+      ],
+      "final_normalized_params": [
+        2.483417728924764,
+        0.0,
+        4.053405440128919,
+        6.124465176535688
+      ],
+      "final_normalized_gammas": [
+        2.483417728924764,
+        0.0
+      ],
+      "final_normalized_betas": [
+        4.053405440128919,
+        6.124465176535688
+      ],
+      "final_circuit_gammas": [
+        0.0004204930307793257,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.0267027200644594,
+        3.062232588267844
+      ],
+      "final_expected_cost": 269.9798549511557,
+      "final_normalized_cost": 0.0457130574606422,
+      "final_optimal_probability": 0.07420586889402207,
+      "final_feasible_probability": 0.9999999999999984,
+      "actual_objective_evaluations": 113,
+      "scipy_nfev": 113,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 4.722028999996837,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5905.966442112233,
+      "cost_min_c_min": 7.162225463372578e-05,
+      "cost_max_c_max": 5905.966513734488,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 7.162225463372578e-05,
+      "total_problem_cobyla_evals": 440
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "sequence_group": "A->A",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 142,
+      "initial_point_seed_sequence": [
+        142,
+        1
+      ],
+      "initial_normalized_params": [
+        3.270612619592114,
+        1.050219074478494
+      ],
+      "final_normalized_params": [
+        4.636698417521007,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        4.636698417521007
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.0007855630202409677
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 1414.3894671933085,
+      "final_normalized_cost": 0.23962999395878873,
+      "final_optimal_probability": 0.03999999999999973,
+      "final_feasible_probability": 0.9999999999999905,
+      "actual_objective_evaluations": 14,
+      "scipy_nfev": 14,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.46965720001026057,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5902.388857483034,
+      "cost_min_c_min": 6.0932227117285914e-05,
+      "cost_max_c_max": 5902.388918415261,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 6.0932227117285914e-05,
+      "total_problem_cobyla_evals": 60
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "sequence_group": "A->A",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 142,
+      "initial_point_seed_sequence": [
+        142,
+        2
+      ],
+      "initial_normalized_params": [
+        1.9194784202339505,
+        4.839517658018433,
+        3.0251979251423498,
+        4.714193252174426
+      ],
+      "final_normalized_params": [
+        5.952259917336066,
+        0.9061661061045259,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        5.952259917336066,
+        0.9061661061045259
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010084493009622376,
+        0.00015352531457762066
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 184.7670475426013,
+      "final_normalized_cost": 0.03130376379321858,
+      "final_optimal_probability": 0.11202342046721486,
+      "final_feasible_probability": 0.999999999999991,
+      "actual_objective_evaluations": 143,
+      "scipy_nfev": 143,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 4.070361699996283,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5902.388857483034,
+      "cost_min_c_min": 6.0932227117285914e-05,
+      "cost_max_c_max": 5902.388918415261,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 6.0932227117285914e-05,
+      "total_problem_cobyla_evals": 443
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "sequence_group": "A->A",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 142,
+      "initial_point_seed_sequence": [
+        142,
+        1
+      ],
+      "initial_normalized_params": [
+        3.270612619592114,
+        1.050219074478494
+      ],
+      "final_normalized_params": [
+        4.631698417521006,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        4.631698417521006
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.0007847159056030255
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 1414.3894671933153,
+      "final_normalized_cost": 0.23962999395878987,
+      "final_optimal_probability": 0.03999999999999981,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 14,
+      "scipy_nfev": 14,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.22000580001622438,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5902.388857483034,
+      "cost_min_c_min": 6.0932227117285914e-05,
+      "cost_max_c_max": 5902.388918415261,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 6.0932227117285914e-05,
+      "total_problem_cobyla_evals": 57
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "sequence_group": "A->A",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 142,
+      "initial_point_seed_sequence": [
+        142,
+        2
+      ],
+      "initial_normalized_params": [
+        4.983620371374106,
+        3.0652866727267125,
+        2.5126616899567624,
+        4.422193500281294
+      ],
+      "final_normalized_params": [
+        5.952295349294015,
+        0.9061300494935802,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        5.952295349294015,
+        0.9061300494935802
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010084553039482835,
+        0.00015351920576103534
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 184.767047612189,
+      "final_normalized_cost": 0.03130376380500833,
+      "final_optimal_probability": 0.11202552120854799,
+      "final_feasible_probability": 0.999999999999993,
+      "actual_objective_evaluations": 95,
+      "scipy_nfev": 95,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.1550518999865744,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5902.388857483034,
+      "cost_min_c_min": 6.0932227117285914e-05,
+      "cost_max_c_max": 5902.388918415261,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 6.0932227117285914e-05,
+      "total_problem_cobyla_evals": 434
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "sequence_group": "A->A",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 142,
+      "initial_point_seed_sequence": [
+        142,
+        1
+      ],
+      "initial_normalized_params": [
+        3.270612619592114,
+        1.050219074478494
+      ],
+      "final_normalized_params": [
+        4.427410599951072,
+        1.8263195999389205e-18
+      ],
+      "final_normalized_gammas": [
+        4.427410599951072
+      ],
+      "final_normalized_betas": [
+        1.8263195999389205e-18
+      ],
+      "final_circuit_gammas": [
+        0.0007501048654796797
+      ],
+      "final_circuit_betas": [
+        9.131597999694602e-19
+      ],
+      "final_expected_cost": 1414.3894671933224,
+      "final_normalized_cost": 0.23962999395879106,
+      "final_optimal_probability": 0.04000000000000005,
+      "final_feasible_probability": 0.9999999999999994,
+      "actual_objective_evaluations": 17,
+      "scipy_nfev": 17,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.3446242999925744,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5902.388857483034,
+      "cost_min_c_min": 6.0932227117285914e-05,
+      "cost_max_c_max": 5902.388918415261,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 6.0932227117285914e-05,
+      "total_problem_cobyla_evals": 60
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "sequence_group": "A->A",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 142,
+      "initial_point_seed_sequence": [
+        142,
+        2
+      ],
+      "initial_normalized_params": [
+        2.8563295840050458,
+        4.58439962127808,
+        4.343786154095106,
+        2.7467584896587898
+      ],
+      "final_normalized_params": [
+        5.065914726349296,
+        5.392720326668005,
+        0.0,
+        2.1892951697485934
+      ],
+      "final_normalized_gammas": [
+        5.065914726349296,
+        5.392720326668005
+      ],
+      "final_normalized_betas": [
+        0.0,
+        2.1892951697485934
+      ],
+      "final_circuit_gammas": [
+        0.0008582821038513485,
+        0.0009136504654096328
+      ],
+      "final_circuit_betas": [
+        0.0,
+        1.0946475848742967
+      ],
+      "final_expected_cost": 548.3713565554356,
+      "final_normalized_cost": 0.0929066703099347,
+      "final_optimal_probability": 0.025401898584074892,
+      "final_feasible_probability": 0.9999999999999997,
+      "actual_objective_evaluations": 72,
+      "scipy_nfev": 72,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.1361654000065755,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5902.388857483034,
+      "cost_min_c_min": 6.0932227117285914e-05,
+      "cost_max_c_max": 5902.388918415261,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 6.0932227117285914e-05,
+      "total_problem_cobyla_evals": 345
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "sequence_group": "A->A",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 242,
+      "initial_point_seed_sequence": [
+        242,
+        1
+      ],
+      "initial_normalized_params": [
+        4.2308806911333825,
+        1.4993489643461464
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.0010624308911855557
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 1417.235376041096,
+      "final_normalized_cost": 0.23964192242541396,
+      "final_optimal_probability": 0.03999999999999973,
+      "final_feasible_probability": 0.9999999999999905,
+      "actual_objective_evaluations": 12,
+      "scipy_nfev": 12,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.34843899999395944,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5913.970837357942,
+      "cost_min_c_min": 3.540880350239153e-05,
+      "cost_max_c_max": 5913.970872766746,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 3.540880350239153e-05,
+      "total_problem_cobyla_evals": 46
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "sequence_group": "A->A",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 242,
+      "initial_point_seed_sequence": [
+        242,
+        2
+      ],
+      "initial_normalized_params": [
+        0.7429665860180146,
+        3.23245466030222,
+        1.3520347078683965,
+        5.9523163661645
+      ],
+      "final_normalized_params": [
+        5.948935274682243,
+        0.9051340768520489,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        5.948935274682243,
+        0.9051340768520489
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010059121761479503,
+        0.00015305014206942153
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 185.67432279496595,
+      "final_normalized_cost": 0.03139587469949584,
+      "final_optimal_probability": 0.11175380376879938,
+      "final_feasible_probability": 0.9999999999999909,
+      "actual_objective_evaluations": 119,
+      "scipy_nfev": 119,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.478299699985655,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5913.970837357942,
+      "cost_min_c_min": 3.540880350239153e-05,
+      "cost_max_c_max": 5913.970872766746,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 3.540880350239153e-05,
+      "total_problem_cobyla_evals": 306
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "sequence_group": "A->A",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 242,
+      "initial_point_seed_sequence": [
+        242,
+        1
+      ],
+      "initial_normalized_params": [
+        4.2308806911333825,
+        1.4993489643461464
+      ],
+      "final_normalized_params": [
+        6.258185307179586,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        6.258185307179586
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.001058203612984913
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 1417.2353760411027,
+      "final_normalized_cost": 0.23964192242541507,
+      "final_optimal_probability": 0.03999999999999981,
+      "final_feasible_probability": 0.9999999999999931,
+      "actual_objective_evaluations": 14,
+      "scipy_nfev": 14,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2412227000168059,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5913.970837357942,
+      "cost_min_c_min": 3.540880350239153e-05,
+      "cost_max_c_max": 5913.970872766746,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 3.540880350239153e-05,
+      "total_problem_cobyla_evals": 52
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "sequence_group": "A->A",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 242,
+      "initial_point_seed_sequence": [
+        242,
+        2
+      ],
+      "initial_normalized_params": [
+        0.7429665860180146,
+        3.23245466030222,
+        1.3520347078683965,
+        5.9523163661645
+      ],
+      "final_normalized_params": [
+        5.948676911386106,
+        0.9048939660518778,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        5.948676911386106,
+        0.9048939660518778
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010058684892067658,
+        0.00015300954146336943
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 185.6743233519722,
+      "final_normalized_cost": 0.03139587479368065,
+      "final_optimal_probability": 0.11174313864800693,
+      "final_feasible_probability": 0.9999999999999937,
+      "actual_objective_evaluations": 94,
+      "scipy_nfev": 94,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.766736999998102,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5913.970837357942,
+      "cost_min_c_min": 3.540880350239153e-05,
+      "cost_max_c_max": 5913.970872766746,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 3.540880350239153e-05,
+      "total_problem_cobyla_evals": 278
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "sequence_group": "A->A",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 242,
+      "initial_point_seed_sequence": [
+        242,
+        1
+      ],
+      "initial_normalized_params": [
+        4.2308806911333825,
+        1.4993489643461464
+      ],
+      "final_normalized_params": [
+        5.783185307179586,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        5.783185307179586
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.0009778853271727014
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 1417.2353760411133,
+      "final_normalized_cost": 0.23964192242541688,
+      "final_optimal_probability": 0.039999999999999994,
+      "final_feasible_probability": 1.0000000000000004,
+      "actual_objective_evaluations": 14,
+      "scipy_nfev": 14,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2634308999986388,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5913.970837357942,
+      "cost_min_c_min": 3.540880350239153e-05,
+      "cost_max_c_max": 5913.970872766746,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 3.540880350239153e-05,
+      "total_problem_cobyla_evals": 53
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "sequence_group": "A->A",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 242,
+      "initial_point_seed_sequence": [
+        242,
+        2
+      ],
+      "initial_normalized_params": [
+        0.7429665860180146,
+        3.23245466030222,
+        1.3520347078683965,
+        5.9523163661645
+      ],
+      "final_normalized_params": [
+        2.483912590515533,
+        0.0,
+        3.971284126831867,
+        6.206548716664809
+      ],
+      "final_normalized_gammas": [
+        2.483912590515533,
+        0.0
+      ],
+      "final_normalized_betas": [
+        3.971284126831867,
+        6.206548716664809
+      ],
+      "final_circuit_gammas": [
+        0.0004200075818475319,
+        0.0
+      ],
+      "final_circuit_betas": [
+        1.9856420634159335,
+        3.1032743583324045
+      ],
+      "final_expected_cost": 270.2862499705869,
+      "final_normalized_cost": 0.0457030009100507,
+      "final_optimal_probability": 0.07421456774672369,
+      "final_feasible_probability": 0.9999999999999982,
+      "actual_objective_evaluations": 81,
+      "scipy_nfev": 81,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.3044353000004776,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 5913.970837357942,
+      "cost_min_c_min": 3.540880350239153e-05,
+      "cost_max_c_max": 5913.970872766746,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ],
+      "classical_min_cost": 3.540880350239153e-05,
+      "total_problem_cobyla_evals": 216
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "sequence_group": "D->B",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 4842,
+      "initial_point_seed_sequence": [
+        4842,
+        1
+      ],
+      "initial_normalized_params": [
+        2.0962824953921944,
+        0.6591187774146033
+      ],
+      "final_normalized_params": [
+        1.0493898761975955,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        1.0493898761975955
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.02906600762927067
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.297506389253126,
+      "final_normalized_cost": 0.36692651916512586,
+      "final_optimal_probability": 0.039999999999999515,
+      "final_feasible_probability": 0.9999999999999906,
+      "actual_objective_evaluations": 11,
+      "scipy_nfev": 11,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2948466000088956,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.10368130299452,
+      "cost_min_c_min": 0.05010827969831221,
+      "cost_max_c_max": 36.15378958269283,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05010827969831221,
+      "total_problem_cobyla_evals": 44
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "sequence_group": "D->B",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 4842,
+      "initial_point_seed_sequence": [
+        4842,
+        2
+      ],
+      "initial_normalized_params": [
+        4.165482088891487,
+        2.7242124862800963,
+        2.441261302376566,
+        3.0610951776233164
+      ],
+      "final_normalized_params": [
+        4.52094923533923,
+        3.5434207180680373,
+        2.8064348967916755,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.52094923533923,
+        3.5434207180680373
+      ],
+      "final_normalized_betas": [
+        2.8064348967916755,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.125221281381194,
+        0.09814569013975144
+      ],
+      "final_circuit_betas": [
+        0.40507398578145826,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 8.010860665015194,
+      "final_normalized_cost": 0.22049697144475403,
+      "final_optimal_probability": 0.018141265458050466,
+      "final_feasible_probability": 0.9999999999999905,
+      "actual_objective_evaluations": 108,
+      "scipy_nfev": 108,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.2717020999989472,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.10368130299452,
+      "cost_min_c_min": 0.05010827969831221,
+      "cost_max_c_max": 36.15378958269283,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05010827969831221,
+      "total_problem_cobyla_evals": 246
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "sequence_group": "D->B",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 4842,
+      "initial_point_seed_sequence": [
+        4842,
+        1
+      ],
+      "initial_normalized_params": [
+        2.0962824953921944,
+        0.6591187774146033
+      ],
+      "final_normalized_params": [
+        1.024389876197593,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        1.024389876197593
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.028373557466358088
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.29750638925318,
+      "final_normalized_cost": 0.36692651916512736,
+      "final_optimal_probability": 0.03999999999999976,
+      "final_feasible_probability": 0.999999999999993,
+      "actual_objective_evaluations": 15,
+      "scipy_nfev": 15,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.35424659997806884,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.10368130299452,
+      "cost_min_c_min": 0.05010827969831221,
+      "cost_max_c_max": 36.15378958269283,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05010827969831221,
+      "total_problem_cobyla_evals": 46
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "sequence_group": "D->B",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 4842,
+      "initial_point_seed_sequence": [
+        4842,
+        2
+      ],
+      "initial_normalized_params": [
+        1.060757334911499,
+        2.3792869895863564,
+        4.591687667251322,
+        4.33903097291446
+      ],
+      "final_normalized_params": [
+        4.520944267856024,
+        3.543360450704535,
+        2.8064902246445986,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.520944267856024,
+        3.543360450704535
+      ],
+      "final_normalized_betas": [
+        2.8064902246445986,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.1252211437918118,
+        0.09814402085392442
+      ],
+      "final_circuit_betas": [
+        0.405081971669153,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 8.01086066617459,
+      "final_normalized_cost": 0.22049697147686698,
+      "final_optimal_probability": 0.018141670904156828,
+      "final_feasible_probability": 0.9999999999999942,
+      "actual_objective_evaluations": 79,
+      "scipy_nfev": 79,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.4821717999875546,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.10368130299452,
+      "cost_min_c_min": 0.05010827969831221,
+      "cost_max_c_max": 36.15378958269283,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05010827969831221,
+      "total_problem_cobyla_evals": 254
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "sequence_group": "D->B",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 4842,
+      "initial_point_seed_sequence": [
+        4842,
+        1
+      ],
+      "initial_normalized_params": [
+        3.462040402341343,
+        4.941134251707238
+      ],
+      "final_normalized_params": [
+        0.0,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.141592653589793
+      ],
+      "final_expected_cost": 13.29750638925328,
+      "final_normalized_cost": 0.36692651916513014,
+      "final_optimal_probability": 0.040000000000000036,
+      "final_feasible_probability": 1.0000000000000004,
+      "actual_objective_evaluations": 15,
+      "scipy_nfev": 15,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.4231425999896601,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.10368130299452,
+      "cost_min_c_min": 0.05010827969831221,
+      "cost_max_c_max": 36.15378958269283,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05010827969831221,
+      "total_problem_cobyla_evals": 59
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "sequence_group": "D->B",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 4842,
+      "initial_point_seed_sequence": [
+        4842,
+        2
+      ],
+      "initial_normalized_params": [
+        1.060757334911499,
+        2.3792869895863564,
+        4.591687667251322,
+        4.33903097291446
+      ],
+      "final_normalized_params": [
+        2.4033784116075267,
+        0.0,
+        4.577427863003808,
+        5.425807114518844
+      ],
+      "final_normalized_gammas": [
+        2.4033784116075267,
+        0.0
+      ],
+      "final_normalized_betas": [
+        4.577427863003808,
+        5.425807114518844
+      ],
+      "final_circuit_gammas": [
+        0.06656879090632194,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.288713931501904,
+        2.712903557259422
+      ],
+      "final_expected_cost": 6.020403959411635,
+      "final_normalized_cost": 0.1653652886421345,
+      "final_optimal_probability": 0.11027462978645237,
+      "final_feasible_probability": 1.0000000000000002,
+      "actual_objective_evaluations": 66,
+      "scipy_nfev": 66,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.811277100001462,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.10368130299452,
+      "cost_min_c_min": 0.05010827969831221,
+      "cost_max_c_max": 36.15378958269283,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05010827969831221,
+      "total_problem_cobyla_evals": 191
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "sequence_group": "D->B",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 4942,
+      "initial_point_seed_sequence": [
+        4942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.505798907858207,
+        1.2302255890698526
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.17387194130110054
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.302943139987722,
+      "final_normalized_cost": 0.3667419006876603,
+      "final_optimal_probability": 0.03999999999999953,
+      "final_feasible_probability": 0.9999999999999906,
+      "actual_objective_evaluations": 9,
+      "scipy_nfev": 9,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.25746199997956865,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.1368560111649,
+      "cost_min_c_min": 0.05004388157680224,
+      "cost_max_c_max": 36.18689989274171,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004388157680224,
+      "total_problem_cobyla_evals": 42
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "sequence_group": "D->B",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 4942,
+      "initial_point_seed_sequence": [
+        4942,
+        2
+      ],
+      "initial_normalized_params": [
+        5.415177029706365,
+        1.5560688996433414,
+        0.5215060694940548,
+        2.2450547741131235
+      ],
+      "final_normalized_params": [
+        4.516526038324448,
+        3.542222355430195,
+        2.8071404135864317,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.516526038324448,
+        3.542222355430195
+      ],
+      "final_normalized_betas": [
+        2.8071404135864317,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.12498392325356182,
+        0.0980224276936484
+      ],
+      "final_circuit_betas": [
+        0.4051758183593009,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 8.012588438545116,
+      "final_normalized_cost": 0.2203441426810399,
+      "final_optimal_probability": 0.01822291871855423,
+      "final_feasible_probability": 0.9999999999999908,
+      "actual_objective_evaluations": 106,
+      "scipy_nfev": 106,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.7653890999790747,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.1368560111649,
+      "cost_min_c_min": 0.05004388157680224,
+      "cost_max_c_max": 36.18689989274171,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004388157680224,
+      "total_problem_cobyla_evals": 314
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "sequence_group": "D->B",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 4942,
+      "initial_point_seed_sequence": [
+        4942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.505798907858207,
+        1.2302255890698526
+      ],
+      "final_normalized_params": [
+        6.282831753788993,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        6.282831753788993
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.17386215756699583
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.302943139987773,
+      "final_normalized_cost": 0.36674190068766177,
+      "final_optimal_probability": 0.03999999999999974,
+      "final_feasible_probability": 0.999999999999993,
+      "actual_objective_evaluations": 11,
+      "scipy_nfev": 11,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.22605389999807812,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.1368560111649,
+      "cost_min_c_min": 0.05004388157680224,
+      "cost_max_c_max": 36.18689989274171,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004388157680224,
+      "total_problem_cobyla_evals": 46
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "sequence_group": "D->B",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 4942,
+      "initial_point_seed_sequence": [
+        4942,
+        2
+      ],
+      "initial_normalized_params": [
+        5.415177029706365,
+        1.5560688996433414,
+        0.5215060694940548,
+        2.2450547741131235
+      ],
+      "final_normalized_params": [
+        4.516694618069174,
+        3.542108235472749,
+        2.807231459577663,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.516694618069174,
+        3.542108235472749
+      ],
+      "final_normalized_betas": [
+        2.807231459577663,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.12498858828985257,
+        0.09801926970011927
+      ],
+      "final_circuit_betas": [
+        0.40518895971618735,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 8.01258844130635,
+      "final_normalized_cost": 0.2203441427574504,
+      "final_optimal_probability": 0.018223041088778372,
+      "final_feasible_probability": 0.9999999999999941,
+      "actual_objective_evaluations": 103,
+      "scipy_nfev": 103,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.321521699981531,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.1368560111649,
+      "cost_min_c_min": 0.05004388157680224,
+      "cost_max_c_max": 36.18689989274171,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004388157680224,
+      "total_problem_cobyla_evals": 314
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "sequence_group": "D->B",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 4942,
+      "initial_point_seed_sequence": [
+        4942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.505798907858207,
+        1.2302255890698526
+      ],
+      "final_normalized_params": [
+        6.2823782003984,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        6.2823782003984
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.17384960657499882
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.302943139987867,
+      "final_normalized_cost": 0.3667419006876644,
+      "final_optimal_probability": 0.039999999999999925,
+      "final_feasible_probability": 1.0000000000000002,
+      "actual_objective_evaluations": 11,
+      "scipy_nfev": 11,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2939595000061672,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.1368560111649,
+      "cost_min_c_min": 0.05004388157680224,
+      "cost_max_c_max": 36.18689989274171,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004388157680224,
+      "total_problem_cobyla_evals": 57
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "sequence_group": "D->B",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 4942,
+      "initial_point_seed_sequence": [
+        4942,
+        2
+      ],
+      "initial_normalized_params": [
+        2.174433587747305,
+        0.8318708995471452,
+        6.266253736933368,
+        1.7811901764773181
+      ],
+      "final_normalized_params": [
+        2.4015539475776744,
+        0.0,
+        5.7853477073019475,
+        4.218443462823492
+      ],
+      "final_normalized_gammas": [
+        2.4015539475776744,
+        0.0
+      ],
+      "final_normalized_betas": [
+        5.7853477073019475,
+        4.218443462823492
+      ],
+      "final_circuit_gammas": [
+        0.06645719115231515,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.8926738536509737,
+        2.109221731411746
+      ],
+      "final_expected_cost": 6.023176295563014,
+      "final_normalized_cost": 0.16529197814388566,
+      "final_optimal_probability": 0.11015399634665456,
+      "final_feasible_probability": 0.9999999999999981,
+      "actual_objective_evaluations": 67,
+      "scipy_nfev": 67,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.409339399979217,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.1368560111649,
+      "cost_min_c_min": 0.05004388157680224,
+      "cost_max_c_max": 36.18689989274171,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004388157680224,
+      "total_problem_cobyla_evals": 195
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "sequence_group": "D->B",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5042,
+      "initial_point_seed_sequence": [
+        5042,
+        1
+      ],
+      "initial_normalized_params": [
+        2.2558601831400855,
+        5.591874914530784
+      ],
+      "final_normalized_params": [
+        0.0003035533905932467,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        0.0003035533905932467
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        8.41810768129834e-06
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.286427081037406,
+      "final_normalized_cost": 0.3670697504554106,
+      "final_optimal_probability": 0.03999999999999953,
+      "final_feasible_probability": 0.9999999999999906,
+      "actual_objective_evaluations": 16,
+      "scipy_nfev": 16,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.35369160000118427,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.059575629760666,
+      "cost_min_c_min": 0.05004765309315138,
+      "cost_max_c_max": 36.10962328285382,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004765309315138,
+      "total_problem_cobyla_evals": 52
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "sequence_group": "D->B",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 5042,
+      "initial_point_seed_sequence": [
+        5042,
+        2
+      ],
+      "initial_normalized_params": [
+        5.9828868448759955,
+        0.9830377355177555,
+        2.1662979180531994,
+        2.8213213916809505
+      ],
+      "final_normalized_params": [
+        4.528564203433254,
+        3.543339021697138,
+        2.805356716513196,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.528564203433254,
+        3.543339021697138
+      ],
+      "final_normalized_betas": [
+        2.805356716513196,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.12558562113791882,
+        0.09826346982222252
+      ],
+      "final_circuit_betas": [
+        0.40491836386295454,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 8.003940377420806,
+      "final_normalized_cost": 0.22057643733785798,
+      "final_optimal_probability": 0.017942495404081733,
+      "final_feasible_probability": 0.999999999999991,
+      "actual_objective_evaluations": 128,
+      "scipy_nfev": 128,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.2544684000022244,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.059575629760666,
+      "cost_min_c_min": 0.05004765309315138,
+      "cost_max_c_max": 36.10962328285382,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004765309315138,
+      "total_problem_cobyla_evals": 395
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "sequence_group": "D->B",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5042,
+      "initial_point_seed_sequence": [
+        5042,
+        1
+      ],
+      "initial_normalized_params": [
+        2.2558601831400855,
+        5.591874914530784
+      ],
+      "final_normalized_params": [
+        0.000353553390593228,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        0.000353553390593228
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        9.804701925039671e-06
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 13.286427081037466,
+      "final_normalized_cost": 0.3670697504554123,
+      "final_optimal_probability": 0.03999999999999977,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 16,
+      "scipy_nfev": 16,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.3989362000138499,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.059575629760666,
+      "cost_min_c_min": 0.05004765309315138,
+      "cost_max_c_max": 36.10962328285382,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004765309315138,
+      "total_problem_cobyla_evals": 56
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "sequence_group": "D->B",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 5042,
+      "initial_point_seed_sequence": [
+        5042,
+        2
+      ],
+      "initial_normalized_params": [
+        5.9828868448759955,
+        0.9830377355177555,
+        2.1662979180531994,
+        2.8213213916809505
+      ],
+      "final_normalized_params": [
+        4.528550153448013,
+        3.543263675220342,
+        2.805402724719637,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.528550153448013,
+        3.543263675220342
+      ],
+      "final_normalized_betas": [
+        2.805402724719637,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.12558523150534562,
+        0.0982613803224023
+      ],
+      "final_circuit_betas": [
+        0.4049250045755479,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 8.003940376983843,
+      "final_normalized_cost": 0.2205764373257402,
+      "final_optimal_probability": 0.01794306359322494,
+      "final_feasible_probability": 0.9999999999999943,
+      "actual_objective_evaluations": 133,
+      "scipy_nfev": 133,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.871422700001858,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.059575629760666,
+      "cost_min_c_min": 0.05004765309315138,
+      "cost_max_c_max": 36.10962328285382,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004765309315138,
+      "total_problem_cobyla_evals": 398
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "sequence_group": "D->B",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5042,
+      "initial_point_seed_sequence": [
+        5042,
+        1
+      ],
+      "initial_normalized_params": [
+        2.2558601831400855,
+        5.591874914530784
+      ],
+      "final_normalized_params": [
+        0.0,
+        6.255331753788992
+      ],
+      "final_normalized_gammas": [
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.255331753788992
+      ],
+      "final_circuit_gammas": [
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.127665876894496
+      ],
+      "final_expected_cost": 13.286427081037546,
+      "final_normalized_cost": 0.3670697504554145,
+      "final_optimal_probability": 0.04000000000000001,
+      "final_feasible_probability": 0.9999999999999993,
+      "actual_objective_evaluations": 15,
+      "scipy_nfev": 15,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.4559420000005048,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.059575629760666,
+      "cost_min_c_min": 0.05004765309315138,
+      "cost_max_c_max": 36.10962328285382,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004765309315138,
+      "total_problem_cobyla_evals": 52
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "sequence_group": "D->B",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5042,
+      "initial_point_seed_sequence": [
+        5042,
+        2
+      ],
+      "initial_normalized_params": [
+        6.264787389000847,
+        0.008762651791071148,
+        4.313932998615913,
+        5.318950492615076
+      ],
+      "final_normalized_params": [
+        2.406583243615266,
+        0.0,
+        3.7974204357751327,
+        6.2051223592495095
+      ],
+      "final_normalized_gammas": [
+        2.406583243615266,
+        0.0
+      ],
+      "final_normalized_betas": [
+        3.7974204357751327,
+        6.2051223592495095
+      ],
+      "final_circuit_gammas": [
+        0.06673908945365031,
+        0.0
+      ],
+      "final_circuit_betas": [
+        1.8987102178875663,
+        3.1025611796247548
+      ],
+      "final_expected_cost": 6.01059738113497,
+      "final_normalized_cost": 0.1652972788487966,
+      "final_optimal_probability": 0.1104251423051542,
+      "final_feasible_probability": 0.9999999999999994,
+      "actual_objective_evaluations": 63,
+      "scipy_nfev": 63,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.0045259000035003,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 36.059575629760666,
+      "cost_min_c_min": 0.05004765309315138,
+      "cost_max_c_max": 36.10962328285382,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ],
+      "classical_min_cost": 0.05004765309315138,
+      "total_problem_cobyla_evals": 219
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "sequence_group": "D->E",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5742,
+      "initial_point_seed_sequence": [
+        5742,
+        1
+      ],
+      "initial_normalized_params": [
+        3.5769782150136478,
+        5.77839485828594
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31650682100598404
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.764316668071399,
+      "final_normalized_cost": 0.3890230963009172,
+      "final_optimal_probability": 0.002239675181040016,
+      "final_feasible_probability": 0.9999999999999908,
+      "actual_objective_evaluations": 10,
+      "scipy_nfev": 10,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.21736589999636635,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.851658448336547,
+      "cost_min_c_min": 0.04156303179125405,
+      "cost_max_c_max": 19.8932214801278,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04156303179125405,
+      "total_problem_cobyla_evals": 46
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "sequence_group": "D->E",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5742,
+      "initial_point_seed_sequence": [
+        5742,
+        2
+      ],
+      "initial_normalized_params": [
+        0.9418721104813256,
+        2.891451420541025,
+        3.5249020893295517,
+        4.466100763349422
+      ],
+      "final_normalized_params": [
+        5.741522301586838,
+        3.116704205585978,
+        2.8278983872447956,
+        5.7949599544312935
+      ],
+      "final_normalized_gammas": [
+        5.741522301586838,
+        3.116704205585978
+      ],
+      "final_normalized_betas": [
+        2.8278983872447956,
+        5.7949599544312935
+      ],
+      "final_circuit_gammas": [
+        0.2892212918396218,
+        0.15699968915429025
+      ],
+      "final_circuit_betas": [
+        0.40817197377917275,
+        0.8364304224085021
+      ],
+      "final_expected_cost": 4.341995873655943,
+      "final_normalized_cost": 0.21662839168105072,
+      "final_optimal_probability": 0.012045868162564205,
+      "final_feasible_probability": 0.9999999999999903,
+      "actual_objective_evaluations": 170,
+      "scipy_nfev": 170,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 4.111273200018331,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.851658448336547,
+      "cost_min_c_min": 0.04156303179125405,
+      "cost_max_c_max": 19.8932214801278,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04156303179125405,
+      "total_problem_cobyla_evals": 697
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "sequence_group": "D->E",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5742,
+      "initial_point_seed_sequence": [
+        5742,
+        1
+      ],
+      "initial_normalized_params": [
+        3.5769782150136478,
+        5.77839485828594
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31650682100598404
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.764316668071427,
+      "final_normalized_cost": 0.3890230963009186,
+      "final_optimal_probability": 0.002239675181040025,
+      "final_feasible_probability": 0.9999999999999936,
+      "actual_objective_evaluations": 10,
+      "scipy_nfev": 10,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.16829450000659563,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.851658448336547,
+      "cost_min_c_min": 0.04156303179125405,
+      "cost_max_c_max": 19.8932214801278,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04156303179125405,
+      "total_problem_cobyla_evals": 46
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "sequence_group": "D->E",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5742,
+      "initial_point_seed_sequence": [
+        5742,
+        2
+      ],
+      "initial_normalized_params": [
+        0.9418721104813256,
+        2.891451420541025,
+        3.5249020893295517,
+        4.466100763349422
+      ],
+      "final_normalized_params": [
+        5.741522303422106,
+        3.1167042093636517,
+        2.8278983863758653,
+        5.794959959282331
+      ],
+      "final_normalized_gammas": [
+        5.741522303422106,
+        3.1167042093636517
+      ],
+      "final_normalized_betas": [
+        2.8278983863758653,
+        5.794959959282331
+      ],
+      "final_circuit_gammas": [
+        0.2892212919320709,
+        0.15699968934458539
+      ],
+      "final_circuit_betas": [
+        0.40817197365375346,
+        0.836430423108689
+      ],
+      "final_expected_cost": 4.341995873655918,
+      "final_normalized_cost": 0.21662839168104947,
+      "final_optimal_probability": 0.01204586824531384,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 170,
+      "scipy_nfev": 170,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.6114879999950062,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.851658448336547,
+      "cost_min_c_min": 0.04156303179125405,
+      "cost_max_c_max": 19.8932214801278,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04156303179125405,
+      "total_problem_cobyla_evals": 693
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "sequence_group": "D->E",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5742,
+      "initial_point_seed_sequence": [
+        5742,
+        1
+      ],
+      "initial_normalized_params": [
+        3.5769782150136478,
+        5.77839485828594
+      ],
+      "final_normalized_params": [
+        0.0,
+        6.283135307179586
+      ],
+      "final_normalized_gammas": [
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.283135307179586
+      ],
+      "final_circuit_gammas": [
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.141567653589793
+      ],
+      "final_expected_cost": 8.227974103757026,
+      "final_normalized_cost": 0.4123792021342048,
+      "final_optimal_probability": 0.040000000000000084,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 24,
+      "scipy_nfev": 24,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.45908630001940764,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.851658448336547,
+      "cost_min_c_min": 0.04156303179125405,
+      "cost_max_c_max": 19.8932214801278,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04156303179125405,
+      "total_problem_cobyla_evals": 64
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "sequence_group": "D->E",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 5742,
+      "initial_point_seed_sequence": [
+        5742,
+        2
+      ],
+      "initial_normalized_params": [
+        2.7832901945830044,
+        2.3677554751271703,
+        5.620327361728618,
+        4.640435967294885
+      ],
+      "final_normalized_params": [
+        3.473398576147244,
+        0.0,
+        4.672908846307402,
+        5.021085751169965
+      ],
+      "final_normalized_gammas": [
+        3.473398576147244,
+        0.0
+      ],
+      "final_normalized_betas": [
+        4.672908846307402,
+        5.021085751169965
+      ],
+      "final_circuit_gammas": [
+        0.17496767764701768,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.336454423153701,
+        2.5105428755849823
+      ],
+      "final_expected_cost": 1.6109110195914653,
+      "final_normalized_cost": 0.07905374716598115,
+      "final_optimal_probability": 0.15678447209651006,
+      "final_feasible_probability": 1.0000000000000002,
+      "actual_objective_evaluations": 76,
+      "scipy_nfev": 76,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.7687763000139967,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.851658448336547,
+      "cost_min_c_min": 0.04156303179125405,
+      "cost_max_c_max": 19.8932214801278,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04156303179125405,
+      "total_problem_cobyla_evals": 269
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "sequence_group": "D->E",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5842,
+      "initial_point_seed_sequence": [
+        5842,
+        1
+      ],
+      "initial_normalized_params": [
+        4.6058881350430925,
+        5.203040928752224
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31652651404553206
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.764221301797511,
+      "final_normalized_cost": 0.38901580043495065,
+      "final_optimal_probability": 0.0022390044187082115,
+      "final_feasible_probability": 0.9999999999999908,
+      "actual_objective_evaluations": 9,
+      "scipy_nfev": 9,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.20584439998492599,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.850423355927003,
+      "cost_min_c_min": 0.04209297101892738,
+      "cost_max_c_max": 19.89251632694593,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04209297101892738,
+      "total_problem_cobyla_evals": 41
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "sequence_group": "D->E",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5842,
+      "initial_point_seed_sequence": [
+        5842,
+        2
+      ],
+      "initial_normalized_params": [
+        4.25664402163034,
+        2.498185461285741,
+        2.3522618051632045,
+        1.3343430601228767
+      ],
+      "final_normalized_params": [
+        5.7409177848575785,
+        3.1166712734144477,
+        2.8283164313824196,
+        5.795103710357571
+      ],
+      "final_normalized_gammas": [
+        5.7409177848575785,
+        3.1166712734144477
+      ],
+      "final_normalized_betas": [
+        2.8283164313824196,
+        5.795103710357571
+      ],
+      "final_circuit_gammas": [
+        0.2892088335810449,
+        0.1570077986515014
+      ],
+      "final_circuit_betas": [
+        0.40823231325302034,
+        0.8364511717891855
+      ],
+      "final_expected_cost": 4.341697262812758,
+      "final_normalized_cost": 0.21660013062190137,
+      "final_optimal_probability": 0.012025803605525028,
+      "final_feasible_probability": 0.9999999999999902,
+      "actual_objective_evaluations": 103,
+      "scipy_nfev": 103,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.701195600006031,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.850423355927003,
+      "cost_min_c_min": 0.04209297101892738,
+      "cost_max_c_max": 19.89251632694593,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04209297101892738,
+      "total_problem_cobyla_evals": 524
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "sequence_group": "D->E",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5842,
+      "initial_point_seed_sequence": [
+        5842,
+        1
+      ],
+      "initial_normalized_params": [
+        4.6058881350430925,
+        5.203040928752224
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31652651404553206
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.764221301797539,
+      "final_normalized_cost": 0.3890158004349521,
+      "final_optimal_probability": 0.0022390044187082254,
+      "final_feasible_probability": 0.9999999999999931,
+      "actual_objective_evaluations": 9,
+      "scipy_nfev": 9,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.15158309999969788,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.850423355927003,
+      "cost_min_c_min": 0.04209297101892738,
+      "cost_max_c_max": 19.89251632694593,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04209297101892738,
+      "total_problem_cobyla_evals": 41
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "sequence_group": "D->E",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5842,
+      "initial_point_seed_sequence": [
+        5842,
+        2
+      ],
+      "initial_normalized_params": [
+        2.7431131658177534,
+        0.7120614487568967,
+        6.118940101764027,
+        3.845964123000621
+      ],
+      "final_normalized_params": [
+        5.7412433220465475,
+        3.116433023289862,
+        2.828592601494504,
+        5.794801861885715
+      ],
+      "final_normalized_gammas": [
+        5.7412433220465475,
+        3.116433023289862
+      ],
+      "final_normalized_betas": [
+        2.828592601494504,
+        5.794801861885715
+      ],
+      "final_circuit_gammas": [
+        0.2892252330896665,
+        0.1569957963823148
+      ],
+      "final_circuit_betas": [
+        0.40827217497515883,
+        0.8364076037150654
+      ],
+      "final_expected_cost": 4.341697263146718,
+      "final_normalized_cost": 0.21660013063872516,
+      "final_optimal_probability": 0.012024346604923256,
+      "final_feasible_probability": 0.9999999999999927,
+      "actual_objective_evaluations": 194,
+      "scipy_nfev": 194,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.8693790000106674,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.850423355927003,
+      "cost_min_c_min": 0.04209297101892738,
+      "cost_max_c_max": 19.89251632694593,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04209297101892738,
+      "total_problem_cobyla_evals": 524
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "sequence_group": "D->E",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5842,
+      "initial_point_seed_sequence": [
+        5842,
+        1
+      ],
+      "initial_normalized_params": [
+        4.953001293148251,
+        0.6344155621810882
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        0.0
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        0.0
+      ],
+      "final_circuit_gammas": [
+        0.31652651404553206
+      ],
+      "final_circuit_betas": [
+        0.0
+      ],
+      "final_expected_cost": 8.22737397751373,
+      "final_normalized_cost": 0.4123479313125488,
+      "final_optimal_probability": 0.03999999999999996,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 11,
+      "scipy_nfev": 11,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.19579979998525232,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.850423355927003,
+      "cost_min_c_min": 0.04209297101892738,
+      "cost_max_c_max": 19.89251632694593,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04209297101892738,
+      "total_problem_cobyla_evals": 75
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "sequence_group": "D->E",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5842,
+      "initial_point_seed_sequence": [
+        5842,
+        2
+      ],
+      "initial_normalized_params": [
+        2.7431131658177534,
+        0.7120614487568967,
+        6.118940101764027,
+        3.845964123000621
+      ],
+      "final_normalized_params": [
+        3.4730760715447935,
+        0.0,
+        5.89967919868104,
+        3.794518696224833
+      ],
+      "final_normalized_gammas": [
+        3.4730760715447935,
+        0.0
+      ],
+      "final_normalized_betas": [
+        5.89967919868104,
+        3.794518696224833
+      ],
+      "final_circuit_gammas": [
+        0.17496231739096846,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.94983959934052,
+        1.8972593481124165
+      ],
+      "final_expected_cost": 1.6113442272001122,
+      "final_normalized_cost": 0.07905379286092822,
+      "final_optimal_probability": 0.15675418572396393,
+      "final_feasible_probability": 0.9999999999999999,
+      "actual_objective_evaluations": 49,
+      "scipy_nfev": 49,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.5450736000202596,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.850423355927003,
+      "cost_min_c_min": 0.04209297101892738,
+      "cost_max_c_max": 19.89251632694593,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04209297101892738,
+      "total_problem_cobyla_evals": 240
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "sequence_group": "D->E",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5942,
+      "initial_point_seed_sequence": [
+        5942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.2865752789620055,
+        5.8447272931244125
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.3166528694250397
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.761589238300471,
+      "final_normalized_cost": 0.3890429375379705,
+      "final_optimal_probability": 0.002243061783411717,
+      "final_feasible_probability": 0.9999999999999908,
+      "actual_objective_evaluations": 8,
+      "scipy_nfev": 8,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.17745009998907335,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.84250235467071,
+      "cost_min_c_min": 0.04200383413528232,
+      "cost_max_c_max": 19.884506188805993,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04200383413528232,
+      "total_problem_cobyla_evals": 47
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "sequence_group": "D->E",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 5942,
+      "initial_point_seed_sequence": [
+        5942,
+        2
+      ],
+      "initial_normalized_params": [
+        2.1250702930584677,
+        2.683730170185825,
+        4.471324004248325,
+        2.362650709634434
+      ],
+      "final_normalized_params": [
+        5.741154498804284,
+        3.1176232392649976,
+        2.8270399035225013,
+        5.795318056558838
+      ],
+      "final_normalized_gammas": [
+        5.741154498804284,
+        3.1176232392649976
+      ],
+      "final_normalized_betas": [
+        2.8270399035225013,
+        5.795318056558838
+      ],
+      "final_circuit_gammas": [
+        0.28933621355740335,
+        0.15711845126888155
+      ],
+      "final_circuit_betas": [
+        0.40804806232713237,
+        0.8364821099984358
+      ],
+      "final_expected_cost": 4.340587507428705,
+      "final_normalized_cost": 0.21663516004480063,
+      "final_optimal_probability": 0.012085970055457466,
+      "final_feasible_probability": 0.9999999999999907,
+      "actual_objective_evaluations": 196,
+      "scipy_nfev": 196,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 5.471757300023455,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.84250235467071,
+      "cost_min_c_min": 0.04200383413528232,
+      "cost_max_c_max": 19.884506188805993,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04200383413528232,
+      "total_problem_cobyla_evals": 619
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "sequence_group": "D->E",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5942,
+      "initial_point_seed_sequence": [
+        5942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.2865752789620055,
+        5.8447272931244125
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.3166528694250397
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.761589238300503,
+      "final_normalized_cost": 0.3890429375379721,
+      "final_optimal_probability": 0.0022430617834117384,
+      "final_feasible_probability": 0.9999999999999939,
+      "actual_objective_evaluations": 8,
+      "scipy_nfev": 8,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.1246404999983497,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.84250235467071,
+      "cost_min_c_min": 0.04200383413528232,
+      "cost_max_c_max": 19.884506188805993,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04200383413528232,
+      "total_problem_cobyla_evals": 47
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "sequence_group": "D->E",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 5942,
+      "initial_point_seed_sequence": [
+        5942,
+        2
+      ],
+      "initial_normalized_params": [
+        3.7437117798130055,
+        3.9046896850881754,
+        5.5583664993528865,
+        2.6732301307424904
+      ],
+      "final_normalized_params": [
+        5.741272468967148,
+        3.117499998675311,
+        2.8271597439228633,
+        5.795166014848471
+      ],
+      "final_normalized_gammas": [
+        5.741272468967148,
+        3.117499998675311
+      ],
+      "final_normalized_betas": [
+        2.8271597439228633,
+        5.795166014848471
+      ],
+      "final_circuit_gammas": [
+        0.2893421588842959,
+        0.15711224032897672
+      ],
+      "final_circuit_betas": [
+        0.40806535979898456,
+        0.8364601646678337
+      ],
+      "final_expected_cost": 4.340587512100972,
+      "final_normalized_cost": 0.21663516028026825,
+      "final_optimal_probability": 0.01208475516389337,
+      "final_feasible_probability": 0.9999999999999925,
+      "actual_objective_evaluations": 200,
+      "scipy_nfev": 200,
+      "max_evaluations": 200,
+      "reached_eval_limit": true,
+      "optimizer_status": 3,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "runtime_seconds": 5.077383800002281,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.84250235467071,
+      "cost_min_c_min": 0.04200383413528232,
+      "cost_max_c_max": 19.884506188805993,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04200383413528232,
+      "total_problem_cobyla_evals": 592
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "sequence_group": "D->E",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5942,
+      "initial_point_seed_sequence": [
+        5942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.2865752789620055,
+        5.8447272931244125
+      ],
+      "final_normalized_params": [
+        0.0,
+        6.283135307179586
+      ],
+      "final_normalized_gammas": [
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.283135307179586
+      ],
+      "final_circuit_gammas": [
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.141567653589793
+      ],
+      "final_expected_cost": 8.225239453621228,
+      "final_normalized_cost": 0.4124094568929054,
+      "final_optimal_probability": 0.040000000000000084,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 17,
+      "scipy_nfev": 17,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.43726509998668917,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.84250235467071,
+      "cost_min_c_min": 0.04200383413528232,
+      "cost_max_c_max": 19.884506188805993,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04200383413528232,
+      "total_problem_cobyla_evals": 67
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "sequence_group": "D->E",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 5942,
+      "initial_point_seed_sequence": [
+        5942,
+        2
+      ],
+      "initial_normalized_params": [
+        2.5744211297395294,
+        2.9304563863062865,
+        2.6488158508384347,
+        4.101763041640983
+      ],
+      "final_normalized_params": [
+        3.473490753440175,
+        0.0,
+        4.20327830201595,
+        5.490492674370721
+      ],
+      "final_normalized_gammas": [
+        3.473490753440175,
+        0.0
+      ],
+      "final_normalized_betas": [
+        4.20327830201595,
+        5.490492674370721
+      ],
+      "final_circuit_gammas": [
+        0.17505305990917788,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.101639151007975,
+        2.7452463371853604
+      ],
+      "final_expected_cost": 1.6097787091573987,
+      "final_normalized_cost": 0.07901094564582874,
+      "final_optimal_probability": 0.15679543560803083,
+      "final_feasible_probability": 0.9999999999999998,
+      "actual_objective_evaluations": 65,
+      "scipy_nfev": 65,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.002023900015047,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 19.84250235467071,
+      "cost_min_c_min": 0.04200383413528232,
+      "cost_max_c_max": 19.884506188805993,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.04200383413528232,
+      "total_problem_cobyla_evals": 248
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "sequence_group": "E->A",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6042,
+      "initial_point_seed_sequence": [
+        6042,
+        1
+      ],
+      "initial_normalized_params": [
+        4.922394282828252,
+        0.5758934044088153
+      ],
+      "final_normalized_params": [
+        4.863854417228292,
+        2.7827779783098694
+      ],
+      "final_normalized_gammas": [
+        4.863854417228292
+      ],
+      "final_normalized_betas": [
+        2.7827779783098694
+      ],
+      "final_circuit_gammas": [
+        0.0011035808068252263
+      ],
+      "final_circuit_betas": [
+        0.4016594037180413
+      ],
+      "final_expected_cost": 346.3267904382317,
+      "final_normalized_cost": 0.07856816828516212,
+      "final_optimal_probability": 0.015784928145120516,
+      "final_feasible_probability": 0.9999999999999907,
+      "actual_objective_evaluations": 38,
+      "scipy_nfev": 38,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.8130524000152946,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4407.338716972249,
+      "cost_min_c_min": 0.05026043344550538,
+      "cost_max_c_max": 4407.388977405694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05026043344550538,
+      "total_problem_cobyla_evals": 175
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "sequence_group": "E->A",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6042,
+      "initial_point_seed_sequence": [
+        6042,
+        2
+      ],
+      "initial_normalized_params": [
+        5.74282236162674,
+        5.104316234066441,
+        5.565819863540075,
+        3.0323272274104465
+      ],
+      "final_normalized_params": [
+        3.0584479885661318,
+        0.5232947625781759,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.0584479885661318,
+        0.5232947625781759
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0006939443925170386,
+        0.00011873259492469156
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 134.86182546636743,
+      "final_normalized_cost": 0.030587974669107048,
+      "final_optimal_probability": 0.01633068441647506,
+      "final_feasible_probability": 0.9999999999999909,
+      "actual_objective_evaluations": 131,
+      "scipy_nfev": 131,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.959998500009533,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4407.338716972249,
+      "cost_min_c_min": 0.05026043344550538,
+      "cost_max_c_max": 4407.388977405694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05026043344550538,
+      "total_problem_cobyla_evals": 721
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "sequence_group": "E->A",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 3,
+      "problem_optimizer_seed": 6042,
+      "initial_point_seed_sequence": [
+        6042,
+        1
+      ],
+      "initial_normalized_params": [
+        3.9417653348202224,
+        3.316099816685696
+      ],
+      "final_normalized_params": [
+        4.863873723684705,
+        2.7827131964951906
+      ],
+      "final_normalized_gammas": [
+        4.863873723684705
+      ],
+      "final_normalized_betas": [
+        2.7827131964951906
+      ],
+      "final_circuit_gammas": [
+        0.0011035851873499947
+      ],
+      "final_circuit_betas": [
+        0.4016500532685055
+      ],
+      "final_expected_cost": 346.32679062678534,
+      "final_normalized_cost": 0.07856816832794387,
+      "final_optimal_probability": 0.01578536745141894,
+      "final_feasible_probability": 0.9999999999999941,
+      "actual_objective_evaluations": 38,
+      "scipy_nfev": 38,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.5945733999833465,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4407.338716972249,
+      "cost_min_c_min": 0.05026043344550538,
+      "cost_max_c_max": 4407.388977405694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05026043344550538,
+      "total_problem_cobyla_evals": 170
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "sequence_group": "E->A",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6042,
+      "initial_point_seed_sequence": [
+        6042,
+        2
+      ],
+      "initial_normalized_params": [
+        5.74282236162674,
+        5.104316234066441,
+        5.565819863540075,
+        3.0323272274104465
+      ],
+      "final_normalized_params": [
+        3.0583461917868933,
+        0.5232743377106629,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.0583461917868933,
+        0.5232743377106629
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0006939212954088345,
+        0.00011872796063882778
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 134.86182483937776,
+      "final_normalized_cost": 0.03058797452684667,
+      "final_optimal_probability": 0.016330018822409014,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 131,
+      "scipy_nfev": 131,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.5244519999832846,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4407.338716972249,
+      "cost_min_c_min": 0.05026043344550538,
+      "cost_max_c_max": 4407.388977405694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05026043344550538,
+      "total_problem_cobyla_evals": 731
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "sequence_group": "E->A",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6042,
+      "initial_point_seed_sequence": [
+        6042,
+        1
+      ],
+      "initial_normalized_params": [
+        4.922394282828252,
+        0.5758934044088153
+      ],
+      "final_normalized_params": [
+        5.326171750814348,
+        2.3204313305567084
+      ],
+      "final_normalized_gammas": [
+        5.326171750814348
+      ],
+      "final_normalized_betas": [
+        2.3204313305567084
+      ],
+      "final_circuit_gammas": [
+        0.0012084779711402163
+      ],
+      "final_circuit_betas": [
+        1.1602156652783542
+      ],
+      "final_expected_cost": 317.3805627227329,
+      "final_normalized_cost": 0.07200043442707911,
+      "final_optimal_probability": 0.03176053825479204,
+      "final_feasible_probability": 1.0000000000000004,
+      "actual_objective_evaluations": 47,
+      "scipy_nfev": 47,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.4405027000175323,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4407.338716972249,
+      "cost_min_c_min": 0.05026043344550538,
+      "cost_max_c_max": 4407.388977405694,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05026043344550538,
+      "total_problem_cobyla_evals": 184
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "sequence_group": "E->A",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 6042,
+      "initial_point_seed_sequence": [
+        6042,
+        2
+      ],
+      "initial_normalized_params": [
+        4.90787280533973,
+        3.022247936313177,
+        1.4617678928486415,
+        6.252271825257902
+      ],
+      "final_normalized_params": [
+        3.339316783186971,
+        4.835255202897775,
+        3.3133593723279016,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.339316783186971,
+        4.835255202897775
+      ],
+      "final_normalized_betas": [
+        3.3133593723279016,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0007576719189581627,
+        0.0010970918083236172
+      ],
+      "final_circuit_betas": [
+        1.6566796861639508,
+        3.141592653589793
+      ],
+      "final_expected_cost": 196.31839856592853,
+      "final_normalized_cost": 0.044532120342072365,
+      "final_optimal_probability": 0.06070295727434413,
+      "final_feasible_probability": 1.0000000000000002,
+      "actual_objective_evaluations": 200,
+      "scipy_nfev": 200,
+      "max_evaluations": 200,
+      "reached_eval_limit": true,
+      "optimizer_status": 3,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "runtime_seconds": 8.473670999985188,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4407.338716972249,
+      "cost_min_c_min": 0.05026043344550538,
+      "cost_max_c_max": 4407.388977405694,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05026043344550538,
+      "total_problem_cobyla_evals": 563
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "sequence_group": "E->A",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6142,
+      "initial_point_seed_sequence": [
+        6142,
+        1
+      ],
+      "initial_normalized_params": [
+        3.4124431086892297,
+        0.8336480213185242
+      ],
+      "final_normalized_params": [
+        4.863852523230059,
+        2.7826645179277487
+      ],
+      "final_normalized_gammas": [
+        4.863852523230059
+      ],
+      "final_normalized_betas": [
+        2.7826645179277487
+      ],
+      "final_circuit_gammas": [
+        0.0011016382622601783
+      ],
+      "final_circuit_betas": [
+        0.4016430271225014
+      ],
+      "final_expected_cost": 347.02442178403095,
+      "final_normalized_cost": 0.07858796099478918,
+      "final_optimal_probability": 0.015783075094655777,
+      "final_feasible_probability": 0.9999999999999905,
+      "actual_objective_evaluations": 63,
+      "scipy_nfev": 63,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.9504359000129625,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4415.10856136308,
+      "cost_min_c_min": 0.050042375869428384,
+      "cost_max_c_max": 4415.15860373895,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.050042375869428384,
+      "total_problem_cobyla_evals": 176
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "sequence_group": "E->A",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 6142,
+      "initial_point_seed_sequence": [
+        6142,
+        2
+      ],
+      "initial_normalized_params": [
+        0.4921972160107571,
+        1.0473833912344526,
+        4.640008424994623,
+        2.9388855092865875
+      ],
+      "final_normalized_params": [
+        3.0586471256512437,
+        0.5235621695647761,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.0586471256512437,
+        0.5235621695647761
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0006927682712986212,
+        0.00011858421198212536
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 135.16360647408933,
+      "final_normalized_cost": 0.03060254628405019,
+      "final_optimal_probability": 0.016330811899388273,
+      "final_feasible_probability": 0.999999999999991,
+      "actual_objective_evaluations": 119,
+      "scipy_nfev": 119,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.6284359999990556,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4415.10856136308,
+      "cost_min_c_min": 0.050042375869428384,
+      "cost_max_c_max": 4415.15860373895,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.050042375869428384,
+      "total_problem_cobyla_evals": 473
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "sequence_group": "E->A",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6142,
+      "initial_point_seed_sequence": [
+        6142,
+        1
+      ],
+      "initial_normalized_params": [
+        3.4124431086892297,
+        0.8336480213185242
+      ],
+      "final_normalized_params": [
+        4.863895646190709,
+        2.7826486331837623
+      ],
+      "final_normalized_gammas": [
+        4.863895646190709
+      ],
+      "final_normalized_betas": [
+        2.7826486331837623
+      ],
+      "final_circuit_gammas": [
+        0.0011016480293950177
+      ],
+      "final_circuit_betas": [
+        0.40164073435719727
+      ],
+      "final_expected_cost": 347.0244216743738,
+      "final_normalized_cost": 0.07858796096995238,
+      "final_optimal_probability": 0.01578309668183049,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 41,
+      "scipy_nfev": 41,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.8595405000087339,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4415.10856136308,
+      "cost_min_c_min": 0.050042375869428384,
+      "cost_max_c_max": 4415.15860373895,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.050042375869428384,
+      "total_problem_cobyla_evals": 144
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "sequence_group": "E->A",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6142,
+      "initial_point_seed_sequence": [
+        6142,
+        2
+      ],
+      "initial_normalized_params": [
+        1.9859458118780453,
+        0.9117089132887892,
+        4.2368586139622435,
+        6.096960970118392
+      ],
+      "final_normalized_params": [
+        3.058757478986703,
+        0.5236763815274501,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.058757478986703,
+        0.5236763815274501
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.000692793265776996,
+        0.00011861008042025926
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 135.16360564370578,
+      "final_normalized_cost": 0.030602546095972467,
+      "final_optimal_probability": 0.016331400228188374,
+      "final_feasible_probability": 0.9999999999999937,
+      "actual_objective_evaluations": 73,
+      "scipy_nfev": 73,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.153669899998931,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4415.10856136308,
+      "cost_min_c_min": 0.050042375869428384,
+      "cost_max_c_max": 4415.15860373895,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.050042375869428384,
+      "total_problem_cobyla_evals": 454
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "sequence_group": "E->A",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6142,
+      "initial_point_seed_sequence": [
+        6142,
+        1
+      ],
+      "initial_normalized_params": [
+        3.4124431086892297,
+        0.8336480213185242
+      ],
+      "final_normalized_params": [
+        5.326221917530983,
+        2.3203710223315044
+      ],
+      "final_normalized_gammas": [
+        5.326221917530983
+      ],
+      "final_normalized_betas": [
+        2.3203710223315044
+      ],
+      "final_circuit_gammas": [
+        0.0012063626167974936
+      ],
+      "final_circuit_betas": [
+        1.1601855111657522
+      ],
+      "final_expected_cost": 318.0424601721376,
+      "final_normalized_cost": 0.0720236916888164,
+      "final_optimal_probability": 0.03175649426139292,
+      "final_feasible_probability": 0.9999999999999996,
+      "actual_objective_evaluations": 48,
+      "scipy_nfev": 48,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.16999520000536,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4415.10856136308,
+      "cost_min_c_min": 0.050042375869428384,
+      "cost_max_c_max": 4415.15860373895,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.050042375869428384,
+      "total_problem_cobyla_evals": 158
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "sequence_group": "E->A",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6142,
+      "initial_point_seed_sequence": [
+        6142,
+        2
+      ],
+      "initial_normalized_params": [
+        2.9245924834295636,
+        4.8529005574562785,
+        5.461152779279346,
+        4.547191317650952
+      ],
+      "final_normalized_params": [
+        4.419629020043882,
+        5.334632356022613,
+        5.423388374422244,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        4.419629020043882,
+        5.334632356022613
+      ],
+      "final_normalized_betas": [
+        5.423388374422244,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0010010238612749775,
+        0.0012082675390377373
+      ],
+      "final_circuit_betas": [
+        2.711694187211122,
+        3.141592653589793
+      ],
+      "final_expected_cost": 147.00454555678465,
+      "final_normalized_cost": 0.033284459745095335,
+      "final_optimal_probability": 0.06498139834836578,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 200,
+      "scipy_nfev": 200,
+      "max_evaluations": 200,
+      "reached_eval_limit": true,
+      "optimizer_status": 3,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "runtime_seconds": 7.664255799987586,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4415.10856136308,
+      "cost_min_c_min": 0.050042375869428384,
+      "cost_max_c_max": 4415.15860373895,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.050042375869428384,
+      "total_problem_cobyla_evals": 597
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "sequence_group": "E->A",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 3,
+      "problem_optimizer_seed": 6242,
+      "initial_point_seed_sequence": [
+        6242,
+        1
+      ],
+      "initial_normalized_params": [
+        2.740992604879101,
+        5.120290091170806
+      ],
+      "final_normalized_params": [
+        4.863870116318181,
+        2.782677065729101
+      ],
+      "final_normalized_gammas": [
+        4.863870116318181
+      ],
+      "final_normalized_betas": [
+        2.782677065729101
+      ],
+      "final_circuit_gammas": [
+        0.0011047989877686999
+      ],
+      "final_circuit_betas": [
+        0.4016448382416235
+      ],
+      "final_expected_cost": 345.9094422862327,
+      "final_normalized_cost": 0.0785598801474745,
+      "final_optimal_probability": 0.01578695891647829,
+      "final_feasible_probability": 0.9999999999999905,
+      "actual_objective_evaluations": 65,
+      "scipy_nfev": 65,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.6498457999841776,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4402.49327720825,
+      "cost_min_c_min": 0.05009807869032226,
+      "cost_max_c_max": 4402.54337528694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05009807869032226,
+      "total_problem_cobyla_evals": 171
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "sequence_group": "E->A",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6242,
+      "initial_point_seed_sequence": [
+        6242,
+        2
+      ],
+      "initial_normalized_params": [
+        0.5110250015195417,
+        0.1905725498790625,
+        1.2177925071478721,
+        3.778581620471534
+      ],
+      "final_normalized_params": [
+        3.0581309294919836,
+        0.5230303164241755,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.0581309294919836,
+        0.5230303164241755
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0006946361384181906,
+        0.00011880320615863481
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 134.6979288946983,
+      "final_normalized_cost": 0.030584448933308105,
+      "final_optimal_probability": 0.016329053715795117,
+      "final_feasible_probability": 0.999999999999991,
+      "actual_objective_evaluations": 117,
+      "scipy_nfev": 117,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.9393488000205252,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4402.49327720825,
+      "cost_min_c_min": 0.05009807869032226,
+      "cost_max_c_max": 4402.54337528694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05009807869032226,
+      "total_problem_cobyla_evals": 717
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "sequence_group": "E->A",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 3,
+      "problem_optimizer_seed": 6242,
+      "initial_point_seed_sequence": [
+        6242,
+        1
+      ],
+      "initial_normalized_params": [
+        2.740992604879101,
+        5.120290091170806
+      ],
+      "final_normalized_params": [
+        4.863883040908349,
+        2.7827398309248137
+      ],
+      "final_normalized_gammas": [
+        4.863883040908349
+      ],
+      "final_normalized_betas": [
+        2.7827398309248137
+      ],
+      "final_circuit_gammas": [
+        0.0011048019235120059
+      ],
+      "final_circuit_betas": [
+        0.40165389761728365
+      ],
+      "final_expected_cost": 345.9094415505196,
+      "final_normalized_cost": 0.07855987998036168,
+      "final_optimal_probability": 0.015786462319233415,
+      "final_feasible_probability": 0.9999999999999939,
+      "actual_objective_evaluations": 71,
+      "scipy_nfev": 71,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.470923999993829,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4402.49327720825,
+      "cost_min_c_min": 0.05009807869032226,
+      "cost_max_c_max": 4402.54337528694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05009807869032226,
+      "total_problem_cobyla_evals": 175
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "sequence_group": "E->A",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6242,
+      "initial_point_seed_sequence": [
+        6242,
+        2
+      ],
+      "initial_normalized_params": [
+        0.5110250015195417,
+        0.1905725498790625,
+        1.2177925071478721,
+        3.778581620471534
+      ],
+      "final_normalized_params": [
+        3.058277486544463,
+        0.5231997701915788,
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        3.058277486544463,
+        0.5231997701915788
+      ],
+      "final_normalized_betas": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.0006946694279755507,
+        0.00011884169656775833
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087,
+        0.9068996821171087
+      ],
+      "final_expected_cost": 134.6979276877532,
+      "final_normalized_cost": 0.03058444865915775,
+      "final_optimal_probability": 0.01632980968024502,
+      "final_feasible_probability": 0.9999999999999932,
+      "actual_objective_evaluations": 118,
+      "scipy_nfev": 118,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.4902180999924894,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4402.49327720825,
+      "cost_min_c_min": 0.05009807869032226,
+      "cost_max_c_max": 4402.54337528694,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05009807869032226,
+      "total_problem_cobyla_evals": 718
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "sequence_group": "E->A",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 3,
+      "problem_optimizer_seed": 6242,
+      "initial_point_seed_sequence": [
+        6242,
+        1
+      ],
+      "initial_normalized_params": [
+        2.740992604879101,
+        5.120290091170806
+      ],
+      "final_normalized_params": [
+        5.3261707615971,
+        2.3203772883306564
+      ],
+      "final_normalized_gammas": [
+        5.3261707615971
+      ],
+      "final_normalized_betas": [
+        2.3203772883306564
+      ],
+      "final_circuit_gammas": [
+        0.0012098078125799164
+      ],
+      "final_circuit_betas": [
+        1.1601886441653282
+      ],
+      "final_expected_cost": 316.98992870364305,
+      "final_normalized_cost": 0.07199098571388018,
+      "final_optimal_probability": 0.031762220663388796,
+      "final_feasible_probability": 1.0000000000000016,
+      "actual_objective_evaluations": 59,
+      "scipy_nfev": 59,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 1.4104704999772366,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4402.49327720825,
+      "cost_min_c_min": 0.05009807869032226,
+      "cost_max_c_max": 4402.54337528694,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05009807869032226,
+      "total_problem_cobyla_evals": 177
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "sequence_group": "E->A",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6242,
+      "initial_point_seed_sequence": [
+        6242,
+        2
+      ],
+      "initial_normalized_params": [
+        0.5110250015195417,
+        0.1905725498790625,
+        1.2177925071478721,
+        3.778581620471534
+      ],
+      "final_normalized_params": [
+        1.2594911457855988,
+        1.4205150306954121e-22,
+        3.9040862682693005,
+        6.274607877746815
+      ],
+      "final_normalized_gammas": [
+        1.2594911457855988,
+        1.4205150306954121e-22
+      ],
+      "final_normalized_betas": [
+        3.9040862682693005,
+        6.274607877746815
+      ],
+      "final_circuit_gammas": [
+        0.0002860858759980388,
+        3.226614877640886e-26
+      ],
+      "final_circuit_betas": [
+        1.9520431341346502,
+        3.1373039388734076
+      ],
+      "final_expected_cost": 194.6638437635587,
+      "final_normalized_cost": 0.04420534761345022,
+      "final_optimal_probability": 0.05463501671316788,
+      "final_feasible_probability": 1.0000000000000007,
+      "actual_objective_evaluations": 80,
+      "scipy_nfev": 80,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.802846500009764,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 4402.49327720825,
+      "cost_min_c_min": 0.05009807869032226,
+      "cost_max_c_max": 4402.54337528694,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ],
+      "classical_min_cost": 0.05009807869032226,
+      "total_problem_cobyla_evals": 570
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "sequence_group": "E->D",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6942,
+      "initial_point_seed_sequence": [
+        6942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.220942077081314,
+        3.750955913507009
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31047442904893985
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.84280093025223,
+      "final_normalized_cost": 0.3859810137421466,
+      "final_optimal_probability": 0.11679876484897128,
+      "final_feasible_probability": 0.9999999999999906,
+      "actual_objective_evaluations": 10,
+      "scipy_nfev": 10,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2513094999885652,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.237368102830693,
+      "cost_min_c_min": 0.031561074448657064,
+      "cost_max_c_max": 20.26892917727935,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.031561074448657064,
+      "total_problem_cobyla_evals": 55
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "sequence_group": "E->D",
+      "realization_index": 0,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6942,
+      "initial_point_seed_sequence": [
+        6942,
+        2
+      ],
+      "initial_normalized_params": [
+        3.9433597507180727,
+        6.043006704903758,
+        4.963235185643785,
+        1.5886426518791792
+      ],
+      "final_normalized_params": [
+        5.671558315947993,
+        3.0051891009698752,
+        2.8914741937826447,
+        5.898096126078641
+      ],
+      "final_normalized_gammas": [
+        5.671558315947993,
+        3.0051891009698752
+      ],
+      "final_normalized_betas": [
+        2.8914741937826447,
+        5.898096126078641
+      ],
+      "final_circuit_gammas": [
+        0.2802517741995653,
+        0.1484970321091074
+      ],
+      "final_circuit_betas": [
+        0.41734835103381646,
+        0.8513168465244478
+      ],
+      "final_expected_cost": 4.334259923747766,
+      "final_normalized_cost": 0.21261158207115236,
+      "final_optimal_probability": 0.23570550014399141,
+      "final_feasible_probability": 0.9999999999999903,
+      "actual_objective_evaluations": 200,
+      "scipy_nfev": 200,
+      "max_evaluations": 200,
+      "reached_eval_limit": true,
+      "optimizer_status": 3,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "runtime_seconds": 4.896536699990975,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.237368102830693,
+      "cost_min_c_min": 0.031561074448657064,
+      "cost_max_c_max": 20.26892917727935,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.031561074448657064,
+      "total_problem_cobyla_evals": 675
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "sequence_group": "E->D",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 2,
+      "problem_optimizer_seed": 6942,
+      "initial_point_seed_sequence": [
+        6942,
+        1
+      ],
+      "initial_normalized_params": [
+        5.220942077081314,
+        3.750955913507009
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31047442904893985
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.842800930252259,
+      "final_normalized_cost": 0.385981013742148,
+      "final_optimal_probability": 0.11679876484897117,
+      "final_feasible_probability": 0.999999999999993,
+      "actual_objective_evaluations": 10,
+      "scipy_nfev": 10,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2286121000070125,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.237368102830693,
+      "cost_min_c_min": 0.031561074448657064,
+      "cost_max_c_max": 20.26892917727935,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.031561074448657064,
+      "total_problem_cobyla_evals": 55
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "sequence_group": "E->D",
+      "realization_index": 0,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 1,
+      "problem_optimizer_seed": 6942,
+      "initial_point_seed_sequence": [
+        6942,
+        2
+      ],
+      "initial_normalized_params": [
+        3.9433597507180727,
+        6.043006704903758,
+        4.963235185643785,
+        1.5886426518791792
+      ],
+      "final_normalized_params": [
+        5.671467880461765,
+        3.0052009719791797,
+        2.8913106843444663,
+        5.898222588077295
+      ],
+      "final_normalized_gammas": [
+        5.671467880461765,
+        3.0052009719791797
+      ],
+      "final_normalized_betas": [
+        2.8913106843444663,
+        5.898222588077295
+      ],
+      "final_circuit_gammas": [
+        0.2802473054620413,
+        0.14849761869770153
+      ],
+      "final_circuit_betas": [
+        0.4173247504792796,
+        0.8513350997416892
+      ],
+      "final_expected_cost": 4.3342599171028615,
+      "final_normalized_cost": 0.21261158174280412,
+      "final_optimal_probability": 0.23571181222052362,
+      "final_feasible_probability": 0.9999999999999919,
+      "actual_objective_evaluations": 184,
+      "scipy_nfev": 184,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 4.070220800000243,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.237368102830693,
+      "cost_min_c_min": 0.031561074448657064,
+      "cost_max_c_max": 20.26892917727935,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.031561074448657064,
+      "total_problem_cobyla_evals": 677
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "sequence_group": "E->D",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 6942,
+      "initial_point_seed_sequence": [
+        6942,
+        1
+      ],
+      "initial_normalized_params": [
+        1.096510138283356,
+        4.892267619599476
+      ],
+      "final_normalized_params": [
+        0.0,
+        6.282478200398399
+      ],
+      "final_normalized_gammas": [
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.282478200398399
+      ],
+      "final_circuit_gammas": [
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.1412391001991997
+      ],
+      "final_expected_cost": 8.308845924569788,
+      "final_normalized_cost": 0.409009946751097,
+      "final_optimal_probability": 0.03999999999999995,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 14,
+      "scipy_nfev": 14,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2817219999851659,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.237368102830693,
+      "cost_min_c_min": 0.031561074448657064,
+      "cost_max_c_max": 20.26892917727935,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.031561074448657064,
+      "total_problem_cobyla_evals": 59
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "sequence_group": "E->D",
+      "realization_index": 0,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 3,
+      "problem_optimizer_seed": 6942,
+      "initial_point_seed_sequence": [
+        6942,
+        2
+      ],
+      "initial_normalized_params": [
+        3.0350152686356564,
+        4.93172027359922,
+        4.324129587165985,
+        1.3759025375347742
+      ],
+      "final_normalized_params": [
+        3.440544114639893,
+        0.0,
+        6.266415925730376,
+        3.445981554021252
+      ],
+      "final_normalized_gammas": [
+        3.440544114639893,
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.266415925730376,
+        3.445981554021252
+      ],
+      "final_circuit_gammas": [
+        0.17000946452906832,
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.133207962865188,
+        1.722990777010626
+      ],
+      "final_expected_cost": 1.6929628831915102,
+      "final_normalized_cost": 0.08209574487655168,
+      "final_optimal_probability": 0.1542709454920639,
+      "final_feasible_probability": 0.9999999999999997,
+      "actual_objective_evaluations": 74,
+      "scipy_nfev": 74,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.5676913000061177,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.237368102830693,
+      "cost_min_c_min": 0.031561074448657064,
+      "cost_max_c_max": 20.26892917727935,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.031561074448657064,
+      "total_problem_cobyla_evals": 309
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "sequence_group": "E->D",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7042,
+      "initial_point_seed_sequence": [
+        7042,
+        1
+      ],
+      "initial_normalized_params": [
+        5.749690801417218,
+        3.3759113173414597
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31039868959687983
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.847846199891919,
+      "final_normalized_cost": 0.386205675716346,
+      "final_optimal_probability": 0.11657446512447658,
+      "final_feasible_probability": 0.9999999999999907,
+      "actual_objective_evaluations": 10,
+      "scipy_nfev": 10,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2750264999922365,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242306162244656,
+      "cost_min_c_min": 0.03015267044506698,
+      "cost_max_c_max": 20.272458832689722,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.03015267044506698,
+      "total_problem_cobyla_evals": 63
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "sequence_group": "E->D",
+      "realization_index": 1,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7042,
+      "initial_point_seed_sequence": [
+        7042,
+        2
+      ],
+      "initial_normalized_params": [
+        0.3067349998670372,
+        0.5979201740027696,
+        4.417712125959883,
+        4.102173306566782
+      ],
+      "final_normalized_params": [
+        5.670874414078063,
+        3.0056333164019295,
+        2.8935143747680945,
+        5.898376814432681
+      ],
+      "final_normalized_gammas": [
+        5.670874414078063,
+        3.0056333164019295
+      ],
+      "final_normalized_betas": [
+        2.8935143747680945,
+        5.898376814432681
+      ],
+      "final_circuit_gammas": [
+        0.28014962171924895,
+        0.1484827515358871
+      ],
+      "final_circuit_betas": [
+        0.41764282579410267,
+        0.8513573603986387
+      ],
+      "final_expected_cost": 4.334528934599537,
+      "final_normalized_cost": 0.21264258279932868,
+      "final_optimal_probability": 0.23528597801998613,
+      "final_feasible_probability": 0.9999999999999905,
+      "actual_objective_evaluations": 189,
+      "scipy_nfev": 189,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 4.485123599995859,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242306162244656,
+      "cost_min_c_min": 0.03015267044506698,
+      "cost_max_c_max": 20.272458832689722,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.03015267044506698,
+      "total_problem_cobyla_evals": 789
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "sequence_group": "E->D",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7042,
+      "initial_point_seed_sequence": [
+        7042,
+        1
+      ],
+      "initial_normalized_params": [
+        5.749690801417218,
+        3.3759113173414597
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31039868959687983
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.8478461998919515,
+      "final_normalized_cost": 0.3862056757163476,
+      "final_optimal_probability": 0.11657446512447661,
+      "final_feasible_probability": 0.9999999999999938,
+      "actual_objective_evaluations": 10,
+      "scipy_nfev": 10,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.1717136999941431,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242306162244656,
+      "cost_min_c_min": 0.03015267044506698,
+      "cost_max_c_max": 20.272458832689722,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.03015267044506698,
+      "total_problem_cobyla_evals": 65
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "sequence_group": "E->D",
+      "realization_index": 1,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 7042,
+      "initial_point_seed_sequence": [
+        7042,
+        2
+      ],
+      "initial_normalized_params": [
+        2.2502179422731277,
+        6.084385229521921,
+        0.889657059170067,
+        4.921046500990676
+      ],
+      "final_normalized_params": [
+        5.670450692141045,
+        3.0059755554544316,
+        2.8932445861771785,
+        5.898672297247326
+      ],
+      "final_normalized_gammas": [
+        5.670450692141045,
+        3.0059755554544316
+      ],
+      "final_normalized_betas": [
+        2.8932445861771785,
+        5.898672297247326
+      ],
+      "final_circuit_gammas": [
+        0.2801286892260033,
+        0.14849965865357215
+      ],
+      "final_circuit_betas": [
+        0.41760388516520525,
+        0.8514000096692828
+      ],
+      "final_expected_cost": 4.334528936228969,
+      "final_normalized_cost": 0.21264258287982502,
+      "final_optimal_probability": 0.2352900002275534,
+      "final_feasible_probability": 0.9999999999999937,
+      "actual_objective_evaluations": 200,
+      "scipy_nfev": 200,
+      "max_evaluations": 200,
+      "reached_eval_limit": true,
+      "optimizer_status": 3,
+      "optimizer_success": false,
+      "optimizer_message": "Return from COBYLA because the objective function has been evaluated MAXFUN times.",
+      "runtime_seconds": 3.6693322000210173,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242306162244656,
+      "cost_min_c_min": 0.03015267044506698,
+      "cost_max_c_max": 20.272458832689722,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.03015267044506698,
+      "total_problem_cobyla_evals": 791
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "sequence_group": "E->D",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7042,
+      "initial_point_seed_sequence": [
+        7042,
+        1
+      ],
+      "initial_normalized_params": [
+        5.749690801417218,
+        3.3759113173414597
+      ],
+      "final_normalized_params": [
+        6.258538860570179,
+        9.813077866773594e-22
+      ],
+      "final_normalized_gammas": [
+        6.258538860570179
+      ],
+      "final_normalized_betas": [
+        9.813077866773594e-22
+      ],
+      "final_circuit_gammas": [
+        0.3091811185152124
+      ],
+      "final_circuit_betas": [
+        4.906538933386797e-22
+      ],
+      "final_expected_cost": 8.310888602218881,
+      "final_normalized_cost": 0.4090806583697857,
+      "final_optimal_probability": 0.04000000000000016,
+      "final_feasible_probability": 0.9999999999999998,
+      "actual_objective_evaluations": 13,
+      "scipy_nfev": 13,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.2510162999969907,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242306162244656,
+      "cost_min_c_min": 0.03015267044506698,
+      "cost_max_c_max": 20.272458832689722,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.03015267044506698,
+      "total_problem_cobyla_evals": 56
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "sequence_group": "E->D",
+      "realization_index": 1,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7042,
+      "initial_point_seed_sequence": [
+        7042,
+        2
+      ],
+      "initial_normalized_params": [
+        0.3067349998670372,
+        0.5979201740027696,
+        4.417712125959883,
+        4.102173306566782
+      ],
+      "final_normalized_params": [
+        3.4402046070433316,
+        0.0,
+        4.006243816475993,
+        5.7064800860956
+      ],
+      "final_normalized_gammas": [
+        3.4402046070433316,
+        0.0
+      ],
+      "final_normalized_betas": [
+        4.006243816475993,
+        5.7064800860956
+      ],
+      "final_circuit_gammas": [
+        0.16995121897029195,
+        0.0
+      ],
+      "final_circuit_betas": [
+        2.0031219082379965,
+        2.8532400430478
+      ],
+      "final_expected_cost": 1.6950323247562773,
+      "final_normalized_cost": 0.08224752856551958,
+      "final_optimal_probability": 0.1543058700145614,
+      "final_feasible_probability": 0.9999999999999996,
+      "actual_objective_evaluations": 65,
+      "scipy_nfev": 65,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 2.3495201999903657,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242306162244656,
+      "cost_min_c_min": 0.03015267044506698,
+      "cost_max_c_max": 20.272458832689722,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.03015267044506698,
+      "total_problem_cobyla_evals": 241
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "sequence_group": "E->D",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 7142,
+      "initial_point_seed_sequence": [
+        7142,
+        1
+      ],
+      "initial_normalized_params": [
+        6.233690626250482,
+        5.551438797965972
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31040026094618933
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.848233788094116,
+      "final_normalized_cost": 0.3862660692703765,
+      "final_optimal_probability": 0.11654307566890434,
+      "final_feasible_probability": 0.9999999999999907,
+      "actual_objective_evaluations": 8,
+      "scipy_nfev": 8,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.16787919998751022,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242203688961567,
+      "cost_min_c_min": 0.02935733578861648,
+      "cost_max_c_max": 20.271561024750184,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.02935733578861648,
+      "total_problem_cobyla_evals": 49
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "sequence_group": "E->D",
+      "realization_index": 2,
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7142,
+      "initial_point_seed_sequence": [
+        7142,
+        2
+      ],
+      "initial_normalized_params": [
+        4.215984196944214,
+        3.837958029739325,
+        3.8063190846109665,
+        2.1493953291073584
+      ],
+      "final_normalized_params": [
+        5.670438118993147,
+        3.0058971247437096,
+        2.893058699985592,
+        5.899256276816922
+      ],
+      "final_normalized_gammas": [
+        5.670438118993147,
+        3.0058971247437096
+      ],
+      "final_normalized_betas": [
+        2.893058699985592,
+        5.899256276816922
+      ],
+      "final_circuit_gammas": [
+        0.28012948620240086,
+        0.14849653579876182
+      ],
+      "final_circuit_betas": [
+        0.4175770548045175,
+        0.8514842998597096
+      ],
+      "final_expected_cost": 4.334599875258738,
+      "final_normalized_cost": 0.21268645477655415,
+      "final_optimal_probability": 0.23525618119476419,
+      "final_feasible_probability": 0.9999999999999912,
+      "actual_objective_evaluations": 173,
+      "scipy_nfev": 173,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 4.8503176999802236,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242203688961567,
+      "cost_min_c_min": 0.02935733578861648,
+      "cost_max_c_max": 20.271561024750184,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.02935733578861648,
+      "total_problem_cobyla_evals": 597
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "sequence_group": "E->D",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "restart_index": 1,
+      "problem_optimizer_seed": 7142,
+      "initial_point_seed_sequence": [
+        7142,
+        1
+      ],
+      "initial_normalized_params": [
+        6.233690626250482,
+        5.551438797965972
+      ],
+      "final_normalized_params": [
+        6.283185307179586,
+        6.283185307179586
+      ],
+      "final_normalized_gammas": [
+        6.283185307179586
+      ],
+      "final_normalized_betas": [
+        6.283185307179586
+      ],
+      "final_circuit_gammas": [
+        0.31040026094618933
+      ],
+      "final_circuit_betas": [
+        0.9068996821171087
+      ],
+      "final_expected_cost": 7.848233788094144,
+      "final_normalized_cost": 0.3862660692703779,
+      "final_optimal_probability": 0.1165430756689043,
+      "final_feasible_probability": 0.9999999999999933,
+      "actual_objective_evaluations": 8,
+      "scipy_nfev": 8,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.12112200001138262,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242203688961567,
+      "cost_min_c_min": 0.02935733578861648,
+      "cost_max_c_max": 20.271561024750184,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.02935733578861648,
+      "total_problem_cobyla_evals": 47
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "sequence_group": "E->D",
+      "realization_index": 2,
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "restart_index": 2,
+      "problem_optimizer_seed": 7142,
+      "initial_point_seed_sequence": [
+        7142,
+        2
+      ],
+      "initial_normalized_params": [
+        2.5131531465555064,
+        5.205456443797549,
+        1.0142969091776641,
+        2.9816221556003155
+      ],
+      "final_normalized_params": [
+        5.670407646335203,
+        3.005831665577007,
+        2.8930065226185047,
+        5.8993436605302545
+      ],
+      "final_normalized_gammas": [
+        5.670407646335203,
+        3.005831665577007
+      ],
+      "final_normalized_betas": [
+        2.8930065226185047,
+        5.8993436605302545
+      ],
+      "final_circuit_gammas": [
+        0.28012798080020196,
+        0.14849330200229832
+      ],
+      "final_circuit_betas": [
+        0.4175695236502841,
+        0.8514969126123135
+      ],
+      "final_expected_cost": 4.334599876021824,
+      "final_normalized_cost": 0.21268645481425189,
+      "final_optimal_probability": 0.23526121933968946,
+      "final_feasible_probability": 0.999999999999994,
+      "actual_objective_evaluations": 182,
+      "scipy_nfev": 182,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.527141800004756,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242203688961567,
+      "cost_min_c_min": 0.02935733578861648,
+      "cost_max_c_max": 20.271561024750184,
+      "mixer_local_width": 3.4641016151377553,
+      "mixer_total_width_delta": 6.9282032302755105,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.02935733578861648,
+      "total_problem_cobyla_evals": 558
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "sequence_group": "E->D",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7142,
+      "initial_point_seed_sequence": [
+        7142,
+        1
+      ],
+      "initial_normalized_params": [
+        0.42106593000847475,
+        5.938584870949809
+      ],
+      "final_normalized_params": [
+        0.0,
+        6.283135307179586
+      ],
+      "final_normalized_gammas": [
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.283135307179586
+      ],
+      "final_circuit_gammas": [
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.141567653589793
+      ],
+      "final_expected_cost": 8.311049991224383,
+      "final_normalized_cost": 0.4091299930922008,
+      "final_optimal_probability": 0.03999999999999995,
+      "final_feasible_probability": 1.0,
+      "actual_objective_evaluations": 13,
+      "scipy_nfev": 13,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 0.32039870001608506,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242203688961567,
+      "cost_min_c_min": 0.02935733578861648,
+      "cost_max_c_max": 20.271561024750184,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.02935733578861648,
+      "total_problem_cobyla_evals": 52
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "sequence_group": "E->D",
+      "realization_index": 2,
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "restart_index": 0,
+      "problem_optimizer_seed": 7142,
+      "initial_point_seed_sequence": [
+        7142,
+        2
+      ],
+      "initial_normalized_params": [
+        4.215984196944214,
+        3.837958029739325,
+        3.8063190846109665,
+        2.1493953291073584
+      ],
+      "final_normalized_params": [
+        3.440530696841649,
+        0.0,
+        6.052380939744448,
+        3.660154732137109
+      ],
+      "final_normalized_gammas": [
+        3.440530696841649,
+        0.0
+      ],
+      "final_normalized_betas": [
+        6.052380939744448,
+        3.660154732137109
+      ],
+      "final_circuit_gammas": [
+        0.16996818872630115,
+        0.0
+      ],
+      "final_circuit_betas": [
+        3.026190469872224,
+        1.8300773660685545
+      ],
+      "final_expected_cost": 1.6946225040092509,
+      "final_normalized_cost": 0.08226698998828537,
+      "final_optimal_probability": 0.15434069117417235,
+      "final_feasible_probability": 0.9999999999999999,
+      "actual_objective_evaluations": 90,
+      "scipy_nfev": 90,
+      "max_evaluations": 200,
+      "reached_eval_limit": false,
+      "optimizer_status": 0,
+      "optimizer_success": true,
+      "optimizer_message": "Return from COBYLA because the trust region radius reaches its lower bound.",
+      "runtime_seconds": 3.622016799985431,
+      "warnings": [],
+      "selection_criterion": "lowest_finite_final_normalized_cost -> highest_P* -> lowest_restart_index (tol=1e-12)",
+      "cost_range_r_c": 20.242203688961567,
+      "cost_min_c_min": 0.02935733578861648,
+      "cost_max_c_max": 20.271561024750184,
+      "mixer_local_width": 1.0,
+      "mixer_total_width_delta": 2.0,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ],
+      "classical_min_cost": 0.02935733578861648,
+      "total_problem_cobyla_evals": 248
+    }
+  ],
+  "summary_by_encoding_depth": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "num_problems": 15,
+      "mean_best_normalized_cost": 0.2920595093012276,
+      "median_best_normalized_cost": 0.36692651916512586,
+      "mean_best_optimal_probability": 0.0429328672787843,
+      "mean_best_feasible_probability": 0.9999999999999908,
+      "successful_restarts": 60,
+      "eval_limit_hits": 0,
+      "total_cobyla_evaluations": 1116
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "num_problems": 15,
+      "mean_best_normalized_cost": 0.14234058720350398,
+      "median_best_normalized_cost": 0.21264258279932868,
+      "mean_best_optimal_probability": 0.07874039918103108,
+      "mean_best_feasible_probability": 0.9999999999999909,
+      "successful_restarts": 44,
+      "eval_limit_hits": 16,
+      "total_cobyla_evaluations": 7810
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "num_problems": 15,
+      "mean_best_normalized_cost": 0.29205950929128416,
+      "median_best_normalized_cost": 0.36692651916512736,
+      "mean_best_optimal_probability": 0.04293286489853291,
+      "mean_best_feasible_probability": 0.9999999999999933,
+      "successful_restarts": 60,
+      "eval_limit_hits": 0,
+      "total_cobyla_evaluations": 1099
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "num_problems": 15,
+      "mean_best_normalized_cost": 0.14234058717950582,
+      "median_best_normalized_cost": 0.21264258287982502,
+      "mean_best_optimal_probability": 0.078740793244303,
+      "mean_best_feasible_probability": 0.9999999999999932,
+      "successful_restarts": 46,
+      "eval_limit_hits": 14,
+      "total_cobyla_evaluations": 7685
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "num_problems": 15,
+      "mean_best_normalized_cost": 0.3000009558313879,
+      "median_best_normalized_cost": 0.36692651916513014,
+      "mean_best_optimal_probability": 0.038351950211971596,
+      "mean_best_feasible_probability": 1.0000000000000002,
+      "successful_restarts": 60,
+      "eval_limit_hits": 0,
+      "total_cobyla_evaluations": 1233
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "num_problems": 15,
+      "mean_best_normalized_cost": 0.08573519674127712,
+      "median_best_normalized_cost": 0.07905379286092822,
+      "mean_best_optimal_probability": 0.10788313840721746,
+      "mean_best_feasible_probability": 0.9999999999999996,
+      "successful_restarts": 53,
+      "eval_limit_hits": 7,
+      "total_cobyla_evaluations": 4891
+    }
+  ]
+}

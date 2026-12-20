@@ -1,0 +1,1127 @@
+{
+  "schema_version": "1.0.0",
+  "pairs": {
+    "one_hot_p1": {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "group_balanced_centroid": [
+        5.1217724445668,
+        3.069815427002949
+      ],
+      "candidates": [
+        {
+          "candidate_id": "one_hot_p1_cand_00_centroid",
+          "candidate_type": "group_balanced_centroid",
+          "source_instance_index": -1,
+          "source_instance_id": "group_balanced_centroid",
+          "params": [
+            5.1217724445668,
+            3.069815427002949
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 0,
+          "source_instance_id": "cp13_A_A_r0",
+          "params": [
+            6.283135307179586,
+            1.2793056948401168e-20
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_02_cp13_A_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 1,
+          "source_instance_id": "cp13_A_A_r1",
+          "params": [
+            4.636698417521007,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_03_cp13_A_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 2,
+          "source_instance_id": "cp13_A_A_r2",
+          "params": [
+            6.283185307179586,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_04_cp13_D_B_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 48,
+          "source_instance_id": "cp13_D_B_r0",
+          "params": [
+            1.0493898761975955,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_05_cp13_D_B_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 49,
+          "source_instance_id": "cp13_D_B_r1",
+          "params": [
+            6.283185307179586,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_06_cp13_D_B_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 50,
+          "source_instance_id": "cp13_D_B_r2",
+          "params": [
+            0.0003035533905932467,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_07_cp13_D_E_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 57,
+          "source_instance_id": "cp13_D_E_r0",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_08_cp13_D_E_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 58,
+          "source_instance_id": "cp13_D_E_r1",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_09_cp13_D_E_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 59,
+          "source_instance_id": "cp13_D_E_r2",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_10_cp13_E_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 60,
+          "source_instance_id": "cp13_E_A_r0",
+          "params": [
+            4.863854417228292,
+            2.7827779783098694
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_11_cp13_E_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 61,
+          "source_instance_id": "cp13_E_A_r1",
+          "params": [
+            4.863852523230059,
+            2.7826645179277487
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_12_cp13_E_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 62,
+          "source_instance_id": "cp13_E_A_r2",
+          "params": [
+            4.863870116318181,
+            2.782677065729101
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_13_cp13_E_D_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 69,
+          "source_instance_id": "cp13_E_D_r0",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_14_cp13_E_D_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 70,
+          "source_instance_id": "cp13_E_D_r1",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p1_cand_15_cp13_E_D_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 71,
+          "source_instance_id": "cp13_E_D_r2",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        }
+      ]
+    },
+    "one_hot_p2": {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "group_balanced_centroid": [
+        4.988382775006018,
+        2.2187921426712487,
+        4.218623057376991,
+        6.108651913552814
+      ],
+      "candidates": [
+        {
+          "candidate_id": "one_hot_p2_cand_00_centroid",
+          "candidate_type": "group_balanced_centroid",
+          "source_instance_index": -1,
+          "source_instance_id": "group_balanced_centroid",
+          "params": [
+            4.988382775006018,
+            2.2187921426712487,
+            4.218623057376991,
+            6.108651913552814
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_01_cp13_A_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 0,
+          "source_instance_id": "cp13_A_A_r0",
+          "params": [
+            5.94681547799777,
+            0.9039943529687248,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_02_cp13_A_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 1,
+          "source_instance_id": "cp13_A_A_r1",
+          "params": [
+            5.952259917336066,
+            0.9061661061045259,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_03_cp13_A_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 2,
+          "source_instance_id": "cp13_A_A_r2",
+          "params": [
+            5.948935274682243,
+            0.9051340768520489,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_04_cp13_D_B_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 48,
+          "source_instance_id": "cp13_D_B_r0",
+          "params": [
+            4.52094923533923,
+            3.5434207180680373,
+            2.8064348967916755,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_05_cp13_D_B_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 49,
+          "source_instance_id": "cp13_D_B_r1",
+          "params": [
+            4.516526038324448,
+            3.542222355430195,
+            2.8071404135864317,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_06_cp13_D_B_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 50,
+          "source_instance_id": "cp13_D_B_r2",
+          "params": [
+            4.528564203433254,
+            3.543339021697138,
+            2.805356716513196,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_07_cp13_D_E_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 57,
+          "source_instance_id": "cp13_D_E_r0",
+          "params": [
+            5.741522301586838,
+            3.116704205585978,
+            2.8278983872447956,
+            5.7949599544312935
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_08_cp13_D_E_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 58,
+          "source_instance_id": "cp13_D_E_r1",
+          "params": [
+            5.7409177848575785,
+            3.1166712734144477,
+            2.8283164313824196,
+            5.795103710357571
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_09_cp13_D_E_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 59,
+          "source_instance_id": "cp13_D_E_r2",
+          "params": [
+            5.741154498804284,
+            3.1176232392649976,
+            2.8270399035225013,
+            5.795318056558838
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_10_cp13_E_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 60,
+          "source_instance_id": "cp13_E_A_r0",
+          "params": [
+            3.0584479885661318,
+            0.5232947625781759,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_11_cp13_E_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 61,
+          "source_instance_id": "cp13_E_A_r1",
+          "params": [
+            3.0586471256512437,
+            0.5235621695647761,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_12_cp13_E_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 62,
+          "source_instance_id": "cp13_E_A_r2",
+          "params": [
+            3.0581309294919836,
+            0.5230303164241755,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_13_cp13_E_D_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 69,
+          "source_instance_id": "cp13_E_D_r0",
+          "params": [
+            5.671558315947993,
+            3.0051891009698752,
+            2.8914741937826447,
+            5.898096126078641
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_14_cp13_E_D_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 70,
+          "source_instance_id": "cp13_E_D_r1",
+          "params": [
+            5.670874414078063,
+            3.0056333164019295,
+            2.8935143747680945,
+            5.898376814432681
+          ]
+        },
+        {
+          "candidate_id": "one_hot_p2_cand_15_cp13_E_D_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 71,
+          "source_instance_id": "cp13_E_D_r2",
+          "params": [
+            5.670438118993147,
+            3.0058971247437096,
+            2.893058699985592,
+            5.899256276816922
+          ]
+        }
+      ]
+    },
+    "domain_wall_p1": {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "group_balanced_centroid": [
+        5.08476056460791,
+        3.0698142335787524
+      ],
+      "candidates": [
+        {
+          "candidate_id": "domain_wall_p1_cand_00_centroid",
+          "candidate_type": "group_balanced_centroid",
+          "source_instance_index": -1,
+          "source_instance_id": "group_balanced_centroid",
+          "params": [
+            5.08476056460791,
+            3.0698142335787524
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 0,
+          "source_instance_id": "cp13_A_A_r0",
+          "params": [
+            5.783185307179586,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_02_cp13_A_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 1,
+          "source_instance_id": "cp13_A_A_r1",
+          "params": [
+            4.631698417521006,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_03_cp13_A_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 2,
+          "source_instance_id": "cp13_A_A_r2",
+          "params": [
+            6.258185307179586,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_04_cp13_D_B_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 48,
+          "source_instance_id": "cp13_D_B_r0",
+          "params": [
+            1.024389876197593,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_05_cp13_D_B_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 49,
+          "source_instance_id": "cp13_D_B_r1",
+          "params": [
+            6.282831753788993,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_06_cp13_D_B_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 50,
+          "source_instance_id": "cp13_D_B_r2",
+          "params": [
+            0.000353553390593228,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_07_cp13_D_E_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 57,
+          "source_instance_id": "cp13_D_E_r0",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_08_cp13_D_E_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 58,
+          "source_instance_id": "cp13_D_E_r1",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_09_cp13_D_E_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 59,
+          "source_instance_id": "cp13_D_E_r2",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_10_cp13_E_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 60,
+          "source_instance_id": "cp13_E_A_r0",
+          "params": [
+            4.863873723684705,
+            2.7827131964951906
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_11_cp13_E_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 61,
+          "source_instance_id": "cp13_E_A_r1",
+          "params": [
+            4.863895646190709,
+            2.7826486331837623
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_12_cp13_E_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 62,
+          "source_instance_id": "cp13_E_A_r2",
+          "params": [
+            4.863883040908349,
+            2.7827398309248137
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_13_cp13_E_D_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 69,
+          "source_instance_id": "cp13_E_D_r0",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_14_cp13_E_D_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 70,
+          "source_instance_id": "cp13_E_D_r1",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p1_cand_15_cp13_E_D_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 71,
+          "source_instance_id": "cp13_E_D_r2",
+          "params": [
+            6.283185307179586,
+            6.283185307179586
+          ]
+        }
+      ]
+    },
+    "domain_wall_p2": {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "group_balanced_centroid": [
+        4.988381483254611,
+        2.2187697762419516,
+        4.218629918463519,
+        6.108655609765845
+      ],
+      "candidates": [
+        {
+          "candidate_id": "domain_wall_p2_cand_00_centroid",
+          "candidate_type": "group_balanced_centroid",
+          "source_instance_index": -1,
+          "source_instance_id": "group_balanced_centroid",
+          "params": [
+            4.988381483254611,
+            2.2187697762419516,
+            4.218629918463519,
+            6.108655609765845
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_01_cp13_A_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 0,
+          "source_instance_id": "cp13_A_A_r0",
+          "params": [
+            5.946815478073958,
+            0.9039943529170522,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_02_cp13_A_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 1,
+          "source_instance_id": "cp13_A_A_r1",
+          "params": [
+            5.952295349294015,
+            0.9061300494935802,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_03_cp13_A_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 2,
+          "source_instance_id": "cp13_A_A_r2",
+          "params": [
+            5.948676911386106,
+            0.9048939660518778,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_04_cp13_D_B_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 48,
+          "source_instance_id": "cp13_D_B_r0",
+          "params": [
+            4.520944267856024,
+            3.543360450704535,
+            2.8064902246445986,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_05_cp13_D_B_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 49,
+          "source_instance_id": "cp13_D_B_r1",
+          "params": [
+            4.516694618069174,
+            3.542108235472749,
+            2.807231459577663,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_06_cp13_D_B_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 50,
+          "source_instance_id": "cp13_D_B_r2",
+          "params": [
+            4.528550153448013,
+            3.543263675220342,
+            2.805402724719637,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_07_cp13_D_E_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 57,
+          "source_instance_id": "cp13_D_E_r0",
+          "params": [
+            5.741522303422106,
+            3.1167042093636517,
+            2.8278983863758653,
+            5.794959959282331
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_08_cp13_D_E_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 58,
+          "source_instance_id": "cp13_D_E_r1",
+          "params": [
+            5.7412433220465475,
+            3.116433023289862,
+            2.828592601494504,
+            5.794801861885715
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_09_cp13_D_E_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 59,
+          "source_instance_id": "cp13_D_E_r2",
+          "params": [
+            5.741272468967148,
+            3.117499998675311,
+            2.8271597439228633,
+            5.795166014848471
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_10_cp13_E_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 60,
+          "source_instance_id": "cp13_E_A_r0",
+          "params": [
+            3.0583461917868933,
+            0.5232743377106629,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_11_cp13_E_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 61,
+          "source_instance_id": "cp13_E_A_r1",
+          "params": [
+            3.058757478986703,
+            0.5236763815274501,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_12_cp13_E_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 62,
+          "source_instance_id": "cp13_E_A_r2",
+          "params": [
+            3.058277486544463,
+            0.5231997701915788,
+            6.283185307179586,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_13_cp13_E_D_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 69,
+          "source_instance_id": "cp13_E_D_r0",
+          "params": [
+            5.671467880461765,
+            3.0052009719791797,
+            2.8913106843444663,
+            5.898222588077295
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_14_cp13_E_D_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 70,
+          "source_instance_id": "cp13_E_D_r1",
+          "params": [
+            5.670450692141045,
+            3.0059755554544316,
+            2.8932445861771785,
+            5.898672297247326
+          ]
+        },
+        {
+          "candidate_id": "domain_wall_p2_cand_15_cp13_E_D_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 71,
+          "source_instance_id": "cp13_E_D_r2",
+          "params": [
+            5.670407646335203,
+            3.005831665577007,
+            2.8930065226185047,
+            5.8993436605302545
+          ]
+        }
+      ]
+    },
+    "binary_grover_p1": {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "group_balanced_centroid": [
+        3.3864298674933893,
+        2.975438721608307
+      ],
+      "candidates": [
+        {
+          "candidate_id": "binary_grover_p1_cand_00_centroid",
+          "candidate_type": "group_balanced_centroid",
+          "source_instance_index": -1,
+          "source_instance_id": "group_balanced_centroid",
+          "params": [
+            3.3864298674933893,
+            2.975438721608307
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 0,
+          "source_instance_id": "cp13_A_A_r0",
+          "params": [
+            5.783185307179586,
+            3.3443599229673008e-18
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_02_cp13_A_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 1,
+          "source_instance_id": "cp13_A_A_r1",
+          "params": [
+            4.427410599951072,
+            1.8263195999389205e-18
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_03_cp13_A_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 2,
+          "source_instance_id": "cp13_A_A_r2",
+          "params": [
+            5.783185307179586,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_04_cp13_D_B_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 48,
+          "source_instance_id": "cp13_D_B_r0",
+          "params": [
+            0.0,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_05_cp13_D_B_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 49,
+          "source_instance_id": "cp13_D_B_r1",
+          "params": [
+            6.2823782003984,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_06_cp13_D_B_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 50,
+          "source_instance_id": "cp13_D_B_r2",
+          "params": [
+            0.0,
+            6.255331753788992
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_07_cp13_D_E_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 57,
+          "source_instance_id": "cp13_D_E_r0",
+          "params": [
+            0.0,
+            6.283135307179586
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_08_cp13_D_E_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 58,
+          "source_instance_id": "cp13_D_E_r1",
+          "params": [
+            6.283185307179586,
+            0.0
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_09_cp13_D_E_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 59,
+          "source_instance_id": "cp13_D_E_r2",
+          "params": [
+            0.0,
+            6.283135307179586
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_10_cp13_E_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 60,
+          "source_instance_id": "cp13_E_A_r0",
+          "params": [
+            5.326171750814348,
+            2.3204313305567084
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_11_cp13_E_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 61,
+          "source_instance_id": "cp13_E_A_r1",
+          "params": [
+            5.326221917530983,
+            2.3203710223315044
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_12_cp13_E_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 62,
+          "source_instance_id": "cp13_E_A_r2",
+          "params": [
+            5.3261707615971,
+            2.3203772883306564
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_13_cp13_E_D_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 69,
+          "source_instance_id": "cp13_E_D_r0",
+          "params": [
+            0.0,
+            6.282478200398399
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_14_cp13_E_D_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 70,
+          "source_instance_id": "cp13_E_D_r1",
+          "params": [
+            6.258538860570179,
+            9.813077866773594e-22
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p1_cand_15_cp13_E_D_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 71,
+          "source_instance_id": "cp13_E_D_r2",
+          "params": [
+            0.0,
+            6.283135307179586
+          ]
+        }
+      ]
+    },
+    "binary_grover_p2": {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "group_balanced_centroid": [
+        3.13362949448424,
+        1.0375071923725596,
+        4.395108441134423,
+        5.08862493237776
+      ],
+      "candidates": [
+        {
+          "candidate_id": "binary_grover_p2_cand_00_centroid",
+          "candidate_type": "group_balanced_centroid",
+          "source_instance_index": -1,
+          "source_instance_id": "group_balanced_centroid",
+          "params": [
+            3.13362949448424,
+            1.0375071923725596,
+            4.395108441134423,
+            5.08862493237776
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_01_cp13_A_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 0,
+          "source_instance_id": "cp13_A_A_r0",
+          "params": [
+            2.483417728924764,
+            0.0,
+            4.053405440128919,
+            6.124465176535688
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_02_cp13_A_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 1,
+          "source_instance_id": "cp13_A_A_r1",
+          "params": [
+            5.065914726349296,
+            5.392720326668005,
+            0.0,
+            2.1892951697485934
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_03_cp13_A_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 2,
+          "source_instance_id": "cp13_A_A_r2",
+          "params": [
+            2.483912590515533,
+            0.0,
+            3.971284126831867,
+            6.206548716664809
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_04_cp13_D_B_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 48,
+          "source_instance_id": "cp13_D_B_r0",
+          "params": [
+            2.4033784116075267,
+            0.0,
+            4.577427863003808,
+            5.425807114518844
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 49,
+          "source_instance_id": "cp13_D_B_r1",
+          "params": [
+            2.4015539475776744,
+            0.0,
+            5.7853477073019475,
+            4.218443462823492
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_06_cp13_D_B_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 50,
+          "source_instance_id": "cp13_D_B_r2",
+          "params": [
+            2.406583243615266,
+            0.0,
+            3.7974204357751327,
+            6.2051223592495095
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_07_cp13_D_E_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 57,
+          "source_instance_id": "cp13_D_E_r0",
+          "params": [
+            3.473398576147244,
+            0.0,
+            4.672908846307402,
+            5.021085751169965
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_08_cp13_D_E_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 58,
+          "source_instance_id": "cp13_D_E_r1",
+          "params": [
+            3.4730760715447935,
+            0.0,
+            5.89967919868104,
+            3.794518696224833
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_09_cp13_D_E_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 59,
+          "source_instance_id": "cp13_D_E_r2",
+          "params": [
+            3.473490753440175,
+            0.0,
+            4.20327830201595,
+            5.490492674370721
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_10_cp13_E_A_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 60,
+          "source_instance_id": "cp13_E_A_r0",
+          "params": [
+            3.339316783186971,
+            4.835255202897775,
+            3.3133593723279016,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_11_cp13_E_A_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 61,
+          "source_instance_id": "cp13_E_A_r1",
+          "params": [
+            4.419629020043882,
+            5.334632356022613,
+            5.423388374422244,
+            6.283185307179586
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_12_cp13_E_A_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 62,
+          "source_instance_id": "cp13_E_A_r2",
+          "params": [
+            1.2594911457855988,
+            1.4205150306954121e-22,
+            3.9040862682693005,
+            6.274607877746815
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_13_cp13_E_D_r0",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 69,
+          "source_instance_id": "cp13_E_D_r0",
+          "params": [
+            3.440544114639893,
+            0.0,
+            6.266415925730376,
+            3.445981554021252
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_14_cp13_E_D_r1",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 70,
+          "source_instance_id": "cp13_E_D_r1",
+          "params": [
+            3.4402046070433316,
+            0.0,
+            4.006243816475993,
+            5.7064800860956
+          ]
+        },
+        {
+          "candidate_id": "binary_grover_p2_cand_15_cp13_E_D_r2",
+          "candidate_type": "training_instance_optimal",
+          "source_instance_index": 71,
+          "source_instance_id": "cp13_E_D_r2",
+          "params": [
+            3.440530696841649,
+            0.0,
+            6.052380939744448,
+            3.660154732137109
+          ]
+        }
+      ]
+    }
+  }
+}

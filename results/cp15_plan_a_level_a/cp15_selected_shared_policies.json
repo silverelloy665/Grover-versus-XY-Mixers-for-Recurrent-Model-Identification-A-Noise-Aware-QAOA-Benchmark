@@ -1,0 +1,155 @@
+{
+  "schema_version": "1.0.0",
+  "selected_policies": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        6.283135307179586,
+        1.2793056948401168e-20
+      ],
+      "selected_normalized_gammas": [
+        6.283135307179586
+      ],
+      "selected_normalized_betas": [
+        1.2793056948401168e-20
+      ],
+      "group_weighted_j_train": 0.33345212274713104,
+      "group_weighted_opt_prob": 0.03999999999999969,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "candidate_id": "one_hot_p2_cand_00_centroid",
+      "candidate_type": "group_balanced_centroid",
+      "source_instance_index": -1,
+      "source_instance_id": "group_balanced_centroid",
+      "selected_normalized_params": [
+        4.988382775006018,
+        2.2187921426712487,
+        4.218623057376991,
+        6.108651913552814
+      ],
+      "selected_normalized_gammas": [
+        4.988382775006018,
+        2.2187921426712487
+      ],
+      "selected_normalized_betas": [
+        4.218623057376991,
+        6.108651913552814
+      ],
+      "group_weighted_j_train": 0.22748429078823115,
+      "group_weighted_opt_prob": 0.040250484574061066,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        5.783185307179586,
+        0.0
+      ],
+      "selected_normalized_gammas": [
+        5.783185307179586
+      ],
+      "selected_normalized_betas": [
+        0.0
+      ],
+      "group_weighted_j_train": 0.33345212274713243,
+      "group_weighted_opt_prob": 0.03999999999999971,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "candidate_id": "domain_wall_p2_cand_00_centroid",
+      "candidate_type": "group_balanced_centroid",
+      "source_instance_index": -1,
+      "source_instance_id": "group_balanced_centroid",
+      "selected_normalized_params": [
+        4.988381483254611,
+        2.2187697762419516,
+        4.218629918463519,
+        6.108655609765845
+      ],
+      "selected_normalized_gammas": [
+        4.988381483254611,
+        2.2187697762419516
+      ],
+      "selected_normalized_betas": [
+        4.218629918463519,
+        6.108655609765845
+      ],
+      "group_weighted_j_train": 0.22748453789390136,
+      "group_weighted_opt_prob": 0.04025033838480233,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        5.783185307179586,
+        3.3443599229673008e-18
+      ],
+      "selected_normalized_gammas": [
+        5.783185307179586
+      ],
+      "selected_normalized_betas": [
+        3.3443599229673008e-18
+      ],
+      "group_weighted_j_train": 0.3334521227471344,
+      "group_weighted_opt_prob": 0.04,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 49,
+      "source_instance_id": "cp13_D_B_r1",
+      "selected_normalized_params": [
+        2.4015539475776744,
+        0.0,
+        5.7853477073019475,
+        4.218443462823492
+      ],
+      "selected_normalized_gammas": [
+        2.4015539475776744,
+        0.0
+      ],
+      "selected_normalized_betas": [
+        5.7853477073019475,
+        4.218443462823492
+      ],
+      "group_weighted_j_train": 0.13588736641311103,
+      "group_weighted_opt_prob": 0.0981024783377841,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    }
+  ]
+}
