@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0.0",
+  "git": {
+    "repo_root": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark",
+    "branch": "main",
+    "head_commit": "1ffc07a523d9775c2bfe4324458b459442944b1b",
+    "is_dirty_tree": true,
+    "cp15_is_ancestor": true,
+    "cp16a_is_ancestor": true,
+    "cp16b_is_ancestor": true
+  },
+  "software_versions": {
+    "python": "3.13.12",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1"
+  },
+  "verified_hashes": {
+    "cp15_policies_sha256": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+    "cp13_manifest_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "cp13_arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "cp16a_noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+    "cp10_snapshot_file_sha256": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "cp10_snapshot_canonical_sha256": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+    "cp16b_historical_artifact_sha256": {
+      "results/cp16b_plan_a_held_out_inference/cp16b_execution_manifest.json": "11717e25b50eaea31e827e10692a7d8d5421ef0617e76b20440f3d0a133dc25c",
+      "results/cp16b_plan_a_held_out_inference/cp16b_hash_verification_report.json": "b5eb060bedef9f5cf9c3d116997809a971fc46a316767c20d69b873d03b37fa5",
+      "results/cp16b_plan_a_held_out_inference/cp16b_held_out_mapping.json": "36872577f5f39997bdab3525ac146d61dc431e05fe855c7cace42b8ff9e7c290",
+      "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.json": "97e39cbf28916882a8d49c93c73bb9bb57de0400c4ac341a37f93056cceb10e4",
+      "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.json": "94d902e6cade8a6c3999d277fa79b55fb91ea810fc1d9d87a98b1a25f17e3bab",
+      "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.json": "751d11de54ceb57f1109034ab9ed21b60a8613bb6e3e19133a9020c4c4062d57",
+      "results/cp16b_plan_a_held_out_inference/cp16b_h2_group_cluster_bootstrap.json": "2f1b2ebe1284f5520b2641a1823558ab24d0fd722fa5725399a3b445fcccb7bb",
+      "results/cp16b_plan_a_held_out_inference/cp16b_h2_holm_correction.json": "42db84f52d92e14a8978753060ebbfd78b8c45bd942d73ee78aae462f97951fd",
+      "results/cp16b_plan_a_held_out_inference/cp16b_kendalls_w.json": "bb2de03d5aa9131bc6935f912d78accb8fcc4e728be01f5984d06f1021fd674d",
+      "results/cp16b_plan_a_held_out_inference/cp16b_secondary_comparisons.json": "22e20b9255789239f5f69a94ba45ba104b955946b8c46b749800059c15f592ce",
+      "results/cp16b_plan_a_held_out_inference/cp16b_train_vs_held_out_summary.json": "3db86d93406ecb5121e4fbd439e7990bf75c425c8c04cc9dbe0ab2dbe98e0443",
+      "results/cp16b_plan_a_held_out_inference/cp16b_limitations_and_interpretation.json": "b1ef1520ecbb70ae4863af31f001ef8744b97a1deeeec2105476072dd29297ce",
+      "results/cp16b_plan_a_held_out_inference/cp16b_resource_ledger.json": "7552abb719d0dd29fb45f08028a9ac0ce1ef7f9be626fe53fd0f56725b7ccdd4",
+      "results/cp16b_plan_a_held_out_inference/cp16b_validation_report.json": "acd30b8093802a7ee78aead53f7864c7b08f2fa92b1c3e5b17301d0a8e27fa1a",
+      "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.csv": "0a9652f59c60ecfed2b6d510c48fccad1cd1c40e5659bd3363ba06953d60a605",
+      "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.csv": "edc0ae56e5a7db299c84940ed6cfb4a369c5d046e7e6d060692cb1edcf09910f",
+      "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.csv": "2ac1cb94d3bc26a690b417a59a120336d3cdce00e2329ef436f677c15e7ea9a2"
+    },
+    "cp14_protected_artifact_sha256": {
+      "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+      "results/cp10_qpu_hardware_results.json": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "results/cp10_submitted_job_receipt.json": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "results/cp09_noisy_qaoa.json": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+      "docs/cp09_noisy_qaoa.md": "368988fbac0f4bbf0bf68e7a3809dd04b2a18eea1c3911637f0c0cadb2dd14b6",
+      "results/cp11_matched_calibration_validation.json": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+      "results/cp11_1_statistical_audit.json": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+      "results/cp11_2_reporting_consistency_audit.json": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+      "results/cp12_noise_component_ablation.json": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+      "docs/cp12_noise_component_ablation.md": "a71bd78478dbc45b0f059552047d86dc41d881d4121afc2bb25484d22fb4c119",
+      "results/cp12_1_thermal_isolation_audit.json": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+      "docs/cp12_1_thermal_isolation_audit.md": "03ff108082e5e042788a290deed9da2e0915e252b20a271f71f4a603d0806a86",
+      "results/cp12_2_statistical_consistency_audit.json": "76e95eef986b136a2929dac17c7bbda7cc0cc73c02ba08c431c5857c28810a37",
+      "docs/cp12_2_statistical_consistency_audit.md": "a242098d673cbfad15d3a70adbf01b015d0b1cf75a32d8b145fe7d6856741f97",
+      "experiments/cp01_duffing_weak_form.py": "f1f5a7c3baf0f136898ea01481eca9d90abc3c312baf0b2bf8517f37f0f73096",
+      "experiments/cp02_classical_reference.py": "99cb65bf692f5430db09e60a389fba40bc896b68482bc7dd056f599ca7783b3a",
+      "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "results/cp13_multi_instance_audit.json": "7735333c3cb98aceb4a9912fa9145fe2c2d4ffc6059656793c82e601bf45b152",
+      "docs/cp13_multi_instance_dataset.md": "fae204468db800d0d78cabf2fca6d56be48fbc854f39cd9353810f001af792cb"
+    }
+  }
+}

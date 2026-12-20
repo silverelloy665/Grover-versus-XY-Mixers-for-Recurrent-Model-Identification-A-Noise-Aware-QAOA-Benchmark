@@ -47,9 +47,11 @@ Every held-out sequence group followed the strict feasibility ordering `binary_g
 - **$p = 2$**: $W = 1.0000$, tie correction sum $= 0.0$, 95% cluster bootstrap CI `[1.0, 1.0]`, mean ranks: `binary_grover = 1.0`, `domain_wall = 2.0`, `one_hot = 3.0`.
 - **Interpretation boundary**: Kendall's $W = 1.0$ measures exact agreement among the `5` held-out raters on the ordering of the three encodings; it is a descriptive concordance statistic and does not replace the paired inference above or prove universal encoding superiority.
 
-## 5. Secondary Held-Out Depth Transfer (`p = 1, 2` vs `p = 0`) & Train-vs-Held-Out Comparison
+## 5. Secondary Held-Out Depth Transfer (`p = 1, 2` vs `p = 0`) & Train-vs-Held-Out Comparison (Exploratory / Descriptive)
 
-Group-level (`n = 5`, `df = 4`, unadjusted paired $t$) differences relative to each encoding's own parameter-free $p = 0$ baseline:
+> **CP-16B.1 Audit Reclassification Notice**: As documented in [`docs/cp16b_1_statistical_audit.md`](cp16b_1_statistical_audit.md), only the six H2 pairwise feasibility contrasts (`df = 4`, Holm-adjusted) are confirmatory primary tests authorized in CP-14.2. The exploratory `p = 1, 2` vs `p = 0` paired summaries below (including H6 `P*` / objective `df = 4` contrasts without a pre-registered Holm multiplicity family, and un-authorized `P_feas` / `P_invalid` / runner-up / feasible-contribution p-values in the historical `cp16b_secondary_comparisons.json`) must be interpreted as **descriptive/exploratory only**, never as confirmatory significance claims.
+
+Group-level (`n = 5`, `df = 4`, exploratory unadjusted paired $t$) differences relative to each encoding's own parameter-free $p = 0$ baseline:
 
 | Encoding | Comparison | $\Delta P_{\mathrm{feas}}$ | $\Delta P^*$ (`95% CI`, $p$) | $\Delta E[C\mid\mathcal{F}]$ | $\Delta \widetilde{C}_{\mathrm{cond}}$ (`95% CI`, $p$) | $\Delta C_{\mathrm{feas\ contrib}}$ |
 |---|---|---:|---|---:|---|---:|
@@ -64,7 +66,12 @@ Group-level (`n = 5`, `df = 4`, unadjusted paired $t$) differences relative to e
 
 1. **Zero-shot feasibility advantage vs. solution quality (H2 vs. H3/H6)**: `binary_grover` preserves statistically higher held-out feasibility at both $p = 1$ (`0.8881`) and $p = 2$ (`0.8676`) than `domain_wall` (`0.7913`, `0.5842`) and `one_hot` (`0.6035`, `0.4972`), consistent with its smaller transpiled width/CZ/SWAP footprint. At $p = 2$, `binary_grover` is also the only encoding to show a consistent numerical gain in $\widetilde{C}_{\mathrm{conditional}}$ across all 5 held-out groups (`-0.0963` overall; `0.2980 -> 0.2017`) and higher $P^*$ (`0.0403 -> 0.0607`), though at $n = 5$ ($df = 4$) both $P^*$ (`p = 0.1211`) and $\widetilde{C}_{\mathrm{conditional}}$ (`p = 0.0879`) have 95% CIs spanning zero and remain statistically inconclusive.
 2. **Scale mixing between raw and normalized cost**: On `one_hot p=2` and `domain_wall p=2`, normalized cost slightly improved on small-scale groups (`B->B`, `D->D`) but degraded on high-scale groups (`A->E`, `A->D`), producing positive mean raw $\Delta E[C\mid\mathcal{F}]$ (`+48.67`, `+34.05`) despite slightly negative mean $\Delta\widetilde{C}_{\mathrm{cond}}$ (`-0.0189`, `-0.0179`) — underscoring why unscaled raw averages across heterogeneous instances must always be paired with CP-07 instance-normalized metrics.
-3. **Critical CP-13 Classical Recovery Limitation**: The six CP-13 classical recovery failure instances belong exclusively to sequence groups `D->E` and `E->D`, both residing in the **training** partition. None of the five Plan A held-out groups includes `D->E` or `E->D`. Held-out conclusions therefore describe transfer conditional on these five sampled groups (`n = 5` independent groups, not `15` independent sequences) and do not claim generalization to those difficult sequences or universal encoding superiority.
+3. **Critical CP-13 Classical Recovery Limitation (CP-16B.1 Clarified)**:
+   1. Both known CP-13 classical recovery-failure groups (`D->E` and `E->D`, 6/75 total failures) were included in the Plan A **training** partition (`['D->B', 'E->D', 'A->A', 'D->E', 'E->A']`).
+   2. Neither `D->E` nor `E->D` was included in the Plan A **held-out** evaluation partition (`['A->E', 'B->B', 'A->D', 'D->D', 'B->C']`).
+   3. The held-out results therefore do not independently test zero-shot parameter transfer to those two groups.
+   4. Their presence in training does not establish successful quantum recovery on them (under frozen noise at `p=2`, observed training `P*` on `D->E` is `0.0026` for `one_hot`, `0.0024` for `domain_wall`, and `0.0912` for `binary_grover`).
+   5. No claim regarding generalization to `D->E` or `E->D` may be made from CP-16B held-out results (effective independent held-out sample size is $n = 5$ groups, not $15$ independent sequences, and no universal encoding superiority or quantum advantage is claimed).
 
 ## 6. Saved Artifacts (`results/cp16b_plan_a_held_out_inference/`)
 

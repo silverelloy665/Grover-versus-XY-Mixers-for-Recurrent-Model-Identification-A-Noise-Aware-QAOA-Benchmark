@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0.0",
+  "audit_a_cp13_recovery_failure_clarification": {
+    "failing_groups": [
+      "D->E",
+      "E->D"
+    ],
+    "non_recovered_classical_instances": [
+      "cp13_D_E_r0",
+      "cp13_D_E_r1",
+      "cp13_D_E_r2",
+      "cp13_E_D_r0",
+      "cp13_E_D_r1",
+      "cp13_E_D_r2"
+    ],
+    "plan_a_training_groups": [
+      "D->B",
+      "E->D",
+      "A->A",
+      "D->E",
+      "E->A"
+    ],
+    "plan_a_held_out_groups": [
+      "A->E",
+      "B->B",
+      "A->D",
+      "D->D",
+      "B->C"
+    ],
+    "both_failing_groups_in_training": true,
+    "both_failing_groups_absent_from_held_out": true,
+    "five_point_required_statement": [
+      "1. Both known CP-13 classical recovery-failure groups (D->E and E->D) were included in the Plan A training partition.",
+      "2. Neither D->E nor E->D was included in the Plan A held-out evaluation partition.",
+      "3. The held-out results therefore do not independently test zero-shot parameter transfer to those two groups.",
+      "4. Their presence in training does not establish successful quantum recovery on them (e.g., on D->E at p=2, noisy P* is 0.0026 for one_hot, 0.0024 for domain_wall, and 0.0912 for binary_grover, while CP-02 classical argmin itself misidentifies D->E/E->D due to gamma_s=0.05).",
+      "5. No claim regarding generalization to D->E or E->D may be made from CP-16B held-out results."
+    ],
+    "training_d_e_and_e_d_noisy_summary": [
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "one_hot",
+        "depth_p": 0,
+        "mean_feasible_probability": 0.70009765625,
+        "mean_optimal_probability": 0.0271484375,
+        "mean_conditional_expected_cost": 8.206184146410886
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "one_hot",
+        "depth_p": 1,
+        "mean_feasible_probability": 0.603515625,
+        "mean_optimal_probability": 0.02275390625,
+        "mean_conditional_expected_cost": 8.193600765409771
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "one_hot",
+        "depth_p": 2,
+        "mean_feasible_probability": 0.4996419270833334,
+        "mean_optimal_probability": 0.0025716145833333333,
+        "mean_conditional_expected_cost": 5.626187357751417
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "domain_wall",
+        "depth_p": 0,
+        "mean_feasible_probability": 0.8698242187500002,
+        "mean_optimal_probability": 0.0349609375,
+        "mean_conditional_expected_cost": 8.212344455531182
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "domain_wall",
+        "depth_p": 1,
+        "mean_feasible_probability": 0.79150390625,
+        "mean_optimal_probability": 0.03076171875,
+        "mean_conditional_expected_cost": 8.409590921511802
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "domain_wall",
+        "depth_p": 2,
+        "mean_feasible_probability": 0.5685872395833333,
+        "mean_optimal_probability": 0.0024088541666666668,
+        "mean_conditional_expected_cost": 6.454332691831174
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "binary_grover",
+        "depth_p": 0,
+        "mean_feasible_probability": 0.97275390625,
+        "mean_optimal_probability": 0.04326171874999999,
+        "mean_conditional_expected_cost": 8.231091418794684
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "binary_grover",
+        "depth_p": 1,
+        "mean_feasible_probability": 0.8845703124999998,
+        "mean_optimal_probability": 0.03271484375,
+        "mean_conditional_expected_cost": 8.341305169602462
+      },
+      {
+        "sequence_group": "D->E",
+        "encoding_name": "binary_grover",
+        "depth_p": 2,
+        "mean_feasible_probability": 0.8648111979166667,
+        "mean_optimal_probability": 0.09121093750000002,
+        "mean_conditional_expected_cost": 3.601829740709814
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "one_hot",
+        "depth_p": 0,
+        "mean_feasible_probability": 0.70009765625,
+        "mean_optimal_probability": 0.03046875,
+        "mean_conditional_expected_cost": 8.289373496676292
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "one_hot",
+        "depth_p": 1,
+        "mean_feasible_probability": 0.603515625,
+        "mean_optimal_probability": 0.02509765625,
+        "mean_conditional_expected_cost": 8.280474429278662
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "one_hot",
+        "depth_p": 2,
+        "mean_feasible_probability": 0.4998697916666666,
+        "mean_optimal_probability": 0.05901692708333334,
+        "mean_conditional_expected_cost": 5.57512420348142
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "domain_wall",
+        "depth_p": 0,
+        "mean_feasible_probability": 0.8698242187500002,
+        "mean_optimal_probability": 0.0353515625,
+        "mean_conditional_expected_cost": 8.296358894198466
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "domain_wall",
+        "depth_p": 1,
+        "mean_feasible_probability": 0.7916015625,
+        "mean_optimal_probability": 0.02880859375,
+        "mean_conditional_expected_cost": 8.48958848453074
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "domain_wall",
+        "depth_p": 2,
+        "mean_feasible_probability": 0.5755208333333334,
+        "mean_optimal_probability": 0.05784505208333333,
+        "mean_conditional_expected_cost": 6.390221905870049
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "binary_grover",
+        "depth_p": 0,
+        "mean_feasible_probability": 0.97275390625,
+        "mean_optimal_probability": 0.03876953125,
+        "mean_conditional_expected_cost": 8.313041871276889
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "binary_grover",
+        "depth_p": 1,
+        "mean_feasible_probability": 0.8846028645833334,
+        "mean_optimal_probability": 0.03479817708333333,
+        "mean_conditional_expected_cost": 8.435450707008776
+      },
+      {
+        "sequence_group": "E->D",
+        "encoding_name": "binary_grover",
+        "depth_p": 2,
+        "mean_feasible_probability": 0.8657877604166666,
+        "mean_optimal_probability": 0.09680989583333333,
+        "mean_conditional_expected_cost": 3.636266746419594
+      }
+    ]
+  }
+}

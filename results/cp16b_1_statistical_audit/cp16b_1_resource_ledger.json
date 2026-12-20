@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-16B.1",
+  "new_optimizer_objective_evaluations": 0,
+  "new_aer_simulation_runs": 0,
+  "new_qpu_jobs_submitted": 0,
+  "ibm_runtime_accessed": false,
+  "circuits_independently_reconstructed": 135
+}

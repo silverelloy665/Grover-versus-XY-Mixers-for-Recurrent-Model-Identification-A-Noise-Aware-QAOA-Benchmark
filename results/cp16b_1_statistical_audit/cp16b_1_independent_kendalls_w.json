@@ -1,0 +1,164 @@
+{
+  "p1": {
+    "groups": [
+      "A->D",
+      "A->E",
+      "B->B",
+      "B->C",
+      "D->D"
+    ],
+    "objects_ranked": [
+      "one_hot",
+      "domain_wall",
+      "binary_grover"
+    ],
+    "scores_matrix": [
+      [
+        0.60341796875,
+        0.791015625,
+        0.890234375
+      ],
+      [
+        0.60341796875,
+        0.7908203124999998,
+        0.8904296874999998
+      ],
+      [
+        0.603515625,
+        0.7913085937499998,
+        0.8849609375000002
+      ],
+      [
+        0.60341796875,
+        0.7916015625,
+        0.890234375
+      ],
+      [
+        0.603515625,
+        0.7916015625,
+        0.8844726562500002
+      ]
+    ],
+    "n_raters": 5,
+    "n_objects": 3,
+    "kendalls_w": 1.0,
+    "tie_correction_sum": 0.0,
+    "s_statistic": 50.0,
+    "denominator": 600.0,
+    "ranks": [
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ]
+    ],
+    "mean_ranks": [
+      3.0,
+      2.0,
+      1.0
+    ],
+    "cp16b_kendalls_w": 1.0,
+    "interpretation_note": "W=1.0 confirms complete concordance among the 5 held-out groups on encoding feasibility rank (binary_grover=1, domain_wall=2, one_hot=3); it measures rater agreement only and does not replace the 6 primary H2 paired comparisons."
+  },
+  "p2": {
+    "groups": [
+      "A->D",
+      "A->E",
+      "B->B",
+      "B->C",
+      "D->D"
+    ],
+    "objects_ranked": [
+      "one_hot",
+      "domain_wall",
+      "binary_grover"
+    ],
+    "scores_matrix": [
+      [
+        0.4959960937499999,
+        0.5959309895833333,
+        0.86904296875
+      ],
+      [
+        0.49537760416666665,
+        0.5965169270833334,
+        0.869140625
+      ],
+      [
+        0.49847005208333334,
+        0.5735351562500001,
+        0.8654622395833332
+      ],
+      [
+        0.49602864583333334,
+        0.5831705729166666,
+        0.8676432291666667
+      ],
+      [
+        0.4999674479166667,
+        0.5716471354166667,
+        0.8666015625
+      ]
+    ],
+    "n_raters": 5,
+    "n_objects": 3,
+    "kendalls_w": 1.0,
+    "tie_correction_sum": 0.0,
+    "s_statistic": 50.0,
+    "denominator": 600.0,
+    "ranks": [
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ],
+      [
+        3.0,
+        2.0,
+        1.0
+      ]
+    ],
+    "mean_ranks": [
+      3.0,
+      2.0,
+      1.0
+    ],
+    "cp16b_kendalls_w": 1.0,
+    "interpretation_note": "W=1.0 confirms complete concordance among the 5 held-out groups on encoding feasibility rank (binary_grover=1, domain_wall=2, one_hot=3); it measures rater agreement only and does not replace the 6 primary H2 paired comparisons."
+  }
+}

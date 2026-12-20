@@ -1,0 +1,77 @@
+{
+  "schema_version": "1.0.0",
+  "overall_audit_verdict": "VERIFIED_WITH_REPORTING_CORRECTIONS",
+  "overall_audit_explanation": "All numerical calculations in CP-16B (raw-count reconstruction, all 6 primary H2 t-tests/df=4/CIs, 6-comparison Holm step-down adjustments, 2,000-replicate seed=2026142 cluster bootstrap CIs, Kendall's W=1.0 at p=1 and p=2, and normalized vs raw objective values) agree with independent recomputation to <= 1e-12. Two reporting/scientific-framing corrections are enacted in CP-16B.1: (1) adding the explicit qualification that training inclusion of D->E and E->D does not imply quantum recovery on those failure groups, and (2) explicitly reclassifying all 42 secondary vs-p=0 p-values as exploratory/descriptive rather than confirmatory.",
+  "claims": [
+    {
+      "claim_id": 1,
+      "topic": "Binary feasibility advantage",
+      "classification": "statistically_supported_primary_result",
+      "verdict": "VERIFIED",
+      "statement": "Under frozen CP-10.3 ibm_fez noise on the 5 held-out Plan A groups (df=4), binary_grover achieves higher feasibility than domain_wall and one_hot at both p=1 (0.8881 vs 0.7913 / 0.6035) and p=2 (0.8676 vs 0.5842 / 0.4972); all 6 pairwise Holm-adjusted p <= 1.405e-04."
+    },
+    {
+      "claim_id": 2,
+      "topic": "Binary p=2 optimal-solution probability P*",
+      "classification": "verified_numerical_observation_and_exploratory_secondary",
+      "verdict": "VERIFIED_WITH_INCONCLUSIVE_INFERENCE_QUALIFIER",
+      "statement": "Observed pooled mean held-out P* is higher for binary_grover p=2 (0.0607) than p=0 (0.0403) and deeper alternatives (one_hot 0.0097, domain_wall 0.0138), but the exploratory group-level p=2 - p=0 contrast (delta=+0.0204, 95% t-CI [-0.0085, +0.0493], p=0.1211) is inconclusive at n=5."
+    },
+    {
+      "claim_id": 3,
+      "topic": "Encoding ordering consistency across 5 groups (Kendall's W)",
+      "classification": "descriptive_secondary_result",
+      "verdict": "VERIFIED",
+      "statement": "W=1.0000 at both p=1 and p=2 confirms exact rank agreement across all 5 held-out groups; this measures rater agreement only and does not prove universal superiority."
+    },
+    {
+      "claim_id": 4,
+      "topic": "Holm-corrected H2 conclusions",
+      "classification": "statistically_supported_primary_result",
+      "verdict": "VERIFIED",
+      "statement": "All 6 pre-registered H2 feasibility comparisons remain significant after 6-comparison Holm-Bonferroni step-down correction (p_holm between 1.320e-11 and 1.405e-04)."
+    },
+    {
+      "claim_id": 5,
+      "topic": "Depth-related feasibility loss",
+      "classification": "verified_numerical_observation",
+      "verdict": "VERIFIED_RECLASSIFIED_AS_DESCRIPTIVE_VS_P0",
+      "statement": "P_feas declines from p=0 -> p=1 -> p=2 in all encodings; vs-p=0 paired p-values for P_feas are not authorized confirmatory tests in CP-14.2 and are classified strictly descriptive."
+    },
+    {
+      "claim_id": 6,
+      "topic": "Normalized conditional objective changes",
+      "classification": "descriptive_secondary_result",
+      "verdict": "RECLASSIFIED_EXPLORATORY_AND_EXPLAINED",
+      "statement": "binary_grover p=2 shows a numerically favorable normalized shift (-0.0963, 95% CI [-0.2153, +0.0227]) without confirmatory significance; one_hot/domain_wall p=2 raw-vs-normalized sign inversion is verified as R_C scale heterogeneity across A->E/A->D vs B->B/D->D."
+    },
+    {
+      "claim_id": 7,
+      "topic": "Zero-shot transfer",
+      "classification": "interpretation",
+      "verdict": "QUALIFIED",
+      "statement": "Feasibility ordering transfers strictly across the 5 Plan A held-out groups; objective-quality zero-shot transfer under frozen noise is numerically favorable for binary_grover p=2 (inconclusive at n=5) and fails to outperform p=0 on large-cost A->E/A->D groups for one_hot/domain_wall p=2 centroids."
+    },
+    {
+      "claim_id": 8,
+      "topic": "Training-vs-held-out comparison",
+      "classification": "descriptive_secondary_result",
+      "verdict": "VERIFIED",
+      "statement": "Feasibility rates match closely across splits; held-out P* drops more sharply for one_hot/domain_wall p=2 centroids than binary_grover p=2; strictly descriptive with no train-vs-test significance test."
+    },
+    {
+      "claim_id": 9,
+      "topic": "CP-13 D->E and E->D recovery limitations",
+      "classification": "interpretation_and_limitation",
+      "verdict": "CORRECTED_WITH_5_POINT_QUALIFICATION",
+      "statement": "Both classical failure groups D->E and E->D sit in Plan A training and are absent from held-out; their inclusion in training does not imply quantum recovery on them (observed noisy P* ~ 0.002-0.097), and no held-out claim applies to D->E or E->D."
+    },
+    {
+      "claim_id": 10,
+      "topic": "Absence of evidence for quantum advantage",
+      "classification": "verified_limitation",
+      "verdict": "VERIFIED",
+      "statement": "No quantum advantage, no universal superiority, and no generalization outside this synthetic Duffing benchmark and frozen Dec 19 ibm_fez noise model are supported or claimed."
+    }
+  ]
+}

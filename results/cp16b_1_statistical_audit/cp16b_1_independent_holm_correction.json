@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0.0",
+  "family_size": 6,
+  "max_numerical_discrepancy_vs_cp16b": 7.860465750519907e-19,
+  "comparisons_in_input_order": [
+    {
+      "original_index": 0,
+      "sort_rank": 1,
+      "multiplier": 6,
+      "unadjusted_p_value": 2.200633562975631e-12,
+      "holm_adjusted_p_value": 1.3203801377853786e-11,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 1,
+      "sort_rank": 3,
+      "multiplier": 4,
+      "unadjusted_p_value": 3.452415262897112e-09,
+      "holm_adjusted_p_value": 1.3809661051588448e-08,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 2,
+      "sort_rank": 4,
+      "multiplier": 3,
+      "unadjusted_p_value": 3.0737370930772637e-07,
+      "holm_adjusted_p_value": 9.221211279231791e-07,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 3,
+      "sort_rank": 6,
+      "multiplier": 1,
+      "unadjusted_p_value": 0.00014050180523448777,
+      "holm_adjusted_p_value": 0.00014050180523448777,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 4,
+      "sort_rank": 2,
+      "multiplier": 5,
+      "unadjusted_p_value": 1.6556463849727859e-09,
+      "holm_adjusted_p_value": 8.27823192486393e-09,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 5,
+      "sort_rank": 5,
+      "multiplier": 2,
+      "unadjusted_p_value": 4.2776470451727834e-07,
+      "holm_adjusted_p_value": 9.221211279231791e-07,
+      "significant_at_alpha": true
+    }
+  ],
+  "comparisons_sorted_by_raw_p": [
+    {
+      "original_index": 0,
+      "sort_rank": 1,
+      "multiplier": 6,
+      "unadjusted_p_value": 2.200633562975631e-12,
+      "holm_adjusted_p_value": 1.3203801377853786e-11,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 4,
+      "sort_rank": 2,
+      "multiplier": 5,
+      "unadjusted_p_value": 1.6556463849727859e-09,
+      "holm_adjusted_p_value": 8.27823192486393e-09,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 1,
+      "sort_rank": 3,
+      "multiplier": 4,
+      "unadjusted_p_value": 3.452415262897112e-09,
+      "holm_adjusted_p_value": 1.3809661051588448e-08,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 2,
+      "sort_rank": 4,
+      "multiplier": 3,
+      "unadjusted_p_value": 3.0737370930772637e-07,
+      "holm_adjusted_p_value": 9.221211279231791e-07,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 5,
+      "sort_rank": 5,
+      "multiplier": 2,
+      "unadjusted_p_value": 4.2776470451727834e-07,
+      "holm_adjusted_p_value": 9.221211279231791e-07,
+      "significant_at_alpha": true
+    },
+    {
+      "original_index": 3,
+      "sort_rank": 6,
+      "multiplier": 1,
+      "unadjusted_p_value": 0.00014050180523448777,
+      "holm_adjusted_p_value": 0.00014050180523448777,
+      "significant_at_alpha": true
+    }
+  ]
+}

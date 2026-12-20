@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "max_discrepancies_vs_cp16b": {
+    "primary_h2_statistics": 1.4779288903810084e-12,
+    "holm_adjusted_p_values": 7.860465750519907e-19,
+    "group_cluster_bootstrap_ci": 5.551115123125783e-17,
+    "kendalls_w": 0.0,
+    "raw_count_and_objective_reconstruction": 1.1368683772161603e-13
+  },
+  "checks": {
+    "cp15_cp16a_cp16b_commits_are_ancestors": true,
+    "all_upstream_and_cp16b_historical_hashes_preserved": true,
+    "audit_a_de_ed_membership_verified_5_points_present": true,
+    "audit_b_independent_h2_matches_cp16b": true,
+    "audit_c_independent_holm_6_matches_cp16b": true,
+    "audit_d_independent_cluster_bootstrap_matches_cp16b": true,
+    "audit_e_secondary_authorization_table_complete_42_entries": true,
+    "audit_f_independent_kendalls_w_matches_cp16b_both_1_0": true,
+    "audit_g_raw_count_and_normalization_matches_cp16b": true,
+    "audit_h_10_scientific_claims_audited": true,
+    "zero_new_optimization_aer_or_qpu": true
+  }
+}

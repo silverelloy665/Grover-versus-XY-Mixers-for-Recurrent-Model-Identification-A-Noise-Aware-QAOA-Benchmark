@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp16b_1_statistical_audit/cp16b_1_audit_plan.json": "f7d1f390e1b36338ed96c9c4f6954d438b23724adf2a0f9bb17fbf2b24acc33c",
+    "results/cp16b_1_statistical_audit/cp16b_1_provenance_and_hashes.json": "bb752a49690a362c6649f3b7bd9bb6f889cc775edacbcdc33e77c5963c156bc3",
+    "results/cp16b_1_statistical_audit/cp16b_1_independent_h2_reconstruction.json": "9f8bf43910f9310b2ade9842cb3eb2ede48c28d554968af5f948cebc6c27c82c",
+    "results/cp16b_1_statistical_audit/cp16b_1_independent_holm_correction.json": "b21f0756a3b64886050d8dd898eb21b662c1b8e8fe70f4ca2383c4b068041807",
+    "results/cp16b_1_statistical_audit/cp16b_1_independent_bootstrap.json": "6bd45afd8e5abf3d79091743b6cc49a3c60ab9ebc4b56cb326e7d93ba4dd69d1",
+    "results/cp16b_1_statistical_audit/cp16b_1_secondary_authorization_table.json": "212cacbf47d936d773add89b5c776b5b6b07095fc5a81acc6ef666375a0294d8",
+    "results/cp16b_1_statistical_audit/cp16b_1_independent_kendalls_w.json": "e19892c00c2e9cfc4519aada8d8b8c8a4ae5ffaee1dae486221d696e50a09a8e",
+    "results/cp16b_1_statistical_audit/cp16b_1_objective_normalization_audit.json": "0afc7d485ead2541b1f1570c15f7a0696791395ab47735c6e6444b7d302761aa",
+    "results/cp16b_1_statistical_audit/cp16b_1_raw_vs_normalized_anomaly.json": "c729278b7ea757ad3fae9a4071cf952bd8080ed34a2da5ea34f626fbe3957d19",
+    "results/cp16b_1_statistical_audit/cp16b_1_scientific_claim_audit.json": "66457b23b1a96f17601d9014cb8027710c17fbfb562105272e131ea1fc33b694",
+    "results/cp16b_1_statistical_audit/cp16b_1_corrected_interpretation.json": "2d9a0174771e25a2b1dc131cddb33a84c5f77deb8785d57af66c2724daf954b5",
+    "results/cp16b_1_statistical_audit/cp16b_1_resource_ledger.json": "289532bfb10c7f30e7c6a8791876a6c473e581baad047c0e92c4fa0d0d0350c0",
+    "results/cp16b_1_statistical_audit/cp16b_1_validation_report.json": "d63a6eb4d18dd19a5419637d845442f8ac1642f966b8928bc5419ce4a74bc432",
+    "results/cp16b_1_statistical_audit/cp16b_1_independent_h2_reconstruction.csv": "eb2be94dc2fa1aeffd285d6eb3625f2b8412912b2554f14430a867b67ec897ea",
+    "results/cp16b_1_statistical_audit/cp16b_1_secondary_authorization_table.csv": "bb85c78f2460a89fbfd06ab6c7d4b380e3883a03c5e8d580c0e104a90fe0e4e9",
+    "results/cp16b_1_statistical_audit/cp16b_1_raw_vs_normalized_anomaly.csv": "79356b6ba162cc9a1a8f9136bd40ca3ce7589a1afca91d7e80cfd050ad8a758f"
+  },
+  "verified_historical_cp16b_sha256": {
+    "results/cp16b_plan_a_held_out_inference/cp16b_execution_manifest.json": "11717e25b50eaea31e827e10692a7d8d5421ef0617e76b20440f3d0a133dc25c",
+    "results/cp16b_plan_a_held_out_inference/cp16b_hash_verification_report.json": "b5eb060bedef9f5cf9c3d116997809a971fc46a316767c20d69b873d03b37fa5",
+    "results/cp16b_plan_a_held_out_inference/cp16b_held_out_mapping.json": "36872577f5f39997bdab3525ac146d61dc431e05fe855c7cace42b8ff9e7c290",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.json": "97e39cbf28916882a8d49c93c73bb9bb57de0400c4ac341a37f93056cceb10e4",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.json": "94d902e6cade8a6c3999d277fa79b55fb91ea810fc1d9d87a98b1a25f17e3bab",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.json": "751d11de54ceb57f1109034ab9ed21b60a8613bb6e3e19133a9020c4c4062d57",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_group_cluster_bootstrap.json": "2f1b2ebe1284f5520b2641a1823558ab24d0fd722fa5725399a3b445fcccb7bb",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_holm_correction.json": "42db84f52d92e14a8978753060ebbfd78b8c45bd942d73ee78aae462f97951fd",
+    "results/cp16b_plan_a_held_out_inference/cp16b_kendalls_w.json": "bb2de03d5aa9131bc6935f912d78accb8fcc4e728be01f5984d06f1021fd674d",
+    "results/cp16b_plan_a_held_out_inference/cp16b_secondary_comparisons.json": "22e20b9255789239f5f69a94ba45ba104b955946b8c46b749800059c15f592ce",
+    "results/cp16b_plan_a_held_out_inference/cp16b_train_vs_held_out_summary.json": "3db86d93406ecb5121e4fbd439e7990bf75c425c8c04cc9dbe0ab2dbe98e0443",
+    "results/cp16b_plan_a_held_out_inference/cp16b_limitations_and_interpretation.json": "b1ef1520ecbb70ae4863af31f001ef8744b97a1deeeec2105476072dd29297ce",
+    "results/cp16b_plan_a_held_out_inference/cp16b_resource_ledger.json": "7552abb719d0dd29fb45f08028a9ac0ce1ef7f9be626fe53fd0f56725b7ccdd4",
+    "results/cp16b_plan_a_held_out_inference/cp16b_validation_report.json": "acd30b8093802a7ee78aead53f7864c7b08f2fa92b1c3e5b17301d0a8e27fa1a",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.csv": "0a9652f59c60ecfed2b6d510c48fccad1cd1c40e5659bd3363ba06953d60a605",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.csv": "edc0ae56e5a7db299c84940ed6cfb4a369c5d046e7e6d060692cb1edcf09910f",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.csv": "2ac1cb94d3bc26a690b417a59a120336d3cdce00e2329ef436f677c15e7ea9a2"
+  }
+}

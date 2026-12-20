@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-16B.1",
+  "created_utc": "2026-12-20T14:05:29.140289+00:00",
+  "audits": [
+    "Audit A: Verify D->E and E->D partition membership and add 5-point quantum-recovery non-claim.",
+    "Audit B: Independently recompute 6 primary H2 paired t-tests (df=4) and 95% CIs from CP-16A pooled raw counts.",
+    "Audit C: Independently verify 6-comparison Holm-Bonferroni step-down adjustments and monotonicity.",
+    "Audit D: Independently verify B=2,000, seed=2026142 group-cluster percentile bootstrap intervals.",
+    "Audit E: Audit every secondary p-value against finalized CP-14.2 protocol and reclassify unauthorized tests as descriptive.",
+    "Audit F: Independently recompute tie-corrected Kendall's W at p=1 and p=2.",
+    "Audit G: Verify raw-count metric reconstruction, CP-07 normalization, and scale-heterogeneity anomaly.",
+    "Audit H: Audit all 10 major CP-16B scientific claims and verify overall defensibility verdict."
+  ]
+}
