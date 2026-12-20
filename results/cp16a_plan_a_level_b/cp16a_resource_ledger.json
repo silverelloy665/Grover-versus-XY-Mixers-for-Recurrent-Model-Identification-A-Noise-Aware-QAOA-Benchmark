@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-16A",
+  "plan_id": "Plan_A_Level_B_Aer_Noise_Evaluation",
+  "unique_circuit_configurations": 270,
+  "unique_circuit_configurations_train": 135,
+  "unique_circuit_configurations_held_out": 135,
+  "aer_seeds": [
+    2000,
+    2001,
+    2002,
+    2003,
+    2004
+  ],
+  "shots_per_aer_run": 2048,
+  "total_aer_simulation_runs": 1350,
+  "total_measurement_shots": 2764800,
+  "optimizer_objective_evaluations_executed": 0,
+  "oracle_optimization_problems_executed": 0,
+  "ibm_runtime_accessed": false,
+  "qpu_jobs_submitted": 0,
+  "qpu_shots_executed": 0,
+  "aer_simulation_wall_seconds": 506.6567192999937,
+  "total_wall_seconds": 571.3356718999858,
+  "worker_processes_used": 8
+}

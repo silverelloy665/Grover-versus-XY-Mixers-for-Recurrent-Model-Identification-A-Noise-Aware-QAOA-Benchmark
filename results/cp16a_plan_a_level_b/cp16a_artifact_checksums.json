@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp16a_plan_a_level_b/cp16a_execution_manifest.json": "e0f9fd1144ac451ba217bc2083485364920ceddde68d9db85264e4c753e3858d",
+    "results/cp16a_plan_a_level_b/cp16a_circuit_policy_table.json": "1ba6721d71746528d2f57956cb675323e8859f927cec559911db6fd749efe4bc",
+    "results/cp16a_plan_a_level_b/cp16a_per_seed_runs.json": "afe061b0fcc3d2645688e94223c49d8552bb8a44730b08b32ad57c32a693d13e",
+    "results/cp16a_plan_a_level_b/cp16a_pooled_circuit_results.json": "5f95e8f4149462abef6e51a5eaa5f24eadf9722e75886c0dae222f0304eba097",
+    "results/cp16a_plan_a_level_b/cp16a_summary_by_split_encoding_depth.json": "8596443d2357d862a8ebf3c76005dd75453811176ec3c9bd5c931817dc1dbb52",
+    "results/cp16a_plan_a_level_b/cp16a_resource_ledger.json": "df788910e15768f22f6cb11d3e1a0c4a480148629bfc2aa6a59a59429d0b9ab9",
+    "results/cp16a_plan_a_level_b/cp16a_validation_report.json": "6f49c05e685baeec681feaf6f59ddef5879d8ea62694c11623307f1e5f4d5e09"
+  },
+  "verified_input_sha256": {
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "frozen_cp10_noise_model": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+    "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+    "results/cp15_plan_a_level_a/cp15_execution_manifest.json": "a1566b037cf4111bd543d2db66726884f79c59ca3da403d073221c59f0dc1c8d",
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748"
+  }
+}

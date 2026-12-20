@@ -58,6 +58,8 @@ results/*
 !results/cp14_experimental_protocol.json
 !results/cp15_plan_a_level_a/
 !results/cp15_plan_a_level_a/*
+!results/cp16a_plan_a_level_b/
+!results/cp16a_plan_a_level_b/*
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz

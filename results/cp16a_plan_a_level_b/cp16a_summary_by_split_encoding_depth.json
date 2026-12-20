@@ -1,0 +1,2151 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-16A",
+  "scope_note": "Descriptive Plan A Level B Aer noise evaluation only. Does NOT perform held-out hypothesis testing (p-values, bootstrap CIs), parameter tuning, or QPU execution.",
+  "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty",
+  "unconditional_objective_note": "unconditional_feasible_sum_objective = sum_{s in F} P_hat(s) * C(s) = P_feas * E[C | F], assigning zero cost contribution to invalid bitstrings rather than inventing a synthetic penalty, strictly distinguished from conditional_expected_cost = E[C | F].",
+  "strata_by_split_encoding_depth": [
+    {
+      "split": "train",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 343.0,
+      "mean_cz_count": 130.0,
+      "mean_swap_count": 26.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.039999999999999675,
+        "std": 2.14873756555027e-16,
+        "min": 0.03999999999999936,
+        "max": 0.03999999999999994
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 500.0495149520646,
+        "std": 632.4521395814131,
+        "min": 8.22523945362115,
+        "max": 1417.2353760410965
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.7000976562499999,
+        "std": 1.1491900087240784e-16,
+        "min": 0.70009765625,
+        "max": 0.70009765625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.29990234375,
+        "std": 0.0,
+        "min": 0.29990234375,
+        "max": 0.29990234375
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.0282421875,
+        "std": 0.0012220695477313007,
+        "min": 0.0271484375,
+        "max": 0.03046875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.0403403543032501,
+        "std": 0.0017455701169993769,
+        "min": 0.03877807225554471,
+        "max": 0.04352071418607895
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 488.14019266813165,
+        "std": 616.9203594443147,
+        "min": 8.204514974603969,
+        "max": 1380.9318478640992
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 488.10569269591264,
+        "std": 616.9311798318988,
+        "min": 8.162511140468686,
+        "max": 1380.9318124552956
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.3295542477190689,
+        "std": 0.08303937436903248,
+        "min": 0.23349277241775118,
+        "max": 0.4113650080302155
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 341.74580480838245,
+        "std": 431.9044977398723,
+        "min": 5.7439617043882665,
+        "max": 966.7871501306373
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.29990234374999514,
+        "std": 1.1491900087240784e-16,
+        "min": 0.29990234374999525,
+        "max": 0.29990234374999525
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.70009765625,
+          "std": 0.0,
+          "min": 0.70009765625,
+          "max": 0.70009765625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.028242187499999998,
+          "std": 0.0013199859757111875,
+          "min": 0.0271484375,
+          "max": 0.03046875
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 488.14019266813176,
+          "std": 666.3496051942251,
+          "min": 8.206184146410886,
+          "max": 1379.3663986228214
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 341.74580480838245,
+          "std": 466.50979683958974,
+          "min": 5.745130287658168,
+          "max": 965.6911827858404
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 443.0,
+      "mean_cz_count": 197.0,
+      "mean_swap_count": 45.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.039999999999999675,
+        "std": 2.1694449293762467e-16,
+        "min": 0.03999999999999936,
+        "max": 0.03999999999999995
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 500.04951495206456,
+        "std": 632.452139581413,
+        "min": 8.22523945362115,
+        "max": 1417.235376041096
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.6034765624999998,
+        "std": 4.952075711301027e-05,
+        "min": 0.60341796875,
+        "max": 0.603515625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.3965234375,
+        "std": 4.952075711301027e-05,
+        "min": 0.396484375,
+        "max": 0.39658203125
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.024140624999999995,
+        "std": 0.0016931464777499873,
+        "min": 0.0216796875,
+        "max": 0.0259765625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.04000251399588649,
+        "std": 0.002804565317900849,
+        "min": 0.03592814371257485,
+        "max": 0.043042071197411005
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 491.5563169056193,
+        "std": 621.4647709664499,
+        "min": 8.191930031186446,
+        "max": 1391.862147675087
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 491.52181693340015,
+        "std": 621.4756085655728,
+        "min": 8.149926197051164,
+        "max": 1391.8621122662835
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.3300990008019032,
+        "std": 0.08205860837367615,
+        "min": 0.23534048369836857,
+        "max": 0.41073076628022975
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 296.61449183260123,
+        "std": 375.00253063241917,
+        "min": 4.9439577727277575,
+        "max": 839.8746299301135
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.3965234374999953,
+        "std": 4.9520757113035304e-05,
+        "min": 0.3964843749999952,
+        "max": 0.39658203124999536
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.6034765625,
+          "std": 5.348853100637604e-05,
+          "min": 0.60341796875,
+          "max": 0.603515625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.024140625000000002,
+          "std": 0.001828807214453378,
+          "min": 0.0216796875,
+          "max": 0.025976562500000005
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 491.5563169056192,
+          "std": 671.2581268019238,
+          "min": 8.193600765409771,
+          "max": 1390.283418160591
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 296.6144918326012,
+          "std": 405.048697879231,
+          "min": 4.944966086936756,
+          "max": 838.9219961732706
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 601.0,
+      "mean_cz_count": 284.0,
+      "mean_swap_count": 60.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.040250484574061066,
+        "std": 0.05284619613074142,
+        "min": 0.0007479340221007059,
+        "max": 0.13933349710181725
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 360.5822322007021,
+        "std": 500.427564949915,
+        "min": 5.140431318824337,
+        "max": 1231.420047878185
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.49682291666666667,
+        "std": 0.0038678474101756064,
+        "min": 0.48955078125,
+        "max": 0.5
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.5031770833333334,
+        "std": 0.0038678474101756168,
+        "min": 0.5,
+        "max": 0.51044921875
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.019661458333333333,
+        "std": 0.02123115366319199,
+        "min": 0.0025390625,
+        "max": 0.05908203125
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.03944618497810653,
+        "std": 0.042426613326021705,
+        "min": 0.005081102208325191,
+        "max": 0.11823333984756694
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 380.47340220817546,
+        "std": 506.3336924452036,
+        "min": 5.574460878512608,
+        "max": 1216.7350998994646
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 380.4389022359563,
+        "std": 506.33529058088226,
+        "min": 5.542968255820717,
+        "max": 1216.685057523595
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2438093557896731,
+        "std": 0.0678733544593565,
+        "min": 0.11260215267341875,
+        "max": 0.2814325383540688
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 187.41159068387327,
+        "std": 248.5549874057873,
+        "min": 2.7856315022449594,
+        "max": 595.8912623042788
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.5080640843805536,
+        "std": 0.00297754088112524,
+        "min": 0.5022964329798736,
+        "max": 0.5107111367612134
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.4968229166666667,
+          "std": 0.00417369250180982,
+          "min": 0.48964843750000003,
+          "max": 0.4998697916666666
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.019661458333333333,
+          "std": 0.022932209177335978,
+          "min": 0.0025716145833333333,
+          "max": 0.05901692708333334
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 380.47340220817546,
+          "std": 546.9023962735828,
+          "min": 5.57512420348142,
+          "max": 1215.0300876973572
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 187.41159068387327,
+          "std": 268.46972742820975,
+          "min": 2.786836191246163,
+          "max": 594.9376857992996
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 161.0,
+      "mean_cz_count": 55.0,
+      "mean_swap_count": 11.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.0399999999999997,
+        "std": 8.630887493207539e-17,
+        "min": 0.03999999999999957,
+        "max": 0.03999999999999981
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 500.0495149520673,
+        "std": 632.4521395814164,
+        "min": 8.225239453621182,
+        "max": 1417.2353760411036
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.8698242187500003,
+        "std": 2.298380017448157e-16,
+        "min": 0.86982421875,
+        "max": 0.86982421875
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.13017578124999998,
+        "std": 2.872975021810196e-17,
+        "min": 0.13017578125,
+        "max": 0.13017578125
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.033749999999999995,
+        "std": 0.0014474412713324405,
+        "min": 0.0314453125,
+        "max": 0.0353515625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.0388009430784776,
+        "std": 0.0016640618186195353,
+        "min": 0.036151341641405633,
+        "max": 0.04064219153474795
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 499.54217049218636,
+        "std": 630.56908100679,
+        "min": 8.210723118942415,
+        "max": 1405.2214989782603
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 499.5076705199672,
+        "std": 630.5797773524386,
+        "min": 8.168719284807132,
+        "max": 1405.2214635694568
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.33298522105740486,
+        "std": 0.08075863956157331,
+        "min": 0.2375978439445854,
+        "max": 0.4116778790697386
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 434.51387818104536,
+        "std": 548.4842582546365,
+        "min": 7.14188582230665,
+        "max": 1222.2956925194692
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.13017578124999668,
+        "std": 5.745950043620392e-17,
+        "min": 0.13017578124999674,
+        "max": 0.13017578124999674
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.8698242187500002,
+          "std": 0.0,
+          "min": 0.8698242187500002,
+          "max": 0.8698242187500002
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.03375,
+          "std": 0.0015634152592798936,
+          "min": 0.0314453125,
+          "max": 0.0353515625
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 499.5421704921863,
+          "std": 681.0918978819385,
+          "min": 8.212344455531182,
+          "max": 1403.6336278267152
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 434.51387818104524,
+          "std": 592.4302279721119,
+          "min": 7.143296100138304,
+          "max": 1220.9145237356008
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 236.0,
+      "mean_cz_count": 120.0,
+      "mean_swap_count": 26.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03999999999999971,
+        "std": 8.199731094542332e-17,
+        "min": 0.03999999999999957,
+        "max": 0.03999999999999981
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 500.0495149520672,
+        "std": 632.4521395814163,
+        "min": 8.225239453621183,
+        "max": 1417.235376041104
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.7913671875,
+        "std": 0.0001762456662651147,
+        "min": 0.79111328125,
+        "max": 0.7916015625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.2086328125,
+        "std": 0.00017624566626510743,
+        "min": 0.2083984375,
+        "max": 0.20888671875
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.029882812500000005,
+        "std": 0.0018172611035640373,
+        "min": 0.026953125,
+        "max": 0.03154296875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.03776113393292782,
+        "std": 0.002298942624865463,
+        "min": 0.034061458718992965,
+        "max": 0.039861779587806984
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 497.75094610003674,
+        "std": 628.0321629721337,
+        "min": 8.407995334159308,
+        "max": 1399.9408065995917
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 497.7164461278176,
+        "std": 628.0428620044385,
+        "min": 8.365991500024025,
+        "max": 1399.9407711907882
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.3375870984652662,
+        "std": 0.08567635215054538,
+        "min": 0.23670484153851626,
+        "max": 0.4216197811388825
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 393.87490165306076,
+        "std": 496.9669924340697,
+        "min": 6.654961150718866,
+        "max": 1107.7851910035636
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.20863281249999677,
+        "std": 0.0001762456662650714,
+        "min": 0.2083984374999967,
+        "max": 0.2088867187499967
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.7913671874999999,
+          "std": 0.00019036707704707344,
+          "min": 0.79111328125,
+          "max": 0.7916015625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.0298828125,
+          "std": 0.0019628663322501716,
+          "min": 0.026953125000000005,
+          "max": 0.03154296875
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 497.75094610003663,
+          "std": 678.3517141581234,
+          "min": 8.409590921511802,
+          "max": 1398.357078200365
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 393.8749016530607,
+          "std": 536.7852652672767,
+          "min": 6.656224064341128,
+          "max": 1106.5319731110897
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 719.0,
+      "mean_cz_count": 337.0,
+      "mean_swap_count": 65.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.040250338384802326,
+        "std": 0.052845814651854124,
+        "min": 0.0007479135190842011,
+        "max": 0.13933254913712279
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 360.5819993554351,
+        "std": 500.42772000449094,
+        "min": 5.1404361023339895,
+        "max": 1231.420951776317
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.5784244791666667,
+        "std": 0.006971165911322067,
+        "min": 0.5685546875,
+        "max": 0.5892578125
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.4215755208333334,
+        "std": 0.0069711659113220765,
+        "min": 0.4107421875,
+        "max": 0.4314453125
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.02083333333333333,
+        "std": 0.02028758998363242,
+        "min": 0.00234375,
+        "max": 0.05791015625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.035976125802408054,
+        "std": 0.03525640839878958,
+        "min": 0.004121586810922205,
+        "max": 0.10069621327899474
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 380.06916551470596,
+        "std": 491.04857611745695,
+        "min": 6.3882298402818805,
+        "max": 1147.416584712979
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 380.0346655424868,
+        "std": 491.0516821261046,
+        "min": 6.358077169836814,
+        "max": 1147.3665423371096
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2613561167437668,
+        "std": 0.07479249078727748,
+        "min": 0.12385927923715635,
+        "max": 0.3233113457893543
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 221.20533211888582,
+        "std": 284.9593355566634,
+        "min": 3.667788700923466,
+        "max": 662.6778986320858
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.4432534599475338,
+        "std": 0.018283321687384904,
+        "min": 0.4173540986950458,
+        "max": 0.4652121260253984
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.5784244791666666,
+          "std": 0.007518382679687052,
+          "min": 0.5685872395833333,
+          "max": 0.5889973958333333
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.020833333333333336,
+          "std": 0.02191261811085246,
+          "min": 0.0024088541666666668,
+          "max": 0.05784505208333333
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 380.0691655147059,
+          "std": 530.3924388678391,
+          "min": 6.390221905870049,
+          "max": 1145.3547945437947
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 221.2053321188858,
+          "std": 307.7909732192046,
+          "min": 3.6698513917833337,
+          "max": 661.6361347784454
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 23.0,
+      "mean_cz_count": 10.0,
+      "mean_swap_count": 2.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.04000000000000001,
+        "std": 4.0883151283614655e-17,
+        "min": 0.03999999999999996,
+        "max": 0.04000000000000007
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 500.04951495207064,
+        "std": 632.4521395814207,
+        "min": 8.225239453621233,
+        "max": 1417.2353760411136
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.9727539062500001,
+        "std": 1.1491900087240784e-16,
+        "min": 0.97275390625,
+        "max": 0.97275390625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.02724609374999999,
+        "std": 7.18243755452549e-18,
+        "min": 0.02724609375,
+        "max": 0.02724609375
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.0398828125,
+        "std": 0.0020573475872071407,
+        "min": 0.0376953125,
+        "max": 0.04326171875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.04099989960847304,
+        "std": 0.002114972321353393,
+        "min": 0.038751129404678245,
+        "max": 0.04447344644112037
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 505.88480643255883,
+        "std": 639.9494990157791,
+        "min": 8.229476519642985,
+        "max": 1433.94694050087
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 505.8503064603396,
+        "std": 639.9603537652158,
+        "min": 8.187472685507702,
+        "max": 1433.9469050920663
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.33504187283647757,
+        "std": 0.08000937270263758,
+        "min": 0.24206866351042894,
+        "max": 0.4126229917558991
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 492.10142156979674,
+        "std": 622.5133749703297,
+        "min": 8.00525543087537,
+        "max": 1394.8774877274575
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.03916015625000015,
+        "std": 1.436487510905098e-17,
+        "min": 0.03916015625000016,
+        "max": 0.03916015625000016
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.97275390625,
+          "std": 0.0,
+          "min": 0.97275390625,
+          "max": 0.97275390625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.039882812499999996,
+          "std": 0.0022221893731974194,
+          "min": 0.0376953125,
+          "max": 0.04326171874999999
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 505.8848064325587,
+          "std": 691.2238996165479,
+          "min": 8.231091418794684,
+          "max": 1432.321206464819
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 492.10142156979674,
+          "std": 672.3907484453548,
+          "min": 8.006826330333382,
+          "max": 1393.2960485933652
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 182.0,
+      "mean_cz_count": 108.0,
+      "mean_swap_count": 24.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.039999999999999994,
+        "std": 1.121166002327117e-16,
+        "min": 0.03999999999999985,
+        "max": 0.04000000000000012
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 500.0495149520699,
+        "std": 632.4521395814196,
+        "min": 8.225239453621226,
+        "max": 1417.2353760411104
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.8855794270833333,
+        "std": 0.002366791347440586,
+        "min": 0.88408203125,
+        "max": 0.89013671875
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.11442057291666667,
+        "std": 0.0023667913474405746,
+        "min": 0.10986328125,
+        "max": 0.11591796875
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03553385416666667,
+        "std": 0.001827304256836204,
+        "min": 0.03271484375,
+        "max": 0.03759765625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.04012313808238175,
+        "std": 0.0020224522494031493,
+        "min": 0.03698388165157872,
+        "max": 0.0425273390036452
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 495.34134345856836,
+        "std": 625.9080026998365,
+        "min": 8.339666485612575,
+        "max": 1400.5487260362609
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 495.30684348634924,
+        "std": 625.9188160252149,
+        "min": 8.297662651477292,
+        "max": 1400.5486906274573
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.3353539314746476,
+        "std": 0.08488975038197616,
+        "min": 0.23680898683014118,
+        "max": 0.4181762210815166
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 439.19352238461846,
+        "std": 554.5551371599554,
+        "min": 7.377021389324092,
+        "max": 1238.199962578737
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.11533854166666659,
+        "std": 0.0023592963131882434,
+        "min": 0.11078125000000007,
+        "max": 0.11654296875000014
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.8855794270833333,
+          "std": 0.0025562195767533454,
+          "min": 0.8840820312499998,
+          "max": 0.89013671875
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.03553385416666667,
+          "std": 0.0019735799542529293,
+          "min": 0.03271484375,
+          "max": 0.03759765625
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 495.3413434585685,
+          "std": 676.0574422330378,
+          "min": 8.341305169602462,
+          "max": 1399.177296353201
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 439.1935223846185,
+          "std": 598.987590642669,
+          "min": 7.378470920533114,
+          "max": 1236.9875062388207
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "train",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 270.0,
+      "mean_cz_count": 140.0,
+      "mean_swap_count": 28.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.09810247833778413,
+        "std": 0.03346835191092778,
+        "min": 0.04746903166679563,
+        "max": 0.1299253675403316
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 254.6054850014345,
+        "std": 394.07474861627145,
+        "min": 2.4565074204639235,
+        "max": 987.7841529213512
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.8676041666666667,
+        "std": 0.0034814471060925843,
+        "min": 0.8646484375,
+        "max": 0.873828125
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.13239583333333335,
+        "std": 0.0034814471060925904,
+        "min": 0.126171875,
+        "max": 0.1353515625
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.07472656250000001,
+        "std": 0.02029032744179631,
+        "min": 0.0451171875,
+        "max": 0.09697265625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.08619264385010987,
+        "std": 0.02362065410902111,
+        "min": 0.051933453237410075,
+        "max": 0.11198827111762716
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 299.758438805208,
+        "std": 408.8679026791015,
+        "min": 3.5995889938592014,
+        "max": 996.6358129903458
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 299.72393883298884,
+        "std": 408.86851156215033,
+        "min": 3.557585159723919,
+        "max": 996.5857706144764
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.17412257431037967,
+        "std": 0.05066067437110909,
+        "min": 0.08272935948420515,
+        "max": 0.22572169104417208
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 260.8885034708017,
+        "std": 355.4535889587266,
+        "min": 3.1123789991825555,
+        "max": 865.8273625353629
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.18405866688103262,
+        "std": 0.03034189450326955,
+        "min": 0.1340498528794851,
+        "max": 0.2152258936746358
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.8676041666666666,
+          "std": 0.0037571506847120717,
+          "min": 0.8648111979166667,
+          "max": 0.8736979166666666
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.07472656250000001,
+          "std": 0.021915961772766147,
+          "min": 0.04511718750000001,
+          "max": 0.09680989583333333
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 299.7584388052079,
+          "std": 441.627226615014,
+          "min": 3.601829740709814,
+          "max": 995.070424139394
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 260.8885034708017,
+          "std": 383.933228327621,
+          "min": 3.1149029162383175,
+          "max": 864.4674309710986
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 343.0,
+      "mean_cz_count": 130.0,
+      "mean_swap_count": 26.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03999999999999958,
+        "std": 1.4740629825562404e-16,
+        "min": 0.03999999999999936,
+        "max": 0.03999999999999981
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 331.77489045342384,
+        "std": 366.8946065152246,
+        "min": 8.049117764645086,
+        "max": 766.5666531516325
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.7000976562499999,
+        "std": 1.1491900087240784e-16,
+        "min": 0.70009765625,
+        "max": 0.70009765625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.29990234375,
+        "std": 0.0,
+        "min": 0.29990234375,
+        "max": 0.29990234375
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.0278125,
+        "std": 0.0009251240886392369,
+        "min": 0.02685546875,
+        "max": 0.02919921875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.039726600641651566,
+        "std": 0.001321421490816823,
+        "min": 0.03835960384990933,
+        "max": 0.04170735109499233
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 322.31774950677243,
+        "std": 356.0825729919448,
+        "min": 8.029710637828444,
+        "max": 744.2751778780771
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 322.2876411823597,
+        "std": 356.06397385139314,
+        "min": 8.029647775418841,
+        "max": 744.2250953123886
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2902280203555242,
+        "std": 0.07748719088120495,
+        "min": 0.23065214110416551,
+        "max": 0.4131877537983554
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 225.653900997466,
+        "std": 249.2925747831301,
+        "min": 5.621581597909386,
+        "max": 521.0653076374936
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.29990234374999514,
+        "std": 1.1491900087240784e-16,
+        "min": 0.29990234374999525,
+        "max": 0.29990234374999525
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.70009765625,
+          "std": 0.0,
+          "min": 0.70009765625,
+          "max": 0.70009765625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.0278125,
+          "std": 0.0009992482220536297,
+          "min": 0.02685546875,
+          "max": 0.029199218749999995
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 322.31774950677243,
+          "std": 384.6126333717751,
+          "min": 8.03237082540034,
+          "max": 742.5775194998687
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 225.65390099746597,
+          "std": 269.2664031877203,
+          "min": 5.623443988993654,
+          "max": 519.8767809857967
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 443.0,
+      "mean_cz_count": 197.0,
+      "mean_swap_count": 45.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03999999999999958,
+        "std": 1.4455566366144742e-16,
+        "min": 0.03999999999999936,
+        "max": 0.03999999999999981
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 331.7748904534238,
+        "std": 366.89460651522455,
+        "min": 8.049117764645088,
+        "max": 766.5666531516325
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.6034570312499999,
+        "std": 4.9520757113010286e-05,
+        "min": 0.60341796875,
+        "max": 0.603515625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.39654296875000006,
+        "std": 4.9520757113010286e-05,
+        "min": 0.396484375,
+        "max": 0.39658203125
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.023710937500000005,
+        "std": 0.0011603084315773577,
+        "min": 0.02275390625,
+        "max": 0.02587890625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.0392919278210831,
+        "std": 0.0019247314231562913,
+        "min": 0.03770226537216829,
+        "max": 0.04288719857582133
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 325.26068117096906,
+        "std": 359.52536629128423,
+        "min": 8.018613278483127,
+        "max": 751.2956708687066
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 325.2305728465563,
+        "std": 359.50677165774266,
+        "min": 8.018550416073523,
+        "max": 751.245588303018
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.291527250939782,
+        "std": 0.07652883634520267,
+        "min": 0.23210557154904524,
+        "max": 0.41261670845374865
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 196.2686393797403,
+        "std": 216.9436034596783,
+        "min": 4.839358404397043,
+        "max": 453.34530764626345
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.3965429687499953,
+        "std": 4.952075711300559e-05,
+        "min": 0.3964843749999952,
+        "max": 0.39658203124999525
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.6034570312499999,
+          "std": 5.348853100637604e-05,
+          "min": 0.60341796875,
+          "max": 0.603515625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.0237109375,
+          "std": 0.0012532763458715287,
+          "min": 0.02275390625,
+          "max": 0.02587890625
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 325.26068117096906,
+          "std": 388.331270307681,
+          "min": 8.021242344654963,
+          "max": 749.5815818285533
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 196.26863937974025,
+          "std": 234.32556646891823,
+          "min": 4.840945086910904,
+          "max": 452.3109955193975
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 601.0,
+      "mean_cz_count": 284.0,
+      "mean_swap_count": 60.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.0166548167834859,
+        "std": 0.020665728342810365,
+        "min": 0.0007256744408839335,
+        "max": 0.05417463252172994
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 382.62818232918386,
+        "std": 430.3533071136314,
+        "min": 5.119559379189584,
+        "max": 891.9463922693085
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.4971679687500001,
+        "std": 0.0018247426547703621,
+        "min": 0.4953125,
+        "max": 0.50029296875
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.50283203125,
+        "std": 0.0018247426547703565,
+        "min": 0.49970703125,
+        "max": 0.5046875
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.009733072916666665,
+        "std": 0.008404896766839306,
+        "min": 0.0025390625,
+        "max": 0.0248046875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.019611682392120564,
+        "std": 0.016957070526164564,
+        "min": 0.005075151278547726,
+        "max": 0.05000984445757039
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 370.9856098102836,
+        "std": 415.8989516850529,
+        "min": 5.512579893766963,
+        "max": 862.1970705625004
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 370.95550148587074,
+        "std": 415.88037525896004,
+        "min": 5.512514033580971,
+        "max": 862.1469879968118
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2713720852327805,
+        "std": 0.010174961011038059,
+        "min": 0.2547214149070749,
+        "max": 0.28420099567405477
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 183.9131212893799,
+        "std": 206.13895843038452,
+        "min": 2.7552132711229804,
+        "max": 427.3418686351964
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.5077932890371923,
+        "std": 0.0011034029416151386,
+        "min": 0.5066709472104617,
+        "max": 0.5096510828516476
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.49716796875,
+          "std": 0.0019627313670537217,
+          "min": 0.49537760416666665,
+          "max": 0.49996744791666664
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.009733072916666665,
+          "std": 0.009078121825097454,
+          "min": 0.0025390625,
+          "max": 0.024804687499999995
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 370.9856098102836,
+          "std": 449.22178187371725,
+          "min": 5.518351696873357,
+          "max": 861.2532090667956
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 183.91312128937986,
+          "std": 222.65533654809832,
+          "min": 2.7589969805676358,
+          "max": 427.1782274267827
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 161.0,
+      "mean_cz_count": 55.0,
+      "mean_swap_count": 11.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.039999999999999765,
+        "std": 4.70983927184389e-17,
+        "min": 0.0399999999999997,
+        "max": 0.03999999999999983
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 331.77489045342554,
+        "std": 366.8946065152265,
+        "min": 8.049117764645116,
+        "max": 766.5666531516365
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.8698242187500003,
+        "std": 2.298380017448157e-16,
+        "min": 0.86982421875,
+        "max": 0.86982421875
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.13017578124999998,
+        "std": 2.872975021810196e-17,
+        "min": 0.13017578125,
+        "max": 0.13017578125
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03587890625,
+        "std": 0.001557609534170069,
+        "min": 0.033984375,
+        "max": 0.037890625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.04124845627034917,
+        "std": 0.0017907175962615374,
+        "min": 0.03907039407207814,
+        "max": 0.04356124396542046
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 324.66688592628884,
+        "std": 357.85460143223986,
+        "min": 8.036474498216805,
+        "max": 748.6365096086092
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 324.6367776018759,
+        "std": 357.83595706595185,
+        "min": 8.036411635807202,
+        "max": 748.5864270429207
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2925792776667826,
+        "std": 0.07638161021519371,
+        "min": 0.23367853754237694,
+        "max": 0.4135358069582247
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 282.40312040482956,
+        "std": 311.27059911689065,
+        "min": 6.990320151915731,
+        "max": 651.1821670980354
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.13017578124999668,
+        "std": 5.745950043620392e-17,
+        "min": 0.13017578124999674,
+        "max": 0.13017578124999674
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.8698242187500002,
+          "std": 0.0,
+          "min": 0.8698242187500002,
+          "max": 0.8698242187500002
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.035878906249999995,
+          "std": 0.0016824105833873457,
+          "min": 0.033984375,
+          "max": 0.037890625
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 324.6668859262887,
+          "std": 386.526638254829,
+          "min": 8.039059923413094,
+          "max": 746.9272499541809
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 282.4031204048295,
+          "std": 336.2102311460705,
+          "min": 6.99256901736723,
+          "max": 649.6954116544813
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 236.0,
+      "mean_cz_count": 120.0,
+      "mean_swap_count": 26.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03999999999999978,
+        "std": 4.565228726664402e-17,
+        "min": 0.039999999999999696,
+        "max": 0.03999999999999985
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 331.77489045342554,
+        "std": 366.8946065152264,
+        "min": 8.049117764645118,
+        "max": 766.5666531516368
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.7912695312500001,
+        "std": 0.0003234682309417504,
+        "min": 0.7908203125,
+        "max": 0.7916015625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.20873046875000004,
+        "std": 0.0003234682309417231,
+        "min": 0.2083984375,
+        "max": 0.2091796875
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.0333984375,
+        "std": 0.0030067977184259085,
+        "min": 0.02958984375,
+        "max": 0.03759765625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.04220799468744423,
+        "std": 0.003791645222923123,
+        "min": 0.0374166460854532,
+        "max": 0.047495682210708115
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 323.80578316810573,
+        "std": 356.821570349607,
+        "min": 8.226017887751553,
+        "max": 746.4941022467283
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 323.775674843693,
+        "std": 356.8029310982589,
+        "min": 8.22595502534195,
+        "max": 746.4440196810398
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.29430932521797676,
+        "std": 0.08023639501176431,
+        "min": 0.23305429174474337,
+        "max": 0.42328928675704497
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 256.1206685112058,
+        "std": 282.20470845556065,
+        "min": 6.511728613097079,
+        "max": 590.3426992181646
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.20873046874999673,
+        "std": 0.0003234682309416769,
+        "min": 0.2083984374999967,
+        "max": 0.2091796874999969
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.7912695312499999,
+          "std": 0.0003493856214843983,
+          "min": 0.7908203124999998,
+          "max": 0.7916015625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.0333984375,
+          "std": 0.003247712724280447,
+          "min": 0.02958984375,
+          "max": 0.03759765625
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 323.8057831681058,
+          "std": 385.41083752142805,
+          "min": 8.228679530714738,
+          "max": 744.7879001162013
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 256.12066851120585,
+          "std": 304.81552151842334,
+          "min": 6.513835573825553,
+          "max": 588.9933999161132
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 719.0,
+      "mean_cz_count": 337.0,
+      "mean_swap_count": 65.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.01665490351421979,
+        "std": 0.020665821453500363,
+        "min": 0.0007256556503012075,
+        "max": 0.05417483522529329
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 382.62846463164317,
+        "std": 430.35363037535694,
+        "min": 5.119564311628302,
+        "max": 891.9470491458443
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.58416015625,
+        "std": 0.010973389578588342,
+        "min": 0.57158203125,
+        "max": 0.59658203125
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.41583984375,
+        "std": 0.010973389578588328,
+        "min": 0.40341796875,
+        "max": 0.42841796875
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.013756510416666664,
+        "std": 0.009738303484851317,
+        "min": 0.00302734375,
+        "max": 0.030859375
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.02333827471822708,
+        "std": 0.01623762859993257,
+        "min": 0.0052964291816162655,
+        "max": 0.05178629957391019
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 358.71539557369243,
+        "std": 400.8212039911183,
+        "min": 6.318627256177975,
+        "max": 833.7616764718878
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 358.68528724927967,
+        "std": 400.8026031551395,
+        "min": 6.318564393768372,
+        "max": 833.7115939061993
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2747084848276282,
+        "std": 0.027497139751913768,
+        "min": 0.2503255953131453,
+        "max": 0.3251392218079253
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 213.48837456783863,
+        "std": 239.26095095664024,
+        "min": 3.6116138017978208,
+        "max": 497.24439045056823
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.44381424277117615,
+        "std": 0.022821944732555242,
+        "min": 0.42211584745491215,
+        "max": 0.4726111968367753
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.5841601562500001,
+          "std": 0.01184997777780272,
+          "min": 0.5716471354166667,
+          "max": 0.5965169270833334
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.013756510416666668,
+          "std": 0.01051851958462387,
+          "min": 0.0030924479166666665,
+          "max": 0.030859375000000005
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 358.71539557369243,
+          "std": 432.93581357352076,
+          "min": 6.319779750185763,
+          "max": 831.8935987704263
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 213.48837456783863,
+          "std": 258.43108860179746,
+          "min": 3.61268402817403,
+          "max": 496.23849157918806
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 23.0,
+      "mean_cz_count": 10.0,
+      "mean_swap_count": 2.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.04000000000000001,
+        "std": 3.6055550369691825e-17,
+        "min": 0.03999999999999996,
+        "max": 0.04000000000000005
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 331.77489045342776,
+        "std": 366.894606515229,
+        "min": 8.049117764645171,
+        "max": 766.5666531516415
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.9727539062500001,
+        "std": 1.1491900087240784e-16,
+        "min": 0.97275390625,
+        "max": 0.97275390625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.02724609374999999,
+        "std": 7.18243755452549e-18,
+        "min": 0.02724609375,
+        "max": 0.02724609375
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.040312499999999994,
+        "std": 0.002547151863101172,
+        "min": 0.03720703125,
+        "max": 0.04326171875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.04144162232707559,
+        "std": 0.00261849564081478,
+        "min": 0.03824917176990262,
+        "max": 0.04447344644112037
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 335.7454120194417,
+        "std": 371.36093970085847,
+        "min": 8.052108880763953,
+        "max": 775.832151999063
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 335.71530369502887,
+        "std": 371.3423468757288,
+        "min": 8.05204601835435,
+        "max": 775.7820694333744
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.2979996564973035,
+        "std": 0.07474820792258738,
+        "min": 0.2390889698031328,
+        "max": 0.41434031739098076
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 326.59766104742755,
+        "std": 361.2428047226808,
+        "min": 7.832720367313451,
+        "max": 754.6937564514323
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.03916015625000015,
+        "std": 1.436487510905098e-17,
+        "min": 0.03916015625000016,
+        "max": 0.03916015625000016
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.97275390625,
+          "std": 0.0,
+          "min": 0.97275390625,
+          "max": 0.97275390625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.04031249999999999,
+          "std": 0.0027512384573708582,
+          "min": 0.03720703125,
+          "max": 0.04326171874999999
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 335.7454120194417,
+          "std": 401.1151348056635,
+          "min": 8.054782184673108,
+          "max": 774.0630527516665
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 326.59766104742755,
+          "std": 390.1863142382045,
+          "min": 7.835320834133675,
+          "max": 752.9728582479834
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 182.0,
+      "mean_cz_count": 108.0,
+      "mean_swap_count": 24.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03999999999999997,
+        "std": 8.388398308523127e-17,
+        "min": 0.03999999999999985,
+        "max": 0.04000000000000009
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 331.7748904534273,
+        "std": 366.8946065152284,
+        "min": 8.049117764645171,
+        "max": 766.5666531516405
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.8880664062500002,
+        "std": 0.0028364055657121735,
+        "min": 0.88447265625,
+        "max": 0.8904296875
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.11193359375000002,
+        "std": 0.0028364055657121925,
+        "min": 0.1095703125,
+        "max": 0.11552734375
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.03542968749999999,
+        "std": 0.0019915308791845364,
+        "min": 0.03271484375,
+        "max": 0.03837890625
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.039892505985869575,
+        "std": 0.0021851883427403303,
+        "min": 0.03698796510985978,
+        "max": 0.04311101360245722
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 323.73359736596615,
+        "std": 357.0187445105327,
+        "min": 8.16263744514797,
+        "max": 746.8604318095288
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 323.7034890415534,
+        "std": 357.00012075048176,
+        "min": 8.162574582738367,
+        "max": 746.8103492438403
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.29368903676693636,
+        "std": 0.07963121886466848,
+        "min": 0.23306233619761604,
+        "max": 0.420027870634374
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 288.1997441627281,
+        "std": 317.89328660405226,
+        "min": 7.219629623115739,
+        "max": 665.0267009022738
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.11285156250000004,
+        "std": 0.0028807293213682513,
+        "min": 0.1103906250000001,
+        "max": 0.11654296875000023
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.8880664062499999,
+          "std": 0.003063668164483493,
+          "min": 0.8844726562500002,
+          "max": 0.8904296874999998
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.0354296875,
+          "std": 0.0021510992034778683,
+          "min": 0.03271484375,
+          "max": 0.03837890625
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 323.73359736596615,
+          "std": 385.6238109262803,
+          "min": 8.165652715134046,
+          "max": 745.1551644350549
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 288.19974416272805,
+          "std": 343.36354191758284,
+          "min": 7.222296546969635,
+          "max": 663.508280206917
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    },
+    {
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "num_circuits": 15,
+      "num_sequence_groups": 5,
+      "total_shots": 153600,
+      "mean_transpiled_depth": 270.0,
+      "mean_cz_count": 140.0,
+      "mean_swap_count": 28.0,
+      "ideal_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.07811946872579223,
+        "std": 0.0375190436728525,
+        "min": 0.04739142799776019,
+        "max": 0.1306151146230459
+      },
+      "ideal_expected_cost": {
+        "n_valid": 15,
+        "mean": 305.58237881542146,
+        "std": 347.6932002000674,
+        "min": 2.402322971830167,
+        "max": 716.9156339944421
+      },
+      "pooled_feasible_probability": {
+        "n_valid": 15,
+        "mean": 0.8675781249999999,
+        "std": 0.0014671670563766578,
+        "min": 0.8654296875,
+        "max": 0.869140625
+      },
+      "pooled_invalid_probability": {
+        "n_valid": 15,
+        "mean": 0.132421875,
+        "std": 0.001467167056376665,
+        "min": 0.130859375,
+        "max": 0.1345703125
+      },
+      "pooled_optimal_probability": {
+        "n_valid": 15,
+        "mean": 0.060716145833333325,
+        "std": 0.023776996919457796,
+        "min": 0.04013671875,
+        "max": 0.091796875
+      },
+      "pooled_optimal_conditional_probability": {
+        "n_valid": 15,
+        "mean": 0.07002042705667143,
+        "std": 0.02752211337601494,
+        "min": 0.04626815265113138,
+        "max": 0.10593936661782936
+      },
+      "pooled_conditional_expected_cost": {
+        "n_valid": 15,
+        "mean": 299.3725721949984,
+        "std": 337.74491328423744,
+        "min": 3.528611737094514,
+        "max": 699.1815725779131
+      },
+      "pooled_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 299.34246387058556,
+        "std": 337.72636787740345,
+        "min": 3.528545876908522,
+        "max": 699.1314900122246
+      },
+      "pooled_normalized_conditional_optimality_gap": {
+        "n_valid": 15,
+        "mean": 0.20170479738155936,
+        "std": 0.015513166304610502,
+        "min": 0.18138099215695114,
+        "max": 0.21865190892870262
+      },
+      "pooled_unconditional_feasible_sum_objective": {
+        "n_valid": 15,
+        "mean": 260.1476530713309,
+        "std": 293.55669003821396,
+        "min": 3.0582450358118956,
+        "max": 607.6871089788502
+      },
+      "pooled_tvd_full_vs_ideal": {
+        "n_valid": 15,
+        "mean": 0.16002794547380722,
+        "std": 0.03675875679594372,
+        "min": 0.1308593749999989,
+        "max": 0.2142388930476799
+      },
+      "sequence_group_means": {
+        "feasible_probability": {
+          "n_valid": 5,
+          "mean": 0.867578125,
+          "std": 0.0015828816622935477,
+          "min": 0.8654622395833332,
+          "max": 0.869140625
+        },
+        "optimal_probability": {
+          "n_valid": 5,
+          "mean": 0.06071614583333333,
+          "std": 0.025682019732212853,
+          "min": 0.040299479166666666,
+          "max": 0.091796875
+        },
+        "conditional_expected_cost": {
+          "n_valid": 5,
+          "mean": 299.3725721949984,
+          "std": 364.80573978746077,
+          "min": 3.534283787076363,
+          "max": 697.6016029680953
+        },
+        "unconditional_feasible_sum_objective": {
+          "n_valid": 5,
+          "mean": 260.14765307133086,
+          "std": 317.0770646455075,
+          "min": 3.0628155861665705,
+          "max": 606.3138932046921
+        }
+      },
+      "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty"
+    }
+  ]
+}
