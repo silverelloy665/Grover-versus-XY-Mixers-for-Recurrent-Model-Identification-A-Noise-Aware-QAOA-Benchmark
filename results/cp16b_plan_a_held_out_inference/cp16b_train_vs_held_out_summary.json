@@ -1,0 +1,2598 @@
+{
+  "schema_version": "1.0.0",
+  "scope_note": "Strictly descriptive training vs held-out comparison across 5 training groups (15 instances) and 5 held-out groups (15 instances). No train-vs-held-out hypothesis test is performed; CP-13 recovery failure groups (D->E and E->D) reside solely in training.",
+  "comparisons": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.039999999999999675,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.7000976562499999,
+            "std": 1.1491900087240784e-16,
+            "min": 0.70009765625,
+            "median": 0.70009765625,
+            "max": 0.70009765625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.29990234375,
+            "std": 0.0,
+            "min": 0.29990234375,
+            "median": 0.29990234375,
+            "max": 0.29990234375
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.0282421875,
+            "std": 0.0012220695477313007,
+            "min": 0.0271484375,
+            "median": 0.02783203125,
+            "max": 0.03046875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.028359375000000003,
+            "std": 0.002526367645878735,
+            "min": 0.0255859375,
+            "median": 0.02763671875,
+            "max": 0.03291015625
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 488.1401926681316,
+            "std": 616.9203594443148,
+            "min": 8.204514974603965,
+            "median": 13.078920241568627,
+            "max": 1380.931847864099
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.3295542477190688,
+            "std": 0.08303937436903247,
+            "min": 0.23349277241775113,
+            "median": 0.36087211862214386,
+            "max": 0.4113650080302153
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 341.74580480838245,
+            "std": 431.9044977398723,
+            "min": 5.743961704388264,
+            "median": 9.15652140740288,
+            "max": 966.7871501306372
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.29990234374999514,
+            "std": 1.1491900087240784e-16,
+            "min": 0.29990234374999525,
+            "median": 0.29990234374999525,
+            "max": 0.29990234374999525
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.70009765625,
+            "std": 0.0,
+            "min": 0.70009765625,
+            "median": 0.70009765625,
+            "max": 0.70009765625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.29990234375,
+            "std": 0.0,
+            "min": 0.29990234375,
+            "median": 0.29990234375,
+            "max": 0.29990234375
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.028242187499999998,
+            "std": 0.0013199859757111875,
+            "min": 0.0271484375,
+            "median": 0.02783203125,
+            "max": 0.03046875
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.028359375,
+            "std": 0.002728788936964529,
+            "min": 0.0255859375,
+            "median": 0.02763671875,
+            "max": 0.03291015625
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 488.14019266813165,
+            "std": 666.349605194225,
+            "min": 8.206184146410884,
+            "median": 13.077068781039982,
+            "max": 1379.3663986228212
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.3295542477190688,
+            "std": 0.08969274603164377,
+            "min": 0.23349637787086738,
+            "median": 0.3608585264110742,
+            "max": 0.4113370370924822
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 341.7458048083824,
+            "std": 466.5097968395897,
+            "min": 5.745130287658167,
+            "median": 9.155225204226134,
+            "max": 965.6911827858403
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.29990234374999525,
+            "std": 0.0,
+            "min": 0.29990234374999525,
+            "median": 0.29990234374999525,
+            "max": 0.29990234374999525
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.03999999999999958,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.7000976562499999,
+            "std": 1.1491900087240784e-16,
+            "min": 0.70009765625,
+            "median": 0.70009765625,
+            "max": 0.70009765625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.29990234375,
+            "std": 0.0,
+            "min": 0.29990234375,
+            "median": 0.29990234375,
+            "max": 0.29990234375
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.0278125,
+            "std": 0.0009251240886392369,
+            "min": 0.02685546875,
+            "median": 0.02734375,
+            "max": 0.02919921875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.02945312500000001,
+            "std": 0.0019175044217185704,
+            "min": 0.02744140625,
+            "median": 0.02919921875,
+            "max": 0.03291015625
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 322.3177495067725,
+            "std": 356.0825729919449,
+            "min": 8.029710637828442,
+            "median": 102.6742837337088,
+            "max": 744.2751778780772
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.29022802035552425,
+            "std": 0.07748719088120493,
+            "min": 0.2306521411041656,
+            "median": 0.23274057696716619,
+            "max": 0.4131877537983553
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 225.65390099746602,
+            "std": 249.29257478313014,
+            "min": 5.621581597909385,
+            "median": 71.88202539911704,
+            "max": 521.0653076374937
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.29990234374999514,
+            "std": 1.1491900087240784e-16,
+            "min": 0.29990234374999525,
+            "median": 0.29990234374999525,
+            "max": 0.29990234374999525
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.70009765625,
+            "std": 0.0,
+            "min": 0.70009765625,
+            "median": 0.70009765625,
+            "max": 0.70009765625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.29990234375,
+            "std": 0.0,
+            "min": 0.29990234375,
+            "median": 0.29990234375,
+            "max": 0.29990234375
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.027812499999999997,
+            "std": 0.0009992482220536297,
+            "min": 0.02685546875,
+            "median": 0.02734375,
+            "max": 0.029199218749999995
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.029453125000000004,
+            "std": 0.002071141490868094,
+            "min": 0.027441406250000005,
+            "median": 0.029199218749999995,
+            "max": 0.03291015625
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 322.3177495067725,
+            "std": 384.61263337177513,
+            "min": 8.03237082540034,
+            "median": 102.64537914206386,
+            "max": 742.5775194998688
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.2902280203555242,
+            "std": 0.08369570850949197,
+            "min": 0.23066250764989293,
+            "median": 0.23274352717636107,
+            "max": 0.41314158374301657
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 225.653900997466,
+            "std": 269.2664031877203,
+            "min": 5.623443988993656,
+            "median": 71.86178936225154,
+            "max": 519.8767809857969
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.29990234374999525,
+            "std": 0.0,
+            "min": 0.29990234374999525,
+            "median": 0.29990234374999525,
+            "max": 0.29990234374999525
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": 0.0,
+        "invalid_probability": 0.0,
+        "optimal_probability": -0.00042968750000000125,
+        "runner_up_probability": 0.0010937500000000044,
+        "conditional_expected_cost": -165.82244316135916,
+        "normalized_conditional_objective": -0.03932622736354463,
+        "feasible_contribution_to_objective": -116.09190381091639,
+        "tvd_full_vs_ideal_statevector": 0.0
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.039999999999999675,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.6034765624999998,
+            "std": 4.952075711301027e-05,
+            "min": 0.60341796875,
+            "median": 0.603515625,
+            "max": 0.603515625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.3965234375,
+            "std": 4.952075711301027e-05,
+            "min": 0.396484375,
+            "median": 0.396484375,
+            "max": 0.39658203125
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.024140624999999995,
+            "std": 0.0016931464777499873,
+            "min": 0.0216796875,
+            "median": 0.02509765625,
+            "max": 0.0259765625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.023710937499999998,
+            "std": 0.0015335451947229377,
+            "min": 0.021875,
+            "median": 0.02412109375,
+            "max": 0.025390625
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 491.55631690561916,
+            "std": 621.4647709664497,
+            "min": 8.191930031186446,
+            "median": 13.098803689420778,
+            "max": 1391.8621476750875
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.3300990008019032,
+            "std": 0.08205860837367614,
+            "min": 0.2353404836983685,
+            "median": 0.36142285049032324,
+            "max": 0.41073076628022975
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 296.61449183260123,
+            "std": 375.00253063241917,
+            "min": 4.9439577727277575,
+            "median": 7.905332695373088,
+            "max": 839.8746299301138
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.3965234374999953,
+            "std": 4.9520757113035304e-05,
+            "min": 0.3964843749999952,
+            "median": 0.3964843749999952,
+            "max": 0.39658203124999536
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.6034765625,
+            "std": 5.348853100637604e-05,
+            "min": 0.60341796875,
+            "median": 0.603515625,
+            "max": 0.603515625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.3965234375000001,
+            "std": 5.348853100640645e-05,
+            "min": 0.396484375,
+            "median": 0.396484375,
+            "max": 0.3965820312500001
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.024140625000000002,
+            "std": 0.001828807214453378,
+            "min": 0.0216796875,
+            "median": 0.02509765625,
+            "max": 0.025976562500000005
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.0237109375,
+            "std": 0.0016564181260481246,
+            "min": 0.021874999999999995,
+            "median": 0.02412109375,
+            "max": 0.025390625
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 491.5563169056193,
+            "std": 671.2581268019239,
+            "min": 8.193600765409771,
+            "median": 13.096954881517869,
+            "max": 1390.283418160591
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.33009900080190324,
+            "std": 0.08863339755777634,
+            "min": 0.23534438894302911,
+            "median": 0.36140938667149286,
+            "max": 0.4107030559244449
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 296.6144918326012,
+            "std": 405.04869787923093,
+            "min": 4.944966086936756,
+            "median": 7.904216910916059,
+            "max": 838.9219961732706
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.3965234374999953,
+            "std": 5.3488531006376036e-05,
+            "min": 0.3964843749999953,
+            "median": 0.3964843749999953,
+            "max": 0.3965820312499953
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.03999999999999958,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.6034570312499999,
+            "std": 4.9520757113010286e-05,
+            "min": 0.60341796875,
+            "median": 0.60341796875,
+            "max": 0.603515625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.39654296875000006,
+            "std": 4.9520757113010286e-05,
+            "min": 0.396484375,
+            "median": 0.39658203125,
+            "max": 0.39658203125
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.023710937500000005,
+            "std": 0.0011603084315773577,
+            "min": 0.02275390625,
+            "median": 0.0232421875,
+            "max": 0.02587890625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.025488281249999998,
+            "std": 0.0009986344959918125,
+            "min": 0.02412109375,
+            "median": 0.02529296875,
+            "max": 0.02705078125
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 325.2606811709691,
+            "std": 359.5253662912842,
+            "min": 8.018613278483125,
+            "median": 103.3209001624918,
+            "max": 751.2956708687065
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.29152725093978193,
+            "std": 0.07652883634520263,
+            "min": 0.23210557154904524,
+            "median": 0.23493592463192436,
+            "max": 0.41261670845374854
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 196.26863937974028,
+            "std": 216.9436034596783,
+            "min": 4.839358404397042,
+            "median": 62.34568770547234,
+            "max": 453.34530764626345
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.3965429687499953,
+            "std": 4.952075711300559e-05,
+            "min": 0.3964843749999952,
+            "median": 0.39658203124999525,
+            "max": 0.39658203124999525
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.60345703125,
+            "std": 5.348853100637604e-05,
+            "min": 0.60341796875,
+            "median": 0.60341796875,
+            "max": 0.603515625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.39654296875000006,
+            "std": 5.348853100640644e-05,
+            "min": 0.396484375,
+            "median": 0.3965820312500001,
+            "max": 0.3965820312500001
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.0237109375,
+            "std": 0.0012532763458715287,
+            "min": 0.02275390625,
+            "median": 0.0232421875,
+            "max": 0.02587890625
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.02548828125,
+            "std": 0.0010786485368346936,
+            "min": 0.02412109375,
+            "median": 0.025292968749999995,
+            "max": 0.02705078125
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 325.26068117096906,
+            "std": 388.331270307681,
+            "min": 8.02124234465496,
+            "median": 103.29183934137204,
+            "max": 749.5815818285532
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.291527250939782,
+            "std": 0.082660566948407,
+            "min": 0.2321159295101437,
+            "median": 0.23493893430757443,
+            "max": 0.41256918918012125
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 196.26863937974025,
+            "std": 234.3255664689182,
+            "min": 4.840945086910904,
+            "median": 62.328151883822045,
+            "max": 452.3109955193975
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.3965429687499953,
+            "std": 5.348853100634563e-05,
+            "min": 0.3964843749999953,
+            "median": 0.39658203124999525,
+            "max": 0.39658203124999525
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": -1.9531249999982236e-05,
+        "invalid_probability": 1.9531249999982236e-05,
+        "optimal_probability": -0.00042968750000000125,
+        "runner_up_probability": 0.0017773437500000003,
+        "conditional_expected_cost": -166.29563573465026,
+        "normalized_conditional_objective": -0.03857174986212125,
+        "feasible_contribution_to_objective": -100.34585245286092,
+        "tvd_full_vs_ideal_statevector": 1.9531249999982236e-05
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.040250484574061066,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.49682291666666667,
+            "std": 0.0038678474101756064,
+            "min": 0.48955078125,
+            "median": 0.49765625,
+            "max": 0.5
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.5031770833333334,
+            "std": 0.0038678474101756168,
+            "min": 0.5,
+            "median": 0.50234375,
+            "max": 0.51044921875
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.019661458333333333,
+            "std": 0.02123115366319199,
+            "min": 0.0025390625,
+            "median": 0.009765625,
+            "max": 0.05908203125
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.018841145833333336,
+            "std": 0.01067733994728284,
+            "min": 0.0095703125,
+            "median": 0.01162109375,
+            "max": 0.0333984375
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 380.47340220817546,
+            "std": 506.3336924452036,
+            "min": 5.574460878512609,
+            "median": 9.997688707647463,
+            "max": 1216.7350998994646
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.2438093557896731,
+            "std": 0.06787335445935648,
+            "min": 0.11260215267341875,
+            "median": 0.27533098470766604,
+            "max": 0.28143253835406884
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 187.41159068387327,
+            "std": 248.5549874057873,
+            "min": 2.7856315022449594,
+            "median": 4.968577913400189,
+            "max": 595.8912623042787
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.5080640843805536,
+            "std": 0.00297754088112524,
+            "min": 0.5022964329798736,
+            "median": 0.5093100390144739,
+            "max": 0.5107111367612134
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.4968229166666667,
+            "std": 0.00417369250180982,
+            "min": 0.48964843750000003,
+            "median": 0.4977213541666667,
+            "max": 0.4998697916666666
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.5031770833333333,
+            "std": 0.004173692501809841,
+            "min": 0.5001302083333333,
+            "median": 0.5022786458333334,
+            "max": 0.5103515625
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.019661458333333333,
+            "std": 0.022932209177335978,
+            "min": 0.0025716145833333333,
+            "median": 0.009765625,
+            "max": 0.05901692708333334
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.018841145833333333,
+            "std": 0.011532523673271901,
+            "min": 0.0095703125,
+            "median": 0.011653645833333332,
+            "max": 0.03323567708333333
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 380.4734022081754,
+            "std": 546.9023962735828,
+            "min": 5.57512420348142,
+            "median": 9.991259659591151,
+            "max": 1215.0300876973572
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.24380935578967308,
+            "std": 0.0733115253441193,
+            "min": 0.11276364399210208,
+            "median": 0.2753789953263444,
+            "max": 0.28135057255076107
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 187.41159068387327,
+            "std": 268.46972742820975,
+            "min": 2.7868361912461634,
+            "median": 4.9679823959791465,
+            "max": 594.9376857992996
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.5080640843805535,
+            "std": 0.003208428466851488,
+            "min": 0.5025119492554233,
+            "median": 0.5092146577331537,
+            "max": 0.5106125748931425
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.0166548167834859,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.4971679687500001,
+            "std": 0.0018247426547703621,
+            "min": 0.4953125,
+            "median": 0.49609375,
+            "max": 0.50029296875
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.50283203125,
+            "std": 0.0018247426547703565,
+            "min": 0.49970703125,
+            "median": 0.50390625,
+            "max": 0.5046875
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.009733072916666665,
+            "std": 0.008404896766839306,
+            "min": 0.0025390625,
+            "median": 0.00693359375,
+            "max": 0.0248046875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.011054687499999999,
+            "std": 0.007099241883235511,
+            "min": 0.0046875,
+            "median": 0.008984375,
+            "max": 0.02421875
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 370.9856098102836,
+            "std": 415.89895168505285,
+            "min": 5.512579893766965,
+            "median": 113.45126462139996,
+            "max": 862.1970705624999
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.2713720852327805,
+            "std": 0.010174961011038068,
+            "min": 0.2547214149070748,
+            "median": 0.27010210236422183,
+            "max": 0.2842009956740547
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 183.9131212893799,
+            "std": 206.13895843038452,
+            "min": 2.755213271122981,
+            "median": 56.2381464080299,
+            "max": 427.3418686351964
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.5077932890371923,
+            "std": 0.0011034029416151386,
+            "min": 0.5066709472104617,
+            "median": 0.507161411920781,
+            "max": 0.5096510828516476
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.49716796875,
+            "std": 0.0019627313670537217,
+            "min": 0.49537760416666665,
+            "median": 0.4960286458333334,
+            "max": 0.49996744791666664
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.50283203125,
+            "std": 0.0019627313670536844,
+            "min": 0.5000325520833334,
+            "median": 0.5039713541666666,
+            "max": 0.5046223958333333
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.009733072916666665,
+            "std": 0.009078121825097454,
+            "min": 0.0025390625,
+            "median": 0.006933593749999999,
+            "max": 0.024804687499999995
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.0110546875,
+            "std": 0.007667988538810997,
+            "min": 0.004720052083333333,
+            "median": 0.008951822916666666,
+            "max": 0.02421875
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 370.9856098102836,
+            "std": 449.22178187371725,
+            "min": 5.518351696873357,
+            "median": 113.38979507435302,
+            "max": 861.2532090667959
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.27137208523278056,
+            "std": 0.010988008650391883,
+            "min": 0.25481897337651405,
+            "median": 0.27010052171015025,
+            "max": 0.2838328151530784
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 183.9131212893799,
+            "std": 222.65533654809835,
+            "min": 2.7589969805676358,
+            "median": 56.24456856716199,
+            "max": 427.17822742678277
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.5077932890371925,
+            "std": 0.0011616659806286734,
+            "min": 0.5066710073065211,
+            "median": 0.5071666969176477,
+            "max": 0.5093855727862125
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": 0.00034505208333329707,
+        "invalid_probability": -0.0003450520833333526,
+        "optimal_probability": -0.009928385416666668,
+        "runner_up_probability": -0.007786458333333333,
+        "conditional_expected_cost": -9.48779239789178,
+        "normalized_conditional_objective": 0.027562729443107475,
+        "feasible_contribution_to_objective": -3.498469394493384,
+        "tvd_full_vs_ideal_statevector": -0.00027079534336105215
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.0399999999999997,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.8698242187500003,
+            "std": 2.298380017448157e-16,
+            "min": 0.86982421875,
+            "median": 0.86982421875,
+            "max": 0.86982421875
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.13017578124999998,
+            "std": 2.872975021810196e-17,
+            "min": 0.13017578125,
+            "median": 0.13017578125,
+            "max": 0.13017578125
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.033749999999999995,
+            "std": 0.0014474412713324405,
+            "min": 0.0314453125,
+            "median": 0.03388671875,
+            "max": 0.0353515625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.03521484375000001,
+            "std": 0.001853558697329962,
+            "min": 0.032421875,
+            "median": 0.03515625,
+            "max": 0.03779296875
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 499.5421704921864,
+            "std": 630.5690810067902,
+            "min": 8.210723118942415,
+            "median": 13.259732159398347,
+            "max": 1405.2214989782603
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.3329852210574049,
+            "std": 0.08075863956157334,
+            "min": 0.2375978439445854,
+            "median": 0.3658802483004524,
+            "max": 0.4116778790697386
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 434.5138781810453,
+            "std": 548.4842582546366,
+            "min": 7.14188582230665,
+            "median": 11.533636166382918,
+            "max": 1222.2956925194692
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.13017578124999668,
+            "std": 5.745950043620392e-17,
+            "min": 0.13017578124999674,
+            "median": 0.13017578124999674,
+            "max": 0.13017578124999674
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.8698242187500002,
+            "std": 0.0,
+            "min": 0.8698242187500002,
+            "median": 0.8698242187500002,
+            "max": 0.8698242187500002
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.13017578125,
+            "std": 0.0,
+            "min": 0.13017578125,
+            "median": 0.13017578125,
+            "max": 0.13017578125
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.03375,
+            "std": 0.0015634152592798936,
+            "min": 0.0314453125,
+            "median": 0.03388671875,
+            "max": 0.0353515625
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.03521484375,
+            "std": 0.0020020722144456905,
+            "min": 0.032421875,
+            "median": 0.03515625,
+            "max": 0.03779296875
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 499.5421704921864,
+            "std": 681.0918978819385,
+            "min": 8.212344455531182,
+            "median": 13.257857132417188,
+            "max": 1403.6336278267154
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.33298522105740486,
+            "std": 0.08722927065785102,
+            "min": 0.23760428705987383,
+            "median": 0.3658665074544072,
+            "max": 0.41164740869577093
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 434.51387818104524,
+            "std": 592.4302279721119,
+            "min": 7.143296100138305,
+            "median": 11.532005222503896,
+            "max": 1220.9145237356008
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.13017578124999674,
+            "std": 0.0,
+            "min": 0.13017578124999674,
+            "median": 0.13017578124999674,
+            "max": 0.13017578124999674
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.039999999999999765,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.8698242187500003,
+            "std": 2.298380017448157e-16,
+            "min": 0.86982421875,
+            "median": 0.86982421875,
+            "max": 0.86982421875
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.13017578124999998,
+            "std": 2.872975021810196e-17,
+            "min": 0.13017578125,
+            "median": 0.13017578125,
+            "max": 0.13017578125
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.03587890625,
+            "std": 0.001557609534170069,
+            "min": 0.033984375,
+            "median": 0.03515625,
+            "max": 0.037890625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.03439453125,
+            "std": 0.00138363039522537,
+            "min": 0.032421875,
+            "median": 0.033984375,
+            "max": 0.03642578125
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 324.6668859262888,
+            "std": 357.8546014322398,
+            "min": 8.036474498216805,
+            "median": 105.6552488009223,
+            "max": 748.6365096086092
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.2925792776667826,
+            "std": 0.07638161021519374,
+            "min": 0.2336785375423769,
+            "median": 0.23736372581446324,
+            "max": 0.4135358069582247
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 282.4031204048295,
+            "std": 311.2705991168906,
+            "min": 6.99032015191573,
+            "median": 91.9014942450991,
+            "max": 651.1821670980354
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.13017578124999668,
+            "std": 5.745950043620392e-17,
+            "min": 0.13017578124999674,
+            "median": 0.13017578124999674,
+            "max": 0.13017578124999674
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.8698242187500002,
+            "std": 0.0,
+            "min": 0.8698242187500002,
+            "median": 0.8698242187500002,
+            "max": 0.8698242187500002
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.13017578125,
+            "std": 0.0,
+            "min": 0.13017578125,
+            "median": 0.13017578125,
+            "max": 0.13017578125
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.035878906249999995,
+            "std": 0.0016824105833873457,
+            "min": 0.033984375,
+            "median": 0.03515625,
+            "max": 0.037890625
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.034394531250000006,
+            "std": 0.0014944916356485348,
+            "min": 0.032421875,
+            "median": 0.033984375,
+            "max": 0.03642578125
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 324.6668859262887,
+            "std": 386.5266382548289,
+            "min": 8.039059923413094,
+            "median": 105.6256049673126,
+            "max": 746.9272499541808
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.29257927766678254,
+            "std": 0.08250154598295552,
+            "min": 0.233681405024176,
+            "median": 0.23736288046359563,
+            "max": 0.4134856391817636
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 282.4031204048295,
+            "std": 336.2102311460705,
+            "min": 6.99256901736723,
+            "median": 91.87570932068881,
+            "max": 649.6954116544813
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.13017578124999674,
+            "std": 0.0,
+            "min": 0.13017578124999674,
+            "median": 0.13017578124999674,
+            "max": 0.13017578124999674
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": 0.0,
+        "invalid_probability": 0.0,
+        "optimal_probability": 0.002128906249999993,
+        "runner_up_probability": -0.0008203124999999964,
+        "conditional_expected_cost": -174.8752845658977,
+        "normalized_conditional_objective": -0.04040594339062231,
+        "feasible_contribution_to_objective": -152.11075777621573,
+        "tvd_full_vs_ideal_statevector": 0.0
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.03999999999999971,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.7913671875,
+            "std": 0.0001762456662651147,
+            "min": 0.79111328125,
+            "median": 0.79130859375,
+            "max": 0.7916015625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.2086328125,
+            "std": 0.00017624566626510743,
+            "min": 0.2083984375,
+            "median": 0.20869140625,
+            "max": 0.20888671875
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.029882812500000005,
+            "std": 0.0018172611035640373,
+            "min": 0.026953125,
+            "median": 0.03076171875,
+            "max": 0.03154296875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.030078125,
+            "std": 0.0016695669461472364,
+            "min": 0.02841796875,
+            "median": 0.02919921875,
+            "max": 0.03271484375
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 497.75094610003674,
+            "std": 628.0321629721337,
+            "min": 8.407995334159311,
+            "median": 13.454140648659099,
+            "max": 1399.9408065995917
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.3375870984652662,
+            "std": 0.08567635215054538,
+            "min": 0.23670484153851631,
+            "median": 0.37126497590285973,
+            "max": 0.42161978113888265
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 393.8749016530608,
+            "std": 496.9669924340698,
+            "min": 6.654961150718869,
+            "median": 10.643749354959704,
+            "max": 1107.7851910035638
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.20863281249999677,
+            "std": 0.0001762456662650714,
+            "min": 0.2083984374999967,
+            "median": 0.2086914062499966,
+            "max": 0.2088867187499967
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.7913671874999999,
+            "std": 0.00019036707704707344,
+            "min": 0.79111328125,
+            "median": 0.7913085937499998,
+            "max": 0.7916015625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.20863281250000001,
+            "std": 0.00019036707704704424,
+            "min": 0.2083984375,
+            "median": 0.20869140624999996,
+            "max": 0.20888671875
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.0298828125,
+            "std": 0.0019628663322501716,
+            "min": 0.026953125000000005,
+            "median": 0.03076171875,
+            "max": 0.03154296875
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.030078125,
+            "std": 0.0018033384094354853,
+            "min": 0.028417968750000005,
+            "median": 0.029199218749999995,
+            "max": 0.03271484375
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 497.7509461000365,
+            "std": 678.3517141581234,
+            "min": 8.409590921511802,
+            "median": 13.452276784085198,
+            "max": 1398.357078200365
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.33758709846526613,
+            "std": 0.09254100723746611,
+            "min": 0.23671108304207267,
+            "median": 0.37125209246302876,
+            "max": 0.42158516273449936
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 393.8749016530608,
+            "std": 536.7852652672768,
+            "min": 6.656224064341129,
+            "median": 10.642274826940838,
+            "max": 1106.5319731110899
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.2086328124999967,
+            "std": 0.0001903670770470115,
+            "min": 0.20839843749999676,
+            "median": 0.20869140624999669,
+            "max": 0.20888671874999665
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.03999999999999978,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.7912695312500001,
+            "std": 0.0003234682309417504,
+            "min": 0.7908203125,
+            "median": 0.79130859375,
+            "max": 0.7916015625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.20873046875000004,
+            "std": 0.0003234682309417231,
+            "min": 0.2083984375,
+            "median": 0.20869140625,
+            "max": 0.2091796875
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.0333984375,
+            "std": 0.0030067977184259085,
+            "min": 0.02958984375,
+            "median": 0.033984375,
+            "max": 0.03759765625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.030214843750000005,
+            "std": 0.0019638378078514706,
+            "min": 0.02890625,
+            "median": 0.029296875,
+            "max": 0.033984375
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 323.80578316810573,
+            "std": 356.82157034960693,
+            "min": 8.226017887751553,
+            "median": 105.23065714058897,
+            "max": 746.4941022467284
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.29430932521797665,
+            "std": 0.08023639501176433,
+            "min": 0.23305429174474332,
+            "median": 0.2364093895679637,
+            "max": 0.42328928675704497
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 256.12066851120574,
+            "std": 282.2047084555606,
+            "min": 6.511728613097079,
+            "median": 83.30075261539201,
+            "max": 590.3426992181646
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.20873046874999673,
+            "std": 0.0003234682309416769,
+            "min": 0.2083984374999967,
+            "median": 0.2086914062499967,
+            "max": 0.2091796874999969
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.7912695312499999,
+            "std": 0.0003493856214843983,
+            "min": 0.7908203124999998,
+            "median": 0.7913085937499998,
+            "max": 0.7916015625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.20873046874999995,
+            "std": 0.0003493856214843281,
+            "min": 0.2083984375,
+            "median": 0.20869140624999996,
+            "max": 0.20917968749999996
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.0333984375,
+            "std": 0.0032477127242804466,
+            "min": 0.02958984375,
+            "median": 0.033984375,
+            "max": 0.03759765625
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.030214843749999998,
+            "std": 0.0021211872677358496,
+            "min": 0.028906250000000005,
+            "median": 0.029296875,
+            "max": 0.033984375
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 323.80578316810573,
+            "std": 385.41083752142794,
+            "min": 8.228679530714738,
+            "median": 105.20122682348521,
+            "max": 744.7879001162011
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.29430932521797676,
+            "std": 0.08666518939044511,
+            "min": 0.2330572704793615,
+            "median": 0.2364087606035892,
+            "max": 0.42323874773437464
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 256.12066851120574,
+            "std": 304.8155215184233,
+            "min": 6.513835573825554,
+            "median": 83.2774555303878,
+            "max": 588.9933999161129
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.20873046874999676,
+            "std": 0.0003493856214842858,
+            "min": 0.20839843749999684,
+            "median": 0.20869140624999669,
+            "max": 0.2091796874999968
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": -9.76562500000222e-05,
+        "invalid_probability": 9.765624999993894e-05,
+        "optimal_probability": 0.0035156250000000014,
+        "runner_up_probability": 0.00013671874999999709,
+        "conditional_expected_cost": -173.94516293193078,
+        "normalized_conditional_objective": -0.043277773247289375,
+        "feasible_contribution_to_objective": -137.75423314185508,
+        "tvd_full_vs_ideal_statevector": 9.765625000004996e-05
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.040250338384802326,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.5784244791666667,
+            "std": 0.006971165911322067,
+            "min": 0.5685546875,
+            "median": 0.577734375,
+            "max": 0.5892578125
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.4215755208333334,
+            "std": 0.0069711659113220765,
+            "min": 0.4107421875,
+            "median": 0.422265625,
+            "max": 0.4314453125
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.02083333333333333,
+            "std": 0.02028758998363242,
+            "min": 0.00234375,
+            "median": 0.01337890625,
+            "max": 0.05791015625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.020794270833333336,
+            "std": 0.011261691522418071,
+            "min": 0.0091796875,
+            "median": 0.01572265625,
+            "max": 0.038671875
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 380.0691655147059,
+            "std": 491.0485761174569,
+            "min": 6.388229840281878,
+            "median": 10.365626938821551,
+            "max": 1147.416584712979
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.26135611674376674,
+            "std": 0.07479249078727747,
+            "min": 0.12385927923715633,
+            "median": 0.2858420113982107,
+            "max": 0.3233113457893542
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 221.20533211888582,
+            "std": 284.9593355566634,
+            "min": 3.6677887009234666,
+            "median": 6.0240083899342824,
+            "max": 662.6778986320858
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.4432534599475338,
+            "std": 0.018283321687384904,
+            "min": 0.4173540986950458,
+            "median": 0.4376165645353421,
+            "max": 0.4652121260253984
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.5784244791666666,
+            "std": 0.007518382679687052,
+            "min": 0.5685872395833333,
+            "median": 0.5776692708333333,
+            "max": 0.5889973958333333
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.42157552083333333,
+            "std": 0.007518382679687072,
+            "min": 0.4110026041666666,
+            "median": 0.4223307291666667,
+            "max": 0.43141276041666665
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.020833333333333336,
+            "std": 0.021912618110852464,
+            "min": 0.0024088541666666668,
+            "median": 0.013411458333333334,
+            "max": 0.05784505208333333
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.02079427083333333,
+            "std": 0.012163951762479419,
+            "min": 0.0091796875,
+            "median": 0.01572265625,
+            "max": 0.03863932291666666
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 380.06916551470596,
+            "std": 530.3924388678391,
+            "min": 6.390221905870046,
+            "median": 10.367948672319294,
+            "max": 1145.3547945437947
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.26135611674376674,
+            "std": 0.08078505684396003,
+            "min": 0.12387400393658969,
+            "median": 0.28581362777873665,
+            "max": 0.3230745179255849
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 221.20533211888582,
+            "std": 307.79097321920455,
+            "min": 3.6698513917833337,
+            "median": 6.027388961303939,
+            "max": 661.6361347784454
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.4432534599475339,
+            "std": 0.019743775534802017,
+            "min": 0.4175940595373933,
+            "median": 0.43749402504078566,
+            "max": 0.4651459678932512
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.01665490351421979,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.58416015625,
+            "std": 0.010973389578588342,
+            "min": 0.57158203125,
+            "median": 0.583203125,
+            "max": 0.59658203125
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.41583984375,
+            "std": 0.010973389578588328,
+            "min": 0.40341796875,
+            "median": 0.416796875,
+            "max": 0.42841796875
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.013756510416666664,
+            "std": 0.009738303484851317,
+            "min": 0.00302734375,
+            "median": 0.01201171875,
+            "max": 0.030859375
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.015898437499999998,
+            "std": 0.009448837875451567,
+            "min": 0.00810546875,
+            "median": 0.01181640625,
+            "max": 0.03310546875
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 358.7153955736924,
+            "std": 400.82120399111824,
+            "min": 6.318627256177976,
+            "median": 111.54869506380668,
+            "max": 833.7616764718877
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.2747084848276283,
+            "std": 0.027497139751913768,
+            "min": 0.2503255953131453,
+            "median": 0.26073758255393215,
+            "max": 0.32513922180792537
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 213.4883745678386,
+            "std": 239.26095095664024,
+            "min": 3.6116138017978217,
+            "median": 65.05554755088413,
+            "max": 497.2443904505682
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.44381424277117615,
+            "std": 0.022821944732555242,
+            "min": 0.42211584745491215,
+            "median": 0.4333967407049638,
+            "max": 0.4726111968367753
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.5841601562500001,
+            "std": 0.01184997777780272,
+            "min": 0.5716471354166667,
+            "median": 0.5831705729166667,
+            "max": 0.5965169270833334
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.41583984375,
+            "std": 0.011849977777802733,
+            "min": 0.4034830729166667,
+            "median": 0.4168294270833333,
+            "max": 0.4283528645833334
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.013756510416666668,
+            "std": 0.01051851958462387,
+            "min": 0.0030924479166666665,
+            "median": 0.012011718750000002,
+            "max": 0.030859375000000005
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.015898437499999998,
+            "std": 0.01020552200739185,
+            "min": 0.00810546875,
+            "median": 0.011848958333333333,
+            "max": 0.03310546875
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 358.71539557369226,
+            "std": 432.9358135735207,
+            "min": 6.319779750185763,
+            "median": 111.49759536516227,
+            "max": 831.8935987704261
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.2747084848276282,
+            "std": 0.029699802530187096,
+            "min": 0.2505645392069275,
+            "median": 0.26073946485054766,
+            "max": 0.3250542623294859
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 213.48837456783858,
+            "std": 258.4310886017974,
+            "min": 3.6126840281740296,
+            "median": 65.02212533564858,
+            "max": 496.23849157918795
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.4438142427711761,
+            "std": 0.024647765397304452,
+            "min": 0.42220865720047246,
+            "median": 0.43340409154139375,
+            "max": 0.4720801451867917
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": 0.005735677083333446,
+        "invalid_probability": -0.005735677083333335,
+        "optimal_probability": -0.007076822916666668,
+        "runner_up_probability": -0.004895833333333332,
+        "conditional_expected_cost": -21.353769941013695,
+        "normalized_conditional_objective": 0.013352368083861477,
+        "feasible_contribution_to_objective": -7.716957551047244,
+        "tvd_full_vs_ideal_statevector": 0.0005607828236421919
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.04000000000000001,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.9727539062500001,
+            "std": 1.1491900087240784e-16,
+            "min": 0.97275390625,
+            "median": 0.97275390625,
+            "max": 0.97275390625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.02724609374999999,
+            "std": 7.18243755452549e-18,
+            "min": 0.02724609375,
+            "median": 0.02724609375,
+            "max": 0.02724609375
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.0398828125,
+            "std": 0.0020573475872071407,
+            "min": 0.0376953125,
+            "median": 0.03876953125,
+            "max": 0.04326171875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.03939453125,
+            "std": 0.002759125468387932,
+            "min": 0.03701171875,
+            "median": 0.0384765625,
+            "max": 0.04453125
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 505.88480643255883,
+            "std": 639.949499015779,
+            "min": 8.229476519642986,
+            "median": 13.368218091628348,
+            "max": 1433.94694050087
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.33504187283647757,
+            "std": 0.0800093727026376,
+            "min": 0.2420686635104289,
+            "median": 0.36888509235830763,
+            "max": 0.4126229917558992
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 492.10142156979674,
+            "std": 622.5133749703296,
+            "min": 8.00525543087537,
+            "median": 13.003986368233395,
+            "max": 1394.8774877274575
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.03916015625000015,
+            "std": 1.436487510905098e-17,
+            "min": 0.03916015625000016,
+            "median": 0.03916015625000016,
+            "max": 0.03916015625000016
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.97275390625,
+            "std": 0.0,
+            "min": 0.97275390625,
+            "median": 0.97275390625,
+            "max": 0.97275390625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.027246093749999995,
+            "std": 0.0,
+            "min": 0.027246093749999995,
+            "median": 0.027246093749999995,
+            "max": 0.027246093749999995
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.0398828125,
+            "std": 0.00222218937319742,
+            "min": 0.0376953125,
+            "median": 0.03876953125,
+            "max": 0.04326171874999999
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.039394531249999996,
+            "std": 0.0029801961191658864,
+            "min": 0.03701171875,
+            "median": 0.0384765625,
+            "max": 0.04453125
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 505.8848064325588,
+            "std": 691.2238996165477,
+            "min": 8.231091418794684,
+            "median": 13.366324628333814,
+            "max": 1432.3212064648187
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.33504187283647757,
+            "std": 0.086419969060654,
+            "min": 0.24207493354763324,
+            "median": 0.3688711446919469,
+            "max": 0.4125919260721693
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 492.1014215697966,
+            "std": 672.3907484453547,
+            "min": 8.006826330333384,
+            "median": 13.002144494417296,
+            "max": 1393.2960485933652
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.03916015625000016,
+            "std": 0.0,
+            "min": 0.03916015625000016,
+            "median": 0.03916015625000016,
+            "max": 0.03916015625000016
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.04000000000000001,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.9727539062500001,
+            "std": 1.1491900087240784e-16,
+            "min": 0.97275390625,
+            "median": 0.97275390625,
+            "max": 0.97275390625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.02724609374999999,
+            "std": 7.18243755452549e-18,
+            "min": 0.02724609375,
+            "median": 0.02724609375,
+            "max": 0.02724609375
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.040312499999999994,
+            "std": 0.002547151863101172,
+            "min": 0.03720703125,
+            "median": 0.0404296875,
+            "max": 0.04326171875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.03794921875,
+            "std": 0.00044568681401699025,
+            "min": 0.03720703125,
+            "median": 0.0380859375,
+            "max": 0.0384765625
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 335.7454120194417,
+            "std": 371.3609397008585,
+            "min": 8.052108880763951,
+            "median": 106.42788810204769,
+            "max": 775.8321519990631
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.29799965649730353,
+            "std": 0.07474820792258739,
+            "min": 0.2390889698031328,
+            "median": 0.24260969993948656,
+            "max": 0.41434031739098065
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 326.5976610474276,
+            "std": 361.24280472268083,
+            "min": 7.832720367313449,
+            "median": 103.52814388520478,
+            "max": 754.6937564514324
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.03916015625000015,
+            "std": 1.436487510905098e-17,
+            "min": 0.03916015625000016,
+            "median": 0.03916015625000016,
+            "max": 0.03916015625000016
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.97275390625,
+            "std": 0.0,
+            "min": 0.97275390625,
+            "median": 0.97275390625,
+            "max": 0.97275390625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.027246093749999995,
+            "std": 0.0,
+            "min": 0.027246093749999995,
+            "median": 0.027246093749999995,
+            "max": 0.027246093749999995
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.040312499999999994,
+            "std": 0.0027512384573708587,
+            "min": 0.03720703125,
+            "median": 0.0404296875,
+            "max": 0.04326171874999999
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.03794921875,
+            "std": 0.0004813967790572739,
+            "min": 0.03720703125,
+            "median": 0.0380859375,
+            "max": 0.0384765625
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 335.7454120194417,
+            "std": 401.1151348056635,
+            "min": 8.054782184673108,
+            "median": 106.39806143245143,
+            "max": 774.0630527516665
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.29799965649730353,
+            "std": 0.08073726717445145,
+            "min": 0.23909957869541387,
+            "median": 0.24261259558175563,
+            "max": 0.4142943141836875
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 326.59766104742766,
+            "std": 390.1863142382045,
+            "min": 7.835320834133675,
+            "median": 103.49912987584459,
+            "max": 752.9728582479835
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.03916015625000016,
+            "std": 0.0,
+            "min": 0.03916015625000016,
+            "median": 0.03916015625000016,
+            "max": 0.03916015625000016
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": 0.0,
+        "invalid_probability": 0.0,
+        "optimal_probability": 0.00042968749999999084,
+        "runner_up_probability": -0.001445312499999997,
+        "conditional_expected_cost": -170.1393944131171,
+        "normalized_conditional_objective": -0.03704221633917404,
+        "feasible_contribution_to_objective": -165.50376052236896,
+        "tvd_full_vs_ideal_statevector": 0.0
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.039999999999999994,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.8855794270833333,
+            "std": 0.002366791347440586,
+            "min": 0.88408203125,
+            "median": 0.8845703125,
+            "max": 0.89013671875
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.11442057291666667,
+            "std": 0.0023667913474405746,
+            "min": 0.10986328125,
+            "median": 0.1154296875,
+            "max": 0.11591796875
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.03553385416666667,
+            "std": 0.001827304256836204,
+            "min": 0.03271484375,
+            "median": 0.0353515625,
+            "max": 0.03759765625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.03437500000000001,
+            "std": 0.0010924537918778968,
+            "min": 0.0330078125,
+            "median": 0.03427734375,
+            "max": 0.03623046875
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 495.3413434585683,
+            "std": 625.9080026998365,
+            "min": 8.339666485612575,
+            "median": 13.369639144854865,
+            "max": 1400.5487260362609
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.3353539314746477,
+            "std": 0.08488975038197619,
+            "min": 0.2368089868301412,
+            "median": 0.368924452699836,
+            "max": 0.4181762210815166
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 439.19352238461846,
+            "std": 554.5551371599554,
+            "min": 7.377021389324092,
+            "median": 11.82508024755376,
+            "max": 1238.199962578737
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.11533854166666659,
+            "std": 0.0023592963131882434,
+            "min": 0.11078125000000007,
+            "median": 0.11644531249999976,
+            "max": 0.11654296875000014
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.8855794270833333,
+            "std": 0.0025562195767533454,
+            "min": 0.8840820312499998,
+            "median": 0.8845703124999998,
+            "max": 0.89013671875
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.11442057291666666,
+            "std": 0.0025562195767533016,
+            "min": 0.10986328125,
+            "median": 0.1154296875,
+            "max": 0.11591796875
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.03553385416666667,
+            "std": 0.0019735799542529293,
+            "min": 0.03271484375,
+            "median": 0.0353515625,
+            "max": 0.03759765625
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.034375,
+            "std": 0.0011799849583588459,
+            "min": 0.0330078125,
+            "median": 0.03427734375,
+            "max": 0.03623046875
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 495.34134345856836,
+            "std": 676.0574422330375,
+            "min": 8.34130516960246,
+            "median": 13.368622510943817,
+            "max": 1399.1772963532005
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.3353539314746476,
+            "std": 0.09169136496919025,
+            "min": 0.23684995852530263,
+            "median": 0.36893482613507506,
+            "max": 0.4181447611609564
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 439.1935223846185,
+            "std": 598.987590642669,
+            "min": 7.378470920533114,
+            "median": 11.824615995285724,
+            "max": 1236.9875062388207
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.11533854166666657,
+            "std": 0.0025481233560272457,
+            "min": 0.11078125000000026,
+            "median": 0.11644531249999975,
+            "max": 0.11654296874999988
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.03999999999999997,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.8880664062500002,
+            "std": 0.0028364055657121735,
+            "min": 0.88447265625,
+            "median": 0.890234375,
+            "max": 0.8904296875
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.11193359375000002,
+            "std": 0.0028364055657121925,
+            "min": 0.1095703125,
+            "median": 0.109765625,
+            "max": 0.11552734375
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.03542968749999999,
+            "std": 0.0019915308791845364,
+            "min": 0.03271484375,
+            "median": 0.0359375,
+            "max": 0.03837890625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.03505859374999999,
+            "std": 0.003458189689380033,
+            "min": 0.0306640625,
+            "median": 0.033984375,
+            "max": 0.0408203125
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 323.7335973659662,
+            "std": 357.01874451053277,
+            "min": 8.162637445147967,
+            "median": 104.44931293803074,
+            "max": 746.8604318095288
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.29368903676693636,
+            "std": 0.07963121886466847,
+            "min": 0.23306233619761607,
+            "median": 0.23465319611633484,
+            "max": 0.4200278706343738
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 288.1997441627281,
+            "std": 317.89328660405226,
+            "min": 7.219629623115736,
+            "median": 92.98436882256722,
+            "max": 665.0267009022738
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.11285156250000004,
+            "std": 0.0028807293213682513,
+            "min": 0.1103906250000001,
+            "median": 0.11068359375000014,
+            "max": 0.11654296875000023
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.8880664062500001,
+            "std": 0.0030636681644834927,
+            "min": 0.8844726562500002,
+            "median": 0.890234375,
+            "max": 0.8904296874999998
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.11193359375,
+            "std": 0.003063668164483591,
+            "min": 0.1095703125,
+            "median": 0.10976562500000002,
+            "max": 0.11552734375
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.0354296875,
+            "std": 0.0021510992034778683,
+            "min": 0.03271484375,
+            "median": 0.0359375,
+            "max": 0.03837890625
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.03505859375,
+            "std": 0.003735271777129937,
+            "min": 0.030664062499999995,
+            "median": 0.033984375,
+            "max": 0.0408203125
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 323.7335973659662,
+            "std": 385.62381092628044,
+            "min": 8.165652715134046,
+            "median": 104.42012973776575,
+            "max": 745.1551644350551
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.29368903676693636,
+            "std": 0.08601152652006848,
+            "min": 0.23306517821168124,
+            "median": 0.23465263939772216,
+            "max": 0.4199969438130759
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 288.19974416272805,
+            "std": 343.36354191758284,
+            "min": 7.222296546969635,
+            "median": 92.9583889345188,
+            "max": 663.508280206917
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.11285156250000006,
+            "std": 0.0031115432923480113,
+            "min": 0.11039062500000012,
+            "median": 0.11068359375000014,
+            "max": 0.11654296875000002
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": 0.0024869791666668473,
+        "invalid_probability": -0.002486979166666653,
+        "optimal_probability": -0.00010416666666666907,
+        "runner_up_probability": 0.0006835937499999958,
+        "conditional_expected_cost": -171.60774609260216,
+        "normalized_conditional_objective": -0.04166489470771123,
+        "feasible_contribution_to_objective": -150.99377822189047,
+        "tvd_full_vs_ideal_statevector": -0.002486979166666514
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "train": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.09810247833778413,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.8676041666666667,
+            "std": 0.0034814471060925843,
+            "min": 0.8646484375,
+            "median": 0.86591796875,
+            "max": 0.873828125
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.13239583333333335,
+            "std": 0.0034814471060925904,
+            "min": 0.126171875,
+            "median": 0.13408203125,
+            "max": 0.1353515625
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.07472656250000001,
+            "std": 0.02029032744179631,
+            "min": 0.0451171875,
+            "median": 0.08134765625,
+            "max": 0.09697265625
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.07255208333333335,
+            "std": 0.021494660264652025,
+            "min": 0.040234375,
+            "median": 0.0794921875,
+            "max": 0.0943359375
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 299.758438805208,
+            "std": 408.8679026791015,
+            "min": 3.5995889938592005,
+            "median": 7.44036478326825,
+            "max": 996.6358129903456
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.17412257431037967,
+            "std": 0.050660674371109084,
+            "min": 0.08272935948420514,
+            "median": 0.17932079043972646,
+            "max": 0.22572169104417206
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 260.8885034708017,
+            "std": 355.4535889587265,
+            "min": 3.1123789991825546,
+            "median": 6.434026382406285,
+            "max": 865.8273625353628
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.18405866688103262,
+            "std": 0.03034189450326955,
+            "min": 0.1340498528794851,
+            "median": 0.18709859568423703,
+            "max": 0.2152258936746358
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.8676041666666666,
+            "std": 0.0037571506847120717,
+            "min": 0.8648111979166667,
+            "median": 0.8657877604166666,
+            "max": 0.8736979166666666
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.13239583333333335,
+            "std": 0.0037571506847120747,
+            "min": 0.12630208333333334,
+            "median": 0.13421223958333334,
+            "max": 0.13518880208333336
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.0747265625,
+            "std": 0.021915961772766147,
+            "min": 0.04511718750000001,
+            "median": 0.08131510416666667,
+            "max": 0.09680989583333333
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.07255208333333332,
+            "std": 0.023216840955048564,
+            "min": 0.040234375,
+            "median": 0.07945963541666666,
+            "max": 0.09430338541666666
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 299.75843880520796,
+            "std": 441.627226615014,
+            "min": 3.6018297407098125,
+            "median": 7.436236952857146,
+            "max": 995.070424139394
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.17412257431037964,
+            "std": 0.05471972966173205,
+            "min": 0.08278491069582165,
+            "median": 0.17935852391268373,
+            "max": 0.22571449586783854
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 260.8885034708017,
+            "std": 383.933228327621,
+            "min": 3.1149029162383166,
+            "median": 6.432150159191498,
+            "max": 864.4674309710986
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.1840586668810326,
+            "std": 0.032772727471529504,
+            "min": 0.13405132491040342,
+            "median": 0.18712061145477335,
+            "max": 0.21517574491459648
+          }
+        }
+      },
+      "held_out": {
+        "n_instances": 15,
+        "n_groups": 5,
+        "ideal_optimal_probability_mean": 0.07811946872579223,
+        "instance_level_stats": {
+          "feasible_probability": {
+            "n": 15,
+            "mean": 0.8675781249999999,
+            "std": 0.0014671670563766578,
+            "min": 0.8654296875,
+            "median": 0.86767578125,
+            "max": 0.869140625
+          },
+          "invalid_probability": {
+            "n": 15,
+            "mean": 0.132421875,
+            "std": 0.001467167056376665,
+            "min": 0.130859375,
+            "median": 0.13232421875,
+            "max": 0.1345703125
+          },
+          "optimal_probability": {
+            "n": 15,
+            "mean": 0.060716145833333325,
+            "std": 0.023776996919457796,
+            "min": 0.04013671875,
+            "median": 0.04345703125,
+            "max": 0.091796875
+          },
+          "runner_up_probability": {
+            "n": 15,
+            "mean": 0.058378906249999994,
+            "std": 0.021189033822516596,
+            "min": 0.0404296875,
+            "median": 0.043359375,
+            "max": 0.091796875
+          },
+          "conditional_expected_cost": {
+            "n": 15,
+            "mean": 299.3725721949984,
+            "std": 337.74491328423744,
+            "min": 3.5286117370945145,
+            "median": 89.09426872586992,
+            "max": 699.1815725779132
+          },
+          "normalized_conditional_objective": {
+            "n": 15,
+            "mean": 0.20170479738155936,
+            "std": 0.015513166304610512,
+            "min": 0.18138099215695117,
+            "median": 0.20014400471468177,
+            "max": 0.21865190892870265
+          },
+          "feasible_contribution_to_objective": {
+            "n": 15,
+            "mean": 260.1476530713309,
+            "std": 293.55669003821396,
+            "min": 3.058245035811896,
+            "median": 77.30493922161664,
+            "max": 607.6871089788503
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 15,
+            "mean": 0.16002794547380722,
+            "std": 0.03675875679594372,
+            "min": 0.1308593749999989,
+            "median": 0.13309862523002713,
+            "max": 0.2142388930476799
+          }
+        },
+        "group_level_stats": {
+          "feasible_probability": {
+            "n": 5,
+            "mean": 0.867578125,
+            "std": 0.0015828816622935477,
+            "min": 0.8654622395833332,
+            "median": 0.8676432291666667,
+            "max": 0.869140625
+          },
+          "invalid_probability": {
+            "n": 5,
+            "mean": 0.132421875,
+            "std": 0.0015828816622935216,
+            "min": 0.130859375,
+            "median": 0.13235677083333333,
+            "max": 0.13453776041666668
+          },
+          "optimal_probability": {
+            "n": 5,
+            "mean": 0.06071614583333333,
+            "std": 0.025682019732212857,
+            "min": 0.040299479166666666,
+            "median": 0.04345703125,
+            "max": 0.091796875
+          },
+          "runner_up_probability": {
+            "n": 5,
+            "mean": 0.05837890625000001,
+            "std": 0.0228865755366826,
+            "min": 0.04059244791666666,
+            "median": 0.043359375,
+            "max": 0.09173177083333334
+          },
+          "conditional_expected_cost": {
+            "n": 5,
+            "mean": 299.37257219499844,
+            "std": 364.80573978746077,
+            "min": 3.5342837870763635,
+            "median": 89.07164850259761,
+            "max": 697.6016029680954
+          },
+          "normalized_conditional_objective": {
+            "n": 5,
+            "mean": 0.20170479738155933,
+            "std": 0.016755480677653516,
+            "min": 0.18178199244303864,
+            "median": 0.20014499119649795,
+            "max": 0.2186459340386453
+          },
+          "feasible_contribution_to_objective": {
+            "n": 5,
+            "mean": 260.1476530713309,
+            "std": 317.0770646455076,
+            "min": 3.0628155861665705,
+            "median": 77.28240172653949,
+            "max": 606.3138932046922
+          },
+          "tvd_full_vs_ideal_statevector": {
+            "n": 5,
+            "mean": 0.16002794547380722,
+            "std": 0.03970343790555053,
+            "min": 0.13085937499999906,
+            "median": 0.13309882627908562,
+            "max": 0.21395917131364764
+          }
+        }
+      },
+      "descriptive_held_out_minus_train_group_mean": {
+        "feasible_probability": -2.6041666666642982e-05,
+        "invalid_probability": 2.6041666666642982e-05,
+        "optimal_probability": -0.014010416666666664,
+        "runner_up_probability": -0.014173177083333315,
+        "conditional_expected_cost": -0.3858666102095185,
+        "normalized_conditional_objective": 0.02758222307117969,
+        "feasible_contribution_to_objective": -0.7408503994707871,
+        "tvd_full_vs_ideal_statevector": -0.02403072140722537
+      }
+    }
+  ]
+}

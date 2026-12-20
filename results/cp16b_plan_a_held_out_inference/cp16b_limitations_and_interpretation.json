@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "cp13_classical_recovery_limitation": {
+    "non_recovered_classical_instances": [
+      "cp13_D_E_r0",
+      "cp13_D_E_r1",
+      "cp13_D_E_r2",
+      "cp13_E_D_r0",
+      "cp13_E_D_r1",
+      "cp13_E_D_r2"
+    ],
+    "failing_groups": [
+      "D->E",
+      "E->D"
+    ],
+    "split_location": "train",
+    "absent_from_plan_a_held_out": true,
+    "disclosure": "Both classical recovery failure groups (D->E and E->D, 6/75 total failures) belong to the training partition and do not appear among Plan A's 5 held-out groups. Zero-shot results therefore do not test generalization to those difficult sequences."
+  },
+  "power_and_scope_limitations": [
+    "Effective independent sample size for Plan A held-out inference is n=5 sequence groups (df=4); 15 realizations are nested within those 5 groups and are not independent sequence types.",
+    "Kendall's W quantifies rank-order concordance across the 5 held-out raters and cannot substitute for paired significance testing.",
+    "No quantum advantage or universal encoding superiority is claimed beyond this fixed synthetic Duffing benchmark under frozen Dec 19 ibm_fez calibration noise."
+  ],
+  "holm_summary": {
+    "any_holm_significant_at_0_05": true,
+    "num_holm_significant_0_05": 6,
+    "num_unadjusted_below_0_05": 6
+  }
+}

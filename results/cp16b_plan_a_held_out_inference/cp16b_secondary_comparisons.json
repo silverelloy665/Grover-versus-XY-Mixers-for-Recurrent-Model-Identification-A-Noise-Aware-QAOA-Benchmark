@@ -1,0 +1,2506 @@
+{
+  "schema_version": "1.0.0",
+  "scope_note": "Secondary analyses only. p=0 is the parameter-free baseline within each encoding (never a 4th encoding). H6 group-level p=1,2 vs p=0 summaries use df=4 and remain separate from the primary H2 Holm family.",
+  "depth_vs_p0_instance_level": [
+    {
+      "encoding_name": "one_hot",
+      "comparison": "p1_minus_p0",
+      "n_instances": 15,
+      "scope_note": "Descriptive realization-level paired summary only (15 realizations across 5 groups; not independent).",
+      "metric_deltas": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.09664062500000001,
+          "std": 4.952075711301027e-05,
+          "min": -0.0966796875,
+          "median": -0.0966796875,
+          "max": -0.09658203124999998
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.09664062500000001,
+          "std": 4.952075711301027e-05,
+          "min": 0.09658203124999998,
+          "median": 0.0966796875,
+          "max": 0.0966796875
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.004101562499999999,
+          "std": 0.0005462268959389485,
+          "min": -0.0048828125,
+          "median": -0.004101562499999999,
+          "max": -0.0033203124999999986
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.003964843750000003,
+          "std": 0.0021901391127385783,
+          "min": -0.007812500000000003,
+          "median": -0.003320312500000002,
+          "max": -0.001367187500000002
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 2.9429316641965455,
+          "std": 3.4440853659598156,
+          "min": -0.01114797155296543,
+          "median": 0.6466164287829912,
+          "max": 7.020492990629236
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": 0.0012992305842577305,
+          "std": 0.0010501549230349859,
+          "min": -0.0005730892152447375,
+          "median": 0.0014534304448796387,
+          "max": 0.002199458148768846
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -29.385261617725753,
+          "std": 32.34903025967809,
+          "min": -67.71999999123022,
+          "median": -9.536337693644697,
+          "max": -0.7822231935123432
+        }
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "comparison": "p2_minus_p0",
+      "n_instances": 15,
+      "scope_note": "Descriptive realization-level paired summary only (15 realizations across 5 groups; not independent).",
+      "metric_deltas": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.20292968749999998,
+          "std": 0.0018247426547703621,
+          "min": -0.20478515625,
+          "median": -0.20400390624999998,
+          "max": -0.19980468750000002
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.20292968749999998,
+          "std": 0.0018247426547703565,
+          "min": 0.19980468749999997,
+          "median": 0.20400390624999998,
+          "max": 0.20478515624999993
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.01807942708333333,
+          "std": 0.008432666396498855,
+          "min": -0.024609375,
+          "median": -0.022265624999999997,
+          "max": -0.0025390625000000014
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.0183984375,
+          "std": 0.0073683380999131475,
+          "min": -0.0240234375,
+          "median": -0.022265624999999997,
+          "max": -0.005078124999999999
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 48.66786030351107,
+          "std": 59.82878004708542,
+          "min": -3.279311358506515,
+          "median": 10.737901395002751,
+          "max": 120.47407825179312
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.01885593512274367,
+          "std": 0.06928082476253837,
+          "min": -0.1297074102303687,
+          "median": 0.024177171185941787,
+          "max": 0.03777033103593469
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -41.740779708086144,
+          "std": 43.162147670057784,
+          "min": -94.00832112450541,
+          "median": -15.643878991087142,
+          "max": -2.858434590131311
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "comparison": "p1_minus_p0",
+      "n_instances": 15,
+      "scope_note": "Descriptive realization-level paired summary only (15 realizations across 5 groups; not independent).",
+      "metric_deltas": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.07855468750000005,
+          "std": 0.00032346823094175036,
+          "min": -0.07900390625000009,
+          "median": -0.07851562500000009,
+          "max": -0.07822265625000002
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.07855468749999998,
+          "std": 0.00032346823094172303,
+          "min": 0.07822265625,
+          "median": 0.07851562499999998,
+          "max": 0.07900390624999998
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.0024804687499999987,
+          "std": 0.0018291424166338817,
+          "min": -0.0043945312499999965,
+          "median": -0.0028320312499999986,
+          "max": 0.00019531250000000278
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.004179687499999999,
+          "std": 0.0025132292447659146,
+          "min": -0.007128906249999997,
+          "median": -0.0043945312499999965,
+          "max": 0.0
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": -0.8611027581829711,
+          "std": 1.04015984571824,
+          "min": -2.142407361880828,
+          "median": -0.42459166033331996,
+          "max": 0.18978332389927388
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": 0.0017300475511941638,
+          "std": 0.004222912162028272,
+          "min": -0.0009543362464995431,
+          "median": -0.0006240913792966984,
+          "max": 0.009755601538006253
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -26.282451893623715,
+          "std": 29.066104682230293,
+          "min": -60.83946787987077,
+          "median": -8.600741629707088,
+          "max": -0.4785915388186517
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "comparison": "p2_minus_p0",
+      "n_instances": 15,
+      "scope_note": "Descriptive realization-level paired summary only (15 realizations across 5 groups; not independent).",
+      "metric_deltas": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.2856640625000001,
+          "std": 0.010973389578588342,
+          "min": -0.2982421875000001,
+          "median": -0.28662109375,
+          "max": -0.27324218750000007
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.28566406250000004,
+          "std": 0.01097338957858833,
+          "min": 0.2732421875,
+          "median": 0.28662109375,
+          "max": 0.2982421875
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.02212239583333333,
+          "std": 0.010059803657583919,
+          "min": -0.031933593749999996,
+          "median": -0.022656249999999996,
+          "max": -0.004296874999999999
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.01849609375,
+          "std": 0.00826309393633339,
+          "min": -0.025878906249999997,
+          "median": -0.022167968749999996,
+          "max": -0.0033203124999999986
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 34.04850964740361,
+          "std": 42.98678882755451,
+          "min": -3.45319297523244,
+          "median": 5.893446262884382,
+          "max": 85.12907931102927
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.01787079283915433,
+          "std": 0.05141602424322641,
+          "min": -0.08850607900413099,
+          "median": 0.013246443373505223,
+          "max": 0.02671638669295817
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -68.91474583699087,
+          "std": 72.02439934493135,
+          "min": -153.93777664746722,
+          "median": -26.845946694214973,
+          "max": -3.3787063501179087
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "comparison": "p1_minus_p0",
+      "n_instances": 15,
+      "scope_note": "Descriptive realization-level paired summary only (15 realizations across 5 groups; not independent).",
+      "metric_deltas": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.08468750000000001,
+          "std": 0.002836405565712173,
+          "min": -0.08828124999999998,
+          "median": -0.08251953125,
+          "max": -0.08232421875000007
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.08468750000000001,
+          "std": 0.002836405565712197,
+          "min": 0.08232421875000001,
+          "median": 0.08251953125,
+          "max": 0.08828125
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.0048828125,
+          "std": 0.0035179493804192163,
+          "min": -0.010546874999999997,
+          "median": -0.0038085937499999986,
+          "max": -0.0012695312500000042
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.002890625000000002,
+          "std": 0.0035084096343881224,
+          "min": -0.007421875000000001,
+          "median": -0.0038085937500000056,
+          "max": 0.002636718749999996
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": -12.01181465347556,
+          "std": 14.35732228204621,
+          "min": -29.05768792568665,
+          "median": -1.978575164016945,
+          "max": 0.111626851173245
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.004310619730367199,
+          "std": 0.005593225416506255,
+          "min": -0.009110074233456916,
+          "median": -0.004637036579621889,
+          "max": 0.005738054633116663
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -38.39791688469955,
+          "std": 43.35427420299782,
+          "min": -89.66705554915859,
+          "median": -10.543775062637565,
+          "max": -0.6126710796423023
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "comparison": "p2_minus_p0",
+      "n_instances": 15,
+      "scope_note": "Descriptive realization-level paired summary only (15 realizations across 5 groups; not independent).",
+      "metric_deltas": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.10517578125,
+          "std": 0.0014671670563766578,
+          "min": -0.10732421874999998,
+          "median": -0.10507812500000002,
+          "max": -0.10361328125000002
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.10517578124999999,
+          "std": 0.001467167056376665,
+          "min": 0.10361328125,
+          "median": 0.105078125,
+          "max": 0.10732421875
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.02040364583333333,
+          "std": 0.02151781420956866,
+          "min": 0.001953125,
+          "median": 0.006249999999999999,
+          "max": 0.04853515625
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": 0.0204296875,
+          "std": 0.020985585773760456,
+          "min": 0.0023437499999999986,
+          "median": 0.006152343749999997,
+          "max": 0.0533203125
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": -36.37283982444337,
+          "std": 33.64683945794635,
+          "min": -76.65057942114981,
+          "median": -17.333619376177765,
+          "max": -4.515324633791383
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.09629485911574417,
+          "std": 0.08872244253026153,
+          "min": -0.23284662389667868,
+          "median": -0.038958773462637514,
+          "max": -0.023599419524452714
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -66.45000797609673,
+          "std": 67.69972551031856,
+          "min": -147.00664747258202,
+          "median": -26.22320466358815,
+          "max": -4.768083001748254
+        }
+      }
+    }
+  ],
+  "depth_vs_p0_group_level": [
+    {
+      "encoding_name": "one_hot",
+      "comparison": "p1_minus_p0",
+      "n_groups": 5,
+      "df": 4,
+      "scope_note": "Group-level H6 zero-shot transfer comparison against matched p=0 uniform baseline (df=4; kept separate from the 6-comparison primary H2 Holm family).",
+      "per_group_deltas": [
+        {
+          "sequence_group": "A->E",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.0966796875,
+            "invalid_probability": 0.09667968750000006,
+            "optimal_probability": -0.003320312499999995,
+            "runner_up_probability": -0.004003906250000005,
+            "conditional_expected_cost": 7.004062328684427,
+            "normalized_conditional_objective": 0.002195407131213356,
+            "feasible_contribution_to_objective": -67.5657854663994
+          }
+        },
+        {
+          "sequence_group": "B->B",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.09658203124999998,
+            "invalid_probability": 0.09658203124999998,
+            "optimal_probability": -0.003808593749999995,
+            "runner_up_probability": -0.007812500000000003,
+            "conditional_expected_cost": 0.06242021362441008,
+            "normalized_conditional_objective": 0.001220268945050229,
+            "feasible_contribution_to_objective": -1.6532676074542234
+          }
+        },
+        {
+          "sequence_group": "A->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.0966796875,
+            "invalid_probability": 0.09667968750000006,
+            "optimal_probability": -0.004101562499999999,
+            "runner_up_probability": -0.003320312499999995,
+            "conditional_expected_cost": 7.01284406011132,
+            "normalized_conditional_objective": 0.0021994495476695963,
+            "feasible_contribution_to_objective": -67.39111863426291
+          }
+        },
+        {
+          "sequence_group": "D->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.09658203124999998,
+            "invalid_probability": 0.09658203124999998,
+            "optimal_probability": -0.00439453125,
+            "runner_up_probability": -0.0033203125000000056,
+            "conditional_expected_cost": -0.011128480745380642,
+            "normalized_conditional_objective": -0.0005723945628953175,
+            "feasible_contribution_to_objective": -0.782498902082752
+          }
+        },
+        {
+          "sequence_group": "B->C",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.0966796875,
+            "invalid_probability": 0.09667968750000006,
+            "optimal_probability": -0.0048828125,
+            "runner_up_probability": -0.0013671875000000056,
+            "conditional_expected_cost": 0.64646019930818,
+            "normalized_conditional_objective": 0.0014534218602507698,
+            "feasible_contribution_to_objective": -9.533637478429497
+          }
+        }
+      ],
+      "metric_group_paired_summaries": {
+        "feasible_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.096640625,
+          "std_diff": 5.348853100637604e-05,
+          "sem_diff": 2.3920798269372413e-05,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.09670703978326742,
+            -0.09657421021673257
+          ],
+          "t_statistic": -4040.0250824294694,
+          "unadjusted_p_value": 2.2522408295581085e-14
+        },
+        "invalid_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.09664062500000002,
+          "std_diff": 5.348853100640645e-05,
+          "sem_diff": 2.392079826938601e-05,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            0.09657421021673256,
+            0.09670703978326749
+          ],
+          "t_statistic": 4040.0250824271743,
+          "unadjusted_p_value": 2.252240829563227e-14
+        },
+        "optimal_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.004101562499999998,
+          "std_diff": 0.0005899924791794247,
+          "sem_diff": 0.0002638526579317646,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.004834134920608073,
+            -0.003368990079391922
+          ],
+          "t_statistic": -15.544897414149643,
+          "unadjusted_p_value": 9.997977593683493e-05
+        },
+        "runner_up_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.003964843750000003,
+          "std_diff": 0.0023656206138499628,
+          "sem_diff": 0.0010579377003086595,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.006902149699626191,
+            -0.0010275378003738152
+          ],
+          "t_statistic": -3.7477100483735826,
+          "unadjusted_p_value": 0.019986762611440355
+        },
+        "conditional_expected_cost": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 2.9429316641965912,
+          "std_diff": 3.720032524398226,
+          "sem_diff": 1.6636491206129156,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -1.6760987934957519,
+            7.561962121888934
+          ],
+          "t_statistic": 1.7689617526515249,
+          "unadjusted_p_value": 0.15162308614685766
+        },
+        "normalized_conditional_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.0012992305842577268,
+          "std_diff": 0.001134296826993932,
+          "sem_diff": 0.0005072729623641501,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.00010918494909740225,
+            0.002707646117612856
+          ],
+          "t_statistic": 2.5612060579823757,
+          "unadjusted_p_value": 0.06255813890577894
+        },
+        "feasible_contribution_to_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -29.385261617725757,
+          "std_diff": 34.94090037707102,
+          "sem_diff": 15.626045687635765,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -72.77011968075917,
+            13.999596445307649
+          ],
+          "t_statistic": -1.8805308908687681,
+          "unadjusted_p_value": 0.13319947538552343
+        }
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "comparison": "p2_minus_p0",
+      "n_groups": 5,
+      "df": 4,
+      "scope_note": "Group-level H6 zero-shot transfer comparison against matched p=0 uniform baseline (df=4; kept separate from the 6-comparison primary H2 Holm family).",
+      "per_group_deltas": [
+        {
+          "sequence_group": "A->E",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.20472005208333333,
+            "invalid_probability": 0.20472005208333333,
+            "optimal_probability": -0.022265624999999997,
+            "runner_up_probability": -0.005078124999999999,
+            "conditional_expected_cost": 117.9484029206277,
+            "normalized_conditional_objective": 0.0369707609244144,
+            "feasible_contribution_to_objective": -93.59156561317405
+          }
+        },
+        {
+          "sequence_group": "B->B",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.20162760416666664,
+            "invalid_probability": 0.2016276041666667,
+            "optimal_probability": -0.02353515625,
+            "runner_up_probability": -0.02395833333333334,
+            "conditional_expected_cost": -3.26703226122617,
+            "normalized_conditional_objective": -0.06386801444961165,
+            "feasible_contribution_to_objective": -5.158573784515711
+          }
+        },
+        {
+          "sequence_group": "A->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.20410156250000006,
+            "invalid_probability": 0.2041015625,
+            "optimal_probability": -0.002539062500000005,
+            "runner_up_probability": -0.022265624999999997,
+            "conditional_expected_cost": 120.42753405439203,
+            "normalized_conditional_objective": 0.03776988077479598,
+            "feasible_contribution_to_objective": -91.47209133922536
+          }
+        },
+        {
+          "sequence_group": "D->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.20013020833333334,
+            "invalid_probability": 0.2001302083333334,
+            "optimal_probability": -0.024609375,
+            "runner_up_probability": -0.016992187500000006,
+            "conditional_expected_cost": -2.514019128526983,
+            "normalized_conditional_objective": -0.12930876858993817,
+            "feasible_contribution_to_objective": -2.86444700842602
+          }
+        },
+        {
+          "sequence_group": "B->C",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.20406901041666659,
+            "invalid_probability": 0.20406901041666659,
+            "optimal_probability": -0.017447916666666667,
+            "runner_up_probability": -0.023697916666666673,
+            "conditional_expected_cost": 10.744415932289158,
+            "normalized_conditional_objective": 0.024156465726621112,
+            "feasible_contribution_to_objective": -15.617220795089551
+          }
+        }
+      ],
+      "metric_group_paired_summaries": {
+        "feasible_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.2029296875,
+          "std_diff": 0.0019627313670537217,
+          "sem_diff": 0.0008777601516606426,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.20536674037661587,
+            -0.20049263462338415
+          ],
+          "t_statistic": -231.19036232856487,
+          "unadjusted_p_value": 2.099994612224697e-09
+        },
+        "invalid_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.2029296875,
+          "std_diff": 0.0019627313670536844,
+          "sem_diff": 0.0008777601516606259,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            0.20049263462338418,
+            0.20536674037661584
+          ],
+          "t_statistic": 231.19036232856928,
+          "unadjusted_p_value": 2.0999946122245364e-09
+        },
+        "optimal_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.018079427083333332,
+          "std_diff": 0.009108117125964899,
+          "sem_diff": 0.004073273808137505,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.029388648210067085,
+            -0.006770205956599579
+          ],
+          "t_statistic": -4.438549416249557,
+          "unadjusted_p_value": 0.01134667682665039
+        },
+        "runner_up_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.018398437500000003,
+          "std_diff": 0.00795864819607834,
+          "sem_diff": 0.0035592156750874483,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.02828040443943981,
+            -0.008516470560560197
+          ],
+          "t_statistic": -5.169239287402262,
+          "unadjusted_p_value": 0.006655467637840194
+        },
+        "conditional_expected_cost": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 48.66786030351115,
+          "std_diff": 64.62246096180226,
+          "sem_diff": 28.90004311678326,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -31.57152294808691,
+            128.9072435551092
+          ],
+          "t_statistic": 1.684006494621734,
+          "unadjusted_p_value": 0.1674659136639353
+        },
+        "normalized_conditional_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.018855935122743667,
+          "std_diff": 0.07483161990544225,
+          "sem_diff": 0.03346571779499905,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.11177166348659948,
+            0.07405979324111214
+          ],
+          "t_statistic": -0.563440331333978,
+          "unadjusted_p_value": 0.6032220435452675
+        },
+        "feasible_contribution_to_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -41.740779708086144,
+          "std_diff": 46.62020677833466,
+          "sem_diff": 20.849190296290555,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -99.6274120535594,
+            16.1458526373871
+          ],
+          "t_statistic": -2.002033609694309,
+          "unadjusted_p_value": 0.11584724481568703
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "comparison": "p1_minus_p0",
+      "n_groups": 5,
+      "df": 4,
+      "scope_note": "Group-level H6 zero-shot transfer comparison against matched p=0 uniform baseline (df=4; kept separate from the 6-comparison primary H2 Holm family).",
+      "per_group_deltas": [
+        {
+          "sequence_group": "A->E",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.07900390625000031,
+            "invalid_probability": 0.07900390624999995,
+            "optimal_probability": -0.0043945312499999965,
+            "runner_up_probability": -0.007128906249999997,
+            "conditional_expected_cost": -2.139349837979694,
+            "normalized_conditional_objective": -0.0006705749541326134,
+            "feasible_contribution_to_objective": -60.702011738368356
+          }
+        },
+        {
+          "sequence_group": "B->B",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.07851562500000031,
+            "invalid_probability": 0.07851562499999995,
+            "optimal_probability": -0.0028320312499999986,
+            "runner_up_probability": -0.005859375,
+            "conditional_expected_cost": 0.058618864631526435,
+            "normalized_conditional_objective": 0.001145958562313365,
+            "feasible_contribution_to_objective": -1.3362737850168411
+          }
+        },
+        {
+          "sequence_group": "A->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.07880859375000016,
+            "invalid_probability": 0.07880859374999999,
+            "optimal_probability": -0.0011718750000000028,
+            "runner_up_probability": -0.0043945312499999965,
+            "conditional_expected_cost": -1.99002428104086,
+            "normalized_conditional_objective": -0.0006241345448144975,
+            "feasible_contribution_to_objective": -60.29698671089079
+          }
+        },
+        {
+          "sequence_group": "D->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.07822265625000013,
+            "invalid_probability": 0.07822265625,
+            "optimal_probability": -0.004199218749999997,
+            "runner_up_probability": -0.003515624999999998,
+            "conditional_expected_cost": 0.18961960730164407,
+            "normalized_conditional_objective": 0.009753108552611023,
+            "feasible_contribution_to_objective": -0.47873344354167635
+          }
+        },
+        {
+          "sequence_group": "B->C",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.07822265625000013,
+            "invalid_probability": 0.07822265625,
+            "optimal_probability": 0.00019531250000000278,
+            "runner_up_probability": 0.0,
+            "conditional_expected_cost": -0.4243781438273828,
+            "normalized_conditional_objective": -0.0009541198600064305,
+            "feasible_contribution_to_objective": -8.598253790301015
+          }
+        }
+      ],
+      "metric_group_paired_summaries": {
+        "feasible_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.0785546875000002,
+          "std_diff": 0.0003493856214843983,
+          "sem_diff": 0.0001562500000000251,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.07898850704768744,
+            -0.07812086795231298
+          ],
+          "t_statistic": -502.74999999992053,
+          "unadjusted_p_value": 9.39142465366049e-11
+        },
+        "invalid_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.07855468749999998,
+          "std_diff": 0.0003493856214843281,
+          "sem_diff": 0.00015624999999999371,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            0.07812086795231285,
+            0.07898850704768712
+          ],
+          "t_statistic": 502.7500000000201,
+          "unadjusted_p_value": 9.39142465365305e-11
+        },
+        "optimal_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.0024804687499999983,
+          "std_diff": 0.0019756996171105506,
+          "sem_diff": 0.0008835597293958995,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.00493362383583113,
+            -2.7313664168866335e-05
+          ],
+          "t_statistic": -2.8073583114702667,
+          "unadjusted_p_value": 0.04844702940490809
+        },
+        "runner_up_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.0041796874999999985,
+          "std_diff": 0.002714597841830552,
+          "sem_diff": 0.0012140050611814672,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.007550305909802631,
+            -0.000809069090197366
+          ],
+          "t_statistic": -3.442891330232458,
+          "unadjusted_p_value": 0.026224293744740716
+        },
+        "conditional_expected_cost": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.8611027581829532,
+          "std_diff": 1.1235004609886439,
+          "sem_diff": 0.5024446807045916,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -2.2561128325578848,
+            0.5339073161919782
+          ],
+          "t_statistic": -1.7138260016513776,
+          "unadjusted_p_value": 0.1617146025703489
+        },
+        "normalized_conditional_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.0017300475511941693,
+          "std_diff": 0.004561265839243212,
+          "sem_diff": 0.00203986009599909,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.003933512027630805,
+            0.007393607130019144
+          ],
+          "t_statistic": 0.8481206895450447,
+          "unadjusted_p_value": 0.44414096147753107
+        },
+        "feasible_contribution_to_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -26.282451893623737,
+          "std_diff": 31.39494079217237,
+          "sem_diff": 14.040244352175703,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -65.26441960100294,
+            12.699515813755461
+          ],
+          "t_statistic": -1.8719369289004544,
+          "unadjusted_p_value": 0.1345293952237898
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "comparison": "p2_minus_p0",
+      "n_groups": 5,
+      "df": 4,
+      "scope_note": "Group-level H6 zero-shot transfer comparison against matched p=0 uniform baseline (df=4; kept separate from the 6-comparison primary H2 Holm family).",
+      "per_group_deltas": [
+        {
+          "sequence_group": "A->E",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.2733072916666668,
+            "invalid_probability": 0.2733072916666667,
+            "optimal_probability": -0.021972656249999993,
+            "runner_up_probability": -0.0033203124999999986,
+            "conditional_expected_cost": 84.96634881624539,
+            "normalized_conditional_objective": 0.02663252522731882,
+            "feasible_contribution_to_objective": -153.45692007529334
+          }
+        },
+        {
+          "sequence_group": "B->B",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.2962890625000001,
+            "invalid_probability": 0.2962890625,
+            "optimal_probability": -0.02981770833333333,
+            "runner_up_probability": -0.018131510416666666,
+            "conditional_expected_cost": -3.4415162161931967,
+            "normalized_conditional_objective": -0.06727902170622535,
+            "feasible_contribution_to_objective": -7.191475811143096
+          }
+        },
+        {
+          "sequence_group": "A->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.2738932291666668,
+            "invalid_probability": 0.27389322916666664,
+            "optimal_probability": -0.004296874999999995,
+            "runner_up_probability": -0.022135416666666664,
+            "conditional_expected_cost": 84.56500541234368,
+            "normalized_conditional_objective": 0.02652225039208078,
+            "feasible_contribution_to_objective": -153.6918643242845
+          }
+        },
+        {
+          "sequence_group": "D->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.2981770833333335,
+            "invalid_probability": 0.29817708333333337,
+            "optimal_probability": -0.03186848958333333,
+            "runner_up_probability": -0.02301432291666667,
+            "conditional_expected_cost": -1.7192801732273306,
+            "normalized_conditional_objective": -0.0884313768522777,
+            "feasible_contribution_to_objective": -3.3798849891932004
+          }
+        },
+        {
+          "sequence_group": "B->C",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.2866536458333334,
+            "invalid_probability": 0.2866536458333333,
+            "optimal_probability": -0.022656249999999996,
+            "runner_up_probability": -0.025878906249999997,
+            "conditional_expected_cost": 5.871990397849672,
+            "normalized_conditional_objective": 0.013201658743331873,
+            "feasible_contribution_to_objective": -26.85358398504023
+          }
+        }
+      ],
+      "metric_group_paired_summaries": {
+        "feasible_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.2856640625000001,
+          "std_diff": 0.01184997777780272,
+          "sem_diff": 0.005299471168605755,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.30037775328621236,
+            -0.27095037171378783
+          ],
+          "t_statistic": -53.904258257367935,
+          "unadjusted_p_value": 7.090276624706844e-07
+        },
+        "invalid_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.2856640625,
+          "std_diff": 0.011849977777802733,
+          "sem_diff": 0.005299471168605761,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            0.27095037171378766,
+            0.3003777532862123
+          ],
+          "t_statistic": 53.90425825736786,
+          "unadjusted_p_value": 7.090276624706886e-07
+        },
+        "optimal_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.02212239583333333,
+          "std_diff": 0.010865781070062685,
+          "sem_diff": 0.004859325020258113,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.03561404500039413,
+            -0.008630746666272523
+          ],
+          "t_statistic": -4.552565580838273,
+          "unadjusted_p_value": 0.01039733124921972
+        },
+        "runner_up_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.018496093749999998,
+          "std_diff": 0.008924716298841728,
+          "sem_diff": 0.003991254464822086,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.029577592672454116,
+            -0.007414594827545879
+          ],
+          "t_statistic": -4.634155479942439,
+          "unadjusted_p_value": 0.009776711642468764
+        },
+        "conditional_expected_cost": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 34.04850964740365,
+          "std_diff": 46.43085115233113,
+          "sem_diff": 20.764507885957368,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -23.60300663440367,
+            91.70002592921097
+          ],
+          "t_statistic": 1.6397455617250623,
+          "unadjusted_p_value": 0.17640142898331695
+        },
+        "normalized_conditional_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.017870792839154315,
+          "std_diff": 0.05553547053383055,
+          "sem_diff": 0.024836217455216327,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.08682718722431768,
+            0.05108560154600905
+          ],
+          "t_statistic": -0.7195456744320351,
+          "unadjusted_p_value": 0.5116028902591105
+        },
+        "feasible_contribution_to_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -68.91474583699087,
+          "std_diff": 77.79501981057018,
+          "sem_diff": 34.79099052147554,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -165.51002117532448,
+            27.68052950134272
+          ],
+          "t_statistic": -1.980821609389122,
+          "unadjusted_p_value": 0.11868996597192799
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "comparison": "p1_minus_p0",
+      "n_groups": 5,
+      "df": 4,
+      "scope_note": "Group-level H6 zero-shot transfer comparison against matched p=0 uniform baseline (df=4; kept separate from the 6-comparison primary H2 Holm family).",
+      "per_group_deltas": [
+        {
+          "sequence_group": "A->E",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.08232421875000018,
+            "invalid_probability": 0.08232421875000001,
+            "optimal_probability": -0.0012695312500000042,
+            "runner_up_probability": 0.002636718749999996,
+            "conditional_expected_cost": -28.907888316611434,
+            "normalized_conditional_objective": -0.009061112125611559,
+            "feasible_contribution_to_objective": -89.46457804106649
+          }
+        },
+        {
+          "sequence_group": "B->B",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.08779296874999987,
+            "invalid_probability": 0.08779296875,
+            "optimal_probability": -0.006738281249999992,
+            "runner_up_probability": -0.0038085937500000056,
+            "conditional_expected_cost": -0.23722896622509992,
+            "normalized_conditional_objective": -0.004637652546468141,
+            "feasible_contribution_to_objective": -1.7899093947016134
+          }
+        },
+        {
+          "sequence_group": "A->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.08251953125,
+            "invalid_probability": 0.08251953125000003,
+            "optimal_probability": -0.0020507812500000014,
+            "runner_up_probability": -0.0012695312500000042,
+            "conditional_expected_cost": -29.046894820316425,
+            "normalized_conditional_objective": -0.009110024311452941,
+            "feasible_contribution_to_objective": -89.5813317592399
+          }
+        },
+        {
+          "sequence_group": "D->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.08828124999999987,
+            "invalid_probability": 0.08828125,
+            "optimal_probability": -0.01054687499999999,
+            "runner_up_probability": -0.004589843749999996,
+            "conditional_expected_cost": 0.11087053046093764,
+            "normalized_conditional_objective": 0.005702629629388389,
+            "feasible_contribution_to_objective": -0.6130242871640403
+          }
+        },
+        {
+          "sequence_group": "B->C",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.08251953125,
+            "invalid_probability": 0.08251953125000003,
+            "optimal_probability": -0.0038085937499999986,
+            "runner_up_probability": -0.007421875000000005,
+            "conditional_expected_cost": -1.9779316946856795,
+            "normalized_conditional_objective": -0.0044469392976917155,
+            "feasible_contribution_to_objective": -10.540740941325794
+          }
+        }
+      ],
+      "metric_group_paired_summaries": {
+        "feasible_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.08468749999999999,
+          "std_diff": 0.003063668164483493,
+          "sem_diff": 0.0013701140552574195,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.08849154646228215,
+            -0.08088345353771782
+          ],
+          "t_statistic": -61.81054757816403,
+          "unadjusted_p_value": 4.103396116506235e-07
+        },
+        "invalid_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.0846875,
+          "std_diff": 0.003063668164483591,
+          "sem_diff": 0.0013701140552574633,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            0.08088345353771771,
+            0.08849154646228229
+          ],
+          "t_statistic": 61.810547578162065,
+          "unadjusted_p_value": 4.1033961165067533e-07
+        },
+        "optimal_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.004882812499999997,
+          "std_diff": 0.003799819620770252,
+          "sem_diff": 0.0016993309948559509,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.009600911722778698,
+            -0.00016471327722129576
+          ],
+          "t_statistic": -2.873373412702276,
+          "unadjusted_p_value": 0.04531435355510062
+        },
+        "runner_up_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.002890625000000003,
+          "std_diff": 0.003789515517377559,
+          "sem_diff": 0.0016947228597293015,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.007595929988562228,
+            0.0018146799885622226
+          ],
+          "t_statistic": -1.7056623644421267,
+          "unadjusted_p_value": 0.16326815351485538
+        },
+        "conditional_expected_cost": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -12.011814653475541,
+          "std_diff": 15.507662887478721,
+          "sem_diff": 6.935237677710618,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -31.2671213571385,
+            7.243492050187415
+          ],
+          "t_statistic": -1.7319975481273981,
+          "unadjusted_p_value": 0.1583122833786979
+        },
+        "normalized_conditional_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.004310619730367194,
+          "std_diff": 0.0060413607440317095,
+          "sem_diff": 0.0027017786600507217,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.011811959866392873,
+            0.0031907204056584853
+          ],
+          "t_statistic": -1.595474786334373,
+          "unadjusted_p_value": 0.18583721904188552
+        },
+        "feasible_contribution_to_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -38.39791688469957,
+          "std_diff": 46.8279094462203,
+          "sem_diff": 20.942077753190624,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -96.54244615521728,
+            19.74661238581814
+          ],
+          "t_statistic": -1.8335294776970956,
+          "unadjusted_p_value": 0.14065024823762468
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "comparison": "p2_minus_p0",
+      "n_groups": 5,
+      "df": 4,
+      "scope_note": "Group-level H6 zero-shot transfer comparison against matched p=0 uniform baseline (df=4; kept separate from the 6-comparison primary H2 Holm family).",
+      "per_group_deltas": [
+        {
+          "sequence_group": "A->E",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.10361328125000002,
+            "invalid_probability": 0.10361328125000001,
+            "optimal_probability": 0.006249999999999999,
+            "runner_up_probability": 0.005078124999999989,
+            "conditional_expected_cost": -76.46144978357108,
+            "normalized_conditional_objective": -0.023966661543110335,
+            "feasible_contribution_to_objective": -146.65896504329123
+          }
+        },
+        {
+          "sequence_group": "B->B",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.10729166666666679,
+            "invalid_probability": 0.10729166666666669,
+            "optimal_probability": 0.04287109375000001,
+            "runner_up_probability": 0.03515625,
+            "conditional_expected_cost": -8.309311565368523,
+            "normalized_conditional_objective": -0.16244103587065933,
+            "feasible_contribution_to_objective": -9.122275728979526
+          }
+        },
+        {
+          "sequence_group": "A->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.10371093750000004,
+            "invalid_probability": 0.1037109375,
+            "optimal_probability": 0.001953125,
+            "runner_up_probability": 0.006152343749999997,
+            "conditional_expected_cost": -75.24652644582648,
+            "normalized_conditional_objective": -0.023599688925386414,
+            "feasible_contribution_to_objective": -145.4795657109405
+          }
+        },
+        {
+          "sequence_group": "D->D",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.10615234375000004,
+            "invalid_probability": 0.10615234375,
+            "optimal_probability": 0.04853515625000001,
+            "runner_up_probability": 0.05325520833333334,
+            "conditional_expected_cost": -4.520498397596745,
+            "normalized_conditional_objective": -0.23251232174064887,
+            "feasible_contribution_to_objective": -4.772505247967105
+          }
+        },
+        {
+          "sequence_group": "B->C",
+          "deltas_p_minus_p0": {
+            "feasible_probability": -0.10511067708333333,
+            "invalid_probability": 0.10511067708333334,
+            "optimal_probability": 0.0024088541666666685,
+            "runner_up_probability": 0.002506510416666663,
+            "conditional_expected_cost": -17.326412929853817,
+            "normalized_conditional_objective": -0.03895458749891592,
+            "feasible_contribution_to_objective": -26.216728149305098
+          }
+        }
+      ],
+      "metric_group_paired_summaries": {
+        "feasible_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.10517578125000004,
+          "std_diff": 0.0015828816622935477,
+          "sem_diff": 0.0007078861994452477,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.10714118842348687,
+            -0.10321037407651322
+          ],
+          "t_statistic": -148.57724494759697,
+          "unadjusted_p_value": 1.230866357766359e-08
+        },
+        "invalid_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.10517578125,
+          "std_diff": 0.0015828816622935216,
+          "sem_diff": 0.000707886199445236,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            0.1032103740765132,
+            0.1071411884234868
+          ],
+          "t_statistic": 148.57724494759938,
+          "unadjusted_p_value": 1.2308663577662783e-08
+        },
+        "optimal_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.020403645833333338,
+          "std_diff": 0.023241815929131878,
+          "sem_diff": 0.010394056067615263,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.008454880258748482,
+            0.049262171925415155
+          ],
+          "t_statistic": 1.9630109459294656,
+          "unadjusted_p_value": 0.12113576370636418
+        },
+        "runner_up_probability": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": 0.020429687499999998,
+          "std_diff": 0.022666824620762405,
+          "sem_diff": 0.010136912137218125,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.007714892585199369,
+            0.048574267585199365
+          ],
+          "t_statistic": 2.015375809068275,
+          "unadjusted_p_value": 0.1140974253320438
+        },
+        "conditional_expected_cost": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -36.372839824443325,
+          "std_diff": 36.34267398721447,
+          "sem_diff": 16.252937903904975,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -81.49822971282398,
+            8.752550063937328
+          ],
+          "t_statistic": -2.237924001155772,
+          "unadjusted_p_value": 0.08882624267965339
+        },
+        "normalized_conditional_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -0.09629485911574417,
+          "std_diff": 0.09583107077751775,
+          "sem_diff": 0.04285695772302466,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -0.21528484960950478,
+            0.022695131378016417
+          ],
+          "t_statistic": -2.2468897521395994,
+          "unadjusted_p_value": 0.0879476761785816
+        },
+        "feasible_contribution_to_objective": {
+          "n_groups": 5,
+          "df": 4,
+          "mean_diff": -66.45000797609669,
+          "std_diff": 73.12394926179893,
+          "sem_diff": 32.70202426652559,
+          "t_critical_975": 2.7764451051977934,
+          "ci95_student_t": [
+            -157.24538318095114,
+            24.345367228757752
+          ],
+          "t_statistic": -2.0319845473332414,
+          "unadjusted_p_value": 0.11195958220295954
+        }
+      }
+    }
+  ],
+  "descriptive_encoding_contrasts_across_depths": [
+    {
+      "depth_p": 0,
+      "comparison": "one_hot_minus_domain_wall",
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.16972656250000018,
+          "std": 0.0,
+          "min": -0.16972656250000018,
+          "median": -0.16972656250000018,
+          "max": -0.16972656250000018
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.1697265625,
+          "std": 0.0,
+          "min": 0.1697265625,
+          "median": 0.1697265625,
+          "max": 0.1697265625
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.00806640625,
+          "std": 0.002257317406249858,
+          "min": -0.011035156249999997,
+          "median": -0.0078125,
+          "max": -0.004785156250000002
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.004941406249999997,
+          "std": 0.0017653916466369786,
+          "min": -0.007128906249999997,
+          "median": -0.004980468749999998,
+          "max": -0.0022460937499999972
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": -2.3491364195162303,
+          "std": 2.166167733256488,
+          "min": -4.349730454311953,
+          "median": -2.9802258252487377,
+          "max": -0.006689098012753192
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": -0.0023512573112583314,
+          "std": 0.00250227420757307,
+          "min": -0.0067003728137026985,
+          "median": -0.0013634124468677733,
+          "max": -0.00034405543874704847
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -56.74921940736344,
+          "std": 66.94850740008678,
+          "min": -129.81863066868436,
+          "median": -20.01391995843727,
+          "max": -1.369125028373574
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.16972656250000012,
+          "std": 5.745950043620392e-17,
+          "min": -0.16972656250000007,
+          "median": -0.16972656250000007,
+          "max": -0.16972656250000007
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.16972656250000004,
+          "std": 2.872975021810196e-17,
+          "min": 0.1697265625,
+          "median": 0.1697265625,
+          "max": 0.1697265625
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.008066406249999998,
+          "std": 0.0020898698262725615,
+          "min": -0.011035156249999997,
+          "median": -0.0078125,
+          "max": -0.004785156249999999
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.004941406249999997,
+          "std": 0.001634435070427077,
+          "min": -0.007128906249999997,
+          "median": -0.004980468750000001,
+          "max": -0.0022460937499999972
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": -2.349136419516219,
+          "std": 2.005486258351516,
+          "min": -4.361331730532015,
+          "median": -2.9809650672134893,
+          "max": -0.006644106236514347
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.002351257311258339,
+          "std": 0.0023166574773549214,
+          "min": -0.0067021656308523525,
+          "median": -0.0013632574335602221,
+          "max": -0.00034179780736559584
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -56.74921940736345,
+          "std": 61.98235666647431,
+          "min": -130.11685946054172,
+          "median": -20.01946884598206,
+          "max": -1.3687385540063453
+        }
+      }
+    },
+    {
+      "depth_p": 0,
+      "comparison": "one_hot_minus_binary_grover",
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.27265625000000004,
+          "std": 0.0,
+          "min": -0.27265625000000004,
+          "median": -0.27265625000000004,
+          "max": -0.27265625000000004
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.27265625000000004,
+          "std": 0.0,
+          "min": 0.27265625000000004,
+          "median": 0.27265625000000004,
+          "max": 0.27265625000000004
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.012499999999999994,
+          "std": 0.003709009573209553,
+          "min": -0.01611328124999999,
+          "median": -0.013085937499999999,
+          "max": -0.008007812500000006
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.00849609375,
+          "std": 0.0023058044830307775,
+          "min": -0.011035156249999994,
+          "median": -0.008886718750000001,
+          "max": -0.0048828125
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": -13.427662512669254,
+          "std": 16.503146224548924,
+          "min": -31.485533251797733,
+          "median": -3.7526822903875683,
+          "max": -0.02241135927276794
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": -0.007771636141779298,
+          "std": 0.0037459461615232097,
+          "min": -0.00986906840539456,
+          "median": -0.009554749229530146,
+          "max": -0.0011527304406709349
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -100.94376004996161,
+          "std": 120.91997097998804,
+          "min": -233.09607726218655,
+          "median": -31.637340513593045,
+          "max": -2.2118768451400195
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.27265624999999993,
+          "std": 1.1491900087240784e-16,
+          "min": -0.27265625000000004,
+          "median": -0.27265625000000004,
+          "max": -0.27265625000000004
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.27265624999999993,
+          "std": 1.1491900087240784e-16,
+          "min": 0.27265625000000004,
+          "median": 0.27265625000000004,
+          "max": 0.27265625000000004
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.0125,
+          "std": 0.0034338756131262207,
+          "min": -0.016113281249999997,
+          "median": -0.013085937499999999,
+          "max": -0.008007812500000003
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.00849609375,
+          "std": 0.0021347601365355523,
+          "min": -0.011035156249999997,
+          "median": -0.008886718750000001,
+          "max": -0.0048828125
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": -13.42766251266923,
+          "std": 15.278963679841855,
+          "min": -31.556974120985842,
+          "median": -3.753604368338884,
+          "max": -0.022356442658113096
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.007771636141779294,
+          "std": 0.003468072650989816,
+          "min": -0.00986922720658312,
+          "median": -0.009555084543991788,
+          "max": -0.0011500994729799485
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -100.94376004996164,
+          "std": 111.9502854244888,
+          "min": -233.6284488139387,
+          "median": -31.646118486087744,
+          "max": -2.211138769404064
+        }
+      }
+    },
+    {
+      "depth_p": 0,
+      "comparison": "domain_wall_minus_binary_grover",
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.10292968749999987,
+          "std": 0.0,
+          "min": -0.10292968749999987,
+          "median": -0.10292968749999987,
+          "max": -0.10292968749999987
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.10292968750000002,
+          "std": 0.0,
+          "min": 0.10292968750000002,
+          "median": 0.10292968750000002,
+          "max": 0.10292968750000002
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.004433593749999997,
+          "std": 0.0028676704187146533,
+          "min": -0.008300781249999993,
+          "median": -0.004882812499999993,
+          "max": -0.00048828125
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.003554687500000002,
+          "std": 0.0016378906715806068,
+          "min": -0.006054687499999996,
+          "median": -0.003222656250000004,
+          "max": -0.0017578125000000042
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": -11.078526093153027,
+          "std": 14.63616006938995,
+          "min": -27.13580279748578,
+          "median": -0.7724564651388306,
+          "max": -0.015722261260014747
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": -0.005420378830520966,
+          "std": 0.003819934244502209,
+          "min": -0.008505655958526787,
+          "median": -0.007557067461377742,
+          "max": -0.0008086750019238864
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -44.19454064259817,
+          "std": 53.98699987613955,
+          "min": -103.27744659350219,
+          "median": -11.623420555155775,
+          "max": -0.8427518167664454
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.1029296875,
+          "std": 2.872975021810196e-17,
+          "min": -0.10292968749999998,
+          "median": -0.10292968749999998,
+          "max": -0.10292968749999998
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.10292968750000003,
+          "std": 2.872975021810196e-17,
+          "min": 0.1029296875,
+          "median": 0.1029296875,
+          "max": 0.1029296875
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.004433593750000001,
+          "std": 0.002654946913169197,
+          "min": -0.00830078125,
+          "median": -0.0048828125,
+          "max": -0.00048828125
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.003554687500000002,
+          "std": 0.0015163921049792888,
+          "min": -0.006054687499999996,
+          "median": -0.003222656250000004,
+          "max": -0.0017578125000000042
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": -11.078526093153009,
+          "std": 13.550466285822868,
+          "min": -27.195642390453827,
+          "median": -0.7724683744195602,
+          "max": -0.01563438254714633
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.005420378830520956,
+          "std": 0.003536574272439127,
+          "min": -0.008505865538760149,
+          "median": -0.007555498325370058,
+          "max": -0.0008045104327559227
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -44.194540642598184,
+          "std": 49.982312622116304,
+          "min": -103.51158935339697,
+          "median": -11.626649640105683,
+          "max": -0.8424002153977188
+        }
+      }
+    },
+    {
+      "depth_p": 1,
+      "comparison": "one_hot_minus_domain_wall",
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.18781249999999997,
+          "std": 0.000326820322864931,
+          "min": -0.18818359375000004,
+          "median": -0.18779296874999984,
+          "max": -0.18740234374999987
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.18781250000000005,
+          "std": 0.0003268203228648427,
+          "min": 0.18740234375000012,
+          "median": 0.18779296875000004,
+          "max": 0.18818359375000007
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.009687499999999998,
+          "std": 0.00397965694156652,
+          "min": -0.01396484375,
+          "median": -0.010742187499999997,
+          "max": -0.0037109375000000007
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.004726562500000002,
+          "std": 0.0012948202378099375,
+          "min": -0.006933593749999998,
+          "median": -0.004199218750000001,
+          "max": -0.0037109375000000007
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": 1.4548980028633138,
+          "std": 3.0881550844019006,
+          "min": -1.9093874821131749,
+          "median": -0.09838591862505552,
+          "max": 4.793681712352168
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": -0.002782074278194774,
+          "std": 0.005042183650473995,
+          "min": -0.010669558554253389,
+          "median": -0.0019233713854155399,
+          "max": 0.0015025696384781961
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -59.852029131465464,
+          "std": 70.49364671157018,
+          "min": -136.6824043967154,
+          "median": -20.949303646565753,
+          "max": -1.6728904869146497
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.1878125,
+          "std": 0.00030257682392247407,
+          "min": -0.18818359375000004,
+          "median": -0.18779296874999996,
+          "max": -0.18740234374999998
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.1878125,
+          "std": 0.0003025768239224446,
+          "min": 0.18740234375000003,
+          "median": 0.18779296875,
+          "max": 0.18818359375000002
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.009687499999999996,
+          "std": 0.0036844463867016426,
+          "min": -0.01396484375,
+          "median": -0.010742187499999997,
+          "max": -0.0037109375000000007
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.004726562500000001,
+          "std": 0.0011987706017567155,
+          "min": -0.006933593749999998,
+          "median": -0.004199218750000001,
+          "max": -0.0037109375000000007
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 1.4548980028632976,
+          "std": 2.85907757926585,
+          "min": -1.9125532698129462,
+          "median": -0.09843262985884138,
+          "max": 4.801568621978049
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.002782074278194772,
+          "std": 0.00466815549481426,
+          "min": -0.010672578303296432,
+          "median": -0.0019224256684668983,
+          "max": 0.0015031793479832467
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -59.8520291314655,
+          "std": 65.26452282709357,
+          "min": -136.99739157190118,
+          "median": -20.95506490991967,
+          "max": -1.6723702087000367
+        }
+      }
+    },
+    {
+      "depth_p": 1,
+      "comparison": "one_hot_minus_binary_grover",
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.28460937500000005,
+          "std": 0.003117055330844527,
+          "min": -0.28701171874999987,
+          "median": -0.28681640625000004,
+          "max": -0.28095703125000016
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.28460937500000005,
+          "std": 0.0031170553308446608,
+          "min": 0.28095703125,
+          "median": 0.28681640625000004,
+          "max": 0.2870117187500001
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.011718749999999997,
+          "std": 0.002277715583923944,
+          "min": -0.015136718749999997,
+          "median": -0.01044921875,
+          "max": -0.0099609375
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.009570312499999999,
+          "std": 0.00423427409935133,
+          "min": -0.015527343750000002,
+          "median": -0.009765625000000003,
+          "max": -0.003613281249999996
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": 1.5270838050028757,
+          "std": 2.787441679298818,
+          "min": -1.1282903963937088,
+          "median": -0.14441037047908623,
+          "max": 4.670805570212337
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": -0.002161785827154378,
+          "std": 0.003740901271120639,
+          "min": -0.007427754632954642,
+          "median": -0.0025367098875784533,
+          "max": 0.0014649122713426277
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -91.93110478298782,
+          "std": 109.03917463477428,
+          "min": -211.19728468751947,
+          "median": -30.63023705069675,
+          "max": -2.381351460058731
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.2846093749999999,
+          "std": 0.0028858324773991194,
+          "min": -0.28701171875,
+          "median": -0.28681640625000004,
+          "max": -0.28095703125000004
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.28460937499999994,
+          "std": 0.0028858324773991576,
+          "min": 0.28095703125,
+          "median": 0.28681640625000004,
+          "max": 0.28701171875000003
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.011718749999999995,
+          "std": 0.0021087548691619616,
+          "min": -0.015136718749999997,
+          "median": -0.01044921875,
+          "max": -0.0099609375
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.0095703125,
+          "std": 0.003920176069125776,
+          "min": -0.015527343749999999,
+          "median": -0.009765625000000003,
+          "max": -0.0036132812499999993
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 1.5270838050028777,
+          "std": 2.5806713532724452,
+          "min": -1.1296947714581904,
+          "median": -0.14402416666484186,
+          "max": 4.672452850153263
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.002161785827154365,
+          "std": 0.00346342519510751,
+          "min": -0.0074666320183586765,
+          "median": -0.00253685440489837,
+          "max": 0.0014649643819616143
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -91.93110478298783,
+          "std": 100.95079337890263,
+          "min": -211.68139325601032,
+          "median": -30.638681117094876,
+          "max": -2.3802712187186943
+        }
+      }
+    },
+    {
+      "depth_p": 1,
+      "comparison": "domain_wall_minus_binary_grover",
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.09679687500000009,
+          "std": 0.003257534975814016,
+          "min": -0.099609375,
+          "median": -0.0986328125,
+          "max": -0.09287109375000013
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.09679687499999998,
+          "std": 0.003257534975814118,
+          "min": 0.09287109375000001,
+          "median": 0.09863281249999999,
+          "max": 0.09960937499999996
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.002031249999999999,
+          "std": 0.003745088539859467,
+          "min": -0.0063476562499999965,
+          "median": -0.001953125,
+          "max": 0.0035156250000000014
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.004843749999999997,
+          "std": 0.005328578180186838,
+          "min": -0.011523437499999997,
+          "median": -0.004980468749999998,
+          "max": 0.003320312500000002
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": 0.07218580213956187,
+          "std": 0.42772055655897817,
+          "min": -0.36726431885404054,
+          "median": -0.025213318550072472,
+          "max": 0.7810970857194661
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": 0.0006202884510403961,
+          "std": 0.001925352425096451,
+          "min": -0.0017734563525962366,
+          "median": -7.907732319734073e-06,
+          "max": 0.003241803921298747
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -32.07907565152234,
+          "std": 38.549737633857816,
+          "min": -74.51488029080406,
+          "median": -9.680933404130997,
+          "max": -0.7084609731440814
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.09679687500000002,
+          "std": 0.003015891356320789,
+          "min": -0.099609375,
+          "median": -0.0986328125,
+          "max": -0.09287109375000002
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.09679687499999998,
+          "std": 0.003015891356320807,
+          "min": 0.09287109375000001,
+          "median": 0.0986328125,
+          "max": 0.09960937499999999
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.0020312499999999988,
+          "std": 0.0034672782456297313,
+          "min": -0.0063476562499999965,
+          "median": -0.001953125,
+          "max": 0.0035156250000000014
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.004843749999999998,
+          "std": 0.004933304782426418,
+          "min": -0.011523437499999997,
+          "median": -0.004980468750000001,
+          "max": 0.0033203124999999986
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 0.07218580213958,
+          "std": 0.39599314790295576,
+          "min": -0.36780254417237757,
+          "median": -0.02502700050911244,
+          "max": 0.7828584983547557
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": 0.0006202884510404072,
+          "std": 0.0017825727086950567,
+          "min": -0.0017767061305655196,
+          "median": -7.847823304457657e-06,
+          "max": 0.003261416122671168
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -32.07907565152235,
+          "std": 35.69016800746757,
+          "min": -74.68400168410915,
+          "median": -9.683616207175206,
+          "max": -0.7079010100186576
+        }
+      }
+    },
+    {
+      "depth_p": 2,
+      "comparison": "one_hot_minus_domain_wall",
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.08699218750000005,
+          "std": 0.013641898094953066,
+          "min": -0.10113932291666672,
+          "median": -0.08714192708333335,
+          "max": -0.07167968750000003
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.08699218750000001,
+          "std": 0.013641898094953038,
+          "min": 0.07167968750000003,
+          "median": 0.08714192708333329,
+          "max": 0.10113932291666666
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.004023437500000003,
+          "std": 0.0021172121241264867,
+          "min": -0.00605468750000001,
+          "median": -0.004752604166666667,
+          "max": -0.0005533854166666664
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.004843750000000001,
+          "std": 0.003985696544348382,
+          "min": -0.008886718749999998,
+          "median": -0.004915364583333334,
+          "max": 0.0010416666666666647
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": 12.270214236591274,
+          "std": 16.332544146112795,
+          "min": -0.8014280533124056,
+          "median": 1.8921997091907485,
+          "max": 31.555679189658576
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": -0.003336399594847683,
+          "std": 0.02146009674888822,
+          "min": -0.04122144717640752,
+          "median": 0.004254434169586541,
+          "max": 0.00989686629389347
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -29.575253278458717,
+          "std": 35.78857626371781,
+          "min": -69.95327620656508,
+          "median": -8.77755676848659,
+          "max": -0.8536870476063938
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.08699218750000001,
+          "std": 0.012632496120502665,
+          "min": -0.10117187499999997,
+          "median": -0.08710937500000004,
+          "max": -0.0712890625
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.08699218749999998,
+          "std": 0.012632496120502648,
+          "min": 0.0712890625,
+          "median": 0.08710937499999999,
+          "max": 0.10117187500000002
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.004023437500000001,
+          "std": 0.001960852458848928,
+          "min": -0.006054687500000003,
+          "median": -0.0047851562499999995,
+          "max": -0.00048828125
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.00484375,
+          "std": 0.0036913914871208953,
+          "min": -0.008886718749999998,
+          "median": -0.0048828125,
+          "max": 0.0010742187499999997
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 12.270214236591253,
+          "std": 15.121534207888816,
+          "min": -0.8081809515518401,
+          "median": 1.9025695575932815,
+          "max": 31.628537045799476
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": -0.0033363995948476758,
+          "std": 0.019868852846398364,
+          "min": -0.0415436465752439,
+          "median": 0.0042763230179144185,
+          "max": 0.009925250223346949
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -29.57525327845872,
+          "std": 33.13394203582033,
+          "min": -70.18740393757992,
+          "median": -8.81740114285423,
+          "max": -0.8484667940197475
+        }
+      }
+    },
+    {
+      "depth_p": 2,
+      "comparison": "one_hot_minus_binary_grover",
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.37041015625,
+          "std": 0.0033758566440319905,
+          "min": -0.37376302083333335,
+          "median": -0.3716145833333333,
+          "max": -0.36663411458333334
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.37041015625,
+          "std": 0.003375856644031922,
+          "min": 0.3666341145833334,
+          "median": 0.3716145833333333,
+          "max": 0.37376302083333335
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.050983072916666664,
+          "std": 0.03257803652898992,
+          "min": -0.0892578125,
+          "median": -0.0365234375,
+          "max": -0.017578125000000003
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.047324218749999994,
+          "std": 0.02490437976766621,
+          "min": -0.08128255208333333,
+          "median": -0.03642578125,
+          "max": -0.01904296874999999
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": 71.61303761528521,
+          "std": 84.42133096600227,
+          "min": 1.9840679097969938,
+          "median": 24.318146571755406,
+          "max": 164.2851271900031
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": 0.0696672878512212,
+          "std": 0.024098837067654564,
+          "min": 0.05106835406213017,
+          "median": 0.054673982180016095,
+          "max": 0.10205082271003976
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -76.23453178195106,
+          "std": 94.42517398553748,
+          "min": -180.02867783206938,
+          "median": -21.0378331593775,
+          "max": -0.3038186055989347
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.37041015624999996,
+          "std": 0.0031315326529380793,
+          "min": -0.373828125,
+          "median": -0.37148437500000003,
+          "max": -0.3662109375
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.37041015625,
+          "std": 0.003131532652938075,
+          "min": 0.3662109375,
+          "median": 0.371484375,
+          "max": 0.37382812499999996
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.05098307291666667,
+          "std": 0.030161521482879518,
+          "min": -0.0892578125,
+          "median": -0.0365234375,
+          "max": -0.017578125
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.04732421875,
+          "std": 0.02305718216854721,
+          "min": -0.08134765625,
+          "median": -0.03642578125,
+          "max": -0.019042968749999997
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 71.61303761528522,
+          "std": 78.15897857675652,
+          "min": 1.9819619708432623,
+          "median": 24.304041578036532,
+          "max": 164.348516799246
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": 0.06966728785122121,
+          "std": 0.02231183592925787,
+          "min": 0.05098197886895248,
+          "median": 0.05469837383307102,
+          "max": 0.1022092065482913
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -76.23453178195105,
+          "std": 87.42095509887666,
+          "min": -180.6301224658621,
+          "median": -21.062005203120748,
+          "max": -0.3014903577871211
+        }
+      }
+    },
+    {
+      "depth_p": 2,
+      "comparison": "domain_wall_minus_binary_grover",
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "group_level_descriptive": {
+        "feasible_probability": {
+          "n": 5,
+          "mean": -0.2834179687499999,
+          "std": 0.010360224077050798,
+          "min": -0.2949544270833333,
+          "median": -0.28447265624999996,
+          "max": -0.27262369791666663
+        },
+        "invalid_probability": {
+          "n": 5,
+          "mean": 0.28341796874999997,
+          "std": 0.010360224077050837,
+          "min": 0.2726236979166667,
+          "median": 0.28447265624999996,
+          "max": 0.2949544270833334
+        },
+        "optimal_probability": {
+          "n": 5,
+          "mean": -0.04695963541666666,
+          "std": 0.03403809181346729,
+          "min": -0.08870442708333333,
+          "median": -0.031445312499999996,
+          "max": -0.011523437499999994
+        },
+        "runner_up_probability": {
+          "n": 5,
+          "mean": -0.04248046875,
+          "std": 0.027537850427670603,
+          "min": -0.08232421875000001,
+          "median": -0.032486979166666666,
+          "max": -0.010156249999999992
+        },
+        "conditional_expected_cost": {
+          "n": 5,
+          "mean": 59.34282337869395,
+          "std": 68.1438855940266,
+          "min": 2.7854959631093994,
+          "median": 22.425946862564658,
+          "max": 134.2919958023307
+        },
+        "normalized_conditional_objective": {
+          "n": 5,
+          "mean": 0.07300368744606889,
+          "std": 0.04359121600361194,
+          "min": 0.04162814181850902,
+          "median": 0.050419548010429555,
+          "max": 0.14327226988644728
+        },
+        "feasible_contribution_to_objective": {
+          "n": 5,
+          "mean": -46.65927850349235,
+          "std": 58.64940827157067,
+          "min": -111.25275936468114,
+          "median": -12.260276390890908,
+          "max": 0.5498684420074591
+        }
+      },
+      "instance_level_descriptive": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": -0.28341796875,
+          "std": 0.009595064679327315,
+          "min": -0.29501953125,
+          "median": -0.28447265624999996,
+          "max": -0.27255859375
+        },
+        "invalid_probability": {
+          "n": 15,
+          "mean": 0.28341796875,
+          "std": 0.009595064679327291,
+          "min": 0.27255859375,
+          "median": 0.28447265625,
+          "max": 0.29501953125
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": -0.046959635416666666,
+          "std": 0.031513214407477806,
+          "min": -0.08876953125,
+          "median": -0.0314453125,
+          "max": -0.011523437499999997
+        },
+        "runner_up_probability": {
+          "n": 15,
+          "mean": -0.04248046875,
+          "std": 0.025495469489597127,
+          "min": -0.08232421875000001,
+          "median": -0.032421875,
+          "max": -0.010156249999999999
+        },
+        "conditional_expected_cost": {
+          "n": 15,
+          "mean": 59.34282337869398,
+          "std": 63.08916784025615,
+          "min": 2.7818430092054074,
+          "median": 22.454426337936752,
+          "max": 134.5801038939744
+        },
+        "normalized_conditional_objective": {
+          "n": 15,
+          "mean": 0.07300368744606889,
+          "std": 0.04035814357383407,
+          "min": 0.04159863526875121,
+          "median": 0.05046983949666978,
+          "max": 0.1435273319851462
+        },
+        "feasible_contribution_to_objective": {
+          "n": 15,
+          "mean": -46.65927850349233,
+          "std": 54.298985516200446,
+          "min": -111.29486194414244,
+          "median": -12.249391670732507,
+          "max": 0.5552055490021943
+        }
+      }
+    }
+  ]
+}

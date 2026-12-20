@@ -60,6 +60,8 @@ results/*
 !results/cp15_plan_a_level_a/*
 !results/cp16a_plan_a_level_b/
 !results/cp16a_plan_a_level_b/*
+!results/cp16b_plan_a_held_out_inference/
+!results/cp16b_plan_a_held_out_inference/*
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz

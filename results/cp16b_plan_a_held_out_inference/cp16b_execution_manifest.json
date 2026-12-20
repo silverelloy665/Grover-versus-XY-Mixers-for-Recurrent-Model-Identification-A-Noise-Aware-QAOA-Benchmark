@@ -1,0 +1,44 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-16B",
+  "created_utc": "2026-12-20T13:44:46.862541+00:00",
+  "git": {
+    "repo_root": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark",
+    "branch": "main",
+    "head_commit": "0ae0a1615f15c8012f88ab8a787584972a3e65d6",
+    "is_dirty_tree": true,
+    "cp15_is_ancestor": true,
+    "cp16a_is_ancestor": true,
+    "expected_cp15_commit": "35d051aea52c7827ad08762d51483e5e8fcd3ba1",
+    "expected_cp16a_commit": "0ae0a1615f15c8012f88ab8a787584972a3e65d6"
+  },
+  "software_versions": {
+    "python": "3.13.12",
+    "qiskit": "2.3.1",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.45.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "pytest": "9.1.1"
+  },
+  "execution_flags": {
+    "cp16b_mode": "offline_held_out_zero_shot_statistical_inference_only",
+    "parameter_optimization_executed": false,
+    "aer_simulation_executed": false,
+    "held_out_policy_tuning_executed": false,
+    "plan_b_executed": false,
+    "ibm_runtime_accessed": false,
+    "live_calibration_retrieved": false,
+    "qpu_job_submitted": false,
+    "quantum_advantage_claimed": false
+  },
+  "input_sources": {
+    "cp15_policies_relpath": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+    "cp15_policies_sha256": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+    "cp16a_results_dir_relpath": "results/cp16a_plan_a_level_b",
+    "cp16a_noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+    "cp13_manifest_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "cp13_arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748"
+  }
+}

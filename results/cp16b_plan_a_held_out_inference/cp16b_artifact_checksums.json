@@ -1,0 +1,30 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp16b_plan_a_held_out_inference/cp16b_execution_manifest.json": "11717e25b50eaea31e827e10692a7d8d5421ef0617e76b20440f3d0a133dc25c",
+    "results/cp16b_plan_a_held_out_inference/cp16b_hash_verification_report.json": "b5eb060bedef9f5cf9c3d116997809a971fc46a316767c20d69b873d03b37fa5",
+    "results/cp16b_plan_a_held_out_inference/cp16b_held_out_mapping.json": "36872577f5f39997bdab3525ac146d61dc431e05fe855c7cace42b8ff9e7c290",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.json": "97e39cbf28916882a8d49c93c73bb9bb57de0400c4ac341a37f93056cceb10e4",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.json": "94d902e6cade8a6c3999d277fa79b55fb91ea810fc1d9d87a98b1a25f17e3bab",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.json": "751d11de54ceb57f1109034ab9ed21b60a8613bb6e3e19133a9020c4c4062d57",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_group_cluster_bootstrap.json": "2f1b2ebe1284f5520b2641a1823558ab24d0fd722fa5725399a3b445fcccb7bb",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_holm_correction.json": "42db84f52d92e14a8978753060ebbfd78b8c45bd942d73ee78aae462f97951fd",
+    "results/cp16b_plan_a_held_out_inference/cp16b_kendalls_w.json": "bb2de03d5aa9131bc6935f912d78accb8fcc4e728be01f5984d06f1021fd674d",
+    "results/cp16b_plan_a_held_out_inference/cp16b_secondary_comparisons.json": "22e20b9255789239f5f69a94ba45ba104b955946b8c46b749800059c15f592ce",
+    "results/cp16b_plan_a_held_out_inference/cp16b_train_vs_held_out_summary.json": "3db86d93406ecb5121e4fbd439e7990bf75c425c8c04cc9dbe0ab2dbe98e0443",
+    "results/cp16b_plan_a_held_out_inference/cp16b_limitations_and_interpretation.json": "b1ef1520ecbb70ae4863af31f001ef8744b97a1deeeec2105476072dd29297ce",
+    "results/cp16b_plan_a_held_out_inference/cp16b_resource_ledger.json": "7552abb719d0dd29fb45f08028a9ac0ce1ef7f9be626fe53fd0f56725b7ccdd4",
+    "results/cp16b_plan_a_held_out_inference/cp16b_validation_report.json": "acd30b8093802a7ee78aead53f7864c7b08f2fa92b1c3e5b17301d0a8e27fa1a",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.csv": "0a9652f59c60ecfed2b6d510c48fccad1cd1c40e5659bd3363ba06953d60a605",
+    "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.csv": "edc0ae56e5a7db299c84940ed6cfb4a369c5d046e7e6d060692cb1edcf09910f",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.csv": "2ac1cb94d3bc26a690b417a59a120336d3cdce00e2329ef436f677c15e7ea9a2"
+  },
+  "verified_upstream_sha256": {
+    "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+    "results/cp15_plan_a_level_a/cp15_execution_manifest.json": "a1566b037cf4111bd543d2db66726884f79c59ca3da403d073221c59f0dc1c8d",
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "frozen_cp10_noise_model": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e"
+  }
+}

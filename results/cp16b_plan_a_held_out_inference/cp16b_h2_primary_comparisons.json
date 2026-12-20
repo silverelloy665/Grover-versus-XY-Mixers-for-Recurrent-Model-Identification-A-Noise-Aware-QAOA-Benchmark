@@ -1,0 +1,722 @@
+{
+  "schema_version": "1.0.0",
+  "hypothesis": "H2",
+  "independent_statistical_unit": "held_out_sequence_group",
+  "n_groups": 5,
+  "df": 4,
+  "realizations_per_group": 3,
+  "bootstrap_resamples": 2000,
+  "bootstrap_seed": 2026142,
+  "tie_tolerance": 1e-12,
+  "multiplicity_procedure": "Holm-Bonferroni across 6 primary pairwise comparisons (3 pairs x 2 depths p=1,2)",
+  "comparisons": [
+    {
+      "comparison_id": "p1__one_hot_minus_domain_wall",
+      "depth_p": 1,
+      "pair_key": "one_hot_minus_domain_wall",
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "n_groups": 5,
+      "n_realizations_per_group": 3,
+      "total_observations_nested": 15,
+      "df": 4,
+      "tie_tolerance": 1e-12,
+      "mean_a": 0.6034570312499999,
+      "mean_b": 0.7912695312499999,
+      "mean_paired_group_diff": -0.18781249999999997,
+      "std_paired_group_diff": 0.000326820322864931,
+      "sem_paired_group_diff": 0.0001461584916708829,
+      "t_critical_975": 2.7764451051977934,
+      "ci95_paired_student_t": [
+        -0.18821830102878268,
+        -0.18740669897121726
+      ],
+      "ci95_group_cluster_bootstrap": [
+        -0.18804736328125002,
+        -0.18755859374999992
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142,
+      "t_statistic": -1284.9920511147093,
+      "unadjusted_p_value": 2.200633562975631e-12,
+      "strict_wins": 0,
+      "ties": 0,
+      "strict_losses": 5,
+      "holm_adjusted_p_6_family": 1.3203801377853786e-11,
+      "unadjusted_p_below_0_05": true,
+      "holm_significant_at_0_05": true,
+      "group_observations": [
+        {
+          "sequence_group": "A->D",
+          "mean_a": 0.60341796875,
+          "mean_b": 0.791015625,
+          "paired_diff": -0.18759765625000002,
+          "realizations_a": [
+            0.60341796875,
+            0.60341796875,
+            0.60341796875
+          ],
+          "realizations_b": [
+            0.791015625,
+            0.791015625,
+            0.791015625
+          ]
+        },
+        {
+          "sequence_group": "A->E",
+          "mean_a": 0.60341796875,
+          "mean_b": 0.7908203124999998,
+          "paired_diff": -0.18740234374999987,
+          "realizations_a": [
+            0.60341796875,
+            0.60341796875,
+            0.60341796875
+          ],
+          "realizations_b": [
+            0.7908203125,
+            0.7908203125,
+            0.7908203125
+          ]
+        },
+        {
+          "sequence_group": "B->B",
+          "mean_a": 0.603515625,
+          "mean_b": 0.7913085937499998,
+          "paired_diff": -0.18779296874999984,
+          "realizations_a": [
+            0.603515625,
+            0.603515625,
+            0.603515625
+          ],
+          "realizations_b": [
+            0.79130859375,
+            0.79130859375,
+            0.79130859375
+          ]
+        },
+        {
+          "sequence_group": "B->C",
+          "mean_a": 0.60341796875,
+          "mean_b": 0.7916015625,
+          "paired_diff": -0.18818359375000004,
+          "realizations_a": [
+            0.60341796875,
+            0.60341796875,
+            0.60341796875
+          ],
+          "realizations_b": [
+            0.7916015625,
+            0.7916015625,
+            0.7916015625
+          ]
+        },
+        {
+          "sequence_group": "D->D",
+          "mean_a": 0.603515625,
+          "mean_b": 0.7916015625,
+          "paired_diff": -0.18808593750000002,
+          "realizations_a": [
+            0.603515625,
+            0.603515625,
+            0.603515625
+          ],
+          "realizations_b": [
+            0.7916015625,
+            0.7916015625,
+            0.7916015625
+          ]
+        }
+      ]
+    },
+    {
+      "comparison_id": "p1__one_hot_minus_binary_grover",
+      "depth_p": 1,
+      "pair_key": "one_hot_minus_binary_grover",
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "n_groups": 5,
+      "n_realizations_per_group": 3,
+      "total_observations_nested": 15,
+      "df": 4,
+      "tie_tolerance": 1e-12,
+      "mean_a": 0.6034570312499999,
+      "mean_b": 0.8880664062499999,
+      "mean_paired_group_diff": -0.28460937500000005,
+      "std_paired_group_diff": 0.0031170553308445268,
+      "sem_paired_group_diff": 0.0013939895218792917,
+      "t_critical_975": 2.7764451051977934,
+      "ci95_paired_student_t": [
+        -0.2884797103847188,
+        -0.2807390396152813
+      ],
+      "ci95_group_cluster_bootstrap": [
+        -0.28689453125,
+        -0.28222656250000017
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142,
+      "t_statistic": -204.16894857022095,
+      "unadjusted_p_value": 3.4524152628971144e-09,
+      "strict_wins": 0,
+      "ties": 0,
+      "strict_losses": 5,
+      "holm_adjusted_p_6_family": 1.3809661051588458e-08,
+      "unadjusted_p_below_0_05": true,
+      "holm_significant_at_0_05": true,
+      "group_observations": [
+        {
+          "sequence_group": "A->D",
+          "mean_a": 0.60341796875,
+          "mean_b": 0.890234375,
+          "paired_diff": -0.28681640625000004,
+          "realizations_a": [
+            0.60341796875,
+            0.60341796875,
+            0.60341796875
+          ],
+          "realizations_b": [
+            0.890234375,
+            0.890234375,
+            0.890234375
+          ]
+        },
+        {
+          "sequence_group": "A->E",
+          "mean_a": 0.60341796875,
+          "mean_b": 0.8904296874999998,
+          "paired_diff": -0.28701171874999987,
+          "realizations_a": [
+            0.60341796875,
+            0.60341796875,
+            0.60341796875
+          ],
+          "realizations_b": [
+            0.8904296875,
+            0.8904296875,
+            0.8904296875
+          ]
+        },
+        {
+          "sequence_group": "B->B",
+          "mean_a": 0.603515625,
+          "mean_b": 0.8849609375000002,
+          "paired_diff": -0.28144531250000016,
+          "realizations_a": [
+            0.603515625,
+            0.603515625,
+            0.603515625
+          ],
+          "realizations_b": [
+            0.8849609375,
+            0.8849609375,
+            0.8849609375
+          ]
+        },
+        {
+          "sequence_group": "B->C",
+          "mean_a": 0.60341796875,
+          "mean_b": 0.890234375,
+          "paired_diff": -0.28681640625000004,
+          "realizations_a": [
+            0.60341796875,
+            0.60341796875,
+            0.60341796875
+          ],
+          "realizations_b": [
+            0.890234375,
+            0.890234375,
+            0.890234375
+          ]
+        },
+        {
+          "sequence_group": "D->D",
+          "mean_a": 0.603515625,
+          "mean_b": 0.8844726562500002,
+          "paired_diff": -0.28095703125000016,
+          "realizations_a": [
+            0.603515625,
+            0.603515625,
+            0.603515625
+          ],
+          "realizations_b": [
+            0.88447265625,
+            0.88447265625,
+            0.88447265625
+          ]
+        }
+      ]
+    },
+    {
+      "comparison_id": "p1__domain_wall_minus_binary_grover",
+      "depth_p": 1,
+      "pair_key": "domain_wall_minus_binary_grover",
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "n_groups": 5,
+      "n_realizations_per_group": 3,
+      "total_observations_nested": 15,
+      "df": 4,
+      "tie_tolerance": 1e-12,
+      "mean_a": 0.7912695312499999,
+      "mean_b": 0.8880664062499999,
+      "mean_paired_group_diff": -0.09679687500000009,
+      "std_paired_group_diff": 0.003257534975814016,
+      "sem_paired_group_diff": 0.0014568139290006546,
+      "t_critical_975": 2.7764451051977934,
+      "ci95_paired_student_t": [
+        -0.10084163890235792,
+        -0.09275211109764225
+      ],
+      "ci95_group_cluster_bootstrap": [
+        -0.09925781250000001,
+        -0.09429687500000014
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142,
+      "t_statistic": -66.44422672866727,
+      "unadjusted_p_value": 3.0737370930772637e-07,
+      "strict_wins": 0,
+      "ties": 0,
+      "strict_losses": 5,
+      "holm_adjusted_p_6_family": 9.221211279231791e-07,
+      "unadjusted_p_below_0_05": true,
+      "holm_significant_at_0_05": true,
+      "group_observations": [
+        {
+          "sequence_group": "A->D",
+          "mean_a": 0.791015625,
+          "mean_b": 0.890234375,
+          "paired_diff": -0.09921875000000002,
+          "realizations_a": [
+            0.791015625,
+            0.791015625,
+            0.791015625
+          ],
+          "realizations_b": [
+            0.890234375,
+            0.890234375,
+            0.890234375
+          ]
+        },
+        {
+          "sequence_group": "A->E",
+          "mean_a": 0.7908203124999998,
+          "mean_b": 0.8904296874999998,
+          "paired_diff": -0.099609375,
+          "realizations_a": [
+            0.7908203125,
+            0.7908203125,
+            0.7908203125
+          ],
+          "realizations_b": [
+            0.8904296875,
+            0.8904296875,
+            0.8904296875
+          ]
+        },
+        {
+          "sequence_group": "B->B",
+          "mean_a": 0.7913085937499998,
+          "mean_b": 0.8849609375000002,
+          "paired_diff": -0.09365234375000031,
+          "realizations_a": [
+            0.79130859375,
+            0.79130859375,
+            0.79130859375
+          ],
+          "realizations_b": [
+            0.8849609375,
+            0.8849609375,
+            0.8849609375
+          ]
+        },
+        {
+          "sequence_group": "B->C",
+          "mean_a": 0.7916015625,
+          "mean_b": 0.890234375,
+          "paired_diff": -0.0986328125,
+          "realizations_a": [
+            0.7916015625,
+            0.7916015625,
+            0.7916015625
+          ],
+          "realizations_b": [
+            0.890234375,
+            0.890234375,
+            0.890234375
+          ]
+        },
+        {
+          "sequence_group": "D->D",
+          "mean_a": 0.7916015625,
+          "mean_b": 0.8844726562500002,
+          "paired_diff": -0.09287109375000013,
+          "realizations_a": [
+            0.7916015625,
+            0.7916015625,
+            0.7916015625
+          ],
+          "realizations_b": [
+            0.88447265625,
+            0.88447265625,
+            0.88447265625
+          ]
+        }
+      ]
+    },
+    {
+      "comparison_id": "p2__one_hot_minus_domain_wall",
+      "depth_p": 2,
+      "pair_key": "one_hot_minus_domain_wall",
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "n_groups": 5,
+      "n_realizations_per_group": 3,
+      "total_observations_nested": 15,
+      "df": 4,
+      "tie_tolerance": 1e-12,
+      "mean_a": 0.49716796875,
+      "mean_b": 0.5841601562500001,
+      "mean_paired_group_diff": -0.08699218750000005,
+      "std_paired_group_diff": 0.013641898094953066,
+      "sem_paired_group_diff": 0.0061008422964879865,
+      "t_critical_975": 2.7764451051977934,
+      "ci95_paired_student_t": [
+        -0.10393084123166779,
+        -0.07005353376833232
+      ],
+      "ci95_group_cluster_bootstrap": [
+        -0.09785807291666673,
+        -0.07680338541666672
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142,
+      "t_statistic": -14.259045435427499,
+      "unadjusted_p_value": 0.000140501805234487,
+      "strict_wins": 0,
+      "ties": 0,
+      "strict_losses": 5,
+      "holm_adjusted_p_6_family": 0.000140501805234487,
+      "unadjusted_p_below_0_05": true,
+      "holm_significant_at_0_05": true,
+      "group_observations": [
+        {
+          "sequence_group": "A->D",
+          "mean_a": 0.4959960937499999,
+          "mean_b": 0.5959309895833333,
+          "paired_diff": -0.09993489583333343,
+          "realizations_a": [
+            0.49599609375,
+            0.49599609375,
+            0.49599609375
+          ],
+          "realizations_b": [
+            0.59599609375,
+            0.5958984375,
+            0.5958984375
+          ]
+        },
+        {
+          "sequence_group": "A->E",
+          "mean_a": 0.49537760416666665,
+          "mean_b": 0.5965169270833334,
+          "paired_diff": -0.10113932291666672,
+          "realizations_a": [
+            0.49541015625,
+            0.49541015625,
+            0.4953125
+          ],
+          "realizations_b": [
+            0.59658203125,
+            0.59658203125,
+            0.59638671875
+          ]
+        },
+        {
+          "sequence_group": "B->B",
+          "mean_a": 0.49847005208333334,
+          "mean_b": 0.5735351562500001,
+          "paired_diff": -0.07506510416666673,
+          "realizations_a": [
+            0.4984375,
+            0.4986328125,
+            0.49833984375
+          ],
+          "realizations_b": [
+            0.57314453125,
+            0.57421875,
+            0.5732421875
+          ]
+        },
+        {
+          "sequence_group": "B->C",
+          "mean_a": 0.4960286458333334,
+          "mean_b": 0.5831705729166667,
+          "paired_diff": -0.08714192708333335,
+          "realizations_a": [
+            0.49609375,
+            0.4962890625,
+            0.495703125
+          ],
+          "realizations_b": [
+            0.583203125,
+            0.58310546875,
+            0.583203125
+          ]
+        },
+        {
+          "sequence_group": "D->D",
+          "mean_a": 0.49996744791666664,
+          "mean_b": 0.5716471354166667,
+          "paired_diff": -0.07167968750000003,
+          "realizations_a": [
+            0.4998046875,
+            0.50029296875,
+            0.4998046875
+          ],
+          "realizations_b": [
+            0.5716796875,
+            0.57158203125,
+            0.5716796875
+          ]
+        }
+      ]
+    },
+    {
+      "comparison_id": "p2__one_hot_minus_binary_grover",
+      "depth_p": 2,
+      "pair_key": "one_hot_minus_binary_grover",
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "n_groups": 5,
+      "n_realizations_per_group": 3,
+      "total_observations_nested": 15,
+      "df": 4,
+      "tie_tolerance": 1e-12,
+      "mean_a": 0.49716796875,
+      "mean_b": 0.867578125,
+      "mean_paired_group_diff": -0.37041015625,
+      "std_paired_group_diff": 0.00337585664403199,
+      "sem_paired_group_diff": 0.0015097289876699678,
+      "t_critical_975": 2.7764451051977934,
+      "ci95_paired_student_t": [
+        -0.3746018359079915,
+        -0.3662184765920085
+      ],
+      "ci95_group_cluster_bootstrap": [
+        -0.373046875,
+        -0.3678450520833333
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142,
+      "t_statistic": -245.3487740350475,
+      "unadjusted_p_value": 1.6556463849727445e-09,
+      "strict_wins": 0,
+      "ties": 0,
+      "strict_losses": 5,
+      "holm_adjusted_p_6_family": 8.278231924863722e-09,
+      "unadjusted_p_below_0_05": true,
+      "holm_significant_at_0_05": true,
+      "group_observations": [
+        {
+          "sequence_group": "A->D",
+          "mean_a": 0.4959960937499999,
+          "mean_b": 0.86904296875,
+          "paired_diff": -0.37304687500000006,
+          "realizations_a": [
+            0.49599609375,
+            0.49599609375,
+            0.49599609375
+          ],
+          "realizations_b": [
+            0.86904296875,
+            0.86904296875,
+            0.86904296875
+          ]
+        },
+        {
+          "sequence_group": "A->E",
+          "mean_a": 0.49537760416666665,
+          "mean_b": 0.869140625,
+          "paired_diff": -0.37376302083333335,
+          "realizations_a": [
+            0.49541015625,
+            0.49541015625,
+            0.4953125
+          ],
+          "realizations_b": [
+            0.869140625,
+            0.869140625,
+            0.869140625
+          ]
+        },
+        {
+          "sequence_group": "B->B",
+          "mean_a": 0.49847005208333334,
+          "mean_b": 0.8654622395833332,
+          "paired_diff": -0.3669921874999999,
+          "realizations_a": [
+            0.4984375,
+            0.4986328125,
+            0.49833984375
+          ],
+          "realizations_b": [
+            0.86552734375,
+            0.8654296875,
+            0.8654296875
+          ]
+        },
+        {
+          "sequence_group": "B->C",
+          "mean_a": 0.4960286458333334,
+          "mean_b": 0.8676432291666667,
+          "paired_diff": -0.3716145833333333,
+          "realizations_a": [
+            0.49609375,
+            0.4962890625,
+            0.495703125
+          ],
+          "realizations_b": [
+            0.86748046875,
+            0.8677734375,
+            0.86767578125
+          ]
+        },
+        {
+          "sequence_group": "D->D",
+          "mean_a": 0.49996744791666664,
+          "mean_b": 0.8666015625,
+          "paired_diff": -0.36663411458333334,
+          "realizations_a": [
+            0.4998046875,
+            0.50029296875,
+            0.4998046875
+          ],
+          "realizations_b": [
+            0.8666015625,
+            0.86650390625,
+            0.86669921875
+          ]
+        }
+      ]
+    },
+    {
+      "comparison_id": "p2__domain_wall_minus_binary_grover",
+      "depth_p": 2,
+      "pair_key": "domain_wall_minus_binary_grover",
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "n_groups": 5,
+      "n_realizations_per_group": 3,
+      "total_observations_nested": 15,
+      "df": 4,
+      "tie_tolerance": 1e-12,
+      "mean_a": 0.5841601562500001,
+      "mean_b": 0.867578125,
+      "mean_paired_group_diff": -0.2834179687499999,
+      "std_paired_group_diff": 0.010360224077050798,
+      "sem_paired_group_diff": 0.00463323305968312,
+      "t_critical_975": 2.7764451051977934,
+      "ci95_paired_student_t": [
+        -0.2962818859997977,
+        -0.2705540515002021
+      ],
+      "ci95_group_cluster_bootstrap": [
+        -0.29104166666666653,
+        -0.2751888020833333
+      ],
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142,
+      "t_statistic": -61.17066961647373,
+      "unadjusted_p_value": 4.2776470451727834e-07,
+      "strict_wins": 0,
+      "ties": 0,
+      "strict_losses": 5,
+      "holm_adjusted_p_6_family": 9.221211279231791e-07,
+      "unadjusted_p_below_0_05": true,
+      "holm_significant_at_0_05": true,
+      "group_observations": [
+        {
+          "sequence_group": "A->D",
+          "mean_a": 0.5959309895833333,
+          "mean_b": 0.86904296875,
+          "paired_diff": -0.27311197916666663,
+          "realizations_a": [
+            0.59599609375,
+            0.5958984375,
+            0.5958984375
+          ],
+          "realizations_b": [
+            0.86904296875,
+            0.86904296875,
+            0.86904296875
+          ]
+        },
+        {
+          "sequence_group": "A->E",
+          "mean_a": 0.5965169270833334,
+          "mean_b": 0.869140625,
+          "paired_diff": -0.27262369791666663,
+          "realizations_a": [
+            0.59658203125,
+            0.59658203125,
+            0.59638671875
+          ],
+          "realizations_b": [
+            0.869140625,
+            0.869140625,
+            0.869140625
+          ]
+        },
+        {
+          "sequence_group": "B->B",
+          "mean_a": 0.5735351562500001,
+          "mean_b": 0.8654622395833332,
+          "paired_diff": -0.29192708333333317,
+          "realizations_a": [
+            0.57314453125,
+            0.57421875,
+            0.5732421875
+          ],
+          "realizations_b": [
+            0.86552734375,
+            0.8654296875,
+            0.8654296875
+          ]
+        },
+        {
+          "sequence_group": "B->C",
+          "mean_a": 0.5831705729166667,
+          "mean_b": 0.8676432291666667,
+          "paired_diff": -0.28447265624999996,
+          "realizations_a": [
+            0.583203125,
+            0.58310546875,
+            0.583203125
+          ],
+          "realizations_b": [
+            0.86748046875,
+            0.8677734375,
+            0.86767578125
+          ]
+        },
+        {
+          "sequence_group": "D->D",
+          "mean_a": 0.5716471354166667,
+          "mean_b": 0.8666015625,
+          "paired_diff": -0.2949544270833333,
+          "realizations_a": [
+            0.5716796875,
+            0.57158203125,
+            0.5716796875
+          ],
+          "realizations_b": [
+            0.8666015625,
+            0.86650390625,
+            0.86669921875
+          ]
+        }
+      ]
+    }
+  ]
+}

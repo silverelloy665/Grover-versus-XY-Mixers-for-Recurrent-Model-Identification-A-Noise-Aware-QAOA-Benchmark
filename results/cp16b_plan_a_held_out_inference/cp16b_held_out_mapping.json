@@ -1,0 +1,909 @@
+{
+  "schema_version": "1.0.0",
+  "held_out_groups": [
+    "A->E",
+    "B->B",
+    "A->D",
+    "D->D",
+    "B->C"
+  ],
+  "train_groups_excluded": [
+    "D->B",
+    "E->D",
+    "A->A",
+    "D->E",
+    "E->A"
+  ],
+  "num_held_out_groups": 5,
+  "num_held_out_instances": 15,
+  "realizations_per_group": 3,
+  "cp15_policies_unchanged": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        6.283135307179586,
+        1.2793056948401168e-20
+      ],
+      "selected_normalized_gammas": [
+        6.283135307179586
+      ],
+      "selected_normalized_betas": [
+        1.2793056948401168e-20
+      ],
+      "group_weighted_j_train": 0.33345212274713104,
+      "group_weighted_opt_prob": 0.03999999999999969,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "candidate_id": "one_hot_p2_cand_00_centroid",
+      "candidate_type": "group_balanced_centroid",
+      "source_instance_index": -1,
+      "source_instance_id": "group_balanced_centroid",
+      "selected_normalized_params": [
+        4.988382775006018,
+        2.2187921426712487,
+        4.218623057376991,
+        6.108651913552814
+      ],
+      "selected_normalized_gammas": [
+        4.988382775006018,
+        2.2187921426712487
+      ],
+      "selected_normalized_betas": [
+        4.218623057376991,
+        6.108651913552814
+      ],
+      "group_weighted_j_train": 0.22748429078823115,
+      "group_weighted_opt_prob": 0.040250484574061066,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        5.783185307179586,
+        0.0
+      ],
+      "selected_normalized_gammas": [
+        5.783185307179586
+      ],
+      "selected_normalized_betas": [
+        0.0
+      ],
+      "group_weighted_j_train": 0.33345212274713243,
+      "group_weighted_opt_prob": 0.03999999999999971,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "candidate_id": "domain_wall_p2_cand_00_centroid",
+      "candidate_type": "group_balanced_centroid",
+      "source_instance_index": -1,
+      "source_instance_id": "group_balanced_centroid",
+      "selected_normalized_params": [
+        4.988381483254611,
+        2.2187697762419516,
+        4.218629918463519,
+        6.108655609765845
+      ],
+      "selected_normalized_gammas": [
+        4.988381483254611,
+        2.2187697762419516
+      ],
+      "selected_normalized_betas": [
+        4.218629918463519,
+        6.108655609765845
+      ],
+      "group_weighted_j_train": 0.22748453789390136,
+      "group_weighted_opt_prob": 0.04025033838480233,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        5.783185307179586,
+        3.3443599229673008e-18
+      ],
+      "selected_normalized_gammas": [
+        5.783185307179586
+      ],
+      "selected_normalized_betas": [
+        3.3443599229673008e-18
+      ],
+      "group_weighted_j_train": 0.3334521227471344,
+      "group_weighted_opt_prob": 0.04,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 49,
+      "source_instance_id": "cp13_D_B_r1",
+      "selected_normalized_params": [
+        2.4015539475776744,
+        0.0,
+        5.7853477073019475,
+        4.218443462823492
+      ],
+      "selected_normalized_gammas": [
+        2.4015539475776744,
+        0.0
+      ],
+      "selected_normalized_betas": [
+        5.7853477073019475,
+        4.218443462823492
+      ],
+      "group_weighted_j_train": 0.13588736641311103,
+      "group_weighted_opt_prob": 0.0981024783377841,
+      "candidate_pool_size": 16,
+      "candidate_instance_evaluations": 240,
+      "held_out_instances_used": 0
+    }
+  ],
+  "held_out_instances": [
+    {
+      "instance_index": 9,
+      "instance_id": "cp13_A_D_r0",
+      "sequence_group": "A->D",
+      "true_labels": [
+        "A",
+        "D"
+      ],
+      "realization_index": 0,
+      "split": "test",
+      "classical_optimal_assignment": [
+        0,
+        3
+      ],
+      "classical_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "classical_min_cost": 0.050088535137063545,
+      "classical_runner_up_assignment": [
+        0,
+        4
+      ],
+      "classical_runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "classical_runner_up_cost": 1.164206254584716,
+      "cost_range_r_c": 3186.6740217189013,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_A_D_r0__one_hot__p0",
+        "cp13_A_D_r0__one_hot__p1",
+        "cp13_A_D_r0__one_hot__p2",
+        "cp13_A_D_r0__domain_wall__p0",
+        "cp13_A_D_r0__domain_wall__p1",
+        "cp13_A_D_r0__domain_wall__p2",
+        "cp13_A_D_r0__binary_grover__p0",
+        "cp13_A_D_r0__binary_grover__p1",
+        "cp13_A_D_r0__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 10,
+      "instance_id": "cp13_A_D_r1",
+      "sequence_group": "A->D",
+      "true_labels": [
+        "A",
+        "D"
+      ],
+      "realization_index": 1,
+      "split": "test",
+      "classical_optimal_assignment": [
+        0,
+        3
+      ],
+      "classical_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "classical_min_cost": 0.050084933748108955,
+      "classical_runner_up_assignment": [
+        0,
+        4
+      ],
+      "classical_runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "classical_runner_up_cost": 1.1648223778222924,
+      "cost_range_r_c": 3189.6512362539706,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_A_D_r1__one_hot__p0",
+        "cp13_A_D_r1__one_hot__p1",
+        "cp13_A_D_r1__one_hot__p2",
+        "cp13_A_D_r1__domain_wall__p0",
+        "cp13_A_D_r1__domain_wall__p1",
+        "cp13_A_D_r1__domain_wall__p2",
+        "cp13_A_D_r1__binary_grover__p0",
+        "cp13_A_D_r1__binary_grover__p1",
+        "cp13_A_D_r1__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 11,
+      "instance_id": "cp13_A_D_r2",
+      "sequence_group": "A->D",
+      "true_labels": [
+        "A",
+        "D"
+      ],
+      "realization_index": 2,
+      "split": "test",
+      "classical_optimal_assignment": [
+        0,
+        3
+      ],
+      "classical_optimal_labels": [
+        "A",
+        "D"
+      ],
+      "classical_min_cost": 0.050051808335443114,
+      "classical_runner_up_assignment": [
+        0,
+        4
+      ],
+      "classical_runner_up_labels": [
+        "A",
+        "E"
+      ],
+      "classical_runner_up_cost": 1.1667169124253343,
+      "cost_range_r_c": 3189.037206648275,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_A_D_r2__one_hot__p0",
+        "cp13_A_D_r2__one_hot__p1",
+        "cp13_A_D_r2__one_hot__p2",
+        "cp13_A_D_r2__domain_wall__p0",
+        "cp13_A_D_r2__domain_wall__p1",
+        "cp13_A_D_r2__domain_wall__p2",
+        "cp13_A_D_r2__binary_grover__p0",
+        "cp13_A_D_r2__binary_grover__p1",
+        "cp13_A_D_r2__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 12,
+      "instance_id": "cp13_A_E_r0",
+      "sequence_group": "A->E",
+      "true_labels": [
+        "A",
+        "E"
+      ],
+      "realization_index": 0,
+      "split": "test",
+      "classical_optimal_assignment": [
+        0,
+        4
+      ],
+      "classical_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "classical_min_cost": 0.05005508283833936,
+      "classical_runner_up_assignment": [
+        0,
+        1
+      ],
+      "classical_runner_up_labels": [
+        "A",
+        "B"
+      ],
+      "classical_runner_up_cost": 1.119543741015944,
+      "cost_range_r_c": 3187.0624840856626,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_A_E_r0__one_hot__p0",
+        "cp13_A_E_r0__one_hot__p1",
+        "cp13_A_E_r0__one_hot__p2",
+        "cp13_A_E_r0__domain_wall__p0",
+        "cp13_A_E_r0__domain_wall__p1",
+        "cp13_A_E_r0__domain_wall__p2",
+        "cp13_A_E_r0__binary_grover__p0",
+        "cp13_A_E_r0__binary_grover__p1",
+        "cp13_A_E_r0__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 13,
+      "instance_id": "cp13_A_E_r1",
+      "sequence_group": "A->E",
+      "true_labels": [
+        "A",
+        "E"
+      ],
+      "realization_index": 1,
+      "split": "test",
+      "classical_optimal_assignment": [
+        0,
+        4
+      ],
+      "classical_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "classical_min_cost": 0.050069361575471746,
+      "classical_runner_up_assignment": [
+        0,
+        1
+      ],
+      "classical_runner_up_labels": [
+        "A",
+        "B"
+      ],
+      "classical_runner_up_cost": 1.122921345215556,
+      "cost_range_r_c": 3186.3994292861234,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_A_E_r1__one_hot__p0",
+        "cp13_A_E_r1__one_hot__p1",
+        "cp13_A_E_r1__one_hot__p2",
+        "cp13_A_E_r1__domain_wall__p0",
+        "cp13_A_E_r1__domain_wall__p1",
+        "cp13_A_E_r1__domain_wall__p2",
+        "cp13_A_E_r1__binary_grover__p0",
+        "cp13_A_E_r1__binary_grover__p1",
+        "cp13_A_E_r1__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 14,
+      "instance_id": "cp13_A_E_r2",
+      "sequence_group": "A->E",
+      "true_labels": [
+        "A",
+        "E"
+      ],
+      "realization_index": 2,
+      "split": "test",
+      "classical_optimal_assignment": [
+        0,
+        4
+      ],
+      "classical_optimal_labels": [
+        "A",
+        "E"
+      ],
+      "classical_min_cost": 0.0500825656885536,
+      "classical_runner_up_assignment": [
+        0,
+        1
+      ],
+      "classical_runner_up_labels": [
+        "A",
+        "B"
+      ],
+      "classical_runner_up_cost": 1.1306530501931065,
+      "cost_range_r_c": 3197.5121719698786,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_A_E_r2__one_hot__p0",
+        "cp13_A_E_r2__one_hot__p1",
+        "cp13_A_E_r2__one_hot__p2",
+        "cp13_A_E_r2__domain_wall__p0",
+        "cp13_A_E_r2__domain_wall__p1",
+        "cp13_A_E_r2__domain_wall__p2",
+        "cp13_A_E_r2__binary_grover__p0",
+        "cp13_A_E_r2__binary_grover__p1",
+        "cp13_A_E_r2__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 18,
+      "instance_id": "cp13_B_B_r0",
+      "sequence_group": "B->B",
+      "true_labels": [
+        "B",
+        "B"
+      ],
+      "realization_index": 0,
+      "split": "test",
+      "classical_optimal_assignment": [
+        1,
+        1
+      ],
+      "classical_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "classical_min_cost": 4.80739027455386e-05,
+      "classical_runner_up_assignment": [
+        4,
+        1
+      ],
+      "classical_runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "classical_runner_up_cost": 2.0402367089211952,
+      "cost_range_r_c": 51.14919530108314,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_B_B_r0__one_hot__p0",
+        "cp13_B_B_r0__one_hot__p1",
+        "cp13_B_B_r0__one_hot__p2",
+        "cp13_B_B_r0__domain_wall__p0",
+        "cp13_B_B_r0__domain_wall__p1",
+        "cp13_B_B_r0__domain_wall__p2",
+        "cp13_B_B_r0__binary_grover__p0",
+        "cp13_B_B_r0__binary_grover__p1",
+        "cp13_B_B_r0__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 19,
+      "instance_id": "cp13_B_B_r1",
+      "sequence_group": "B->B",
+      "true_labels": [
+        "B",
+        "B"
+      ],
+      "realization_index": 1,
+      "split": "test",
+      "classical_optimal_assignment": [
+        1,
+        1
+      ],
+      "classical_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "classical_min_cost": 0.00026987291599831327,
+      "classical_runner_up_assignment": [
+        4,
+        1
+      ],
+      "classical_runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "classical_runner_up_cost": 2.043338059468953,
+      "cost_range_r_c": 51.20230731071043,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_B_B_r1__one_hot__p0",
+        "cp13_B_B_r1__one_hot__p1",
+        "cp13_B_B_r1__one_hot__p2",
+        "cp13_B_B_r1__domain_wall__p0",
+        "cp13_B_B_r1__domain_wall__p1",
+        "cp13_B_B_r1__domain_wall__p2",
+        "cp13_B_B_r1__binary_grover__p0",
+        "cp13_B_B_r1__binary_grover__p1",
+        "cp13_B_B_r1__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 20,
+      "instance_id": "cp13_B_B_r2",
+      "sequence_group": "B->B",
+      "true_labels": [
+        "B",
+        "B"
+      ],
+      "realization_index": 2,
+      "split": "test",
+      "classical_optimal_assignment": [
+        1,
+        1
+      ],
+      "classical_optimal_labels": [
+        "B",
+        "B"
+      ],
+      "classical_min_cost": 0.00011925621601940238,
+      "classical_runner_up_assignment": [
+        4,
+        1
+      ],
+      "classical_runner_up_labels": [
+        "E",
+        "B"
+      ],
+      "classical_runner_up_cost": 2.0355947589963077,
+      "cost_range_r_c": 51.1069869140043,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_B_B_r2__one_hot__p0",
+        "cp13_B_B_r2__one_hot__p1",
+        "cp13_B_B_r2__one_hot__p2",
+        "cp13_B_B_r2__domain_wall__p0",
+        "cp13_B_B_r2__domain_wall__p1",
+        "cp13_B_B_r2__domain_wall__p2",
+        "cp13_B_B_r2__binary_grover__p0",
+        "cp13_B_B_r2__binary_grover__p1",
+        "cp13_B_B_r2__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 21,
+      "instance_id": "cp13_B_C_r0",
+      "sequence_group": "B->C",
+      "true_labels": [
+        "B",
+        "C"
+      ],
+      "realization_index": 0,
+      "split": "test",
+      "classical_optimal_assignment": [
+        1,
+        2
+      ],
+      "classical_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "classical_min_cost": 0.050056084485570265,
+      "classical_runner_up_assignment": [
+        4,
+        2
+      ],
+      "classical_runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "classical_runner_up_cost": 2.0344766830653747,
+      "cost_range_r_c": 445.31320728413783,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_B_C_r0__one_hot__p0",
+        "cp13_B_C_r0__one_hot__p1",
+        "cp13_B_C_r0__one_hot__p2",
+        "cp13_B_C_r0__domain_wall__p0",
+        "cp13_B_C_r0__domain_wall__p1",
+        "cp13_B_C_r0__domain_wall__p2",
+        "cp13_B_C_r0__binary_grover__p0",
+        "cp13_B_C_r0__binary_grover__p1",
+        "cp13_B_C_r0__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 22,
+      "instance_id": "cp13_B_C_r1",
+      "sequence_group": "B->C",
+      "true_labels": [
+        "B",
+        "C"
+      ],
+      "realization_index": 1,
+      "split": "test",
+      "classical_optimal_assignment": [
+        1,
+        2
+      ],
+      "classical_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "classical_min_cost": 0.05016753123744226,
+      "classical_runner_up_assignment": [
+        4,
+        2
+      ],
+      "classical_runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "classical_runner_up_cost": 2.0414689373585877,
+      "cost_range_r_c": 444.13390269770156,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_B_C_r1__one_hot__p0",
+        "cp13_B_C_r1__one_hot__p1",
+        "cp13_B_C_r1__one_hot__p2",
+        "cp13_B_C_r1__domain_wall__p0",
+        "cp13_B_C_r1__domain_wall__p1",
+        "cp13_B_C_r1__domain_wall__p2",
+        "cp13_B_C_r1__binary_grover__p0",
+        "cp13_B_C_r1__binary_grover__p1",
+        "cp13_B_C_r1__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 23,
+      "instance_id": "cp13_B_C_r2",
+      "sequence_group": "B->C",
+      "true_labels": [
+        "B",
+        "C"
+      ],
+      "realization_index": 2,
+      "split": "test",
+      "classical_optimal_assignment": [
+        1,
+        2
+      ],
+      "classical_optimal_labels": [
+        "B",
+        "C"
+      ],
+      "classical_min_cost": 0.05027066441026271,
+      "classical_runner_up_assignment": [
+        4,
+        2
+      ],
+      "classical_runner_up_labels": [
+        "E",
+        "C"
+      ],
+      "classical_runner_up_cost": 2.0515621244691706,
+      "cost_range_r_c": 444.9078214211163,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_B_C_r2__one_hot__p0",
+        "cp13_B_C_r2__one_hot__p1",
+        "cp13_B_C_r2__one_hot__p2",
+        "cp13_B_C_r2__domain_wall__p0",
+        "cp13_B_C_r2__domain_wall__p1",
+        "cp13_B_C_r2__domain_wall__p2",
+        "cp13_B_C_r2__binary_grover__p0",
+        "cp13_B_C_r2__binary_grover__p1",
+        "cp13_B_C_r2__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 54,
+      "instance_id": "cp13_D_D_r0",
+      "sequence_group": "D->D",
+      "true_labels": [
+        "D",
+        "D"
+      ],
+      "realization_index": 0,
+      "split": "test",
+      "classical_optimal_assignment": [
+        3,
+        3
+      ],
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 0.00013237310580249272,
+      "classical_runner_up_assignment": [
+        3,
+        4
+      ],
+      "classical_runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "classical_runner_up_cost": 0.0671796749566464,
+      "cost_range_r_c": 19.438703506390144,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_D_D_r0__one_hot__p0",
+        "cp13_D_D_r0__one_hot__p1",
+        "cp13_D_D_r0__one_hot__p2",
+        "cp13_D_D_r0__domain_wall__p0",
+        "cp13_D_D_r0__domain_wall__p1",
+        "cp13_D_D_r0__domain_wall__p2",
+        "cp13_D_D_r0__binary_grover__p0",
+        "cp13_D_D_r0__binary_grover__p1",
+        "cp13_D_D_r0__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 55,
+      "instance_id": "cp13_D_D_r1",
+      "sequence_group": "D->D",
+      "true_labels": [
+        "D",
+        "D"
+      ],
+      "realization_index": 1,
+      "split": "test",
+      "classical_optimal_assignment": [
+        3,
+        3
+      ],
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 6.286240960344365e-05,
+      "classical_runner_up_assignment": [
+        3,
+        4
+      ],
+      "classical_runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "classical_runner_up_cost": 0.06719231793289372,
+      "cost_range_r_c": 19.43341181243596,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_D_D_r1__one_hot__p0",
+        "cp13_D_D_r1__one_hot__p1",
+        "cp13_D_D_r1__one_hot__p2",
+        "cp13_D_D_r1__domain_wall__p0",
+        "cp13_D_D_r1__domain_wall__p1",
+        "cp13_D_D_r1__domain_wall__p2",
+        "cp13_D_D_r1__binary_grover__p0",
+        "cp13_D_D_r1__binary_grover__p1",
+        "cp13_D_D_r1__binary_grover__p2"
+      ]
+    },
+    {
+      "instance_index": 56,
+      "instance_id": "cp13_D_D_r2",
+      "sequence_group": "D->D",
+      "true_labels": [
+        "D",
+        "D"
+      ],
+      "realization_index": 2,
+      "split": "test",
+      "classical_optimal_assignment": [
+        3,
+        3
+      ],
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ],
+      "classical_min_cost": 6.586018599190423e-05,
+      "classical_runner_up_assignment": [
+        3,
+        4
+      ],
+      "classical_runner_up_labels": [
+        "D",
+        "E"
+      ],
+      "classical_runner_up_cost": 0.06844054658087792,
+      "cost_range_r_c": 19.453779775640598,
+      "cp15_policy_ids": {
+        "one_hot_p1": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "one_hot_p2": "one_hot_p2_cand_00_centroid",
+        "domain_wall_p1": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "domain_wall_p2": "domain_wall_p2_cand_00_centroid",
+        "binary_grover_p1": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "binary_grover_p2": "binary_grover_p2_cand_05_cp13_D_B_r1"
+      },
+      "cp16a_circuit_ids": [
+        "cp13_D_D_r2__one_hot__p0",
+        "cp13_D_D_r2__one_hot__p1",
+        "cp13_D_D_r2__one_hot__p2",
+        "cp13_D_D_r2__domain_wall__p0",
+        "cp13_D_D_r2__domain_wall__p1",
+        "cp13_D_D_r2__domain_wall__p2",
+        "cp13_D_D_r2__binary_grover__p0",
+        "cp13_D_D_r2__binary_grover__p1",
+        "cp13_D_D_r2__binary_grover__p2"
+      ]
+    }
+  ]
+}

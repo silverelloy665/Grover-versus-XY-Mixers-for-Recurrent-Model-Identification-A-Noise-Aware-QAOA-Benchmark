@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "max_raw_count_reconstruction_abs_diff": 6.821210263296962e-13,
+  "checks": {
+    "cp15_commit_is_ancestor": true,
+    "cp16a_commit_is_ancestor": true,
+    "cp15_policy_hash_verified": true,
+    "cp16a_checksums_verified": true,
+    "protected_artifact_hashes_verified": true,
+    "held_out_groups_eq_5": true,
+    "held_out_instances_eq_15": true,
+    "held_out_circuits_eq_135": true,
+    "train_groups_excluded_from_held_out": true,
+    "exact_3_realizations_per_held_out_group": true,
+    "raw_count_metric_reconstruction_matches_cp16a": true,
+    "all_p_feas_plus_p_invalid_eq_one": true,
+    "h2_six_comparisons_df4": true,
+    "kendalls_w_computed_separately_for_p1_p2": true,
+    "cp13_failure_groups_excluded_flagged": true,
+    "zero_new_optimization_aer_or_qpu": true
+  }
+}

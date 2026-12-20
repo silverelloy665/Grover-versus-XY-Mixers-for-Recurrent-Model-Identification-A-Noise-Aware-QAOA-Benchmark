@@ -47,6 +47,12 @@ from qaoa_model_selection.simulation.cp16a_plan_a_level_b import (
     load_and_verify_cp16a_inputs,
     run_cp16a_plan_a_level_b,
 )
+from qaoa_model_selection.simulation.cp16b_held_out_inference import (
+    CP16B_RESULTS_DIR_REL,
+    load_and_verify_cp16b_inputs,
+    reconstruct_metrics_from_raw_counts,
+    run_cp16b_held_out_inference,
+)
 from qaoa_model_selection.simulation.hardware_pilot import (
     DEFAULT_PILOT_SHOTS,
     PREFERRED_PHYSICAL_SUBGRAPH_10Q,
@@ -184,6 +190,7 @@ __all__ = [
     "CP14_PROTOCOL_JSON_REL",
     "CP15_RESULTS_DIR_REL",
     "CP16A_RESULTS_DIR_REL",
+    "CP16B_RESULTS_DIR_REL",
     "H2_BOOTSTRAP_RESAMPLES",
     "H2_BOOTSTRAP_SEED",
     "H2_TIE_TOLERANCE",
@@ -265,6 +272,7 @@ __all__ = [
     "load_and_verify_cp07_parameters",
     "load_and_verify_cp10_artifacts",
     "load_and_verify_cp16a_inputs",
+    "load_and_verify_cp16b_inputs",
     "load_and_verify_plan_a_training_data",
     "load_calibration_snapshot",
     "newcombe_wilson_diff_ci95",
@@ -272,6 +280,7 @@ __all__ = [
     "parse_diagnostic_summary",
     "rebuild_manifest_with_audited_layout_from_snapshot",
     "reconstruct_frozen_backend_and_noise_model",
+    "reconstruct_metrics_from_raw_counts",
     "reduced_feasible_subspace_evolution",
     "retrieve_ibm_backend",
     "run_cp11_1_statistical_audit",
@@ -282,6 +291,7 @@ __all__ = [
     "run_cp12_noise_ablation",
     "run_cp15_plan_a_level_a",
     "run_cp16a_plan_a_level_b",
+    "run_cp16b_held_out_inference",
     "run_diagnostic_validation",
     "run_finite_shot_repetitions",
     "run_preflight_stage",

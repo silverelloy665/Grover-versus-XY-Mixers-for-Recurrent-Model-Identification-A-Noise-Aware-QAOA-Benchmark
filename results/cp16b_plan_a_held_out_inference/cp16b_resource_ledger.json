@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-16B",
+  "new_optimizer_objective_evaluations": 0,
+  "new_aer_simulation_runs": 0,
+  "new_aer_shots": 0,
+  "new_qpu_jobs_submitted": 0,
+  "new_qpu_shots": 0,
+  "consumed_cp16a_total_circuits": 270,
+  "consumed_cp16a_held_out_circuits": 135,
+  "consumed_cp16a_held_out_aer_runs": 675,
+  "consumed_cp16a_held_out_shots": 1382400
+}

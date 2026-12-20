@@ -1,0 +1,1491 @@
+{
+  "schema_version": "1.0.0",
+  "num_group_encoding_depth_rows": 45,
+  "groups": [
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.70009765625,
+        0.70009765625,
+        0.70009765625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999981,
+      "mean_ideal_expected_cost": 764.817795366786,
+      "group_mean_metrics": {
+        "feasible_probability": 0.70009765625,
+        "invalid_probability": 0.29990234375,
+        "optimal_probability": 0.029199218749999995,
+        "runner_up_probability": 0.029296875,
+        "optimal_conditional_probability": 0.04170735109499233,
+        "runner_up_conditional_probability": 0.041846840563537456,
+        "conditional_expected_cost": 742.5775194998688,
+        "conditional_optimality_gap": 742.5274504965015,
+        "normalized_conditional_objective": 0.23274352717636107,
+        "feasible_contribution_to_objective": 519.8767809857969,
+        "tvd_full_vs_ideal_statevector": 0.29990234374999525
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "policy_candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.60341796875,
+        0.60341796875,
+        0.60341796875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999979,
+      "mean_ideal_expected_cost": 764.817795366786,
+      "group_mean_metrics": {
+        "feasible_probability": 0.60341796875,
+        "invalid_probability": 0.3965820312500001,
+        "optimal_probability": 0.02587890625,
+        "runner_up_probability": 0.025292968749999995,
+        "optimal_conditional_probability": 0.04288719857582133,
+        "runner_up_conditional_probability": 0.041916167664670656,
+        "conditional_expected_cost": 749.5815818285532,
+        "conditional_optimality_gap": 749.5315128251859,
+        "normalized_conditional_objective": 0.23493893430757443,
+        "feasible_contribution_to_objective": 452.3109955193975,
+        "tvd_full_vs_ideal_statevector": 0.39658203124999525
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "policy_candidate_id": "one_hot_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.49541015625,
+        0.49541015625,
+        0.4953125
+      ],
+      "mean_ideal_optimal_probability": 0.00729644467635878,
+      "mean_ideal_expected_cost": 890.0084443989186,
+      "group_mean_metrics": {
+        "feasible_probability": 0.49537760416666665,
+        "invalid_probability": 0.5046223958333333,
+        "optimal_probability": 0.006933593749999999,
+        "runner_up_probability": 0.02421875,
+        "optimal_conditional_probability": 0.013996583114706153,
+        "runner_up_conditional_probability": 0.04888947341474825,
+        "conditional_expected_cost": 860.5259224204965,
+        "conditional_optimality_gap": 860.4758534171291,
+        "normalized_conditional_objective": 0.26971428810077547,
+        "feasible_contribution_to_objective": 426.2852153726229,
+        "tvd_full_vs_ideal_statevector": 0.5070975977611551
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86982421875,
+        0.86982421875,
+        0.86982421875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999974,
+      "mean_ideal_expected_cost": 764.8177953667897,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8698242187500002,
+        "invalid_probability": 0.13017578125,
+        "optimal_probability": 0.033984375,
+        "runner_up_probability": 0.03642578125,
+        "optimal_conditional_probability": 0.03907039407207814,
+        "runner_up_conditional_probability": 0.041877175255417086,
+        "conditional_expected_cost": 746.9272499541808,
+        "conditional_optimality_gap": 746.8771809508133,
+        "normalized_conditional_objective": 0.23410693962322884,
+        "feasible_contribution_to_objective": 649.6954116544813,
+        "tvd_full_vs_ideal_statevector": 0.13017578124999674
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "policy_candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.7908203125,
+        0.7908203125,
+        0.7908203125
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999975,
+      "mean_ideal_expected_cost": 764.8177953667899,
+      "group_mean_metrics": {
+        "feasible_probability": 0.7908203124999998,
+        "invalid_probability": 0.20917968749999996,
+        "optimal_probability": 0.02958984375,
+        "runner_up_probability": 0.029296875,
+        "optimal_conditional_probability": 0.0374166460854532,
+        "runner_up_conditional_probability": 0.037046184243022966,
+        "conditional_expected_cost": 744.7879001162011,
+        "conditional_optimality_gap": 744.7378311128338,
+        "normalized_conditional_objective": 0.23343636466909623,
+        "feasible_contribution_to_objective": 588.9933999161129,
+        "tvd_full_vs_ideal_statevector": 0.2091796874999968
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "policy_candidate_id": "domain_wall_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.59658203125,
+        0.59658203125,
+        0.59638671875
+      ],
+      "mean_ideal_optimal_probability": 0.007296502958050308,
+      "mean_ideal_expected_cost": 890.0090999708118,
+      "group_mean_metrics": {
+        "feasible_probability": 0.5965169270833334,
+        "invalid_probability": 0.4034830729166667,
+        "optimal_probability": 0.012011718750000002,
+        "runner_up_probability": 0.03310546875,
+        "optimal_conditional_probability": 0.02013642612779042,
+        "runner_up_conditional_probability": 0.055497954937568726,
+        "conditional_expected_cost": 831.8935987704261,
+        "conditional_optimality_gap": 831.8435297670586,
+        "normalized_conditional_objective": 0.26073946485054766,
+        "feasible_contribution_to_objective": 496.23849157918795,
+        "tvd_full_vs_ideal_statevector": 0.42220865720047246
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.97275390625,
+        0.97275390625,
+        0.97275390625
+      ],
+      "mean_ideal_optimal_probability": 0.04000000000000005,
+      "mean_ideal_expected_cost": 764.8177953667949,
+      "group_mean_metrics": {
+        "feasible_probability": 0.97275390625,
+        "invalid_probability": 0.027246093749999995,
+        "optimal_probability": 0.03720703125,
+        "runner_up_probability": 0.03818359375,
+        "optimal_conditional_probability": 0.03824917176990262,
+        "runner_up_conditional_probability": 0.03925308703945387,
+        "conditional_expected_cost": 774.0630527516665,
+        "conditional_optimality_gap": 774.0129837482991,
+        "normalized_conditional_objective": 0.24261259558175563,
+        "feasible_contribution_to_objective": 752.9728582479835,
+        "tvd_full_vs_ideal_statevector": 0.03916015625000016
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "policy_candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.8904296875,
+        0.8904296875,
+        0.8904296875
+      ],
+      "mean_ideal_optimal_probability": 0.04000000000000009,
+      "mean_ideal_expected_cost": 764.8177953667938,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8904296874999998,
+        "invalid_probability": 0.1095703125,
+        "optimal_probability": 0.0359375,
+        "runner_up_probability": 0.0408203125,
+        "optimal_conditional_probability": 0.040359728010528624,
+        "runner_up_conditional_probability": 0.04584338670761132,
+        "conditional_expected_cost": 745.1551644350551,
+        "conditional_optimality_gap": 745.1050954316876,
+        "normalized_conditional_objective": 0.23355148345614407,
+        "feasible_contribution_to_objective": 663.508280206917,
+        "tvd_full_vs_ideal_statevector": 0.11039062500000012
+      }
+    },
+    {
+      "sequence_group": "A->E",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "policy_candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_E_r0",
+        "cp13_A_E_r1",
+        "cp13_A_E_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.869140625,
+        0.869140625,
+        0.869140625
+      ],
+      "mean_ideal_optimal_probability": 0.047562206945206485,
+      "mean_ideal_expected_cost": 715.3084076716949,
+      "group_mean_metrics": {
+        "feasible_probability": 0.869140625,
+        "invalid_probability": 0.130859375,
+        "optimal_probability": 0.04345703125,
+        "runner_up_probability": 0.04326171874999999,
+        "optimal_conditional_probability": 0.05000000000000001,
+        "runner_up_conditional_probability": 0.0497752808988764,
+        "conditional_expected_cost": 697.6016029680954,
+        "conditional_optimality_gap": 697.551533964728,
+        "normalized_conditional_objective": 0.2186459340386453,
+        "feasible_contribution_to_objective": 606.3138932046922,
+        "tvd_full_vs_ideal_statevector": 0.13085937499999906
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.70009765625,
+        0.70009765625,
+        0.70009765625
+      ],
+      "mean_ideal_optimal_probability": 0.039999999999999605,
+      "mean_ideal_expected_cost": 17.83131796589277,
+      "group_mean_metrics": {
+        "feasible_probability": 0.70009765625,
+        "invalid_probability": 0.29990234375,
+        "optimal_probability": 0.02685546875,
+        "runner_up_probability": 0.03291015625,
+        "optimal_conditional_probability": 0.03835960384990933,
+        "runner_up_conditional_probability": 0.04700795089970707,
+        "conditional_expected_cost": 17.50780305412549,
+        "conditional_optimality_gap": 17.507657319780566,
+        "normalized_conditional_objective": 0.3422618422729962,
+        "feasible_contribution_to_objective": 12.257171884279847,
+        "tvd_full_vs_ideal_statevector": 0.29990234374999525
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "policy_candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.603515625,
+        0.603515625,
+        0.603515625
+      ],
+      "mean_ideal_optimal_probability": 0.039999999999999605,
+      "mean_ideal_expected_cost": 17.83131796589277,
+      "group_mean_metrics": {
+        "feasible_probability": 0.603515625,
+        "invalid_probability": 0.396484375,
+        "optimal_probability": 0.023046875000000005,
+        "runner_up_probability": 0.02509765625,
+        "optimal_conditional_probability": 0.038187702265372166,
+        "runner_up_conditional_probability": 0.04158576051779935,
+        "conditional_expected_cost": 17.5702232677499,
+        "conditional_optimality_gap": 17.57007753340498,
+        "normalized_conditional_objective": 0.34348211121804645,
+        "feasible_contribution_to_objective": 10.603904276825624,
+        "tvd_full_vs_ideal_statevector": 0.3964843749999953
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "policy_candidate_id": "one_hot_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.4984375,
+        0.4986328125,
+        0.49833984375
+      ],
+      "mean_ideal_optimal_probability": 0.001340992632154542,
+      "mean_ideal_expected_cost": 13.762588518111201,
+      "group_mean_metrics": {
+        "feasible_probability": 0.49847005208333334,
+        "invalid_probability": 0.5015299479166667,
+        "optimal_probability": 0.0033203125,
+        "runner_up_probability": 0.008951822916666666,
+        "optimal_conditional_probability": 0.006660969006185288,
+        "runner_up_conditional_probability": 0.017958619662397406,
+        "conditional_expected_cost": 14.240770792899319,
+        "conditional_optimality_gap": 14.240625058554398,
+        "normalized_conditional_objective": 0.27839382782338457,
+        "feasible_contribution_to_objective": 7.0985980997641365,
+        "tvd_full_vs_ideal_statevector": 0.5086455704144253
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86982421875,
+        0.86982421875,
+        0.86982421875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999981,
+      "mean_ideal_expected_cost": 17.831317965892847,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8698242187500002,
+        "invalid_probability": 0.13017578125,
+        "optimal_probability": 0.037890625,
+        "runner_up_probability": 0.03515625,
+        "optimal_conditional_probability": 0.04356124396542046,
+        "runner_up_conditional_probability": 0.040417649040080834,
+        "conditional_expected_cost": 17.609990321743428,
+        "conditional_optimality_gap": 17.609844587398502,
+        "normalized_conditional_objective": 0.3442595240411486,
+        "feasible_contribution_to_objective": 15.317596073805538,
+        "tvd_full_vs_ideal_statevector": 0.13017578124999674
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "policy_candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.79130859375,
+        0.79130859375,
+        0.79130859375
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999979,
+      "mean_ideal_expected_cost": 17.831317965892847,
+      "group_mean_metrics": {
+        "feasible_probability": 0.7913085937499998,
+        "invalid_probability": 0.20869140624999996,
+        "optimal_probability": 0.03505859375,
+        "runner_up_probability": 0.029296875,
+        "optimal_conditional_probability": 0.04430457855115389,
+        "runner_up_conditional_probability": 0.037023324694557574,
+        "conditional_expected_cost": 17.668609186374955,
+        "conditional_optimality_gap": 17.668463452030036,
+        "normalized_conditional_objective": 0.345405482603462,
+        "feasible_contribution_to_objective": 13.981322288788697,
+        "tvd_full_vs_ideal_statevector": 0.20869140624999669
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "policy_candidate_id": "domain_wall_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.57314453125,
+        0.57421875,
+        0.5732421875
+      ],
+      "mean_ideal_optimal_probability": 0.0013409366368972487,
+      "mean_ideal_expected_cost": 13.76260887281529,
+      "group_mean_metrics": {
+        "feasible_probability": 0.5735351562500001,
+        "invalid_probability": 0.42646484375,
+        "optimal_probability": 0.008072916666666667,
+        "runner_up_probability": 0.017024739583333334,
+        "optimal_conditional_probability": 0.014075694812037923,
+        "runner_up_conditional_probability": 0.029683730718810697,
+        "conditional_expected_cost": 14.168474105550231,
+        "conditional_optimality_gap": 14.16832837120531,
+        "normalized_conditional_objective": 0.2769805023349233,
+        "feasible_contribution_to_objective": 8.126120262662441,
+        "tvd_full_vs_ideal_statevector": 0.4720801451867917
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.97275390625,
+        0.97275390625,
+        0.97275390625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999996,
+      "mean_ideal_expected_cost": 17.831317965892968,
+      "group_mean_metrics": {
+        "feasible_probability": 0.97275390625,
+        "invalid_probability": 0.027246093749999995,
+        "optimal_probability": 0.04277343749999999,
+        "runner_up_probability": 0.03779296875,
+        "optimal_conditional_probability": 0.043971488806344744,
+        "runner_up_conditional_probability": 0.03885152093163337,
+        "conditional_expected_cost": 17.99655540579829,
+        "conditional_optimality_gap": 17.996409671453367,
+        "normalized_conditional_objective": 0.35181659150252637,
+        "feasible_contribution_to_objective": 17.50621957003484,
+        "tvd_full_vs_ideal_statevector": 0.03916015625000016
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "policy_candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.8849609375,
+        0.8849609375,
+        0.8849609375
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999993,
+      "mean_ideal_expected_cost": 17.83131796589295,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8849609375000002,
+        "invalid_probability": 0.1150390625,
+        "optimal_probability": 0.03603515625,
+        "runner_up_probability": 0.033984375,
+        "optimal_conditional_probability": 0.040719487971750165,
+        "runner_up_conditional_probability": 0.03840211873758552,
+        "conditional_expected_cost": 17.75932643957319,
+        "conditional_optimality_gap": 17.759180705228264,
+        "normalized_conditional_objective": 0.3471789389560582,
+        "feasible_contribution_to_objective": 15.716310175333227,
+        "tvd_full_vs_ideal_statevector": 0.11595703124999997
+      }
+    },
+    {
+      "sequence_group": "B->B",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "policy_candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_B_r0",
+        "cp13_B_B_r1",
+        "cp13_B_B_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86552734375,
+        0.8654296875,
+        0.8654296875
+      ],
+      "mean_ideal_optimal_probability": 0.11333710973949589,
+      "mean_ideal_expected_cost": 7.785440967206536,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8654622395833332,
+        "invalid_probability": 0.13453776041666668,
+        "optimal_probability": 0.08564453125,
+        "runner_up_probability": 0.07294921875,
+        "optimal_conditional_probability": 0.0989581377155685,
+        "runner_up_conditional_probability": 0.08428931456502813,
+        "conditional_expected_cost": 9.687243840429767,
+        "conditional_optimality_gap": 9.687098106084845,
+        "normalized_conditional_objective": 0.18937555563186703,
+        "feasible_contribution_to_objective": 8.383943841055315,
+        "tvd_full_vs_ideal_statevector": 0.19126532352630518
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.70009765625,
+        0.70009765625,
+        0.70009765625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999959,
+      "mean_ideal_expected_cost": 762.9995655014503,
+      "group_mean_metrics": {
+        "feasible_probability": 0.70009765625,
+        "invalid_probability": 0.29990234375,
+        "optimal_probability": 0.02734375,
+        "runner_up_probability": 0.029199218749999995,
+        "optimal_conditional_probability": 0.03905705119263496,
+        "runner_up_conditional_probability": 0.04170735109499233,
+        "conditional_expected_cost": 740.8256750124038,
+        "conditional_optimality_gap": 740.775599919997,
+        "normalized_conditional_objective": 0.23233064093535427,
+        "feasible_contribution_to_objective": 518.6503187660081,
+        "tvd_full_vs_ideal_statevector": 0.29990234374999525
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "policy_candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.60341796875,
+        0.60341796875,
+        0.60341796875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999959,
+      "mean_ideal_expected_cost": 762.9995655014501,
+      "group_mean_metrics": {
+        "feasible_probability": 0.60341796875,
+        "invalid_probability": 0.3965820312500001,
+        "optimal_probability": 0.0232421875,
+        "runner_up_probability": 0.02587890625,
+        "optimal_conditional_probability": 0.03851755947564331,
+        "runner_up_conditional_probability": 0.04288719857582133,
+        "conditional_expected_cost": 747.8385190725152,
+        "conditional_optimality_gap": 747.7884439801082,
+        "normalized_conditional_objective": 0.23453009048302387,
+        "feasible_contribution_to_objective": 451.2592001317452,
+        "tvd_full_vs_ideal_statevector": 0.39658203124999525
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "policy_candidate_id": "one_hot_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.49599609375,
+        0.49599609375,
+        0.49599609375
+      ],
+      "mean_ideal_optimal_probability": 0.054174159465833344,
+      "mean_ideal_expected_cost": 889.2394495691784,
+      "group_mean_metrics": {
+        "feasible_probability": 0.4959960937499999,
+        "invalid_probability": 0.50400390625,
+        "optimal_probability": 0.024804687499999995,
+        "runner_up_probability": 0.006933593749999999,
+        "optimal_conditional_probability": 0.05000984445757039,
+        "runner_up_conditional_probability": 0.01397912974995078,
+        "conditional_expected_cost": 861.2532090667959,
+        "conditional_optimality_gap": 861.203133974389,
+        "normalized_conditional_objective": 0.27010052171015025,
+        "feasible_contribution_to_objective": 427.17822742678277,
+        "tvd_full_vs_ideal_statevector": 0.5066710073065211
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86982421875,
+        0.86982421875,
+        0.86982421875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999976,
+      "mean_ideal_expected_cost": 762.9995655014541,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8698242187500002,
+        "invalid_probability": 0.13017578125,
+        "optimal_probability": 0.03515625,
+        "runner_up_probability": 0.033984375,
+        "optimal_conditional_probability": 0.040417649040080834,
+        "runner_up_conditional_probability": 0.03907039407207814,
+        "conditional_expected_cost": 745.1325244647936,
+        "conditional_optimality_gap": 745.0824493723868,
+        "normalized_conditional_objective": 0.233681405024176,
+        "feasible_contribution_to_objective": 648.1343159578045,
+        "tvd_full_vs_ideal_statevector": 0.13017578124999674
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "policy_candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.791015625,
+        0.791015625,
+        0.791015625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999976,
+      "mean_ideal_expected_cost": 762.999565501454,
+      "group_mean_metrics": {
+        "feasible_probability": 0.791015625,
+        "invalid_probability": 0.208984375,
+        "optimal_probability": 0.033984375,
+        "runner_up_probability": 0.02958984375,
+        "optimal_conditional_probability": 0.04296296296296296,
+        "runner_up_conditional_probability": 0.03740740740740741,
+        "conditional_expected_cost": 743.1425001837528,
+        "conditional_optimality_gap": 743.0924250913458,
+        "normalized_conditional_objective": 0.2330572704793615,
+        "feasible_contribution_to_objective": 587.8373292469137,
+        "tvd_full_vs_ideal_statevector": 0.20898437499999659
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "policy_candidate_id": "domain_wall_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.59599609375,
+        0.5958984375,
+        0.5958984375
+      ],
+      "mean_ideal_optimal_probability": 0.054174362167959546,
+      "mean_ideal_expected_cost": 889.2401231332648,
+      "group_mean_metrics": {
+        "feasible_probability": 0.5959309895833333,
+        "invalid_probability": 0.40406901041666665,
+        "optimal_probability": 0.030859375000000005,
+        "runner_up_probability": 0.011848958333333333,
+        "optimal_conditional_probability": 0.05178347111252104,
+        "runner_up_conditional_probability": 0.019883098974720338,
+        "conditional_expected_cost": 829.6975298771373,
+        "conditional_optimality_gap": 829.6474547847305,
+        "normalized_conditional_objective": 0.2602036554162568,
+        "feasible_contribution_to_objective": 494.44245163351997,
+        "tvd_full_vs_ideal_statevector": 0.4227884513335686
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.97275390625,
+        0.97275390625,
+        0.97275390625
+      ],
+      "mean_ideal_optimal_probability": 0.04000000000000003,
+      "mean_ideal_expected_cost": 762.9995655014594,
+      "group_mean_metrics": {
+        "feasible_probability": 0.97275390625,
+        "invalid_probability": 0.027246093749999995,
+        "optimal_probability": 0.0404296875,
+        "runner_up_probability": 0.03720703125,
+        "optimal_conditional_probability": 0.04156209215942174,
+        "runner_up_conditional_probability": 0.03824917176990262,
+        "conditional_expected_cost": 772.2146083226193,
+        "conditional_optimality_gap": 772.1645332302123,
+        "normalized_conditional_objective": 0.24217520252313418,
+        "feasible_contribution_to_objective": 751.1747767091416,
+        "tvd_full_vs_ideal_statevector": 0.03916015625000016
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "policy_candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.890234375,
+        0.890234375,
+        0.890234375
+      ],
+      "mean_ideal_optimal_probability": 0.04000000000000003,
+      "mean_ideal_expected_cost": 762.9995655014582,
+      "group_mean_metrics": {
+        "feasible_probability": 0.890234375,
+        "invalid_probability": 0.10976562500000002,
+        "optimal_probability": 0.03837890625,
+        "runner_up_probability": 0.0359375,
+        "optimal_conditional_probability": 0.04311101360245722,
+        "runner_up_conditional_probability": 0.040368582711715666,
+        "conditional_expected_cost": 743.1677135023028,
+        "conditional_optimality_gap": 743.1176384098959,
+        "normalized_conditional_objective": 0.23306517821168124,
+        "feasible_contribution_to_objective": 661.5934449499017,
+        "tvd_full_vs_ideal_statevector": 0.11068359375000014
+      }
+    },
+    {
+      "sequence_group": "A->D",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "policy_candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_A_D_r0",
+        "cp13_A_D_r1",
+        "cp13_A_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86904296875,
+        0.86904296875,
+        0.86904296875
+      ],
+      "mean_ideal_optimal_probability": 0.047392106313374864,
+      "mean_ideal_expected_cost": 715.3651148717723,
+      "group_mean_metrics": {
+        "feasible_probability": 0.86904296875,
+        "invalid_probability": 0.13095703125,
+        "optimal_probability": 0.0423828125,
+        "runner_up_probability": 0.043359375,
+        "optimal_conditional_probability": 0.048769524665692766,
+        "runner_up_conditional_probability": 0.04989324643218338,
+        "conditional_expected_cost": 696.9680818767928,
+        "conditional_optimality_gap": 696.9180067843859,
+        "normalized_conditional_objective": 0.21857551359774777,
+        "feasible_contribution_to_objective": 605.6952109982011,
+        "tvd_full_vs_ideal_statevector": 0.1309570312499986
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.70009765625,
+        0.70009765625,
+        0.70009765625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999936,
+      "mean_ideal_expected_cost": 8.051766409973101,
+      "group_mean_metrics": {
+        "feasible_probability": 0.70009765625,
+        "invalid_probability": 0.29990234375,
+        "optimal_probability": 0.0271484375,
+        "runner_up_probability": 0.027441406250000005,
+        "optimal_conditional_probability": 0.03877807225554471,
+        "runner_up_conditional_probability": 0.03919654066118008,
+        "conditional_expected_cost": 8.03237082540034,
+        "conditional_optimality_gap": 8.032283793499873,
+        "normalized_conditional_objective": 0.41314158374301657,
+        "feasible_contribution_to_objective": 5.623443988993656,
+        "tvd_full_vs_ideal_statevector": 0.29990234374999525
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "policy_candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.603515625,
+        0.603515625,
+        0.603515625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999936,
+      "mean_ideal_expected_cost": 8.051766409973103,
+      "group_mean_metrics": {
+        "feasible_probability": 0.603515625,
+        "invalid_probability": 0.396484375,
+        "optimal_probability": 0.02275390625,
+        "runner_up_probability": 0.02412109375,
+        "optimal_conditional_probability": 0.03770226537216829,
+        "runner_up_conditional_probability": 0.03996763754045307,
+        "conditional_expected_cost": 8.02124234465496,
+        "conditional_optimality_gap": 8.021155312754495,
+        "normalized_conditional_objective": 0.41256918918012125,
+        "feasible_contribution_to_objective": 4.840945086910904,
+        "tvd_full_vs_ideal_statevector": 0.3964843749999953
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "policy_candidate_id": "one_hot_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.4998046875,
+        0.50029296875,
+        0.4998046875
+      ],
+      "mean_ideal_optimal_probability": 0.0007263767500342875,
+      "mean_ideal_expected_cost": 5.120316142850034,
+      "group_mean_metrics": {
+        "feasible_probability": 0.49996744791666664,
+        "invalid_probability": 0.5000325520833334,
+        "optimal_probability": 0.0025390625,
+        "runner_up_probability": 0.010449218749999998,
+        "optimal_conditional_probability": 0.005078456704676778,
+        "runner_up_conditional_probability": 0.020899802592323668,
+        "conditional_expected_cost": 5.518351696873357,
+        "conditional_optimality_gap": 5.518264664972892,
+        "normalized_conditional_objective": 0.2838328151530784,
+        "feasible_contribution_to_objective": 2.7589969805676358,
+        "tvd_full_vs_ideal_statevector": 0.5093855727862125
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86982421875,
+        0.86982421875,
+        0.86982421875
+      ],
+      "mean_ideal_optimal_probability": 0.0399999999999997,
+      "mean_ideal_expected_cost": 8.051766409973132,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8698242187500002,
+        "invalid_probability": 0.13017578125,
+        "optimal_probability": 0.0349609375,
+        "runner_up_probability": 0.032421875,
+        "optimal_conditional_probability": 0.04019310654541372,
+        "runner_up_conditional_probability": 0.03727405411474122,
+        "conditional_expected_cost": 8.039059923413094,
+        "conditional_optimality_gap": 8.038972891512628,
+        "normalized_conditional_objective": 0.4134856391817636,
+        "feasible_contribution_to_objective": 6.99256901736723,
+        "tvd_full_vs_ideal_statevector": 0.13017578124999674
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "policy_candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.7916015625,
+        0.7916015625,
+        0.7916015625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999972,
+      "mean_ideal_expected_cost": 8.051766409973133,
+      "group_mean_metrics": {
+        "feasible_probability": 0.7916015625,
+        "invalid_probability": 0.2083984375,
+        "optimal_probability": 0.03076171875,
+        "runner_up_probability": 0.028906250000000005,
+        "optimal_conditional_probability": 0.038860103626943004,
+        "runner_up_conditional_probability": 0.03651616086849247,
+        "conditional_expected_cost": 8.228679530714738,
+        "conditional_optimality_gap": 8.228592498814272,
+        "normalized_conditional_objective": 0.42323874773437464,
+        "feasible_contribution_to_objective": 6.513835573825554,
+        "tvd_full_vs_ideal_statevector": 0.20839843749999684
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "policy_candidate_id": "domain_wall_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.5716796875,
+        0.57158203125,
+        0.5716796875
+      ],
+      "mean_ideal_optimal_probability": 0.0007263579340896486,
+      "mean_ideal_expected_cost": 5.120321084131448,
+      "group_mean_metrics": {
+        "feasible_probability": 0.5716471354166667,
+        "invalid_probability": 0.4283528645833334,
+        "optimal_probability": 0.0030924479166666665,
+        "runner_up_probability": 0.009407552083333333,
+        "optimal_conditional_probability": 0.0054097082581244516,
+        "runner_up_conditional_probability": 0.016456918451497982,
+        "conditional_expected_cost": 6.319779750185763,
+        "conditional_optimality_gap": 6.319692718285297,
+        "normalized_conditional_objective": 0.3250542623294859,
+        "feasible_contribution_to_objective": 3.6126840281740296,
+        "tvd_full_vs_ideal_statevector": 0.46858986859365387
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.97275390625,
+        0.97275390625,
+        0.97275390625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999998,
+      "mean_ideal_expected_cost": 8.051766409973185,
+      "group_mean_metrics": {
+        "feasible_probability": 0.97275390625,
+        "invalid_probability": 0.027246093749999995,
+        "optimal_probability": 0.04326171874999999,
+        "runner_up_probability": 0.0384765625,
+        "optimal_conditional_probability": 0.04447344644112037,
+        "runner_up_conditional_probability": 0.03955426162031925,
+        "conditional_expected_cost": 8.054782184673108,
+        "conditional_optimality_gap": 8.054695152772643,
+        "normalized_conditional_objective": 0.4142943141836875,
+        "feasible_contribution_to_objective": 7.835320834133675,
+        "tvd_full_vs_ideal_statevector": 0.03916015625000016
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "policy_candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.88447265625,
+        0.88447265625,
+        0.88447265625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999987,
+      "mean_ideal_expected_cost": 8.051766409973181,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8844726562500002,
+        "invalid_probability": 0.11552734375,
+        "optimal_probability": 0.03271484375,
+        "runner_up_probability": 0.03388671875,
+        "optimal_conditional_probability": 0.03698796510985978,
+        "runner_up_conditional_probability": 0.0383129071436458,
+        "conditional_expected_cost": 8.165652715134046,
+        "conditional_optimality_gap": 8.16556568323358,
+        "normalized_conditional_objective": 0.4199969438130759,
+        "feasible_contribution_to_objective": 7.222296546969635,
+        "tvd_full_vs_ideal_statevector": 0.11654296875000002
+      }
+    },
+    {
+      "sequence_group": "D->D",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "policy_candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_D_D_r0",
+        "cp13_D_D_r1",
+        "cp13_D_D_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.8666015625,
+        0.86650390625,
+        0.86669921875
+      ],
+      "mean_ideal_optimal_probability": 0.1305941962482241,
+      "mean_ideal_expected_cost": 2.4026055201266723,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8666015625,
+        "invalid_probability": 0.1333984375,
+        "optimal_probability": 0.091796875,
+        "runner_up_probability": 0.09173177083333334,
+        "optimal_conditional_probability": 0.10592742933940576,
+        "runner_up_conditional_probability": 0.10585229927023539,
+        "conditional_expected_cost": 3.5342837870763635,
+        "conditional_optimality_gap": 3.534196755175897,
+        "normalized_conditional_objective": 0.18178199244303864,
+        "feasible_contribution_to_objective": 3.0628155861665705,
+        "tvd_full_vs_ideal_statevector": 0.21395917131364764
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.70009765625,
+        0.70009765625,
+        0.70009765625
+      ],
+      "mean_ideal_optimal_probability": 0.039999999999999536,
+      "mean_ideal_expected_cost": 105.174007023017,
+      "group_mean_metrics": {
+        "feasible_probability": 0.70009765625,
+        "invalid_probability": 0.29990234375,
+        "optimal_probability": 0.028515625,
+        "runner_up_probability": 0.028417968750000005,
+        "optimal_conditional_probability": 0.040730924815176456,
+        "runner_up_conditional_probability": 0.04059143534663133,
+        "conditional_expected_cost": 102.64537914206386,
+        "conditional_optimality_gap": 102.59521438201944,
+        "normalized_conditional_objective": 0.23066250764989293,
+        "feasible_contribution_to_objective": 71.86178936225154,
+        "tvd_full_vs_ideal_statevector": 0.29990234374999525
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "policy_candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.60341796875,
+        0.60341796875,
+        0.60341796875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999953,
+      "mean_ideal_expected_cost": 105.17400702301701,
+      "group_mean_metrics": {
+        "feasible_probability": 0.60341796875,
+        "invalid_probability": 0.3965820312500001,
+        "optimal_probability": 0.0236328125,
+        "runner_up_probability": 0.02705078125,
+        "optimal_conditional_probability": 0.03916491341641042,
+        "runner_up_conditional_probability": 0.044829260398122676,
+        "conditional_expected_cost": 103.29183934137204,
+        "conditional_optimality_gap": 103.24167458132759,
+        "normalized_conditional_objective": 0.2321159295101437,
+        "feasible_contribution_to_objective": 62.328151883822045,
+        "tvd_full_vs_ideal_statevector": 0.39658203124999525
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "policy_candidate_id": "one_hot_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.49609375,
+        0.4962890625,
+        0.495703125
+      ],
+      "mean_ideal_optimal_probability": 0.019736110393048557,
+      "mean_ideal_expected_cost": 115.01011301686094,
+      "group_mean_metrics": {
+        "feasible_probability": 0.4960286458333334,
+        "invalid_probability": 0.5039713541666666,
+        "optimal_probability": 0.011067708333333334,
+        "runner_up_probability": 0.004720052083333333,
+        "optimal_conditional_probability": 0.022312558677464223,
+        "runner_up_conditional_probability": 0.00951565231709614,
+        "conditional_expected_cost": 113.38979507435302,
+        "conditional_optimality_gap": 113.33963031430858,
+        "normalized_conditional_objective": 0.25481897337651405,
+        "feasible_contribution_to_objective": 56.24456856716199,
+        "tvd_full_vs_ideal_statevector": 0.5071666969176477
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86982421875,
+        0.86982421875,
+        0.86982421875
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999983,
+      "mean_ideal_expected_cost": 105.17400702301757,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8698242187500002,
+        "invalid_probability": 0.13017578125,
+        "optimal_probability": 0.03740234375,
+        "runner_up_probability": 0.033984375,
+        "optimal_conditional_probability": 0.04299988772875266,
+        "runner_up_conditional_probability": 0.03907039407207814,
+        "conditional_expected_cost": 105.6256049673126,
+        "conditional_optimality_gap": 105.57544020726819,
+        "normalized_conditional_objective": 0.23736288046359563,
+        "feasible_contribution_to_objective": 91.87570932068881,
+        "tvd_full_vs_ideal_statevector": 0.13017578124999674
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "policy_candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.7916015625,
+        0.7916015625,
+        0.7916015625
+      ],
+      "mean_ideal_optimal_probability": 0.039999999999999834,
+      "mean_ideal_expected_cost": 105.17400702301761,
+      "group_mean_metrics": {
+        "feasible_probability": 0.7916015625,
+        "invalid_probability": 0.2083984375,
+        "optimal_probability": 0.03759765625,
+        "runner_up_probability": 0.033984375,
+        "optimal_conditional_probability": 0.04749568221070812,
+        "runner_up_conditional_probability": 0.04293116210214656,
+        "conditional_expected_cost": 105.20122682348521,
+        "conditional_optimality_gap": 105.15106206344079,
+        "normalized_conditional_objective": 0.2364087606035892,
+        "feasible_contribution_to_objective": 83.2774555303878,
+        "tvd_full_vs_ideal_statevector": 0.20839843749999684
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "policy_candidate_id": "domain_wall_p2_cand_00_centroid",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.583203125,
+        0.58310546875,
+        0.583203125
+      ],
+      "mean_ideal_optimal_probability": 0.019736357874102214,
+      "mean_ideal_expected_cost": 115.01017009719287,
+      "group_mean_metrics": {
+        "feasible_probability": 0.5831705729166667,
+        "invalid_probability": 0.4168294270833333,
+        "optimal_probability": 0.01474609375,
+        "runner_up_probability": 0.00810546875,
+        "optimal_conditional_probability": 0.025286073280661545,
+        "runner_up_conditional_probability": 0.013898967432416613,
+        "conditional_expected_cost": 111.49759536516227,
+        "conditional_optimality_gap": 111.44743060511784,
+        "normalized_conditional_objective": 0.2505645392069275,
+        "feasible_contribution_to_objective": 65.02212533564858,
+        "tvd_full_vs_ideal_statevector": 0.43340409154139375
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "policy_candidate_id": "p0_parameter_free",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.97275390625,
+        0.97275390625,
+        0.97275390625
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999998,
+      "mean_ideal_expected_cost": 105.17400702301832,
+      "group_mean_metrics": {
+        "feasible_probability": 0.97275390625,
+        "invalid_probability": 0.027246093749999995,
+        "optimal_probability": 0.037890625,
+        "runner_up_probability": 0.0380859375,
+        "optimal_conditional_probability": 0.03895191245858849,
+        "runner_up_conditional_probability": 0.039152695512498746,
+        "conditional_expected_cost": 106.39806143245143,
+        "conditional_optimality_gap": 106.347896672407,
+        "normalized_conditional_objective": 0.23909957869541387,
+        "feasible_contribution_to_objective": 103.49912987584459,
+        "tvd_full_vs_ideal_statevector": 0.03916015625000016
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "policy_candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.890234375,
+        0.890234375,
+        0.890234375
+      ],
+      "mean_ideal_optimal_probability": 0.03999999999999999,
+      "mean_ideal_expected_cost": 105.17400702301819,
+      "group_mean_metrics": {
+        "feasible_probability": 0.890234375,
+        "invalid_probability": 0.10976562500000002,
+        "optimal_probability": 0.03408203125,
+        "runner_up_probability": 0.030664062499999995,
+        "optimal_conditional_probability": 0.03828433523475208,
+        "runner_up_conditional_probability": 0.03444493198771391,
+        "conditional_expected_cost": 104.42012973776575,
+        "conditional_optimality_gap": 104.3699649777213,
+        "normalized_conditional_objective": 0.23465263939772216,
+        "feasible_contribution_to_objective": 92.9583889345188,
+        "tvd_full_vs_ideal_statevector": 0.11068359375000003
+      }
+    },
+    {
+      "sequence_group": "B->C",
+      "split": "test",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "policy_candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "n_realizations": 3,
+      "instance_ids": [
+        "cp13_B_C_r0",
+        "cp13_B_C_r1",
+        "cp13_B_C_r2"
+      ],
+      "realization_feasible_probabilities": [
+        0.86748046875,
+        0.8677734375,
+        0.86767578125
+      ],
+      "mean_ideal_optimal_probability": 0.05171172438265977,
+      "mean_ideal_expected_cost": 87.05032504630684,
+      "group_mean_metrics": {
+        "feasible_probability": 0.8676432291666667,
+        "invalid_probability": 0.13235677083333333,
+        "optimal_probability": 0.040299479166666666,
+        "runner_up_probability": 0.04059244791666666,
+        "optimal_conditional_probability": 0.04644704356269016,
+        "runner_up_conditional_probability": 0.04678475041109118,
+        "conditional_expected_cost": 89.07164850259761,
+        "conditional_optimality_gap": 89.02148374255317,
+        "normalized_conditional_objective": 0.20014499119649795,
+        "feasible_contribution_to_objective": 77.28240172653949,
+        "tvd_full_vs_ideal_statevector": 0.13309882627908562
+      }
+    }
+  ]
+}
