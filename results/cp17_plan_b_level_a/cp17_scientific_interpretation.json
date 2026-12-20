@@ -1,0 +1,9 @@
+{
+  "schema_version": "1.0.0",
+  "scope_limitations": [
+    "Results characterize noiseless Statevector optimization exclusively on the 45 Plan B training instances (15 sequence groups).",
+    "No held-out performance, noisy Aer performance, or physical QPU conclusions are supported from CP-17.",
+    "Although CP-13 classical failure groups D->E and E->D appear in the training split, training inclusion does not establish quantum recovery or generalization to those sequences.",
+    "Shared-policy training performance J_train differs from individual instance-optimal objectives because a single normalized parameter vector must compromise across 15 diverse sequence groups."
+  ]
+}

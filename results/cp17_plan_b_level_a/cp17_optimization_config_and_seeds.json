@@ -1,0 +1,241 @@
+{
+  "schema_version": "1.0.0",
+  "optimizer": "COBYLA",
+  "num_restarts": 8,
+  "max_evaluations_per_restart": 250,
+  "rhobeg": 0.5,
+  "tol": 0.0001,
+  "trotter_steps": 1,
+  "bounds_normalized": [
+    0.0,
+    6.283185307179586
+  ],
+  "seed_rule": "42 for cp13_B_D_r0 else 42 + 100 * instance_index",
+  "problem_seeds": [
+    {
+      "instance_id": "cp13_A_A_r0",
+      "instance_index": 0,
+      "problem_optimizer_seed": 42
+    },
+    {
+      "instance_id": "cp13_A_A_r1",
+      "instance_index": 1,
+      "problem_optimizer_seed": 142
+    },
+    {
+      "instance_id": "cp13_A_A_r2",
+      "instance_index": 2,
+      "problem_optimizer_seed": 242
+    },
+    {
+      "instance_id": "cp13_A_B_r0",
+      "instance_index": 3,
+      "problem_optimizer_seed": 342
+    },
+    {
+      "instance_id": "cp13_A_B_r1",
+      "instance_index": 4,
+      "problem_optimizer_seed": 442
+    },
+    {
+      "instance_id": "cp13_A_B_r2",
+      "instance_index": 5,
+      "problem_optimizer_seed": 542
+    },
+    {
+      "instance_id": "cp13_A_C_r0",
+      "instance_index": 6,
+      "problem_optimizer_seed": 642
+    },
+    {
+      "instance_id": "cp13_A_C_r1",
+      "instance_index": 7,
+      "problem_optimizer_seed": 742
+    },
+    {
+      "instance_id": "cp13_A_C_r2",
+      "instance_index": 8,
+      "problem_optimizer_seed": 842
+    },
+    {
+      "instance_id": "cp13_B_D_r0",
+      "instance_index": 24,
+      "problem_optimizer_seed": 42
+    },
+    {
+      "instance_id": "cp13_B_D_r1",
+      "instance_index": 25,
+      "problem_optimizer_seed": 2542
+    },
+    {
+      "instance_id": "cp13_B_D_r2",
+      "instance_index": 26,
+      "problem_optimizer_seed": 2642
+    },
+    {
+      "instance_id": "cp13_B_E_r0",
+      "instance_index": 27,
+      "problem_optimizer_seed": 2742
+    },
+    {
+      "instance_id": "cp13_B_E_r1",
+      "instance_index": 28,
+      "problem_optimizer_seed": 2842
+    },
+    {
+      "instance_id": "cp13_B_E_r2",
+      "instance_index": 29,
+      "problem_optimizer_seed": 2942
+    },
+    {
+      "instance_id": "cp13_C_A_r0",
+      "instance_index": 30,
+      "problem_optimizer_seed": 3042
+    },
+    {
+      "instance_id": "cp13_C_A_r1",
+      "instance_index": 31,
+      "problem_optimizer_seed": 3142
+    },
+    {
+      "instance_id": "cp13_C_A_r2",
+      "instance_index": 32,
+      "problem_optimizer_seed": 3242
+    },
+    {
+      "instance_id": "cp13_C_C_r0",
+      "instance_index": 36,
+      "problem_optimizer_seed": 3642
+    },
+    {
+      "instance_id": "cp13_C_C_r1",
+      "instance_index": 37,
+      "problem_optimizer_seed": 3742
+    },
+    {
+      "instance_id": "cp13_C_C_r2",
+      "instance_index": 38,
+      "problem_optimizer_seed": 3842
+    },
+    {
+      "instance_id": "cp13_D_A_r0",
+      "instance_index": 45,
+      "problem_optimizer_seed": 4542
+    },
+    {
+      "instance_id": "cp13_D_A_r1",
+      "instance_index": 46,
+      "problem_optimizer_seed": 4642
+    },
+    {
+      "instance_id": "cp13_D_A_r2",
+      "instance_index": 47,
+      "problem_optimizer_seed": 4742
+    },
+    {
+      "instance_id": "cp13_D_B_r0",
+      "instance_index": 48,
+      "problem_optimizer_seed": 4842
+    },
+    {
+      "instance_id": "cp13_D_B_r1",
+      "instance_index": 49,
+      "problem_optimizer_seed": 4942
+    },
+    {
+      "instance_id": "cp13_D_B_r2",
+      "instance_index": 50,
+      "problem_optimizer_seed": 5042
+    },
+    {
+      "instance_id": "cp13_D_C_r0",
+      "instance_index": 51,
+      "problem_optimizer_seed": 5142
+    },
+    {
+      "instance_id": "cp13_D_C_r1",
+      "instance_index": 52,
+      "problem_optimizer_seed": 5242
+    },
+    {
+      "instance_id": "cp13_D_C_r2",
+      "instance_index": 53,
+      "problem_optimizer_seed": 5342
+    },
+    {
+      "instance_id": "cp13_D_E_r0",
+      "instance_index": 57,
+      "problem_optimizer_seed": 5742
+    },
+    {
+      "instance_id": "cp13_D_E_r1",
+      "instance_index": 58,
+      "problem_optimizer_seed": 5842
+    },
+    {
+      "instance_id": "cp13_D_E_r2",
+      "instance_index": 59,
+      "problem_optimizer_seed": 5942
+    },
+    {
+      "instance_id": "cp13_E_A_r0",
+      "instance_index": 60,
+      "problem_optimizer_seed": 6042
+    },
+    {
+      "instance_id": "cp13_E_A_r1",
+      "instance_index": 61,
+      "problem_optimizer_seed": 6142
+    },
+    {
+      "instance_id": "cp13_E_A_r2",
+      "instance_index": 62,
+      "problem_optimizer_seed": 6242
+    },
+    {
+      "instance_id": "cp13_E_C_r0",
+      "instance_index": 66,
+      "problem_optimizer_seed": 6642
+    },
+    {
+      "instance_id": "cp13_E_C_r1",
+      "instance_index": 67,
+      "problem_optimizer_seed": 6742
+    },
+    {
+      "instance_id": "cp13_E_C_r2",
+      "instance_index": 68,
+      "problem_optimizer_seed": 6842
+    },
+    {
+      "instance_id": "cp13_E_D_r0",
+      "instance_index": 69,
+      "problem_optimizer_seed": 6942
+    },
+    {
+      "instance_id": "cp13_E_D_r1",
+      "instance_index": 70,
+      "problem_optimizer_seed": 7042
+    },
+    {
+      "instance_id": "cp13_E_D_r2",
+      "instance_index": 71,
+      "problem_optimizer_seed": 7142
+    },
+    {
+      "instance_id": "cp13_E_E_r0",
+      "instance_index": 72,
+      "problem_optimizer_seed": 7242
+    },
+    {
+      "instance_id": "cp13_E_E_r1",
+      "instance_index": 73,
+      "problem_optimizer_seed": 7342
+    },
+    {
+      "instance_id": "cp13_E_E_r2",
+      "instance_index": 74,
+      "problem_optimizer_seed": 7442
+    }
+  ]
+}

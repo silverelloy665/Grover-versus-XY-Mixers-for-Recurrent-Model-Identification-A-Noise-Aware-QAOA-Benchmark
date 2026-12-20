@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17",
+  "configured_max_cobyla_evaluations": 540000,
+  "actual_cobyla_evaluations": 172885,
+  "actual_post_restart_validation_evaluations": 4320,
+  "h6_candidate_scoring_evaluations": 12420,
+  "p0_training_reference_evaluations": 135,
+  "aer_simulation_runs": 0,
+  "ibm_runtime_calls": 0,
+  "qpu_jobs_submitted": 0,
+  "optimization_wall_seconds": 676.6504313999903,
+  "h6_scoring_wall_seconds": 43.007056700007524,
+  "p0_reference_wall_seconds": 4.443773799983319,
+  "total_wall_seconds": 725.0709401000058,
+  "worker_processes_used": 8
+}

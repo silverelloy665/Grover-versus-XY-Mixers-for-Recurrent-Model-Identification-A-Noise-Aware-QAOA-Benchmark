@@ -1,0 +1,718 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17",
+  "held_out_instances_used": 0,
+  "cp13_manifest_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+  "cp13_arrays_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+  "cp14_protocol_json_sha256": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92",
+  "selected_policies": [
+    {
+      "policy_key": "one_hot_p1",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        6.283135307179586,
+        1.2793056948401168e-20
+      ],
+      "selected_normalized_gammas": [
+        6.283135307179586
+      ],
+      "selected_normalized_betas": [
+        1.2793056948401168e-20
+      ],
+      "denormalization_rule": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+      "mixer_total_width_delta": 6.9282032302755105,
+      "example_bd_anchor_circuit_gammas": [
+        0.1724303762322513
+      ],
+      "example_bd_anchor_circuit_betas": [
+        1.8465187182294063e-21
+      ],
+      "group_weighted_j_train": 0.2962893689103767,
+      "group_weighted_opt_prob": 0.03999999999999964,
+      "per_group_training_scores": [
+        {
+          "sequence_group": "A->A",
+          "mean_normalized_cost": 0.23963462226002788,
+          "mean_optimal_probability": 0.03999999999999973
+        },
+        {
+          "sequence_group": "A->B",
+          "mean_normalized_cost": 0.23946699662244775,
+          "mean_optimal_probability": 0.03999999999999965
+        },
+        {
+          "sequence_group": "A->C",
+          "mean_normalized_cost": 0.24005787139578225,
+          "mean_optimal_probability": 0.03999999999999968
+        },
+        {
+          "sequence_group": "B->D",
+          "mean_normalized_cost": 0.3581837122145757,
+          "mean_optimal_probability": 0.03999999999999946
+        },
+        {
+          "sequence_group": "B->E",
+          "mean_normalized_cost": 0.3573605418806245,
+          "mean_optimal_probability": 0.03999999999999976
+        },
+        {
+          "sequence_group": "C->A",
+          "mean_normalized_cost": 0.23772220672265254,
+          "mean_optimal_probability": 0.03999999999999959
+        },
+        {
+          "sequence_group": "C->C",
+          "mean_normalized_cost": 0.22708738466988065,
+          "mean_optimal_probability": 0.03999999999999946
+        },
+        {
+          "sequence_group": "D->A",
+          "mean_normalized_cost": 0.23934777090181014,
+          "mean_optimal_probability": 0.039999999999999536
+        },
+        {
+          "sequence_group": "D->B",
+          "mean_normalized_cost": 0.36691272343606557,
+          "mean_optimal_probability": 0.03999999999999953
+        },
+        {
+          "sequence_group": "D->C",
+          "mean_normalized_cost": 0.23365037541726008,
+          "mean_optimal_probability": 0.039999999999999494
+        },
+        {
+          "sequence_group": "D->E",
+          "mean_normalized_cost": 0.412378863446549,
+          "mean_optimal_probability": 0.03999999999999936
+        },
+        {
+          "sequence_group": "E->A",
+          "mean_normalized_cost": 0.23926087185532227,
+          "mean_optimal_probability": 0.03999999999999983
+        },
+        {
+          "sequence_group": "E->C",
+          "mean_normalized_cost": 0.2336942930772549,
+          "mean_optimal_probability": 0.03999999999999973
+        },
+        {
+          "sequence_group": "E->D",
+          "mean_normalized_cost": 0.4090735327376905,
+          "mean_optimal_probability": 0.039999999999999945
+        },
+        {
+          "sequence_group": "E->E",
+          "mean_normalized_cost": 0.41050876701770694,
+          "mean_optimal_probability": 0.03999999999999993
+        }
+      ],
+      "tie_break_info": {
+        "tie_tolerance": 1e-12,
+        "candidates_within_j_tolerance": 9,
+        "runner_up_j_train": 0.2962893689103767,
+        "j_train_margin_over_runner_up": 0.0
+      },
+      "candidate_pool_size": 46,
+      "candidate_instance_evaluations": 2070,
+      "held_out_instances_used": 0
+    },
+    {
+      "policy_key": "one_hot_p2",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "candidate_id": "one_hot_p2_cand_00_centroid",
+      "candidate_type": "group_balanced_centroid",
+      "source_instance_index": -1,
+      "source_instance_id": "group_balanced_centroid",
+      "selected_normalized_params": [
+        4.014649999514992,
+        1.6786347676922087,
+        4.754658525140152,
+        6.091023821274478
+      ],
+      "selected_normalized_gammas": [
+        4.014649999514992,
+        1.6786347676922087
+      ],
+      "selected_normalized_betas": [
+        4.754658525140152,
+        6.091023821274478
+      ],
+      "denormalization_rule": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+      "mixer_total_width_delta": 6.9282032302755105,
+      "example_bd_anchor_circuit_gammas": [
+        0.11017550570113667,
+        0.04606738680590891
+      ],
+      "example_bd_anchor_circuit_betas": [
+        0.6862758448486038,
+        0.8791635607133105
+      ],
+      "group_weighted_j_train": 0.1889389000595865,
+      "group_weighted_opt_prob": 0.05252495986844545,
+      "per_group_training_scores": [
+        {
+          "sequence_group": "A->A",
+          "mean_normalized_cost": 0.10425886971482516,
+          "mean_optimal_probability": 0.027646367141372762
+        },
+        {
+          "sequence_group": "A->B",
+          "mean_normalized_cost": 0.11563304696644587,
+          "mean_optimal_probability": 0.06775995120112699
+        },
+        {
+          "sequence_group": "A->C",
+          "mean_normalized_cost": 0.10289923882142014,
+          "mean_optimal_probability": 0.13819822132068982
+        },
+        {
+          "sequence_group": "B->D",
+          "mean_normalized_cost": 0.27631802914005615,
+          "mean_optimal_probability": 0.010834642368104774
+        },
+        {
+          "sequence_group": "B->E",
+          "mean_normalized_cost": 0.27657414289419585,
+          "mean_optimal_probability": 0.003666921359875701
+        },
+        {
+          "sequence_group": "C->A",
+          "mean_normalized_cost": 0.10049107846792411,
+          "mean_optimal_probability": 0.139466116570972
+        },
+        {
+          "sequence_group": "C->C",
+          "mean_normalized_cost": 0.09225994221541407,
+          "mean_optimal_probability": 0.19217891677622115
+        },
+        {
+          "sequence_group": "D->A",
+          "mean_normalized_cost": 0.11666484140453544,
+          "mean_optimal_probability": 0.06268039942073793
+        },
+        {
+          "sequence_group": "D->B",
+          "mean_normalized_cost": 0.2953027700052073,
+          "mean_optimal_probability": 0.006201480811932986
+        },
+        {
+          "sequence_group": "D->C",
+          "mean_normalized_cost": 0.1140171202701602,
+          "mean_optimal_probability": 0.02367161432929087
+        },
+        {
+          "sequence_group": "D->E",
+          "mean_normalized_cost": 0.3397647971828188,
+          "mean_optimal_probability": 0.0007356670767357417
+        },
+        {
+          "sequence_group": "E->A",
+          "mean_normalized_cost": 0.11654907057471843,
+          "mean_optimal_probability": 0.0106515070899892
+        },
+        {
+          "sequence_group": "E->C",
+          "mean_normalized_cost": 0.1139615158291103,
+          "mean_optimal_probability": 0.0035956321632376735
+        },
+        {
+          "sequence_group": "E->D",
+          "mean_normalized_cost": 0.3320305376111669,
+          "mean_optimal_probability": 0.05041963470448128
+        },
+        {
+          "sequence_group": "E->E",
+          "mean_normalized_cost": 0.33735849979579835,
+          "mean_optimal_probability": 0.0501673256919129
+        }
+      ],
+      "tie_break_info": {
+        "tie_tolerance": 1e-12,
+        "candidates_within_j_tolerance": 1,
+        "runner_up_j_train": 0.19361574944561413,
+        "j_train_margin_over_runner_up": 0.004676849386027637
+      },
+      "candidate_pool_size": 46,
+      "candidate_instance_evaluations": 2070,
+      "held_out_instances_used": 0
+    },
+    {
+      "policy_key": "domain_wall_p1",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        5.783185307179586,
+        0.0
+      ],
+      "selected_normalized_gammas": [
+        5.783185307179586
+      ],
+      "selected_normalized_betas": [
+        0.0
+      ],
+      "denormalization_rule": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+      "mixer_total_width_delta": 6.9282032302755105,
+      "example_bd_anchor_circuit_gammas": [
+        0.1587100658485472
+      ],
+      "example_bd_anchor_circuit_betas": [
+        0.0
+      ],
+      "group_weighted_j_train": 0.2962893689103781,
+      "group_weighted_opt_prob": 0.03999999999999972,
+      "per_group_training_scores": [
+        {
+          "sequence_group": "A->A",
+          "mean_normalized_cost": 0.2396346222600291,
+          "mean_optimal_probability": 0.03999999999999981
+        },
+        {
+          "sequence_group": "A->B",
+          "mean_normalized_cost": 0.23946699662244894,
+          "mean_optimal_probability": 0.03999999999999982
+        },
+        {
+          "sequence_group": "A->C",
+          "mean_normalized_cost": 0.24005787139578347,
+          "mean_optimal_probability": 0.03999999999999979
+        },
+        {
+          "sequence_group": "B->D",
+          "mean_normalized_cost": 0.358183712214577,
+          "mean_optimal_probability": 0.03999999999999979
+        },
+        {
+          "sequence_group": "B->E",
+          "mean_normalized_cost": 0.35736054188062605,
+          "mean_optimal_probability": 0.03999999999999975
+        },
+        {
+          "sequence_group": "C->A",
+          "mean_normalized_cost": 0.23772220672265376,
+          "mean_optimal_probability": 0.039999999999999786
+        },
+        {
+          "sequence_group": "C->C",
+          "mean_normalized_cost": 0.22708738466988196,
+          "mean_optimal_probability": 0.039999999999999765
+        },
+        {
+          "sequence_group": "D->A",
+          "mean_normalized_cost": 0.23934777090181147,
+          "mean_optimal_probability": 0.03999999999999972
+        },
+        {
+          "sequence_group": "D->B",
+          "mean_normalized_cost": 0.3669127234360672,
+          "mean_optimal_probability": 0.039999999999999765
+        },
+        {
+          "sequence_group": "D->C",
+          "mean_normalized_cost": 0.2336503754172613,
+          "mean_optimal_probability": 0.03999999999999974
+        },
+        {
+          "sequence_group": "D->E",
+          "mean_normalized_cost": 0.4123788634465506,
+          "mean_optimal_probability": 0.03999999999999971
+        },
+        {
+          "sequence_group": "E->A",
+          "mean_normalized_cost": 0.23926087185532355,
+          "mean_optimal_probability": 0.039999999999999675
+        },
+        {
+          "sequence_group": "E->C",
+          "mean_normalized_cost": 0.2336942930772561,
+          "mean_optimal_probability": 0.03999999999999964
+        },
+        {
+          "sequence_group": "E->D",
+          "mean_normalized_cost": 0.40907353273769204,
+          "mean_optimal_probability": 0.039999999999999584
+        },
+        {
+          "sequence_group": "E->E",
+          "mean_normalized_cost": 0.4105087670177085,
+          "mean_optimal_probability": 0.03999999999999956
+        }
+      ],
+      "tie_break_info": {
+        "tie_tolerance": 1e-12,
+        "candidates_within_j_tolerance": 9,
+        "runner_up_j_train": 0.2962893689103781,
+        "j_train_margin_over_runner_up": 0.0
+      },
+      "candidate_pool_size": 46,
+      "candidate_instance_evaluations": 2070,
+      "held_out_instances_used": 0
+    },
+    {
+      "policy_key": "domain_wall_p2",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "candidate_id": "domain_wall_p2_cand_00_centroid",
+      "candidate_type": "group_balanced_centroid",
+      "source_instance_index": -1,
+      "source_instance_id": "group_balanced_centroid",
+      "selected_normalized_params": [
+        4.014693347474712,
+        1.6787026937721279,
+        4.754665725880586,
+        6.091021079861226
+      ],
+      "selected_normalized_gammas": [
+        4.014693347474712,
+        1.6787026937721279
+      ],
+      "selected_normalized_betas": [
+        4.754665725880586,
+        6.091021079861226
+      ],
+      "denormalization_rule": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+      "mixer_total_width_delta": 6.9282032302755105,
+      "example_bd_anchor_circuit_gammas": [
+        0.11017669531502178,
+        0.046069250926120214
+      ],
+      "example_bd_anchor_circuit_betas": [
+        0.6862768841859608,
+        0.8791631650243907
+      ],
+      "group_weighted_j_train": 0.18893875827396897,
+      "group_weighted_opt_prob": 0.052524671077554666,
+      "per_group_training_scores": [
+        {
+          "sequence_group": "A->A",
+          "mean_normalized_cost": 0.10425904545148856,
+          "mean_optimal_probability": 0.027646838630163168
+        },
+        {
+          "sequence_group": "A->B",
+          "mean_normalized_cost": 0.11563487777309027,
+          "mean_optimal_probability": 0.06775970547634896
+        },
+        {
+          "sequence_group": "A->C",
+          "mean_normalized_cost": 0.10290038942980421,
+          "mean_optimal_probability": 0.13819829027954791
+        },
+        {
+          "sequence_group": "B->D",
+          "mean_normalized_cost": 0.27631562487034106,
+          "mean_optimal_probability": 0.010835411398605268
+        },
+        {
+          "sequence_group": "B->E",
+          "mean_normalized_cost": 0.27657166774836073,
+          "mean_optimal_probability": 0.0036673186519155625
+        },
+        {
+          "sequence_group": "C->A",
+          "mean_normalized_cost": 0.10049216994738586,
+          "mean_optimal_probability": 0.13946623296955063
+        },
+        {
+          "sequence_group": "C->C",
+          "mean_normalized_cost": 0.09225988213566495,
+          "mean_optimal_probability": 0.19216964148396065
+        },
+        {
+          "sequence_group": "D->A",
+          "mean_normalized_cost": 0.1166667074403801,
+          "mean_optimal_probability": 0.0626800139889495
+        },
+        {
+          "sequence_group": "D->B",
+          "mean_normalized_cost": 0.29530001575457715,
+          "mean_optimal_probability": 0.0062019153362837575
+        },
+        {
+          "sequence_group": "D->C",
+          "mean_normalized_cost": 0.11401858531053977,
+          "mean_optimal_probability": 0.023670283600661864
+        },
+        {
+          "sequence_group": "D->E",
+          "mean_normalized_cost": 0.3397630406092908,
+          "mean_optimal_probability": 0.0007355663098604663
+        },
+        {
+          "sequence_group": "E->A",
+          "mean_normalized_cost": 0.11655093822727845,
+          "mean_optimal_probability": 0.010651469272720891
+        },
+        {
+          "sequence_group": "E->C",
+          "mean_normalized_cost": 0.11396296227460694,
+          "mean_optimal_probability": 0.0035954257919810894
+        },
+        {
+          "sequence_group": "E->D",
+          "mean_normalized_cost": 0.3320287752875693,
+          "mean_optimal_probability": 0.05042214423425262
+        },
+        {
+          "sequence_group": "E->E",
+          "mean_normalized_cost": 0.3373566918491564,
+          "mean_optimal_probability": 0.05016980873851756
+        }
+      ],
+      "tie_break_info": {
+        "tie_tolerance": 1e-12,
+        "candidates_within_j_tolerance": 1,
+        "runner_up_j_train": 0.1936155352834925,
+        "j_train_margin_over_runner_up": 0.004676777009523542
+      },
+      "candidate_pool_size": 46,
+      "candidate_instance_evaluations": 2070,
+      "held_out_instances_used": 0
+    },
+    {
+      "policy_key": "binary_grover_p1",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 0,
+      "source_instance_id": "cp13_A_A_r0",
+      "selected_normalized_params": [
+        5.783185307179586,
+        3.3443599229673008e-18
+      ],
+      "selected_normalized_gammas": [
+        5.783185307179586
+      ],
+      "selected_normalized_betas": [
+        3.3443599229673008e-18
+      ],
+      "denormalization_rule": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+      "mixer_total_width_delta": 2.0,
+      "example_bd_anchor_circuit_gammas": [
+        0.1587100658485472
+      ],
+      "example_bd_anchor_circuit_betas": [
+        1.6721799614836504e-18
+      ],
+      "group_weighted_j_train": 0.29628936891037966,
+      "group_weighted_opt_prob": 0.039999999999999994,
+      "per_group_training_scores": [
+        {
+          "sequence_group": "A->A",
+          "mean_normalized_cost": 0.23963462226003032,
+          "mean_optimal_probability": 0.040000000000000084
+        },
+        {
+          "sequence_group": "A->B",
+          "mean_normalized_cost": 0.2394669966224502,
+          "mean_optimal_probability": 0.03999999999999997
+        },
+        {
+          "sequence_group": "A->C",
+          "mean_normalized_cost": 0.2400578713957847,
+          "mean_optimal_probability": 0.040000000000000084
+        },
+        {
+          "sequence_group": "B->D",
+          "mean_normalized_cost": 0.35818371221457906,
+          "mean_optimal_probability": 0.03999999999999984
+        },
+        {
+          "sequence_group": "B->E",
+          "mean_normalized_cost": 0.357360541880628,
+          "mean_optimal_probability": 0.03999999999999999
+        },
+        {
+          "sequence_group": "C->A",
+          "mean_normalized_cost": 0.23772220672265507,
+          "mean_optimal_probability": 0.040000000000000036
+        },
+        {
+          "sequence_group": "C->C",
+          "mean_normalized_cost": 0.22708738466988287,
+          "mean_optimal_probability": 0.04000000000000001
+        },
+        {
+          "sequence_group": "D->A",
+          "mean_normalized_cost": 0.23934777090181283,
+          "mean_optimal_probability": 0.03999999999999999
+        },
+        {
+          "sequence_group": "D->B",
+          "mean_normalized_cost": 0.36691272343606945,
+          "mean_optimal_probability": 0.03999999999999989
+        },
+        {
+          "sequence_group": "D->C",
+          "mean_normalized_cost": 0.2336503754172626,
+          "mean_optimal_probability": 0.04000000000000001
+        },
+        {
+          "sequence_group": "D->E",
+          "mean_normalized_cost": 0.4123788634465529,
+          "mean_optimal_probability": 0.03999999999999985
+        },
+        {
+          "sequence_group": "E->A",
+          "mean_normalized_cost": 0.239260871855325,
+          "mean_optimal_probability": 0.04000000000000011
+        },
+        {
+          "sequence_group": "E->C",
+          "mean_normalized_cost": 0.2336942930772574,
+          "mean_optimal_probability": 0.04000000000000007
+        },
+        {
+          "sequence_group": "E->D",
+          "mean_normalized_cost": 0.4090735327376944,
+          "mean_optimal_probability": 0.04000000000000006
+        },
+        {
+          "sequence_group": "E->E",
+          "mean_normalized_cost": 0.41050876701771105,
+          "mean_optimal_probability": 0.040000000000000084
+        }
+      ],
+      "tie_break_info": {
+        "tie_tolerance": 1e-12,
+        "candidates_within_j_tolerance": 24,
+        "runner_up_j_train": 0.29628936891037966,
+        "j_train_margin_over_runner_up": 0.0
+      },
+      "candidate_pool_size": 46,
+      "candidate_instance_evaluations": 2070,
+      "held_out_instances_used": 0
+    },
+    {
+      "policy_key": "binary_grover_p2",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "candidate_id": "binary_grover_p2_cand_07_cp13_A_C_r0",
+      "candidate_type": "training_instance_optimal",
+      "source_instance_index": 6,
+      "source_instance_id": "cp13_A_C_r0",
+      "selected_normalized_params": [
+        1.3503883193854387,
+        0.0,
+        4.634759958772582,
+        5.542886206601758
+      ],
+      "selected_normalized_gammas": [
+        1.3503883193854387,
+        0.0
+      ],
+      "selected_normalized_betas": [
+        4.634759958772582,
+        5.542886206601758
+      ],
+      "denormalization_rule": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+      "mixer_total_width_delta": 2.0,
+      "example_bd_anchor_circuit_gammas": [
+        0.03705919968096167,
+        0.0
+      ],
+      "example_bd_anchor_circuit_betas": [
+        2.317379979386291,
+        2.771443103300879
+      ],
+      "group_weighted_j_train": 0.11911016173713564,
+      "group_weighted_opt_prob": 0.06775180235132748,
+      "per_group_training_scores": [
+        {
+          "sequence_group": "A->A",
+          "mean_normalized_cost": 0.08999765694595362,
+          "mean_optimal_probability": 0.06316478394492399
+        },
+        {
+          "sequence_group": "A->B",
+          "mean_normalized_cost": 0.04599719037528791,
+          "mean_optimal_probability": 0.05494463896388305
+        },
+        {
+          "sequence_group": "A->C",
+          "mean_normalized_cost": 0.05596858469456536,
+          "mean_optimal_probability": 0.05683406993742288
+        },
+        {
+          "sequence_group": "B->D",
+          "mean_normalized_cost": 0.19830661133536434,
+          "mean_optimal_probability": 0.0785851647433782
+        },
+        {
+          "sequence_group": "B->E",
+          "mean_normalized_cost": 0.1967830309426534,
+          "mean_optimal_probability": 0.07824468722769627
+        },
+        {
+          "sequence_group": "C->A",
+          "mean_normalized_cost": 0.054368485742816164,
+          "mean_optimal_probability": 0.05667582655178214
+        },
+        {
+          "sequence_group": "C->C",
+          "mean_normalized_cost": 0.07521585194010058,
+          "mean_optimal_probability": 0.06131606198301326
+        },
+        {
+          "sequence_group": "D->A",
+          "mean_normalized_cost": 0.04546138657453863,
+          "mean_optimal_probability": 0.05484274265899769
+        },
+        {
+          "sequence_group": "D->B",
+          "mean_normalized_cost": 0.210078309950402,
+          "mean_optimal_probability": 0.08078030453253031
+        },
+        {
+          "sequence_group": "D->C",
+          "mean_normalized_cost": 0.04438456849651207,
+          "mean_optimal_probability": 0.054797281002043584
+        },
+        {
+          "sequence_group": "D->E",
+          "mean_normalized_cost": 0.22698310205752134,
+          "mean_optimal_probability": 0.08907660716109315
+        },
+        {
+          "sequence_group": "E->A",
+          "mean_normalized_cost": 0.04535655740086711,
+          "mean_optimal_probability": 0.054832353811085886
+        },
+        {
+          "sequence_group": "E->C",
+          "mean_normalized_cost": 0.044604842270435464,
+          "mean_optimal_probability": 0.05483815329320746
+        },
+        {
+          "sequence_group": "E->D",
+          "mean_normalized_cost": 0.22527087103266555,
+          "mean_optimal_probability": 0.08852144067596425
+        },
+        {
+          "sequence_group": "E->E",
+          "mean_normalized_cost": 0.2278753762973508,
+          "mean_optimal_probability": 0.08882291878289016
+        }
+      ],
+      "tie_break_info": {
+        "tie_tolerance": 1e-12,
+        "candidates_within_j_tolerance": 1,
+        "runner_up_j_train": 0.123164998375677,
+        "j_train_margin_over_runner_up": 0.004054836638541365
+      },
+      "candidate_pool_size": 46,
+      "candidate_instance_evaluations": 2070,
+      "held_out_instances_used": 0
+    }
+  ]
+}

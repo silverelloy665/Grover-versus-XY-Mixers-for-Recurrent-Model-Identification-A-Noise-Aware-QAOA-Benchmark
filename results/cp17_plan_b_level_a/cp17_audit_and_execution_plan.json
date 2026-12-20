@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17",
+  "created_utc": "2026-12-20T14:41:47.632377+00:00",
+  "plan_id": "Plan_B_Level_A_Ideal_Optimization_And_H6_Selection",
+  "preregistered_budget": {
+    "train_groups": 15,
+    "train_instances": 45,
+    "held_out_groups_excluded": 10,
+    "held_out_instances_excluded": 30,
+    "optimization_problems": 270,
+    "restarts_per_problem": 8,
+    "total_restarts": 2160,
+    "max_evals_per_restart": 250,
+    "max_primary_cobyla_evals": 540000,
+    "h6_candidates_per_pair": 46,
+    "h6_candidate_instance_evaluations": 12420
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": "1.0.0",
+  "held_out_instances_used": 0,
+  "summaries": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "regime": "parameter_free_baseline_training_only",
+      "num_groups": 15,
+      "num_instances": 45,
+      "group_weighted_normalized_cost": 0.2962893689103767,
+      "group_weighted_normalized_cost_std": 0.07743536391201507,
+      "group_weighted_opt_prob": 0.03999999999999964,
+      "group_weighted_opt_prob_std": 1.7660619359815297e-16,
+      "group_weighted_expected_cost": 446.5552938559229
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "regime": "training_instance_optima_vs_selected_shared_policy",
+      "individual_optima": {
+        "num_groups": 15,
+        "num_instances": 45,
+        "group_weighted_normalized_cost": 0.21736071613120955,
+        "group_weighted_normalized_cost_std": 0.1426896135268386,
+        "group_weighted_opt_prob": 0.037944243178672746,
+        "group_weighted_opt_prob_std": 0.03364386924917193,
+        "group_weighted_expected_cost": 231.18807338243548
+      },
+      "selected_shared_policy": {
+        "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+        "candidate_type": "training_instance_optimal",
+        "group_weighted_j_train": 0.2962893689103767,
+        "group_weighted_opt_prob": 0.03999999999999964
+      },
+      "shared_minus_individual_j_train": 0.07892865277916716
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "regime": "training_instance_optima_vs_selected_shared_policy",
+      "individual_optima": {
+        "num_groups": 15,
+        "num_instances": 45,
+        "group_weighted_normalized_cost": 0.10687436568117932,
+        "group_weighted_normalized_cost_std": 0.09455447235700094,
+        "group_weighted_opt_prob": 0.10266659261620467,
+        "group_weighted_opt_prob_std": 0.09126180431532337,
+        "group_weighted_expected_cost": 63.2872386471398
+      },
+      "selected_shared_policy": {
+        "candidate_id": "one_hot_p2_cand_00_centroid",
+        "candidate_type": "group_balanced_centroid",
+        "group_weighted_j_train": 0.1889389000595865,
+        "group_weighted_opt_prob": 0.05252495986844545
+      },
+      "shared_minus_individual_j_train": 0.08206453437840718
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "regime": "parameter_free_baseline_training_only",
+      "num_groups": 15,
+      "num_instances": 45,
+      "group_weighted_normalized_cost": 0.2962893689103781,
+      "group_weighted_normalized_cost_std": 0.07743536391201522,
+      "group_weighted_opt_prob": 0.03999999999999972,
+      "group_weighted_opt_prob_std": 8.119649560733089e-17,
+      "group_weighted_expected_cost": 446.5552938559254
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "regime": "training_instance_optima_vs_selected_shared_policy",
+      "individual_optima": {
+        "num_groups": 15,
+        "num_instances": 45,
+        "group_weighted_normalized_cost": 0.21736071612835778,
+        "group_weighted_normalized_cost_std": 0.14268961352807424,
+        "group_weighted_opt_prob": 0.03794419917877986,
+        "group_weighted_opt_prob_std": 0.03364388272962011,
+        "group_weighted_expected_cost": 231.1880733413483
+      },
+      "selected_shared_policy": {
+        "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+        "candidate_type": "training_instance_optimal",
+        "group_weighted_j_train": 0.2962893689103781,
+        "group_weighted_opt_prob": 0.03999999999999972
+      },
+      "shared_minus_individual_j_train": 0.07892865278202033
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "regime": "training_instance_optima_vs_selected_shared_policy",
+      "individual_optima": {
+        "num_groups": 15,
+        "num_instances": 45,
+        "group_weighted_normalized_cost": 0.10687433686585715,
+        "group_weighted_normalized_cost_std": 0.09455449369053158,
+        "group_weighted_opt_prob": 0.10266488806505987,
+        "group_weighted_opt_prob_std": 0.09125836620324995,
+        "group_weighted_expected_cost": 63.28722590079146
+      },
+      "selected_shared_policy": {
+        "candidate_id": "domain_wall_p2_cand_00_centroid",
+        "candidate_type": "group_balanced_centroid",
+        "group_weighted_j_train": 0.18893875827396897,
+        "group_weighted_opt_prob": 0.052524671077554666
+      },
+      "shared_minus_individual_j_train": 0.08206442140811182
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "regime": "parameter_free_baseline_training_only",
+      "num_groups": 15,
+      "num_instances": 45,
+      "group_weighted_normalized_cost": 0.2962893689103801,
+      "group_weighted_normalized_cost_std": 0.07743536391201568,
+      "group_weighted_opt_prob": 0.04000000000000002,
+      "group_weighted_opt_prob_std": 4.400281157190035e-17,
+      "group_weighted_expected_cost": 446.55529385592837
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "regime": "training_instance_optima_vs_selected_shared_policy",
+      "individual_optima": {
+        "num_groups": 15,
+        "num_instances": 45,
+        "group_weighted_normalized_cost": 0.21921684965430915,
+        "group_weighted_normalized_cost_std": 0.15182921303852095,
+        "group_weighted_opt_prob": 0.035566919154545115,
+        "group_weighted_opt_prob_std": 0.0052046538914053316,
+        "group_weighted_expected_cost": 221.61981384306767
+      },
+      "selected_shared_policy": {
+        "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+        "candidate_type": "training_instance_optimal",
+        "group_weighted_j_train": 0.29628936891037966,
+        "group_weighted_opt_prob": 0.039999999999999994
+      },
+      "shared_minus_individual_j_train": 0.0770725192560705
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "regime": "training_instance_optima_vs_selected_shared_policy",
+      "individual_optima": {
+        "num_groups": 15,
+        "num_instances": 45,
+        "group_weighted_normalized_cost": 0.07310224792512991,
+        "group_weighted_normalized_cost_std": 0.045942691124782116,
+        "group_weighted_opt_prob": 0.09527213893213574,
+        "group_weighted_opt_prob_std": 0.042069273642579307,
+        "group_weighted_expected_cost": 85.60804163224758
+      },
+      "selected_shared_policy": {
+        "candidate_id": "binary_grover_p2_cand_07_cp13_A_C_r0",
+        "candidate_type": "training_instance_optimal",
+        "group_weighted_j_train": 0.11911016173713564,
+        "group_weighted_opt_prob": 0.06775180235132748
+      },
+      "shared_minus_individual_j_train": 0.046007913812005724
+    }
+  ]
+}

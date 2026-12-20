@@ -64,6 +64,8 @@ results/*
 !results/cp16b_plan_a_held_out_inference/*
 !results/cp16b_1_statistical_audit/
 !results/cp16b_1_statistical_audit/*
+!results/cp17_plan_b_level_a/
+!results/cp17_plan_b_level_a/*
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz

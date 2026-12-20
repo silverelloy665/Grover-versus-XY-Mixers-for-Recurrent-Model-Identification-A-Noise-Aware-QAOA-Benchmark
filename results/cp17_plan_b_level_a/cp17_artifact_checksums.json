@@ -1,0 +1,29 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp17_plan_b_level_a/cp17_audit_and_execution_plan.json": "4d504196ed15db20cdee01d96b6dc862bf187cff74785c26acb79ed2398454ea",
+    "results/cp17_plan_b_level_a/cp17_execution_manifest.json": "26a4632ddca83e6a3e27bf72ff8f812a4acf2bb3cc57c124babc642bbb8d5253",
+    "results/cp17_plan_b_level_a/cp17_training_instance_mapping.json": "37521cb4be07686211aa546c4cb60d35708563f3f18f69e8f48cabbe9c5d62f6",
+    "results/cp17_plan_b_level_a/cp17_held_out_exclusion_report.json": "0f8602754ada07b001d5cd6ea5ec75abfdb83b830ab94284802faa2dc8c1b4ad",
+    "results/cp17_plan_b_level_a/cp17_optimization_config_and_seeds.json": "fb3d784e3562a0b6f835ff93feafb6a1870f6bf0994acd81f1accb9674a1b862",
+    "results/cp17_plan_b_level_a/cp17_per_restart_results.json": "d6c9176d1cfc61a6e48e98aa563ec02f90408140f0f25d02f26273c5eeca4242",
+    "results/cp17_plan_b_level_a/cp17_per_instance_best_results.json": "9039f0914a163d02a5b9886849a02bdacf775890986f077598c827770db204cb",
+    "results/cp17_plan_b_level_a/cp17_evaluation_count_ledger.json": "4e6f69c104e738cfc86c048b80c2d3185814f811ec58e34385783892fa64cbac",
+    "results/cp17_plan_b_level_a/cp17_h6_candidate_pool.json": "bfc802cfa449f3cd40c6ff68dadfd5ecdcb3835bf9dfde1ad0b789f383fee710",
+    "results/cp17_plan_b_level_a/cp17_h6_centroid_report.json": "55a8316f271d7d1d47a7453230e67ae6dc25c71a7cc19baed525d8e674457c1d",
+    "results/cp17_plan_b_level_a/cp17_h6_candidate_scoring.json": "f6d313723bb9ee7f17fcd9f33bde0a3af34a7e40354cd1e1f3ace2a0e0287a0f",
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+    "results/cp17_plan_b_level_a/cp17_p0_training_reference.json": "84cb39a583b6dbad45a172bfd300be06f188bbbe5716cbe454dd0b389722946c",
+    "results/cp17_plan_b_level_a/cp17_aggregate_training_results.json": "fa357cc37e41550f60f65f2fa1d947d0a968a6ca78c8f644f8e32a1957c98d66",
+    "results/cp17_plan_b_level_a/cp17_scientific_interpretation.json": "76561eebe73b5b1533d33bf20347358d61aabbb7f3a0b56eb7bb576875db7f03",
+    "results/cp17_plan_b_level_a/cp17_validation_report.json": "6274d101f33636a034cf31794b13f14fb1c5fc3413c6131e12dd8f603906bfa7",
+    "results/cp17_plan_b_level_a/cp17_resource_ledger.json": "6ff0a8029e683aed8381615b913a489d10ff490658534162b1a55c7f38ed347a",
+    "results/cp17_plan_b_level_a/cp17_per_instance_best_results.csv": "fc415fcfd33200cb8d56abbf1786f2dbda305eea274cc89e5b015094fab83b79"
+  },
+  "verified_upstream_sha256": {
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "results/cp14_experimental_protocol.json": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92",
+    "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd"
+  }
+}

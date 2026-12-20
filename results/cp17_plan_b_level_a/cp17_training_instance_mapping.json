@@ -1,0 +1,969 @@
+{
+  "schema_version": "1.0.0",
+  "num_train_groups": 15,
+  "train_groups": [
+    "A->A",
+    "A->B",
+    "A->C",
+    "B->D",
+    "B->E",
+    "C->A",
+    "C->C",
+    "D->A",
+    "D->B",
+    "D->C",
+    "D->E",
+    "E->A",
+    "E->C",
+    "E->D",
+    "E->E"
+  ],
+  "num_train_instances": 45,
+  "instances": [
+    {
+      "instance_index": 0,
+      "instance_id": "cp13_A_A_r0",
+      "sequence_group": "A->A",
+      "true_labels": [
+        "A",
+        "A"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13000,
+      "problem_optimizer_seed": 42,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 7.162225463372578e-05,
+      "classical_max_cost": 5905.966513734488,
+      "cost_range_r_c": 5905.966442112233,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 1,
+      "instance_id": "cp13_A_A_r1",
+      "sequence_group": "A->A",
+      "true_labels": [
+        "A",
+        "A"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13001,
+      "problem_optimizer_seed": 142,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 6.0932227117285914e-05,
+      "classical_max_cost": 5902.388918415261,
+      "cost_range_r_c": 5902.388857483034,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 2,
+      "instance_id": "cp13_A_A_r2",
+      "sequence_group": "A->A",
+      "true_labels": [
+        "A",
+        "A"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13002,
+      "problem_optimizer_seed": 242,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 3.540880350239153e-05,
+      "classical_max_cost": 5913.970872766746,
+      "cost_range_r_c": 5913.970837357942,
+      "classical_optimal_labels": [
+        "A",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 3,
+      "instance_id": "cp13_A_B_r0",
+      "sequence_group": "A->B",
+      "true_labels": [
+        "A",
+        "B"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13010,
+      "problem_optimizer_seed": 342,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05018768714094877,
+      "classical_max_cost": 3203.8520294709606,
+      "cost_range_r_c": 3203.80184178382,
+      "classical_optimal_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "instance_index": 4,
+      "instance_id": "cp13_A_B_r1",
+      "sequence_group": "A->B",
+      "true_labels": [
+        "A",
+        "B"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13011,
+      "problem_optimizer_seed": 442,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050066458746217506,
+      "classical_max_cost": 3199.4220763851736,
+      "cost_range_r_c": 3199.3720099264274,
+      "classical_optimal_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "instance_index": 5,
+      "instance_id": "cp13_A_B_r2",
+      "sequence_group": "A->B",
+      "true_labels": [
+        "A",
+        "B"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13012,
+      "problem_optimizer_seed": 542,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050013044793461,
+      "classical_max_cost": 3195.745046523366,
+      "cost_range_r_c": 3195.6950334785724,
+      "classical_optimal_labels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "instance_index": 6,
+      "instance_id": "cp13_A_C_r0",
+      "sequence_group": "A->C",
+      "true_labels": [
+        "A",
+        "C"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13020,
+      "problem_optimizer_seed": 642,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050071996849303746,
+      "classical_max_cost": 3407.02246660529,
+      "cost_range_r_c": 3406.9723946084405,
+      "classical_optimal_labels": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 7,
+      "instance_id": "cp13_A_C_r1",
+      "sequence_group": "A->C",
+      "true_labels": [
+        "A",
+        "C"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13021,
+      "problem_optimizer_seed": 742,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05005954660716219,
+      "classical_max_cost": 3408.026819559183,
+      "cost_range_r_c": 3407.9767600125756,
+      "classical_optimal_labels": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 8,
+      "instance_id": "cp13_A_C_r2",
+      "sequence_group": "A->C",
+      "true_labels": [
+        "A",
+        "C"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13022,
+      "problem_optimizer_seed": 842,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05003838494762643,
+      "classical_max_cost": 3404.6646790114264,
+      "cost_range_r_c": 3404.614640626479,
+      "classical_optimal_labels": [
+        "A",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 24,
+      "instance_id": "cp13_B_D_r0",
+      "sequence_group": "B->D",
+      "true_labels": [
+        "B",
+        "D"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 42,
+      "problem_optimizer_seed": 42,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050107636472650464,
+      "classical_max_cost": 36.48878766763291,
+      "cost_range_r_c": 36.43868003116026,
+      "classical_optimal_labels": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "instance_index": 25,
+      "instance_id": "cp13_B_D_r1",
+      "sequence_group": "B->D",
+      "true_labels": [
+        "B",
+        "D"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13081,
+      "problem_optimizer_seed": 2542,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050134449140320544,
+      "classical_max_cost": 36.44051596118297,
+      "cost_range_r_c": 36.390381512042644,
+      "classical_optimal_labels": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "instance_index": 26,
+      "instance_id": "cp13_B_D_r2",
+      "sequence_group": "B->D",
+      "true_labels": [
+        "B",
+        "D"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13082,
+      "problem_optimizer_seed": 2642,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050242763222178737,
+      "classical_max_cost": 36.52996620420723,
+      "cost_range_r_c": 36.47972344098505,
+      "classical_optimal_labels": [
+        "B",
+        "D"
+      ]
+    },
+    {
+      "instance_index": 27,
+      "instance_id": "cp13_B_E_r0",
+      "sequence_group": "B->E",
+      "true_labels": [
+        "B",
+        "E"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13090,
+      "problem_optimizer_seed": 2742,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05013778191310847,
+      "classical_max_cost": 36.194233918126265,
+      "cost_range_r_c": 36.14409613621316,
+      "classical_optimal_labels": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 28,
+      "instance_id": "cp13_B_E_r1",
+      "sequence_group": "B->E",
+      "true_labels": [
+        "B",
+        "E"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13091,
+      "problem_optimizer_seed": 2842,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.0501484091694986,
+      "classical_max_cost": 36.14256856124887,
+      "cost_range_r_c": 36.09242015207937,
+      "classical_optimal_labels": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 29,
+      "instance_id": "cp13_B_E_r2",
+      "sequence_group": "B->E",
+      "true_labels": [
+        "B",
+        "E"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13092,
+      "problem_optimizer_seed": 2942,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05003075454591433,
+      "classical_max_cost": 36.20879676460039,
+      "cost_range_r_c": 36.15876601005448,
+      "classical_optimal_labels": [
+        "B",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 30,
+      "instance_id": "cp13_C_A_r0",
+      "sequence_group": "C->A",
+      "true_labels": [
+        "C",
+        "A"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13100,
+      "problem_optimizer_seed": 3042,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05016600535302412,
+      "classical_max_cost": 4995.535081840471,
+      "cost_range_r_c": 4995.484915835118,
+      "classical_optimal_labels": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 31,
+      "instance_id": "cp13_C_A_r1",
+      "sequence_group": "C->A",
+      "true_labels": [
+        "C",
+        "A"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13101,
+      "problem_optimizer_seed": 3142,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05012661767615677,
+      "classical_max_cost": 4991.415209429392,
+      "cost_range_r_c": 4991.365082811716,
+      "classical_optimal_labels": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 32,
+      "instance_id": "cp13_C_A_r2",
+      "sequence_group": "C->A",
+      "true_labels": [
+        "C",
+        "A"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13102,
+      "problem_optimizer_seed": 3242,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050108384339786795,
+      "classical_max_cost": 4988.4520748474915,
+      "cost_range_r_c": 4988.401966463151,
+      "classical_optimal_labels": [
+        "C",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 36,
+      "instance_id": "cp13_C_C_r0",
+      "sequence_group": "C->C",
+      "true_labels": [
+        "C",
+        "C"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13120,
+      "problem_optimizer_seed": 3642,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.00018411685776612715,
+      "classical_max_cost": 800.5030739011144,
+      "cost_range_r_c": 800.5028897842566,
+      "classical_optimal_labels": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 37,
+      "instance_id": "cp13_C_C_r1",
+      "sequence_group": "C->C",
+      "true_labels": [
+        "C",
+        "C"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13121,
+      "problem_optimizer_seed": 3742,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.00012405334676072793,
+      "classical_max_cost": 801.8729804051999,
+      "cost_range_r_c": 801.8728563518531,
+      "classical_optimal_labels": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 38,
+      "instance_id": "cp13_C_C_r2",
+      "sequence_group": "C->C",
+      "true_labels": [
+        "C",
+        "C"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13122,
+      "problem_optimizer_seed": 3842,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 7.38217699952277e-05,
+      "classical_max_cost": 801.0324625419983,
+      "cost_range_r_c": 801.0323887202283,
+      "classical_optimal_labels": [
+        "C",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 45,
+      "instance_id": "cp13_D_A_r0",
+      "sequence_group": "D->A",
+      "true_labels": [
+        "D",
+        "A"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13150,
+      "problem_optimizer_seed": 4542,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050081922994114944,
+      "classical_max_cost": 4212.870073471486,
+      "cost_range_r_c": 4212.819991548492,
+      "classical_optimal_labels": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 46,
+      "instance_id": "cp13_D_A_r1",
+      "sequence_group": "D->A",
+      "true_labels": [
+        "D",
+        "A"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13151,
+      "problem_optimizer_seed": 4642,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05007972910753974,
+      "classical_max_cost": 4209.365356029493,
+      "cost_range_r_c": 4209.315276300385,
+      "classical_optimal_labels": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 47,
+      "instance_id": "cp13_D_A_r2",
+      "sequence_group": "D->A",
+      "true_labels": [
+        "D",
+        "A"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13152,
+      "problem_optimizer_seed": 4742,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05007560105228092,
+      "classical_max_cost": 4216.14290967369,
+      "cost_range_r_c": 4216.092834072638,
+      "classical_optimal_labels": [
+        "D",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 48,
+      "instance_id": "cp13_D_B_r0",
+      "sequence_group": "D->B",
+      "true_labels": [
+        "D",
+        "B"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13160,
+      "problem_optimizer_seed": 4842,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05010827969831221,
+      "classical_max_cost": 36.15378958269283,
+      "cost_range_r_c": 36.10368130299452,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "instance_index": 49,
+      "instance_id": "cp13_D_B_r1",
+      "sequence_group": "D->B",
+      "true_labels": [
+        "D",
+        "B"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13161,
+      "problem_optimizer_seed": 4942,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05004388157680224,
+      "classical_max_cost": 36.18689989274171,
+      "cost_range_r_c": 36.1368560111649,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "instance_index": 50,
+      "instance_id": "cp13_D_B_r2",
+      "sequence_group": "D->B",
+      "true_labels": [
+        "D",
+        "B"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13162,
+      "problem_optimizer_seed": 5042,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05004765309315138,
+      "classical_max_cost": 36.10962328285382,
+      "cost_range_r_c": 36.059575629760666,
+      "classical_optimal_labels": [
+        "D",
+        "B"
+      ]
+    },
+    {
+      "instance_index": 51,
+      "instance_id": "cp13_D_C_r0",
+      "sequence_group": "D->C",
+      "true_labels": [
+        "D",
+        "C"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13170,
+      "problem_optimizer_seed": 5142,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.0501630990858012,
+      "classical_max_cost": 431.1105123007103,
+      "cost_range_r_c": 431.0603492016245,
+      "classical_optimal_labels": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 52,
+      "instance_id": "cp13_D_C_r1",
+      "sequence_group": "D->C",
+      "true_labels": [
+        "D",
+        "C"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13171,
+      "problem_optimizer_seed": 5242,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050086682374520144,
+      "classical_max_cost": 430.41386910474546,
+      "cost_range_r_c": 430.36378242237095,
+      "classical_optimal_labels": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 53,
+      "instance_id": "cp13_D_C_r2",
+      "sequence_group": "D->C",
+      "true_labels": [
+        "D",
+        "C"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13172,
+      "problem_optimizer_seed": 5342,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.0500624099159959,
+      "classical_max_cost": 430.9309878194634,
+      "cost_range_r_c": 430.8809254095474,
+      "classical_optimal_labels": [
+        "D",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 57,
+      "instance_id": "cp13_D_E_r0",
+      "sequence_group": "D->E",
+      "true_labels": [
+        "D",
+        "E"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13190,
+      "problem_optimizer_seed": 5742,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.04156303179125405,
+      "classical_max_cost": 19.8932214801278,
+      "cost_range_r_c": 19.851658448336547,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "instance_index": 58,
+      "instance_id": "cp13_D_E_r1",
+      "sequence_group": "D->E",
+      "true_labels": [
+        "D",
+        "E"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13191,
+      "problem_optimizer_seed": 5842,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.04209297101892738,
+      "classical_max_cost": 19.89251632694593,
+      "cost_range_r_c": 19.850423355927003,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "instance_index": 59,
+      "instance_id": "cp13_D_E_r2",
+      "sequence_group": "D->E",
+      "true_labels": [
+        "D",
+        "E"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13192,
+      "problem_optimizer_seed": 5942,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.04200383413528232,
+      "classical_max_cost": 19.884506188805993,
+      "cost_range_r_c": 19.84250235467071,
+      "classical_optimal_labels": [
+        "D",
+        "D"
+      ]
+    },
+    {
+      "instance_index": 60,
+      "instance_id": "cp13_E_A_r0",
+      "sequence_group": "E->A",
+      "true_labels": [
+        "E",
+        "A"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13200,
+      "problem_optimizer_seed": 6042,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05026043344550538,
+      "classical_max_cost": 4407.388977405694,
+      "cost_range_r_c": 4407.338716972249,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 61,
+      "instance_id": "cp13_E_A_r1",
+      "sequence_group": "E->A",
+      "true_labels": [
+        "E",
+        "A"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13201,
+      "problem_optimizer_seed": 6142,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050042375869428384,
+      "classical_max_cost": 4415.15860373895,
+      "cost_range_r_c": 4415.10856136308,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 62,
+      "instance_id": "cp13_E_A_r2",
+      "sequence_group": "E->A",
+      "true_labels": [
+        "E",
+        "A"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13202,
+      "problem_optimizer_seed": 6242,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05009807869032226,
+      "classical_max_cost": 4402.54337528694,
+      "cost_range_r_c": 4402.49327720825,
+      "classical_optimal_labels": [
+        "E",
+        "A"
+      ]
+    },
+    {
+      "instance_index": 66,
+      "instance_id": "cp13_E_C_r0",
+      "sequence_group": "E->C",
+      "true_labels": [
+        "E",
+        "C"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13220,
+      "problem_optimizer_seed": 6642,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05016114577733036,
+      "classical_max_cost": 435.4345093392863,
+      "cost_range_r_c": 435.38434819350897,
+      "classical_optimal_labels": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 67,
+      "instance_id": "cp13_E_C_r1",
+      "sequence_group": "E->C",
+      "true_labels": [
+        "E",
+        "C"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13221,
+      "problem_optimizer_seed": 6742,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.05009612683732473,
+      "classical_max_cost": 435.612780260011,
+      "cost_range_r_c": 435.56268413317366,
+      "classical_optimal_labels": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 68,
+      "instance_id": "cp13_E_C_r2",
+      "sequence_group": "E->C",
+      "true_labels": [
+        "E",
+        "C"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13222,
+      "problem_optimizer_seed": 6842,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.050168817588613315,
+      "classical_max_cost": 437.1277072896854,
+      "cost_range_r_c": 437.0775384720968,
+      "classical_optimal_labels": [
+        "E",
+        "C"
+      ]
+    },
+    {
+      "instance_index": 69,
+      "instance_id": "cp13_E_D_r0",
+      "sequence_group": "E->D",
+      "true_labels": [
+        "E",
+        "D"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13230,
+      "problem_optimizer_seed": 6942,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.031561074448657064,
+      "classical_max_cost": 20.26892917727935,
+      "cost_range_r_c": 20.237368102830693,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 70,
+      "instance_id": "cp13_E_D_r1",
+      "sequence_group": "E->D",
+      "true_labels": [
+        "E",
+        "D"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13231,
+      "problem_optimizer_seed": 7042,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.03015267044506698,
+      "classical_max_cost": 20.272458832689722,
+      "cost_range_r_c": 20.242306162244656,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 71,
+      "instance_id": "cp13_E_D_r2",
+      "sequence_group": "E->D",
+      "true_labels": [
+        "E",
+        "D"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13232,
+      "problem_optimizer_seed": 7142,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 0.02935733578861648,
+      "classical_max_cost": 20.271561024750184,
+      "cost_range_r_c": 20.242203688961567,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 72,
+      "instance_id": "cp13_E_E_r0",
+      "sequence_group": "E->E",
+      "true_labels": [
+        "E",
+        "E"
+      ],
+      "realization_index": 0,
+      "split": "train",
+      "dataset_seed": 13240,
+      "problem_optimizer_seed": 7242,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 4.7323151140451304e-05,
+      "classical_max_cost": 20.26897074167472,
+      "cost_range_r_c": 20.26892341852358,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 73,
+      "instance_id": "cp13_E_E_r1",
+      "sequence_group": "E->E",
+      "true_labels": [
+        "E",
+        "E"
+      ],
+      "realization_index": 1,
+      "split": "train",
+      "dataset_seed": 13241,
+      "problem_optimizer_seed": 7342,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 4.557343711123655e-05,
+      "classical_max_cost": 20.27322721901063,
+      "cost_range_r_c": 20.273181645573516,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ]
+    },
+    {
+      "instance_index": 74,
+      "instance_id": "cp13_E_E_r2",
+      "sequence_group": "E->E",
+      "true_labels": [
+        "E",
+        "E"
+      ],
+      "realization_index": 2,
+      "split": "train",
+      "dataset_seed": 13242,
+      "problem_optimizer_seed": 7442,
+      "switching_penalty": 0.05,
+      "classical_min_cost": 1.5241623638013691e-05,
+      "classical_max_cost": 20.2695051725749,
+      "cost_range_r_c": 20.26948993095126,
+      "classical_optimal_labels": [
+        "E",
+        "E"
+      ]
+    }
+  ]
+}

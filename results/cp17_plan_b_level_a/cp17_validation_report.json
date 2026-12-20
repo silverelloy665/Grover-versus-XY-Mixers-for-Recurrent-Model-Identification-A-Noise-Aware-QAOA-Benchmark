@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "checks": {
+    "train_instances_eq_45": true,
+    "held_out_instances_eq_30_excluded": true,
+    "optimization_problems_eq_270": true,
+    "restarts_eq_2160": true,
+    "max_eval_cap_250_respected": true,
+    "h6_candidates_per_pair_eq_46": true,
+    "h6_scoring_evaluations_eq_12420": true,
+    "selected_policies_eq_6_held_out_zero": true,
+    "p0_training_reference_eq_135": true,
+    "zero_held_out_cost_access": true,
+    "zero_aer_zero_runtime_zero_qpu": true
+  }
+}

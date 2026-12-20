@@ -43,7 +43,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-16B.1)
+### Completed (CP-00 to CP-17)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
@@ -62,6 +62,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-15**: Executed Plan A Level A noiseless `Statevector` COBYLA optimization across all `90` training problems (`15` Plan A training instances × `3` encodings × `2` depths `p={1,2}`, `360` restarts, `23,834 / 72,000` actual/max COBYLA evals, `0` held-out leakage) and **H6** shared-policy candidate scoring (`1,440` candidate-instance evals, `104.574 s` total measured wall time across `8` workers; zero Aer/QPU runs) (`src/qaoa_model_selection/simulation/cp15_plan_a_level_a.py`, [`docs/cp15_plan_a_level_a.md`](docs/cp15_plan_a_level_a.md), [`results/cp15_plan_a_level_a/cp15_execution_manifest.json`](results/cp15_plan_a_level_a/cp15_execution_manifest.json), [`experiments/cp15_plan_a_level_a.py`](experiments/cp15_plan_a_level_a.py)).
 - **CP-16A**: Executed Plan A Level B frozen-calibration Aer `density_matrix` noise evaluation across all `270` primary circuits (`30` Plan A instances = `15` train + `15` held-out × `3` encodings × `3` depths `p={0,1,2}`) using `p=0` uniform baseline and frozen CP-15 policies on authoritative CP-10.3 layout `[140..122]` across `5` Aer seeds `(2000..2004)` × `2,048` shots (`1,350` runs, `2,764,800` shots, `571.34 s` wall time; `0` optimizer evals, `0` held-out hypothesis tests, `0` QPU jobs) (`src/qaoa_model_selection/simulation/cp16a_plan_a_level_b.py`, [`docs/cp16a_plan_a_level_b.md`](docs/cp16a_plan_a_level_b.md), [`results/cp16a_plan_a_level_b/cp16a_execution_manifest.json`](results/cp16a_plan_a_level_b/cp16a_execution_manifest.json), [`experiments/cp16a_plan_a_level_b.py`](experiments/cp16a_plan_a_level_b.py)).
 - **CP-16B / CP-16B.1**: Executed strictly offline Plan A held-out zero-shot evaluation and CP-14.2 statistical inference over the `5` held-out sequence groups (`15` held-out instances, `135` circuits), followed in CP-16B.1 by an independent from-scratch audit confirming numerical agreement to `<= 1.48e-12` across all `6` Holm-corrected **H2** feasibility contrasts (`df = 4`, `B = 2,000` cluster bootstrap `seed = 2026142`, all `p_holm <= 1.405e-04`), Kendall's $W = 1.0000$ at $p=1,2$, scale-heterogeneity diagnostics (`R_C`), explicit 5-point `D->E` / `E->D` non-recovery disclosures, and exploratory/descriptive reclassification of all `42` secondary vs-`p=0` $p$-values (`src/qaoa_model_selection/simulation/cp16b_held_out_inference.py`, `cp16b_1_audit.py`, [`docs/cp16b_plan_a_held_out_inference.md`](docs/cp16b_plan_a_held_out_inference.md), [`docs/cp16b_1_statistical_audit.md`](docs/cp16b_1_statistical_audit.md), [`experiments/cp16b_1_statistical_audit.py`](experiments/cp16b_1_statistical_audit.py)).
+- **CP-17**: Executed Plan B Level A noiseless `Statevector` COBYLA optimization across all `270` training problems (`45` Plan B training instances × `3` encodings × `2` depths `p={1,2}`, `2,160` restarts, `172,885 / 540,000` actual/max COBYLA evals, `0` held-out leakage), **H6** shared-policy selection (`12,420` candidate-instance evals across `46` candidates/pair, `725.07 s` wall time across `8` workers), and `135` training `p=0` baselines (`0` Aer/QPU runs) (`src/qaoa_model_selection/simulation/cp17_plan_b_level_a.py`, [`docs/cp17_plan_b_level_a.md`](docs/cp17_plan_b_level_a.md), [`results/cp17_plan_b_level_a/cp17_execution_manifest.json`](results/cp17_plan_b_level_a/cp17_execution_manifest.json), [`experiments/cp17_plan_b_level_a.py`](experiments/cp17_plan_b_level_a.py)).
 
 ### Proposed / Not Yet Implemented
 - Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
@@ -93,7 +94,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp15_plan_a_level_a.md
 │   ├── cp16a_plan_a_level_b.md
 │   ├── cp16b_plan_a_held_out_inference.md
-│   └── cp16b_1_statistical_audit.md
+│   ├── cp16b_1_statistical_audit.md
+│   └── cp17_plan_b_level_a.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
@@ -117,7 +119,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp15_plan_a_level_a.py
 │   ├── cp16a_plan_a_level_b.py
 │   ├── cp16b_held_out_inference.py
-│   └── cp16b_1_statistical_audit.py
+│   ├── cp16b_1_statistical_audit.py
+│   └── cp17_plan_b_level_a.py
 ├── results/                        # Simulation/hardware JSONs (CP-09–CP-12 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -155,6 +158,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── cp16a_plan_a_level_b.py
 │       │   ├── cp16b_held_out_inference.py
 │       │   ├── cp16b_1_audit.py
+│       │   ├── cp17_plan_b_level_a.py
 │       │   ├── hardware_pilot.py
 │       │   ├── matched_validation.py
 │       │   ├── noise_ablation.py
@@ -175,6 +179,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_cp16a_plan_a_level_b.py
 │   ├── test_cp16b_held_out_inference.py
 │   ├── test_cp16b_1_statistical_audit.py
+│   ├── test_cp17_plan_b_level_a.py
 │   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
@@ -277,4 +282,6 @@ python experiments/cp16a_plan_a_level_b.py
 python experiments/cp16b_held_out_inference.py
 # Offline CP-16B.1 independent statistical verification and scientific claims audit:
 python experiments/cp16b_1_statistical_audit.py
+# Plan B Level A noiseless Statevector optimization & H6 selection (270 problems, 12,420 H6 evals; zero Aer/QPU):
+python experiments/cp17_plan_b_level_a.py
 ```
