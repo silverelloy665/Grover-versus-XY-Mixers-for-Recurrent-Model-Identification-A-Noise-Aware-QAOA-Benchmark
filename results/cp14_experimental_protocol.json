@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "audit_revision": "CP-14.1",
-  "created_utc": "2026-12-19T19:02:52.937059+00:00",
+  "audit_revision": "CP-14.2",
+  "created_utc": "2026-12-20T12:03:42.982113+00:00",
   "execution_status": {
     "cp14_mode": "design_and_protocol_definition_only",
     "qaoa_optimization_executed": false,
@@ -96,14 +96,31 @@
       "id": "H2",
       "title": "Noisy feasibility separation",
       "status": "testable_primary",
-      "statement": "Under the frozen CP-10 ibm_fez noise model at p >= 1, P_feas exhibits consistent between-encoding ordering (binary_grover vs. domain_wall vs. one_hot) across held-out sequence groups.",
+      "statement": "Under the frozen CP-10 ibm_fez noise model at p in {1, 2}, held-out sequence-group-level feasibility probability differs consistently between encodings.",
       "operational_definition": {
-        "comparison_unit": "Held-out true two-window sequence group mean of pooled-shot P_feas across its 3 noise realizations at depth p in {1, 2}.",
-        "num_held_out_groups": 10,
-        "plan_a_subset_groups": 5,
-        "summary_statistic": "Kendall's coefficient of concordance W across the k=3 encodings (evaluated separately at p=1 and p=2), paired with pairwise group dominance counts and mean group differences Delta P_feas.",
-        "tie_handling": "Average mid-ranks (scipy rankdata method='average') with standard tie-correction factor in Kendall's W; exact pairwise ties (|diff| <= 1e-12) scored 0.5 and reported explicitly as strict_win/tie/loss.",
-        "uncertainty_reporting": "Paired group-level 95% Student-t CIs (df=9 for 10 held-out groups) for pairwise differences plus nonparametric group-cluster bootstrap (B=2000 resamples over held-out sequence groups) 95% percentile CI for Kendall's W and pairwise means."
+        "primary_estimand": "Depth-specific paired held-out sequence-group mean feasibility differences d_{g,a,b,p} = P_bar_{feas,a,g,p} - P_bar_{feas,b,g,p}, where P_bar_{feas,e,g,p} = (1/3) * sum_{r=1}^3 P_{feas,e,g,r,p}. Evaluated separately at p=1 and p=2 for all 3 pairs (one_hot vs domain_wall, one_hot vs binary_grover, domain_wall vs binary_grover); depths are never pooled.",
+        "independent_statistical_unit": "true_two_window_sequence_group",
+        "num_held_out_groups_plan_b": 10,
+        "df_paired_t_plan_b": 9,
+        "num_held_out_groups_plan_a": 5,
+        "df_paired_t_plan_a": 4,
+        "tie_tolerance": 1e-12,
+        "win_tie_loss_reporting": "Report strict_wins (d > 1e-12), ties (|d| <= 1e-12), strict_losses (d < -1e-12), and exact group count per depth and pair.",
+        "confidence_intervals": "Paired group-level 95% Student-t CI (df=4 for Plan A, df=9 for Plan B) and group-cluster percentile bootstrap 95% CI (B=2000 resamples retaining complete 3-realization groups, fixed seed=2026142).",
+        "multiple_comparisons": "Holm-Bonferroni step-down correction across the 6 primary pairwise comparisons (3 encoding pairs x 2 depths p=1,2), keeping unadjusted effect sizes and CIs visible regardless of adjusted p-values.",
+        "kendalls_w_secondary_descriptive": {
+          "status": "secondary_descriptive_only_not_primary_h2_measure",
+          "objects_ranked": [
+            "one_hot",
+            "domain_wall",
+            "binary_grover"
+          ],
+          "raters": "held_out_sequence_groups (5 raters in Plan A; 10 raters in Plan B)",
+          "ranking_rule": "Within each group, rank the 3 encodings on P_bar_{feas,e,g,p} with higher feasibility receiving better rank (rank 1); ties receive average mid-ranks.",
+          "tie_handling": "Standard tie-corrected Kendall's W within tolerance 1e-12, computed separately at p=1 and p=2.",
+          "uncertainty": "Group-cluster bootstrap 95% CI (B=2000, seed=2026142).",
+          "interpretation_limitation": "Measures agreement among held-out groups about relative encoding ordering; does not independently establish universal superiority."
+        }
       }
     },
     {
@@ -128,13 +145,31 @@
       "id": "H6",
       "title": "Grouped out-of-sample parameter transfer",
       "status": "testable_primary",
-      "statement": "Normalized parameters learned exclusively on the 15 training sequence groups improve E[C | F] and P* over p = 0 uniform baselines when transferred zero-shot to the 10 held-out sequence groups (analyzed at sequence-group level).",
+      "statement": "Normalized parameters learned exclusively on training sequence groups improve E[C | F] and P* over p = 0 uniform baselines when transferred zero-shot to held-out sequence groups (analyzed at sequence-group level).",
       "operational_definition": {
-        "training_objective": "Minimize instance-normalized Statevector expected cost C_tilde = (E[C] - C_min) / R_C via COBYLA within [0, 2*pi]^{2p}; per-instance restart selection picks the finite restart with minimum final_normalized_cost (tie-broken by highest final_optimal_probability, then lowest restart_index).",
-        "group_weighting_and_policy_criterion": "For candidate normalized parameters theta = (gamma_tilde, beta_tilde), score J_train(theta) = (1 / 15) * sum_{g in G_train} [(1 / 3) * sum_{i in g} C_tilde_i(gamma_tilde / R_{C,i}, beta_tilde / Delta_total)], giving each of the 15 training groups equal 1/15 weight. Candidate pool consists strictly of the 45 per-instance training-optimal vectors plus their group-balanced Euclidean centroid.",
-        "policy_tie_breaking": "If two candidates lie within 1e-12 on J_train, select highest training group-weighted mean P*, then lowest source instance_index (with centroid prioritized before individual indices on exact tie).",
-        "held_out_isolation": "The 30 held-out instances (10 groups) never influence restart selection, centroid calculation, candidate scoring, or tie-breaking.",
-        "p0_comparison_and_evaluation": "Freeze selected policy theta* per (encoding, p in {1, 2}), denormalize per held-out instance (gamma_tilde / R_{C,j}, beta_tilde / Delta_total), and test paired group-level differences in E[C | F] and P* vs. matched encoding p=0 uniform baseline |psi_0> across the 10 held-out groups (paired Student-t CIs, df=9)."
+        "training_objective": "Minimize instance-normalized Statevector expected cost C_tilde = (E[C] - C_min) / R_C via COBYLA over [0, 2*pi]^{2p}.",
+        "instance_restart_selection_order": [
+          "1. Lowest finite final_normalized_cost (comparing within 1e-12)",
+          "2. Highest final_optimal_probability P*",
+          "3. Lowest restart_index"
+        ],
+        "candidate_pool_and_group_balanced_centroid": "Candidate pool per (encoding, p) contains all training-instance-optimal vectors (15 in Plan A, 45 in Plan B) plus one group-balanced Euclidean centroid constructed by averaging the 3 instance vectors within each training group first, then averaging those group centroids equally (1/5 in Plan A, 1/15 in Plan B).",
+        "group_weighting": "Group-weighted training objective J_train(theta) weights each training sequence group equally (1/G_train), preventing replicate count or single instances such as B->D from dominating.",
+        "policy_tie_break_hierarchy": [
+          "1. Lowest equal-group-weighted training objective J_train (ties declared within tolerance 1e-12)",
+          "2. Highest equal-group-weighted training optimal probability P* (within 1e-12)",
+          "3. Group-balanced centroid strictly prioritized over individual-instance candidates",
+          "4. Lowest source_instance_index"
+        ],
+        "held_out_zero_shot_isolation": "Held-out instances (15 in Plan A, 30 in Plan B) never influence restart selection, centroid computation, candidate scoring, or tie-breaking; selected parameters are frozen prior to zero-shot evaluation.",
+        "p0_comparison_and_evaluation": "Evaluate frozen policy zero-shot on held-out instances via gamma_circuit = gamma_tilde / R_C and beta_circuit = beta_tilde / Delta_total; compare paired group-level differences against the matched encoding p=0 uniform baseline using exact group-level inference (df=4 Plan A, df=9 Plan B).",
+        "plan_b_secondary_oracle_isolation": {
+          "classification": "IN_SAMPLE_ORACLE_DIAGNOSTIC_NOT_GENERALIZATION",
+          "workload": "30 held-out instances x 3 encodings x 2 depths = 180 oracle problems (max 360,000 COBYLA evals; 180 Aer configs; 1,800 Aer runs; 3,686,400 shots).",
+          "influences_primary_policy": false,
+          "influences_primary_zero_shot_evaluation": false,
+          "reporting_requirement": "Must reside in isolated secondary_oracle_diagnostics section and never be mixed with primary zero-shot results or labeled generalization."
+        }
       }
     }
   ],
@@ -291,7 +326,14 @@
       "2. Select one frozen shared normalized parameter policy per (encoding, p) minimizing equal-weighted (1/15 per group) mean normalized objective across the 15 training sequence groups (anchoring B->D to 1/15 group weight).",
       "3. Freeze shared normalized angles and apply instance-specific denormalization (gamma_circuit = gamma_tilde / R_C, beta_circuit = beta_tilde / Delta_total) zero-shot to the 10 held-out test groups (30 instances) in Level A and Level B."
     ],
-    "secondary_design": "per_instance_ideal_optimization_ceiling (evaluated separately as an in-sample oracle upper bound to measure transfer gap; never labeled held-out generalization).",
+    "secondary_design": {
+      "name": "per_instance_ideal_optimization_oracle_diagnostic",
+      "classification": "IN_SAMPLE_ORACLE_DIAGNOSTIC_NOT_GENERALIZATION",
+      "applies_to_plan": "Plan_B_Full_Benchmark",
+      "influences_primary_policy": false,
+      "influences_primary_zero_shot_evaluation": false,
+      "description": "Independent per-instance held-out optimizations (180 problems, max 360,000 COBYLA evals, 180 Aer circuits, 1,800 Aer runs, 3,686,400 shots) evaluated strictly as isolated upper-bound oracle diagnostics in a separate secondary_oracle_diagnostics section; never mixed with primary shared-policy results or labeled generalization."
+    },
     "alternatives_considered": [
       "Raw B->D (CP-07) anchor transfer to all 75 instances (secondary comparator baseline).",
       "Pure per-instance optimization across all 75 instances (rejected as primary because it precludes out-of-sample generalization claims).",
@@ -378,11 +420,24 @@
     }
   },
   "statistical_analysis_plan": {
-    "independent_generalization_unit": "true_two_window_sequence_group (N_train=15, N_test=10; 3 realizations nested per group, averaged per group before group-level inference).",
-    "pairing_unit": "Same (instance_id, seed_schedule) across the three encodings for encoding contrasts.",
-    "confidence_intervals": "Held-out between-encoding contrasts use paired group-level Student-t intervals (df = N_groups - 1 = 9 on test; or df = 14 on train) supplemented by two-sample Newcombe-Wilson / multinomial bootstrap (B=2000) for per-instance shot uncertainty.",
-    "primary_hypothesis_family_for_multiplicity": "Holm-Bonferroni / Benjamini-Hochberg FDR applied strictly to the pre-specified primary held-out family: 3 pairwise encoding contrasts x 2 depths (p=1, 2) x 3 primary metrics (P_feas, P*, E[C|F]) = 18 hypotheses evaluated on the 10 held-out sequence groups (exploratory subgroup/correlational analyses kept separate and unadjusted or flagged exploratory).",
-    "held_out_limitation_preserved": "All test-set reports must explicitly retain that D->E and E->D are absent from the 10 held-out groups; held-out generalization is conditional on these 10 realized groups rather than difficulty-balanced.",
+    "independent_generalization_unit": "true_two_window_sequence_group (N_train=15, N_test=10 in Plan B; N_train=5, N_test=5 in Plan A; 3 realizations nested per group, averaged within group before group-level inference).",
+    "pairing_unit": "Same sequence group across encodings (paired differences d_{g,a,b,p}) and matched (instance_id, seed_schedule) across encodings.",
+    "confidence_intervals": "Held-out between-encoding contrasts use depth-specific paired group-level Student-t intervals (df = 4 for Plan A [5 groups]; df = 9 for Plan B [10 groups]) plus nonparametric group-cluster bootstrap 95% CIs (B=2000 resamples retaining all 3 realizations within each resampled group, fixed seed=2026142); per-instance shot uncertainty uses Newcombe-Wilson / multinomial bootstrap.",
+    "h2_multiplicity_family": "Holm-Bonferroni step-down correction applied across the 6 primary pairwise H2 comparisons (3 encoding pairs x 2 depths p=1,2), retaining unadjusted effect sizes and CIs.",
+    "secondary_kendalls_w": {
+      "status": "secondary_descriptive_only",
+      "objects_ranked": [
+        "one_hot",
+        "domain_wall",
+        "binary_grover"
+      ],
+      "raters_unit": "held_out_sequence_groups (5 in Plan A; 10 in Plan B)",
+      "higher_feasibility_gets_rank_1": true,
+      "tie_handling": "average mid-ranks with standard tie correction (tolerance 1e-12), computed separately at p=1 and p=2",
+      "bootstrap_resamples": 2000,
+      "bootstrap_seed": 2026142
+    },
+    "held_out_limitation_preserved": "All test-set reports must explicitly retain that D->E and E->D are absent from the 10 held-out groups; held-out generalization is conditional on these realized groups rather than difficulty-balanced.",
     "traceability_fields_required": [
       "instance_id",
       "encoding_name",
@@ -426,14 +481,15 @@
       },
       "optimizer_objective_evaluations": {
         "unit": "statevector_cobyla_objective_evaluations",
+        "evaluation_count_semantics": "maximum_permitted_evaluations_not_actual_measured",
         "primary_train_optimization_problems": 90,
         "primary_train_restarts": 360,
         "primary_train_max_evaluations": 72000,
         "secondary_test_oracle_problems": 0,
         "secondary_test_oracle_restarts": 0,
         "secondary_test_oracle_max_evaluations": 0,
-        "combined_optimizer_max_evaluations": 72000,
-        "note": "Count includes only COBYLA objective evaluations; never mixed with circuit configs or Aer shots."
+        "total_max_optimizer_evaluations": 72000,
+        "note": "Maximum permitted COBYLA objective evaluations only; never mixed with circuit configs, Aer runs, or shots."
       },
       "unique_circuit_configurations": {
         "unit": "unique_logical_and_transpiled_circuits",
@@ -443,34 +499,40 @@
           2
         ],
         "includes_p0_p1_p2": true,
-        "frozen_policy_eval_circuits_total": 270,
-        "frozen_policy_eval_circuits_train": 135,
-        "frozen_policy_eval_circuits_test": 135,
-        "frozen_policy_eval_circuits_per_depth": 90,
-        "secondary_oracle_eval_circuits_test": 0,
-        "note": "Zero-shot Level A and Level B evaluate the exact same frozen-policy circuit set across p=0, 1, 2."
+        "primary_circuit_configurations": 270,
+        "primary_circuit_configurations_train": 135,
+        "primary_circuit_configurations_test": 135,
+        "primary_circuit_configurations_per_depth": 90,
+        "additional_oracle_circuit_configurations": 0,
+        "total_circuit_configurations": 270,
+        "note": "Primary zero-shot evaluation covers p=0, 1, 2; additional oracle circuits (Plan B only) cover per-instance held-out p=1, 2."
       },
       "aer_simulation_runs": {
         "unit": "aer_density_matrix_simulator_executions",
-        "unique_transpiled_circuits": 270,
-        "repetitions_per_circuit": 5,
-        "total_aer_runs": 1350
+        "primary_aer_runs": 1350,
+        "additional_oracle_aer_runs": 0,
+        "total_aer_runs": 1350,
+        "repetitions_per_circuit": 5
       },
       "shots": {
         "unit": "measurement_shots",
         "shots_per_aer_run": 2048,
         "shots_per_unique_circuit": 10240,
-        "total_aer_shots": 2764800
+        "primary_measurement_shots": 2764800,
+        "additional_oracle_measurement_shots": 0,
+        "total_measurement_shots": 2764800
       },
       "estimated_serial_execution_time": {
         "is_measured_runtime": false,
         "is_heuristic_estimate": true,
         "assumption_ms_per_statevector_eval": 12.0,
         "level_a_primary_optimizer_minutes": 14.4,
-        "level_a_secondary_oracle_optimizer_minutes": 0.0,
-        "level_a_frozen_policy_eval_minutes": 0.054,
+        "level_a_secondary_oracle_minutes": 0.0,
+        "level_a_primary_policy_eval_minutes": 0.054,
         "assumption_sec_per_aer_run": 8.0,
-        "level_b_aer_serial_hours": 3.0,
+        "level_b_aer_primary_hours": 3.0,
+        "level_b_aer_oracle_hours": 0.0,
+        "level_b_aer_total_hours": 3.0,
         "note": "Heuristic planning estimates ONLY (never measured runtimes); Level B scales linearly across workers."
       },
       "potential_qpu_circuit_submissions": {
@@ -484,23 +546,182 @@
           18432,
           36864
         ],
-        "note": "Deferred Level C only; strictly conditional on future allocation verification and explicit per-manifest approval."
+        "note": "Deferred Level C only; strictly separate from Level A/B budgets and conditional on explicit per-manifest approval."
+      },
+      "group_selection": {
+        "selection_algorithm": "salted_sha256_ascending_hex_with_group_name_tiebreak",
+        "salt": "CP14.2-PlanA-v1|",
+        "train_groups_ranked": [
+          {
+            "group": "D->B",
+            "sha256": "2d9e8b8fbe41b388e7d7e336d42bfde1516d57454c340a9439d29dbdbb86f865"
+          },
+          {
+            "group": "E->D",
+            "sha256": "42a89d796b9286efa4f668b6f706cca626260047b7b0b655b4f7ea03b37ebd6b"
+          },
+          {
+            "group": "A->A",
+            "sha256": "441461ed32a6320abca0cf8edec194cf3a2217b769b211392995721b4c874542"
+          },
+          {
+            "group": "D->E",
+            "sha256": "4834f9069dc6a5f59c4462f84a3d578fd061a7f41bfed82bace12a0d7fdb4a82"
+          },
+          {
+            "group": "E->A",
+            "sha256": "522ca75224eac8e8d5e54122d0d612f2437a812c89bbd9eb95d14329fc3422fe"
+          },
+          {
+            "group": "C->C",
+            "sha256": "548037111d8d20520591f05b6bfa733e11360643bda5570993d87290e1a3a9be"
+          },
+          {
+            "group": "D->C",
+            "sha256": "566e894a22dacfc401d9437f079b55db3d0e96693fc9f3e1887026c190e8f0d9"
+          },
+          {
+            "group": "B->E",
+            "sha256": "5afa55cbde5e1ca82995405a67cd430adf7e33d1e4ddb74f6bb5da9f345c243b"
+          },
+          {
+            "group": "C->A",
+            "sha256": "62e6b35952c1064e2fd258fa7db69f5218a16156cc2b0bccc61af5c3a238e199"
+          },
+          {
+            "group": "E->C",
+            "sha256": "632538b447a315c688ae20a5abb94a7191970ad14165aa0467556094ec1dc7c2"
+          },
+          {
+            "group": "B->D",
+            "sha256": "745e1a48fe4820fac37e9ea4079137e7c501ae716ba1e09a46dfe9312cd62d0e"
+          },
+          {
+            "group": "D->A",
+            "sha256": "83b5030005bfec04d983fa096aa9d1c7aa9299684ace3b86154ce5d6cba994fb"
+          },
+          {
+            "group": "E->E",
+            "sha256": "84a23212e484f82f8b1f7954db8bb35ebbe0c0f14741b8a74d0a92700dcb4521"
+          },
+          {
+            "group": "A->C",
+            "sha256": "cc6698b6f59cb4f5181fa3d4154c29d98ec550120e20ddd04839861f1f853a65"
+          },
+          {
+            "group": "A->B",
+            "sha256": "d98bcdcdd230021638fdcb849f872daf6ee24418626df897bccdf22680ffff94"
+          }
+        ],
+        "test_groups_ranked": [
+          {
+            "group": "A->E",
+            "sha256": "08677ffef1865abd6e5fd23bd1e44cc34610c801992e4d5e80245a9d8680d166"
+          },
+          {
+            "group": "B->B",
+            "sha256": "1570098ab629f0451c36da3c8ed0f5c49ad0e10f3949aabccd7c14750c320eef"
+          },
+          {
+            "group": "A->D",
+            "sha256": "50296363d94732e943d9260933777162a3a58f9f1f369c643ee721872446dc21"
+          },
+          {
+            "group": "D->D",
+            "sha256": "7b57d20608ed2e36e75ac3eda012359098f14292d5d6ecc317d3bd5f03039d47"
+          },
+          {
+            "group": "B->C",
+            "sha256": "b7ce22fba5d22d52d81bddddd00bd41b3db851192326e46c79d8d50a7f0f1677"
+          },
+          {
+            "group": "C->D",
+            "sha256": "ba1f0513be09e8ebe09ec620d879231d5514993333042ccc10b22c185663380e"
+          },
+          {
+            "group": "B->A",
+            "sha256": "baac8de45121b0839ac18488d303ffd9a7da6f1e8e3a4bc925efbbb69f5018a0"
+          },
+          {
+            "group": "E->B",
+            "sha256": "c3969f7caa0caff002670239bc15452aa6df35eb2d6c25fd5508f5533cbe0500"
+          },
+          {
+            "group": "C->E",
+            "sha256": "d0a08567c0da2b58265f4c917eaa518c88c7ff9020887c596ec9c6639c7c799d"
+          },
+          {
+            "group": "C->B",
+            "sha256": "fba69035d4aea54919b1049a620658b8334fe16d673a4d26eca136c58c135872"
+          }
+        ],
+        "train_groups_subset": [
+          "D->B",
+          "E->D",
+          "A->A",
+          "D->E",
+          "E->A"
+        ],
+        "test_groups_subset": [
+          "A->E",
+          "B->B",
+          "A->D",
+          "D->D",
+          "B->C"
+        ],
+        "train_instance_ids": [
+          "cp13_D_B_r0",
+          "cp13_D_B_r1",
+          "cp13_D_B_r2",
+          "cp13_E_D_r0",
+          "cp13_E_D_r1",
+          "cp13_E_D_r2",
+          "cp13_A_A_r0",
+          "cp13_A_A_r1",
+          "cp13_A_A_r2",
+          "cp13_D_E_r0",
+          "cp13_D_E_r1",
+          "cp13_D_E_r2",
+          "cp13_E_A_r0",
+          "cp13_E_A_r1",
+          "cp13_E_A_r2"
+        ],
+        "test_instance_ids": [
+          "cp13_A_E_r0",
+          "cp13_A_E_r1",
+          "cp13_A_E_r2",
+          "cp13_B_B_r0",
+          "cp13_B_B_r1",
+          "cp13_B_B_r2",
+          "cp13_A_D_r0",
+          "cp13_A_D_r1",
+          "cp13_A_D_r2",
+          "cp13_D_D_r0",
+          "cp13_D_D_r1",
+          "cp13_D_D_r2",
+          "cp13_B_C_r0",
+          "cp13_B_C_r1",
+          "cp13_B_C_r2"
+        ],
+        "train_instance_count": 15,
+        "test_instance_count": 15,
+        "realizations_per_group": 3
       },
       "train_groups_subset": [
-        "A->B",
-        "B->D",
-        "C->A",
+        "D->B",
+        "E->D",
+        "A->A",
         "D->E",
-        "E->C"
+        "E->A"
       ],
       "test_groups_subset": [
+        "A->E",
+        "B->B",
         "A->D",
-        "B->A",
-        "C->E",
         "D->D",
-        "E->B"
+        "B->C"
       ],
-      "purpose": "Protocol smoke & transfer validation on 30 instances before scaling to all 75 instances."
+      "purpose": "Deterministic salted SHA-256 30-instance smoke subset before full 75-instance Plan B execution."
     },
     "plan_b_full_benchmark": {
       "plan_id": "Plan_B_Full_Benchmark",
@@ -532,14 +753,15 @@
       },
       "optimizer_objective_evaluations": {
         "unit": "statevector_cobyla_objective_evaluations",
+        "evaluation_count_semantics": "maximum_permitted_evaluations_not_actual_measured",
         "primary_train_optimization_problems": 270,
         "primary_train_restarts": 2160,
         "primary_train_max_evaluations": 540000,
         "secondary_test_oracle_problems": 180,
         "secondary_test_oracle_restarts": 1440,
         "secondary_test_oracle_max_evaluations": 360000,
-        "combined_optimizer_max_evaluations": 900000,
-        "note": "Count includes only COBYLA objective evaluations; never mixed with circuit configs or Aer shots."
+        "total_max_optimizer_evaluations": 900000,
+        "note": "Maximum permitted COBYLA objective evaluations only; never mixed with circuit configs, Aer runs, or shots."
       },
       "unique_circuit_configurations": {
         "unit": "unique_logical_and_transpiled_circuits",
@@ -549,34 +771,40 @@
           2
         ],
         "includes_p0_p1_p2": true,
-        "frozen_policy_eval_circuits_total": 675,
-        "frozen_policy_eval_circuits_train": 405,
-        "frozen_policy_eval_circuits_test": 270,
-        "frozen_policy_eval_circuits_per_depth": 225,
-        "secondary_oracle_eval_circuits_test": 180,
-        "note": "Zero-shot Level A and Level B evaluate the exact same frozen-policy circuit set across p=0, 1, 2."
+        "primary_circuit_configurations": 675,
+        "primary_circuit_configurations_train": 405,
+        "primary_circuit_configurations_test": 270,
+        "primary_circuit_configurations_per_depth": 225,
+        "additional_oracle_circuit_configurations": 180,
+        "total_circuit_configurations": 855,
+        "note": "Primary zero-shot evaluation covers p=0, 1, 2; additional oracle circuits (Plan B only) cover per-instance held-out p=1, 2."
       },
       "aer_simulation_runs": {
         "unit": "aer_density_matrix_simulator_executions",
-        "unique_transpiled_circuits": 675,
-        "repetitions_per_circuit": 10,
-        "total_aer_runs": 6750
+        "primary_aer_runs": 6750,
+        "additional_oracle_aer_runs": 1800,
+        "total_aer_runs": 8550,
+        "repetitions_per_circuit": 10
       },
       "shots": {
         "unit": "measurement_shots",
         "shots_per_aer_run": 2048,
         "shots_per_unique_circuit": 20480,
-        "total_aer_shots": 13824000
+        "primary_measurement_shots": 13824000,
+        "additional_oracle_measurement_shots": 3686400,
+        "total_measurement_shots": 17510400
       },
       "estimated_serial_execution_time": {
         "is_measured_runtime": false,
         "is_heuristic_estimate": true,
         "assumption_ms_per_statevector_eval": 12.0,
         "level_a_primary_optimizer_minutes": 108.0,
-        "level_a_secondary_oracle_optimizer_minutes": 72.0,
-        "level_a_frozen_policy_eval_minutes": 0.135,
+        "level_a_secondary_oracle_minutes": 72.0,
+        "level_a_primary_policy_eval_minutes": 0.135,
         "assumption_sec_per_aer_run": 8.0,
-        "level_b_aer_serial_hours": 15.0,
+        "level_b_aer_primary_hours": 15.0,
+        "level_b_aer_oracle_hours": 4.0,
+        "level_b_aer_total_hours": 19.0,
         "note": "Heuristic planning estimates ONLY (never measured runtimes); Level B scales linearly across workers."
       },
       "potential_qpu_circuit_submissions": {
@@ -590,11 +818,23 @@
           30720,
           73728
         ],
-        "note": "Deferred Level C only; strictly conditional on future allocation verification and explicit per-manifest approval."
+        "note": "Deferred Level C only; strictly separate from Level A/B budgets and conditional on explicit per-manifest approval."
       },
-      "purpose": "Complete 75-instance (45 train / 30 held-out) ideal and frozen-calibration Aer generalization benchmark."
+      "purpose": "Complete 75-instance (45 train / 30 held-out) ideal and frozen-calibration Aer generalization benchmark including isolated oracle Aer workload."
     }
   },
+  "scientific_limitations": [
+    "The CP-13 benchmark dataset is entirely synthetic.",
+    "The dataset contains 75 instances across 25 true two-window sequence groups with 3 noise realizations per group.",
+    "Only one fixed observation noise level (sigma=0.01) and one fixed switching penalty (gamma_s=0.05) are evaluated.",
+    "Held-out inference rests on 10 independent sequence groups in Plan B (df=9) and 5 independent sequence groups in Plan A (df=4).",
+    "Held-out findings remain conditional on the fixed CP-13 grouped random split rather than universal across arbitrary splits.",
+    "The two classical recovery failure groups (D->E and E->D) appear in CP-13 training and are absent from the held-out partition.",
+    "Plan A is a deterministic salted-hash smoke-test subset derived from CP-13, not an independent external dataset.",
+    "All Level A and Level B runtime figures are heuristic planning estimates (is_measured_runtime=false), not measured benchmark timings.",
+    "Live IBM Quantum allocation and hardware availability remain unverified until a future Level-C authorization step.",
+    "No quantum advantage is claimed or established."
+  ],
   "unresolved_design_questions": [
     "Whether cross-instance transfer medoid vs. equal-weighted group centroid converges better at p=2 across heterogeneous cost spans R_C (to be verified on training split only in CP-15).",
     "Actual remaining IBM Quantum Open Plan rolling allocation at the time of future Level-C authorization."

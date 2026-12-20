@@ -1,22 +1,25 @@
-"""CP-14 multi-instance QAOA benchmark experimental protocol specification and audit.
+"""CP-14 / CP-14.2 multi-instance QAOA benchmark experimental protocol specification and audit.
 
 Design-only checkpoint: defines hypotheses, evaluation hierarchy (Levels A/B/C),
-train/test parameter-transfer rules, optimization settings, metrics, statistical
-analysis plan, and Plan A / Plan B budgets referencing CP-01..CP-13.1 artifacts.
+exact H2/H6 statistical rules, deterministic Plan A hash-based subset selection,
+unit-separated Plan A / Plan B resource budgets, and offline consistency audits.
 Performs zero QAOA optimization, zero Aer simulation, zero IBM Runtime access, and
 zero QPU submissions.
 """
 
 from __future__ import annotations
 
-from collections.abc import Mapping
+from collections.abc import Callable, Mapping, Sequence
 from datetime import datetime, timezone
 import hashlib
 import json
 import math
 from pathlib import Path
-import re
 from typing import Any
+
+import numpy as np
+from numpy.typing import NDArray
+from scipy.stats import rankdata, t as student_t, ttest_rel
 
 from qaoa_model_selection.circuits.qaoa import build_qaoa_circuit
 from qaoa_model_selection.dynamics.candidate_models import default_candidate_library
@@ -57,12 +60,26 @@ from qaoa_model_selection.simulation.matched_validation import (
     EXPECTED_CP10_SNAPSHOT_REL,
     EXPECTED_CP10_SNAPSHOT_SHA256,
 )
+from qaoa_model_selection.simulation.noise_ablation import _holm_bonferroni
 
 CP14_SCHEMA_VERSION = "1.0.0"
-CP14_AUDIT_REVISION = "CP-14.1"
+CP14_AUDIT_REVISION = "CP-14.2"
 CP14_PROTOCOL_JSON_REL = "results/cp14_experimental_protocol.json"
 CP14_PROTOCOL_DOCS_REL = "docs/cp14_experimental_protocol.md"
 CP09_RESULTS_REL = "results/cp09_noisy_qaoa.json"
+CP14_2_PLAN_A_HASH_SALT = "CP14.2-PlanA-v1|"
+
+H2_ENCODING_ORDER: tuple[str, ...] = ("one_hot", "domain_wall", "binary_grover")
+H2_PAIR_ORDER: tuple[tuple[str, str], ...] = (
+    ("one_hot", "domain_wall"),
+    ("one_hot", "binary_grover"),
+    ("domain_wall", "binary_grover"),
+)
+H2_TIE_TOLERANCE = 1e-12
+H2_BOOTSTRAP_RESAMPLES = 2000
+H2_BOOTSTRAP_SEED = 2026142
+H6_TIE_TOLERANCE = 1e-12
+
 CP14_PROTECTED_RELS: tuple[str, ...] = PROTECTED_HISTORICAL_RELS + (
     CP13_ARRAYS_REL,
     CP13_MANIFEST_REL,
@@ -73,6 +90,476 @@ CP14_PROTECTED_RELS: tuple[str, ...] = PROTECTED_HISTORICAL_RELS + (
 
 def _file_sha256(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def select_plan_a_group_subset(
+    manifest: Mapping[str, Any],
+    *,
+    salt: str = CP14_2_PLAN_A_HASH_SALT,
+    train_k: int = 5,
+    test_k: int = 5,
+) -> dict[str, Any]:
+    """Deterministically select Plan A train and test sequence groups from CP-13 via salted SHA-256."""
+    split_cfg = manifest["split_config"]
+    train_groups_all = ["->".join(seq) for seq in split_cfg["train_sequences"]]
+    test_groups_all = ["->".join(seq) for seq in split_cfg["test_sequences"]]
+
+    if set(train_groups_all) & set(test_groups_all):
+        raise ValueError("Source CP-13 manifest train and test sequence groups overlap.")
+
+    def _hash_rank(groups: Sequence[str]) -> list[tuple[str, str]]:
+        ranked = [
+            (hashlib.sha256((salt + g).encode("utf-8")).hexdigest(), g)
+            for g in groups
+        ]
+        ranked.sort(key=lambda item: (item[0], item[1]))
+        return ranked
+
+    train_ranked = _hash_rank(train_groups_all)
+    test_ranked = _hash_rank(test_groups_all)
+
+    selected_train = [g for _, g in train_ranked[:train_k]]
+    selected_test = [g for _, g in test_ranked[:test_k]]
+
+    if len(selected_train) != train_k or len(selected_test) != test_k:
+        raise RuntimeError("Failed to select requested number of Plan A groups.")
+    if set(selected_train) & set(selected_test):
+        raise RuntimeError("Plan A train and test subsets overlap.")
+
+    instances = manifest["instances"]
+    train_inst_ids: list[str] = []
+    test_inst_ids: list[str] = []
+    for g in selected_train:
+        matches = [
+            inst["instance_id"]
+            for inst in instances
+            if inst["true_sequence_key"] == g and inst["split"] == "train"
+        ]
+        if len(matches) != 3:
+            raise RuntimeError(f"Expected 3 train realizations for {g}, got {len(matches)}.")
+        train_inst_ids.extend(matches)
+
+    for g in selected_test:
+        matches = [
+            inst["instance_id"]
+            for inst in instances
+            if inst["true_sequence_key"] == g and inst["split"] == "test"
+        ]
+        if len(matches) != 3:
+            raise RuntimeError(f"Expected 3 test realizations for {g}, got {len(matches)}.")
+        test_inst_ids.extend(matches)
+
+    return {
+        "selection_algorithm": "salted_sha256_ascending_hex_with_group_name_tiebreak",
+        "salt": salt,
+        "train_groups_ranked": [{"group": g, "sha256": h} for h, g in train_ranked],
+        "test_groups_ranked": [{"group": g, "sha256": h} for h, g in test_ranked],
+        "train_groups_subset": selected_train,
+        "test_groups_subset": selected_test,
+        "train_instance_ids": train_inst_ids,
+        "test_instance_ids": test_inst_ids,
+        "train_instance_count": len(train_inst_ids),
+        "test_instance_count": len(test_inst_ids),
+        "realizations_per_group": 3,
+    }
+
+
+def _validate_group_realizations(
+    group_realizations_by_encoding: Mapping[str, Mapping[str, Sequence[float]]],
+    *,
+    expected_realizations_per_group: int = 3,
+) -> tuple[list[str], dict[str, list[float]]]:
+    """Validate and average 3-realization group feasibility probabilities per encoding."""
+    if set(group_realizations_by_encoding.keys()) != set(H2_ENCODING_ORDER):
+        raise ValueError(
+            f"Expected encodings {H2_ENCODING_ORDER}, got {tuple(group_realizations_by_encoding.keys())}."
+        )
+
+    group_sets = [set(group_realizations_by_encoding[e].keys()) for e in H2_ENCODING_ORDER]
+    if not all(gs == group_sets[0] for gs in group_sets):
+        raise ValueError("All three encodings must cover identical held-out sequence groups.")
+    groups = sorted(group_sets[0])
+    if len(groups) < 2:
+        raise ValueError(f"Need at least 2 sequence groups for H2 inference, got {len(groups)}.")
+
+    group_means: dict[str, list[float]] = {enc: [] for enc in H2_ENCODING_ORDER}
+    for enc in H2_ENCODING_ORDER:
+        for g in groups:
+            vals = [float(v) for v in group_realizations_by_encoding[enc][g]]
+            if len(vals) != expected_realizations_per_group:
+                raise ValueError(
+                    f"Group {g!r} under {enc!r} has {len(vals)} realizations; expected {expected_realizations_per_group}."
+                )
+            if not all(math.isfinite(v) and 0.0 <= v <= 1.0 for v in vals):
+                raise ValueError(
+                    f"Feasibility values must be finite in [0, 1] for ({enc}, {g}): {vals}"
+                )
+            group_means[enc].append(float(np.mean(np.asarray(vals, dtype=np.float64))))
+    return groups, group_means
+
+
+def compute_h2_paired_group_analysis(
+    group_realizations_by_encoding: Mapping[str, Mapping[str, Sequence[float]]],
+    *,
+    tie_tol: float = H2_TIE_TOLERANCE,
+    bootstrap_resamples: int = H2_BOOTSTRAP_RESAMPLES,
+    bootstrap_seed: int = H2_BOOTSTRAP_SEED,
+    expected_realizations_per_group: int = 3,
+) -> dict[str, Any]:
+    """Compute depth-specific paired group-level H2 differences, Student-t CIs, and cluster bootstrap CIs."""
+    groups, group_means = _validate_group_realizations(
+        group_realizations_by_encoding,
+        expected_realizations_per_group=expected_realizations_per_group,
+    )
+    m = len(groups)
+    df = m - 1
+    t_crit = float(student_t.ppf(0.975, df=df))
+
+    rng = np.random.default_rng(np.random.SeedSequence(bootstrap_seed))
+    boot_indices = rng.integers(0, m, size=(bootstrap_resamples, m))
+
+    pair_results: dict[str, dict[str, Any]] = {}
+    for enc_a, enc_b in H2_PAIR_ORDER:
+        arr_a = np.asarray(group_means[enc_a], dtype=np.float64)
+        arr_b = np.asarray(group_means[enc_b], dtype=np.float64)
+        diffs = arr_a - arr_b
+
+        mean_d = float(np.mean(diffs))
+        std_d = float(np.std(diffs, ddof=1))
+        sem_d = std_d / math.sqrt(m)
+        hw = t_crit * sem_d
+
+        if std_d == 0.0:
+            t_stat = 0.0 if abs(mean_d) <= tie_tol else float(math.copysign(float("inf"), mean_d))
+            p_val = 1.0 if abs(mean_d) <= tie_tol else 0.0
+        else:
+            res = ttest_rel(arr_a, arr_b)
+            t_stat = float(res.statistic)
+            p_val = float(res.pvalue)
+
+        strict_wins = int(np.sum(diffs > tie_tol))
+        ties = int(np.sum(np.abs(diffs) <= tie_tol))
+        strict_losses = int(np.sum(diffs < -tie_tol))
+
+        boot_means = np.mean(diffs[boot_indices], axis=1)
+        boot_ci = [
+            float(np.percentile(boot_means, 2.5)),
+            float(np.percentile(boot_means, 97.5)),
+        ]
+
+        pair_key = f"{enc_a}_minus_{enc_b}"
+        pair_results[pair_key] = {
+            "encoding_a": enc_a,
+            "encoding_b": enc_b,
+            "n_groups": m,
+            "n_realizations_per_group": expected_realizations_per_group,
+            "total_observations_nested": m * expected_realizations_per_group,
+            "df": df,
+            "tie_tolerance": float(tie_tol),
+            "mean_a": float(np.mean(arr_a)),
+            "mean_b": float(np.mean(arr_b)),
+            "mean_paired_group_diff": mean_d,
+            "std_paired_group_diff": std_d,
+            "sem_paired_group_diff": sem_d,
+            "t_critical_975": t_crit,
+            "ci95_paired_student_t": [mean_d - hw, mean_d + hw],
+            "ci95_group_cluster_bootstrap": boot_ci,
+            "bootstrap_resamples": int(bootstrap_resamples),
+            "bootstrap_seed": int(bootstrap_seed),
+            "t_statistic": t_stat,
+            "unadjusted_p_value": p_val,
+            "strict_wins": strict_wins,
+            "ties": ties,
+            "strict_losses": strict_losses,
+        }
+
+    return {
+        "groups": groups,
+        "n_groups": m,
+        "df": df,
+        "pairs": pair_results,
+    }
+
+
+def compute_h2_depth_family_analysis(
+    depth1_realizations: Mapping[str, Mapping[str, Sequence[float]]],
+    depth2_realizations: Mapping[str, Mapping[str, Sequence[float]]],
+    *,
+    tie_tol: float = H2_TIE_TOLERANCE,
+    bootstrap_resamples: int = H2_BOOTSTRAP_RESAMPLES,
+    bootstrap_seed: int = H2_BOOTSTRAP_SEED,
+    expected_realizations_per_group: int = 3,
+) -> dict[str, Any]:
+    """Evaluate H2 separately at p=1 and p=2 with 6-comparison Holm multiplicity adjustment."""
+    d1 = compute_h2_paired_group_analysis(
+        depth1_realizations,
+        tie_tol=tie_tol,
+        bootstrap_resamples=bootstrap_resamples,
+        bootstrap_seed=bootstrap_seed,
+        expected_realizations_per_group=expected_realizations_per_group,
+    )
+    d2 = compute_h2_paired_group_analysis(
+        depth2_realizations,
+        tie_tol=tie_tol,
+        bootstrap_resamples=bootstrap_resamples,
+        bootstrap_seed=bootstrap_seed,
+        expected_realizations_per_group=expected_realizations_per_group,
+    )
+
+    family_refs: list[dict[str, Any]] = []
+    raw_pvals: list[float] = []
+    for depth_res in (d1, d2):
+        for enc_a, enc_b in H2_PAIR_ORDER:
+            entry = depth_res["pairs"][f"{enc_a}_minus_{enc_b}"]
+            family_refs.append(entry)
+            raw_pvals.append(float(entry["unadjusted_p_value"]))
+
+    holm_vals = _holm_bonferroni(raw_pvals)
+    for entry, adj_p in zip(family_refs, holm_vals):
+        entry["holm_adjusted_p_6_family"] = float(adj_p)
+
+    return {
+        "depth_p1": d1,
+        "depth_p2": d2,
+        "multiplicity_procedure": "Holm-Bonferroni across 6 primary pairwise comparisons (3 pairs x 2 depths p=1,2)",
+        "family_size": len(raw_pvals),
+    }
+
+
+def _kendalls_w_from_matrix(
+    rank_source_matrix: NDArray[np.float64],
+    tie_tol: float,
+) -> tuple[float, float, NDArray[np.float64]]:
+    """Compute tie-corrected Kendall's W for shape (m_raters, k_objects) with higher=rank 1."""
+    m, k = rank_source_matrix.shape
+    ranks = np.zeros((m, k), dtype=np.float64)
+    tie_correction_sum = 0.0
+    for g_idx in range(m):
+        row = rank_source_matrix[g_idx]
+        ordered = np.argsort(-row)
+        snapped = row.copy()
+        for pos in range(1, k):
+            if abs(snapped[ordered[pos]] - snapped[ordered[pos - 1]]) <= tie_tol:
+                snapped[ordered[pos]] = snapped[ordered[pos - 1]]
+        row_ranks = rankdata(-snapped, method="average")
+        ranks[g_idx] = row_ranks
+        _, counts = np.unique(row_ranks, return_counts=True)
+        tie_correction_sum += float(np.sum(counts**3 - counts))
+
+    col_sums = np.sum(ranks, axis=0)
+    r_bar = 0.5 * m * (k + 1)
+    s_stat = float(np.sum((col_sums - r_bar) ** 2))
+    denom = float(m**2 * (k**3 - k) - m * tie_correction_sum)
+    w_val = 0.0 if denom <= 0.0 else float((12.0 * s_stat) / denom)
+    w_val = max(0.0, min(1.0, w_val))
+    return w_val, float(tie_correction_sum), ranks
+
+
+def compute_kendalls_w_feasibility(
+    group_realizations_by_encoding: Mapping[str, Mapping[str, Sequence[float]]],
+    *,
+    tie_tol: float = H2_TIE_TOLERANCE,
+    bootstrap_resamples: int = H2_BOOTSTRAP_RESAMPLES,
+    bootstrap_seed: int = H2_BOOTSTRAP_SEED,
+    expected_realizations_per_group: int = 3,
+) -> dict[str, Any]:
+    """Compute secondary descriptive Kendall's W (objects=3 encodings, raters=sequence groups)."""
+    groups, group_means = _validate_group_realizations(
+        group_realizations_by_encoding,
+        expected_realizations_per_group=expected_realizations_per_group,
+    )
+    m = len(groups)
+    mat = np.column_stack([np.asarray(group_means[e], dtype=np.float64) for e in H2_ENCODING_ORDER])
+    w_obs, tie_sum, ranks = _kendalls_w_from_matrix(mat, tie_tol)
+
+    rng = np.random.default_rng(np.random.SeedSequence(bootstrap_seed))
+    boot_indices = rng.integers(0, m, size=(bootstrap_resamples, m))
+    boot_ws = [_kendalls_w_from_matrix(mat[idx], tie_tol)[0] for idx in boot_indices]
+
+    return {
+        "status": "secondary_descriptive_only_not_primary_h2_measure",
+        "objects_ranked": list(H2_ENCODING_ORDER),
+        "raters_unit": "held_out_sequence_groups",
+        "n_raters_groups": m,
+        "higher_feasibility_gets_better_rank_1": True,
+        "tie_handling": "average mid-ranks within tie_tol=1e-12 with standard Kendall tie correction",
+        "kendalls_w": w_obs,
+        "tie_correction_sum": tie_sum,
+        "mean_ranks_by_encoding": {
+            enc: float(val) for enc, val in zip(H2_ENCODING_ORDER, np.mean(ranks, axis=0))
+        },
+        "ci95_group_cluster_bootstrap": [
+            float(np.percentile(boot_ws, 2.5)),
+            float(np.percentile(boot_ws, 97.5)),
+        ],
+        "bootstrap_resamples": int(bootstrap_resamples),
+        "bootstrap_seed": int(bootstrap_seed),
+        "interpretation_limitation": (
+            "Measures agreement among held-out sequence groups on the relative ordering of the three "
+            "encodings; does not independently establish that any encoding is universally superior."
+        ),
+    }
+
+
+def select_best_training_restart(
+    restarts: Sequence[Mapping[str, Any]],
+    *,
+    tie_tol: float = H6_TIE_TOLERANCE,
+) -> dict[str, Any]:
+    """Select the single best restart deterministically: lowest finite cost -> highest P* -> lowest index."""
+    finite_restarts = [
+        dict(r)
+        for r in restarts
+        if math.isfinite(float(r["final_normalized_cost"]))
+        and math.isfinite(float(r["final_optimal_probability"]))
+    ]
+    if not finite_restarts:
+        raise ValueError("No finite restart available for selection.")
+
+    min_cost = min(float(r["final_normalized_cost"]) for r in finite_restarts)
+    cost_tied = [
+        r for r in finite_restarts if float(r["final_normalized_cost"]) <= min_cost + tie_tol
+    ]
+    max_prob = max(float(r["final_optimal_probability"]) for r in cost_tied)
+    prob_tied = [
+        r for r in cost_tied if float(r["final_optimal_probability"]) >= max_prob - tie_tol
+    ]
+    prob_tied.sort(key=lambda r: int(r["restart_index"]))
+    return prob_tied[0]
+
+
+def compute_group_balanced_centroid(
+    group_instance_vectors: Mapping[str, Sequence[Sequence[float]]],
+) -> tuple[float, ...]:
+    """Average instance vectors within each group first, then average groups with equal weight."""
+    if not group_instance_vectors:
+        raise ValueError("group_instance_vectors must be non-empty.")
+    group_means: list[NDArray[np.float64]] = []
+    expected_dim: int | None = None
+    for group_name in sorted(group_instance_vectors.keys()):
+        vecs = group_instance_vectors[group_name]
+        if not vecs:
+            raise ValueError(f"Training group {group_name!r} has zero parameter vectors.")
+        arr = np.asarray(vecs, dtype=np.float64)
+        if arr.ndim != 2:
+            raise ValueError(f"Expected 2D vectors for group {group_name!r}, got shape {arr.shape}.")
+        if expected_dim is None:
+            expected_dim = arr.shape[1]
+        elif arr.shape[1] != expected_dim:
+            raise ValueError(f"Inconsistent parameter dimension in group {group_name!r}.")
+        group_means.append(np.mean(arr, axis=0))
+
+    overall_mean = np.mean(np.stack(group_means, axis=0), axis=0)
+    return tuple(float(v) for v in overall_mean)
+
+
+def select_shared_training_policy(
+    train_instance_records: Sequence[Mapping[str, Any]],
+    candidate_scorer: Callable[[tuple[float, ...], str], tuple[float, float]],
+    *,
+    allowed_train_ids: set[str] | frozenset[str],
+    tie_tol: float = H6_TIE_TOLERANCE,
+) -> dict[str, Any]:
+    """Select one frozen shared training policy from training-only instances with strict leakage guard."""
+    if not train_instance_records:
+        raise ValueError("train_instance_records must be non-empty.")
+
+    grouped_instances: dict[str, list[dict[str, Any]]] = {}
+    grouped_vectors: dict[str, list[tuple[float, ...]]] = {}
+    for rec in train_instance_records:
+        inst_id = str(rec["instance_id"])
+        if inst_id not in allowed_train_ids:
+            raise ValueError(
+                f"Leakage guard violation: instance_id {inst_id!r} is outside allowed training split."
+            )
+        if str(rec.get("split", "train")) != "train":
+            raise ValueError(f"Leakage guard violation: non-train split record {inst_id!r}.")
+        g_name = str(rec["group_name"])
+        params = tuple(float(x) for x in rec["best_normalized_params"])
+        grouped_instances.setdefault(g_name, []).append(dict(rec))
+        grouped_vectors.setdefault(g_name, []).append(params)
+
+    centroid = compute_group_balanced_centroid(grouped_vectors)
+    candidates: list[dict[str, Any]] = [
+        {
+            "candidate_type": "group_balanced_centroid",
+            "centroid_priority": 0,
+            "source_instance_index": -1,
+            "source_instance_id": "group_balanced_centroid",
+            "params": centroid,
+        }
+    ]
+    for rec in sorted(train_instance_records, key=lambda r: int(r["instance_index"])):
+        candidates.append(
+            {
+                "candidate_type": "training_instance_optimal",
+                "centroid_priority": 1,
+                "source_instance_index": int(rec["instance_index"]),
+                "source_instance_id": str(rec["instance_id"]),
+                "params": tuple(float(x) for x in rec["best_normalized_params"]),
+            }
+        )
+
+    evaluated_candidates: list[dict[str, Any]] = []
+    group_names = sorted(grouped_instances.keys())
+    for cand in candidates:
+        group_j_means: list[float] = []
+        group_p_means: list[float] = []
+        for g in group_names:
+            inst_costs: list[float] = []
+            inst_probs: list[float] = []
+            for rec in grouped_instances[g]:
+                norm_c, opt_p = candidate_scorer(cand["params"], str(rec["instance_id"]))
+                inst_costs.append(float(norm_c))
+                inst_probs.append(float(opt_p))
+            group_j_means.append(float(np.mean(np.asarray(inst_costs, dtype=np.float64))))
+            group_p_means.append(float(np.mean(np.asarray(inst_probs, dtype=np.float64))))
+        evaluated_candidates.append(
+            {
+                **cand,
+                "group_weighted_j_train": float(np.mean(np.asarray(group_j_means, dtype=np.float64))),
+                "group_weighted_opt_prob": float(np.mean(np.asarray(group_p_means, dtype=np.float64))),
+            }
+        )
+
+    min_j = min(c["group_weighted_j_train"] for c in evaluated_candidates)
+    j_tied = [c for c in evaluated_candidates if c["group_weighted_j_train"] <= min_j + tie_tol]
+    max_p = max(c["group_weighted_opt_prob"] for c in j_tied)
+    p_tied = [c for c in j_tied if c["group_weighted_opt_prob"] >= max_p - tie_tol]
+    p_tied.sort(key=lambda c: (int(c["centroid_priority"]), int(c["source_instance_index"])))
+    winner = p_tied[0]
+
+    return {
+        "selected_policy": winner,
+        "num_train_groups": len(group_names),
+        "num_train_instances": len(train_instance_records),
+        "candidate_pool_size": len(evaluated_candidates),
+        "held_out_instances_used": 0,
+        "tie_tolerance": float(tie_tol),
+    }
+
+
+def package_oracle_diagnostic_output(
+    oracle_records: Sequence[Mapping[str, Any]],
+    *,
+    allowed_test_ids: set[str] | frozenset[str],
+) -> dict[str, Any]:
+    """Package Plan B per-instance held-out optimizations strictly as isolated oracle diagnostics."""
+    validated_records: list[dict[str, Any]] = []
+    for rec in oracle_records:
+        inst_id = str(rec["instance_id"])
+        if inst_id not in allowed_test_ids:
+            raise ValueError(f"Oracle diagnostic record {inst_id!r} is not in held-out test IDs.")
+        validated_records.append(dict(rec))
+
+    return {
+        "classification": "IN_SAMPLE_ORACLE_DIAGNOSTIC_NOT_GENERALIZATION",
+        "is_oracle_diagnostic": True,
+        "influences_primary_policy": False,
+        "influences_primary_zero_shot_evaluation": False,
+        "record_count": len(validated_records),
+        "records": validated_records,
+    }
 
 
 def compute_plan_resource_budget(
@@ -116,16 +603,21 @@ def compute_plan_resource_budget(
     combined_max_optimizer_evals = train_max_optimizer_evals + sec_test_max_optimizer_evals
 
     # 2. Unique circuit configurations (explicitly includes p=0, p=1, p=2 in eval_depths)
-    frozen_policy_eval_circuits_total = total_instances * num_encodings * n_eval_depths
-    frozen_policy_eval_circuits_train = num_train_instances * num_encodings * n_eval_depths
-    frozen_policy_eval_circuits_test = num_test_instances * num_encodings * n_eval_depths
-    frozen_policy_eval_circuits_per_depth = total_instances * num_encodings
-    secondary_oracle_eval_circuits_test = sec_test_opt_problems
+    primary_circuits_total = total_instances * num_encodings * n_eval_depths
+    primary_circuits_train = num_train_instances * num_encodings * n_eval_depths
+    primary_circuits_test = num_test_instances * num_encodings * n_eval_depths
+    primary_circuits_per_depth = total_instances * num_encodings
+    additional_oracle_circuits = sec_test_opt_problems
+    total_circuit_configurations = primary_circuits_total + additional_oracle_circuits
 
-    # 3. Aer simulation runs & 4. Shots (primary frozen-policy evaluation over eval_depths)
-    level_b_unique_circuits = frozen_policy_eval_circuits_total
-    level_b_aer_runs = level_b_unique_circuits * aer_seeds
-    level_b_total_shots = level_b_aer_runs * aer_shots_per_seed
+    # 3. Aer simulation runs & 4. Shots (reconciled over both primary & additional oracle configurations)
+    primary_aer_runs = primary_circuits_total * aer_seeds
+    additional_oracle_aer_runs = additional_oracle_circuits * aer_seeds
+    total_aer_runs = primary_aer_runs + additional_oracle_aer_runs
+
+    primary_measurement_shots = primary_aer_runs * aer_shots_per_seed
+    additional_oracle_measurement_shots = additional_oracle_aer_runs * aer_shots_per_seed
+    total_measurement_shots = primary_measurement_shots + additional_oracle_measurement_shots
 
     # 5. Heuristic serial runtime estimates (NOT measured runtime; kept strictly by stage)
     est_level_a_primary_opt_minutes = (
@@ -135,9 +627,11 @@ def compute_plan_resource_budget(
         sec_test_max_optimizer_evals * assumed_ms_per_statevector_eval
     ) / (1000.0 * 60.0)
     est_level_a_frozen_eval_minutes = (
-        frozen_policy_eval_circuits_total * assumed_ms_per_statevector_eval
+        primary_circuits_total * assumed_ms_per_statevector_eval
     ) / (1000.0 * 60.0)
-    est_level_b_serial_hours = (level_b_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
+    est_level_b_primary_hours = (primary_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
+    est_level_b_oracle_hours = (additional_oracle_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
+    est_level_b_total_hours = (total_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
 
     return {
         "plan_id": plan_id,
@@ -162,47 +656,54 @@ def compute_plan_resource_budget(
         },
         "optimizer_objective_evaluations": {
             "unit": "statevector_cobyla_objective_evaluations",
+            "evaluation_count_semantics": "maximum_permitted_evaluations_not_actual_measured",
             "primary_train_optimization_problems": int(train_opt_problems),
             "primary_train_restarts": int(train_opt_restarts),
             "primary_train_max_evaluations": int(train_max_optimizer_evals),
             "secondary_test_oracle_problems": int(sec_test_opt_problems),
             "secondary_test_oracle_restarts": int(sec_test_opt_restarts),
             "secondary_test_oracle_max_evaluations": int(sec_test_max_optimizer_evals),
-            "combined_optimizer_max_evaluations": int(combined_max_optimizer_evals),
-            "note": "Count includes only COBYLA objective evaluations; never mixed with circuit configs or Aer shots.",
+            "total_max_optimizer_evaluations": int(combined_max_optimizer_evals),
+            "note": "Maximum permitted COBYLA objective evaluations only; never mixed with circuit configs, Aer runs, or shots.",
         },
         "unique_circuit_configurations": {
             "unit": "unique_logical_and_transpiled_circuits",
             "evaluation_depths_included": list(eval_depths),
             "includes_p0_p1_p2": tuple(eval_depths) == (0, 1, 2),
-            "frozen_policy_eval_circuits_total": int(frozen_policy_eval_circuits_total),
-            "frozen_policy_eval_circuits_train": int(frozen_policy_eval_circuits_train),
-            "frozen_policy_eval_circuits_test": int(frozen_policy_eval_circuits_test),
-            "frozen_policy_eval_circuits_per_depth": int(frozen_policy_eval_circuits_per_depth),
-            "secondary_oracle_eval_circuits_test": int(secondary_oracle_eval_circuits_test),
-            "note": "Zero-shot Level A and Level B evaluate the exact same frozen-policy circuit set across p=0, 1, 2.",
+            "primary_circuit_configurations": int(primary_circuits_total),
+            "primary_circuit_configurations_train": int(primary_circuits_train),
+            "primary_circuit_configurations_test": int(primary_circuits_test),
+            "primary_circuit_configurations_per_depth": int(primary_circuits_per_depth),
+            "additional_oracle_circuit_configurations": int(additional_oracle_circuits),
+            "total_circuit_configurations": int(total_circuit_configurations),
+            "note": "Primary zero-shot evaluation covers p=0, 1, 2; additional oracle circuits (Plan B only) cover per-instance held-out p=1, 2.",
         },
         "aer_simulation_runs": {
             "unit": "aer_density_matrix_simulator_executions",
-            "unique_transpiled_circuits": int(level_b_unique_circuits),
+            "primary_aer_runs": int(primary_aer_runs),
+            "additional_oracle_aer_runs": int(additional_oracle_aer_runs),
+            "total_aer_runs": int(total_aer_runs),
             "repetitions_per_circuit": int(aer_seeds),
-            "total_aer_runs": int(level_b_aer_runs),
         },
         "shots": {
             "unit": "measurement_shots",
             "shots_per_aer_run": int(aer_shots_per_seed),
             "shots_per_unique_circuit": int(aer_seeds * aer_shots_per_seed),
-            "total_aer_shots": int(level_b_total_shots),
+            "primary_measurement_shots": int(primary_measurement_shots),
+            "additional_oracle_measurement_shots": int(additional_oracle_measurement_shots),
+            "total_measurement_shots": int(total_measurement_shots),
         },
         "estimated_serial_execution_time": {
             "is_measured_runtime": False,
             "is_heuristic_estimate": True,
             "assumption_ms_per_statevector_eval": float(assumed_ms_per_statevector_eval),
             "level_a_primary_optimizer_minutes": round(est_level_a_primary_opt_minutes, 2),
-            "level_a_secondary_oracle_optimizer_minutes": round(est_level_a_secondary_opt_minutes, 2),
-            "level_a_frozen_policy_eval_minutes": round(est_level_a_frozen_eval_minutes, 4),
+            "level_a_secondary_oracle_minutes": round(est_level_a_secondary_opt_minutes, 2),
+            "level_a_primary_policy_eval_minutes": round(est_level_a_frozen_eval_minutes, 4),
             "assumption_sec_per_aer_run": float(assumed_sec_per_aer_circuit_run),
-            "level_b_aer_serial_hours": round(est_level_b_serial_hours, 2),
+            "level_b_aer_primary_hours": round(est_level_b_primary_hours, 2),
+            "level_b_aer_oracle_hours": round(est_level_b_oracle_hours, 2),
+            "level_b_aer_total_hours": round(est_level_b_total_hours, 2),
             "note": "Heuristic planning estimates ONLY (never measured runtimes); Level B scales linearly across workers.",
         },
         "potential_qpu_circuit_submissions": {
@@ -213,7 +714,7 @@ def compute_plan_resource_budget(
                 int(qpu_candidate_circuits_min * qpu_shots_per_circuit),
                 int(qpu_candidate_circuits_max * qpu_shots_per_circuit),
             ],
-            "note": "Deferred Level C only; strictly conditional on future allocation verification and explicit per-manifest approval.",
+            "note": "Deferred Level C only; strictly separate from Level A/B budgets and conditional on explicit per-manifest approval.",
         },
     }
 
@@ -257,13 +758,8 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
     if len(instances) != 75 or len(train_insts) != 45 or len(test_insts) != 30:
         raise RuntimeError(f"Unexpected CP-13 split counts: total={len(instances)}, train={len(train_insts)}, test={len(test_insts)}")
 
-    # Plan A conservative subset: 5 train groups (covering all 5 models in both windows) + 5 held-out groups
-    plan_a_train_groups = ["A->B", "B->D", "C->A", "D->E", "E->C"]
-    plan_a_test_groups = ["A->D", "B->A", "C->E", "D->D", "E->B"]
-    actual_train_groups = {"->".join(s) for s in manifest["split_config"]["train_sequences"]}
-    actual_test_groups = {"->".join(s) for s in manifest["split_config"]["test_sequences"]}
-    assert set(plan_a_train_groups).issubset(actual_train_groups)
-    assert set(plan_a_test_groups).issubset(actual_test_groups)
+    # Plan A conservative subset: strictly salted SHA-256 deterministic selection without outcome inspection
+    plan_a_selection = select_plan_a_group_subset(manifest, salt=CP14_2_PLAN_A_HASH_SALT, train_k=5, test_k=5)
 
     lib = default_candidate_library()
     enc_objs = (OneHotEncoding(), DomainWallEncoding(), BinaryGroverEncoding())
@@ -388,14 +884,39 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
                 "id": "H2",
                 "title": "Noisy feasibility separation",
                 "status": "testable_primary",
-                "statement": "Under the frozen CP-10 ibm_fez noise model at p >= 1, P_feas exhibits consistent between-encoding ordering (binary_grover vs. domain_wall vs. one_hot) across held-out sequence groups.",
+                "statement": "Under the frozen CP-10 ibm_fez noise model at p in {1, 2}, held-out sequence-group-level feasibility probability differs consistently between encodings.",
                 "operational_definition": {
-                    "comparison_unit": "Held-out true two-window sequence group mean of pooled-shot P_feas across its 3 noise realizations at depth p in {1, 2}.",
-                    "num_held_out_groups": 10,
-                    "plan_a_subset_groups": 5,
-                    "summary_statistic": "Kendall's coefficient of concordance W across the k=3 encodings (evaluated separately at p=1 and p=2), paired with pairwise group dominance counts and mean group differences Delta P_feas.",
-                    "tie_handling": "Average mid-ranks (scipy rankdata method='average') with standard tie-correction factor in Kendall's W; exact pairwise ties (|diff| <= 1e-12) scored 0.5 and reported explicitly as strict_win/tie/loss.",
-                    "uncertainty_reporting": "Paired group-level 95% Student-t CIs (df=9 for 10 held-out groups) for pairwise differences plus nonparametric group-cluster bootstrap (B=2000 resamples over held-out sequence groups) 95% percentile CI for Kendall's W and pairwise means.",
+                    "primary_estimand": (
+                        "Depth-specific paired held-out sequence-group mean feasibility differences "
+                        "d_{g,a,b,p} = P_bar_{feas,a,g,p} - P_bar_{feas,b,g,p}, where "
+                        "P_bar_{feas,e,g,p} = (1/3) * sum_{r=1}^3 P_{feas,e,g,r,p}. "
+                        "Evaluated separately at p=1 and p=2 for all 3 pairs "
+                        "(one_hot vs domain_wall, one_hot vs binary_grover, domain_wall vs binary_grover); depths are never pooled."
+                    ),
+                    "independent_statistical_unit": "true_two_window_sequence_group",
+                    "num_held_out_groups_plan_b": 10,
+                    "df_paired_t_plan_b": 9,
+                    "num_held_out_groups_plan_a": 5,
+                    "df_paired_t_plan_a": 4,
+                    "tie_tolerance": H2_TIE_TOLERANCE,
+                    "win_tie_loss_reporting": "Report strict_wins (d > 1e-12), ties (|d| <= 1e-12), strict_losses (d < -1e-12), and exact group count per depth and pair.",
+                    "confidence_intervals": (
+                        "Paired group-level 95% Student-t CI (df=4 for Plan A, df=9 for Plan B) and "
+                        "group-cluster percentile bootstrap 95% CI (B=2000 resamples retaining complete 3-realization groups, fixed seed=2026142)."
+                    ),
+                    "multiple_comparisons": (
+                        "Holm-Bonferroni step-down correction across the 6 primary pairwise comparisons "
+                        "(3 encoding pairs x 2 depths p=1,2), keeping unadjusted effect sizes and CIs visible regardless of adjusted p-values."
+                    ),
+                    "kendalls_w_secondary_descriptive": {
+                        "status": "secondary_descriptive_only_not_primary_h2_measure",
+                        "objects_ranked": list(H2_ENCODING_ORDER),
+                        "raters": "held_out_sequence_groups (5 raters in Plan A; 10 raters in Plan B)",
+                        "ranking_rule": "Within each group, rank the 3 encodings on P_bar_{feas,e,g,p} with higher feasibility receiving better rank (rank 1); ties receive average mid-ranks.",
+                        "tie_handling": "Standard tie-corrected Kendall's W within tolerance 1e-12, computed separately at p=1 and p=2.",
+                        "uncertainty": "Group-cluster bootstrap 95% CI (B=2000, seed=2026142).",
+                        "interpretation_limitation": "Measures agreement among held-out groups about relative encoding ordering; does not independently establish universal superiority.",
+                    },
                 },
             },
             {
@@ -420,13 +941,35 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
                 "id": "H6",
                 "title": "Grouped out-of-sample parameter transfer",
                 "status": "testable_primary",
-                "statement": "Normalized parameters learned exclusively on the 15 training sequence groups improve E[C | F] and P* over p = 0 uniform baselines when transferred zero-shot to the 10 held-out sequence groups (analyzed at sequence-group level).",
+                "statement": "Normalized parameters learned exclusively on training sequence groups improve E[C | F] and P* over p = 0 uniform baselines when transferred zero-shot to held-out sequence groups (analyzed at sequence-group level).",
                 "operational_definition": {
-                    "training_objective": "Minimize instance-normalized Statevector expected cost C_tilde = (E[C] - C_min) / R_C via COBYLA within [0, 2*pi]^{2p}; per-instance restart selection picks the finite restart with minimum final_normalized_cost (tie-broken by highest final_optimal_probability, then lowest restart_index).",
-                    "group_weighting_and_policy_criterion": "For candidate normalized parameters theta = (gamma_tilde, beta_tilde), score J_train(theta) = (1 / 15) * sum_{g in G_train} [(1 / 3) * sum_{i in g} C_tilde_i(gamma_tilde / R_{C,i}, beta_tilde / Delta_total)], giving each of the 15 training groups equal 1/15 weight. Candidate pool consists strictly of the 45 per-instance training-optimal vectors plus their group-balanced Euclidean centroid.",
-                    "policy_tie_breaking": "If two candidates lie within 1e-12 on J_train, select highest training group-weighted mean P*, then lowest source instance_index (with centroid prioritized before individual indices on exact tie).",
-                    "held_out_isolation": "The 30 held-out instances (10 groups) never influence restart selection, centroid calculation, candidate scoring, or tie-breaking.",
-                    "p0_comparison_and_evaluation": "Freeze selected policy theta* per (encoding, p in {1, 2}), denormalize per held-out instance (gamma_tilde / R_{C,j}, beta_tilde / Delta_total), and test paired group-level differences in E[C | F] and P* vs. matched encoding p=0 uniform baseline |psi_0> across the 10 held-out groups (paired Student-t CIs, df=9).",
+                    "training_objective": "Minimize instance-normalized Statevector expected cost C_tilde = (E[C] - C_min) / R_C via COBYLA over [0, 2*pi]^{2p}.",
+                    "instance_restart_selection_order": [
+                        "1. Lowest finite final_normalized_cost (comparing within 1e-12)",
+                        "2. Highest final_optimal_probability P*",
+                        "3. Lowest restart_index",
+                    ],
+                    "candidate_pool_and_group_balanced_centroid": (
+                        "Candidate pool per (encoding, p) contains all training-instance-optimal vectors (15 in Plan A, 45 in Plan B) "
+                        "plus one group-balanced Euclidean centroid constructed by averaging the 3 instance vectors within each training group first, "
+                        "then averaging those group centroids equally (1/5 in Plan A, 1/15 in Plan B)."
+                    ),
+                    "group_weighting": "Group-weighted training objective J_train(theta) weights each training sequence group equally (1/G_train), preventing replicate count or single instances such as B->D from dominating.",
+                    "policy_tie_break_hierarchy": [
+                        "1. Lowest equal-group-weighted training objective J_train (ties declared within tolerance 1e-12)",
+                        "2. Highest equal-group-weighted training optimal probability P* (within 1e-12)",
+                        "3. Group-balanced centroid strictly prioritized over individual-instance candidates",
+                        "4. Lowest source_instance_index",
+                    ],
+                    "held_out_zero_shot_isolation": "Held-out instances (15 in Plan A, 30 in Plan B) never influence restart selection, centroid computation, candidate scoring, or tie-breaking; selected parameters are frozen prior to zero-shot evaluation.",
+                    "p0_comparison_and_evaluation": "Evaluate frozen policy zero-shot on held-out instances via gamma_circuit = gamma_tilde / R_C and beta_circuit = beta_tilde / Delta_total; compare paired group-level differences against the matched encoding p=0 uniform baseline using exact group-level inference (df=4 Plan A, df=9 Plan B).",
+                    "plan_b_secondary_oracle_isolation": {
+                        "classification": "IN_SAMPLE_ORACLE_DIAGNOSTIC_NOT_GENERALIZATION",
+                        "workload": "30 held-out instances x 3 encodings x 2 depths = 180 oracle problems (max 360,000 COBYLA evals; 180 Aer configs; 1,800 Aer runs; 3,686,400 shots).",
+                        "influences_primary_policy": False,
+                        "influences_primary_zero_shot_evaluation": False,
+                        "reporting_requirement": "Must reside in isolated secondary_oracle_diagnostics section and never be mixed with primary zero-shot results or labeled generalization.",
+                    },
                 },
             },
         ],
@@ -502,7 +1045,19 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
                 "2. Select one frozen shared normalized parameter policy per (encoding, p) minimizing equal-weighted (1/15 per group) mean normalized objective across the 15 training sequence groups (anchoring B->D to 1/15 group weight).",
                 "3. Freeze shared normalized angles and apply instance-specific denormalization (gamma_circuit = gamma_tilde / R_C, beta_circuit = beta_tilde / Delta_total) zero-shot to the 10 held-out test groups (30 instances) in Level A and Level B.",
             ],
-            "secondary_design": "per_instance_ideal_optimization_ceiling (evaluated separately as an in-sample oracle upper bound to measure transfer gap; never labeled held-out generalization).",
+            "secondary_design": {
+                "name": "per_instance_ideal_optimization_oracle_diagnostic",
+                "classification": "IN_SAMPLE_ORACLE_DIAGNOSTIC_NOT_GENERALIZATION",
+                "applies_to_plan": "Plan_B_Full_Benchmark",
+                "influences_primary_policy": False,
+                "influences_primary_zero_shot_evaluation": False,
+                "description": (
+                    "Independent per-instance held-out optimizations (180 problems, max 360,000 COBYLA evals, "
+                    "180 Aer circuits, 1,800 Aer runs, 3,686,400 shots) evaluated strictly as isolated upper-bound "
+                    "oracle diagnostics in a separate secondary_oracle_diagnostics section; never mixed with primary "
+                    "shared-policy results or labeled generalization."
+                ),
+            },
             "alternatives_considered": [
                 "Raw B->D (CP-07) anchor transfer to all 75 instances (secondary comparator baseline).",
                 "Pure per-instance optimization across all 75 instances (rejected as primary because it precludes out-of-sample generalization claims).",
@@ -554,20 +1109,30 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
             },
         },
         "statistical_analysis_plan": {
-            "independent_generalization_unit": "true_two_window_sequence_group (N_train=15, N_test=10; 3 realizations nested per group, averaged per group before group-level inference).",
-            "pairing_unit": "Same (instance_id, seed_schedule) across the three encodings for encoding contrasts.",
+            "independent_generalization_unit": "true_two_window_sequence_group (N_train=15, N_test=10 in Plan B; N_train=5, N_test=5 in Plan A; 3 realizations nested per group, averaged within group before group-level inference).",
+            "pairing_unit": "Same sequence group across encodings (paired differences d_{g,a,b,p}) and matched (instance_id, seed_schedule) across encodings.",
             "confidence_intervals": (
-                "Held-out between-encoding contrasts use paired group-level Student-t intervals (df = N_groups - 1 = 9 on test; "
-                "or df = 14 on train) supplemented by two-sample Newcombe-Wilson / multinomial bootstrap (B=2000) for per-instance shot uncertainty."
+                "Held-out between-encoding contrasts use depth-specific paired group-level Student-t intervals "
+                "(df = 4 for Plan A [5 groups]; df = 9 for Plan B [10 groups]) plus nonparametric group-cluster "
+                "bootstrap 95% CIs (B=2000 resamples retaining all 3 realizations within each resampled group, fixed seed=2026142); "
+                "per-instance shot uncertainty uses Newcombe-Wilson / multinomial bootstrap."
             ),
-            "primary_hypothesis_family_for_multiplicity": (
-                "Holm-Bonferroni / Benjamini-Hochberg FDR applied strictly to the pre-specified primary held-out family: "
-                "3 pairwise encoding contrasts x 2 depths (p=1, 2) x 3 primary metrics (P_feas, P*, E[C|F]) = 18 hypotheses "
-                "evaluated on the 10 held-out sequence groups (exploratory subgroup/correlational analyses kept separate and unadjusted or flagged exploratory)."
+            "h2_multiplicity_family": (
+                "Holm-Bonferroni step-down correction applied across the 6 primary pairwise H2 comparisons "
+                "(3 encoding pairs x 2 depths p=1,2), retaining unadjusted effect sizes and CIs."
             ),
+            "secondary_kendalls_w": {
+                "status": "secondary_descriptive_only",
+                "objects_ranked": list(H2_ENCODING_ORDER),
+                "raters_unit": "held_out_sequence_groups (5 in Plan A; 10 in Plan B)",
+                "higher_feasibility_gets_rank_1": True,
+                "tie_handling": "average mid-ranks with standard tie correction (tolerance 1e-12), computed separately at p=1 and p=2",
+                "bootstrap_resamples": H2_BOOTSTRAP_RESAMPLES,
+                "bootstrap_seed": H2_BOOTSTRAP_SEED,
+            },
             "held_out_limitation_preserved": (
                 "All test-set reports must explicitly retain that D->E and E->D are absent from the 10 held-out groups; "
-                "held-out generalization is conditional on these 10 realized groups rather than difficulty-balanced."
+                "held-out generalization is conditional on these realized groups rather than difficulty-balanced."
             ),
             "traceability_fields_required": [
                 "instance_id",
@@ -584,15 +1149,28 @@ def build_cp14_experimental_protocol(*, repo_root: Path | None = None, save_json
         "execution_plans": {
             "plan_a_conservative": {
                 **plan_a_budget,
-                "train_groups_subset": plan_a_train_groups,
-                "test_groups_subset": plan_a_test_groups,
-                "purpose": "Protocol smoke & transfer validation on 30 instances before scaling to all 75 instances.",
+                "group_selection": plan_a_selection,
+                "train_groups_subset": plan_a_selection["train_groups_subset"],
+                "test_groups_subset": plan_a_selection["test_groups_subset"],
+                "purpose": "Deterministic salted SHA-256 30-instance smoke subset before full 75-instance Plan B execution.",
             },
             "plan_b_full_benchmark": {
                 **plan_b_budget,
-                "purpose": "Complete 75-instance (45 train / 30 held-out) ideal and frozen-calibration Aer generalization benchmark.",
+                "purpose": "Complete 75-instance (45 train / 30 held-out) ideal and frozen-calibration Aer generalization benchmark including isolated oracle Aer workload.",
             },
         },
+        "scientific_limitations": [
+            "The CP-13 benchmark dataset is entirely synthetic.",
+            "The dataset contains 75 instances across 25 true two-window sequence groups with 3 noise realizations per group.",
+            "Only one fixed observation noise level (sigma=0.01) and one fixed switching penalty (gamma_s=0.05) are evaluated.",
+            "Held-out inference rests on 10 independent sequence groups in Plan B (df=9) and 5 independent sequence groups in Plan A (df=4).",
+            "Held-out findings remain conditional on the fixed CP-13 grouped random split rather than universal across arbitrary splits.",
+            "The two classical recovery failure groups (D->E and E->D) appear in CP-13 training and are absent from the held-out partition.",
+            "Plan A is a deterministic salted-hash smoke-test subset derived from CP-13, not an independent external dataset.",
+            "All Level A and Level B runtime figures are heuristic planning estimates (is_measured_runtime=false), not measured benchmark timings.",
+            "Live IBM Quantum allocation and hardware availability remain unverified until a future Level-C authorization step.",
+            "No quantum advantage is claimed or established.",
+        ],
         "unresolved_design_questions": [
             "Whether cross-instance transfer medoid vs. equal-weighted group centroid converges better at p=2 across heterogeneous cost spans R_C (to be verified on training split only in CP-15).",
             "Actual remaining IBM Quantum Open Plan rolling allocation at the time of future Level-C authorization.",
@@ -682,19 +1260,46 @@ def validate_cp14_protocol_consistency(
         and auth_layout["ordered_10q_prefix"] != hist_layout["ordered_10q_prefix"]
     )
 
-    # 5. Operationalized H2 & H6 and CP-07 parameter-normalization checks
+    # 5. Plan A deterministic salted SHA-256 subset verification
+    recomputed_plan_a = select_plan_a_group_subset(manifest, salt=CP14_2_PLAN_A_HASH_SALT, train_k=5, test_k=5)
+    pa = proto["execution_plans"]["plan_a_conservative"]
+    plan_a_selection_valid = (
+        pa["group_selection"] == recomputed_plan_a
+        and pa["train_groups_subset"] == recomputed_plan_a["train_groups_subset"]
+        and pa["test_groups_subset"] == recomputed_plan_a["test_groups_subset"]
+        and len(pa["train_groups_subset"]) == 5
+        and len(pa["test_groups_subset"]) == 5
+        and not (set(pa["train_groups_subset"]) & set(pa["test_groups_subset"]))
+        and recomputed_plan_a["train_instance_count"] == 15
+        and recomputed_plan_a["test_instance_count"] == 15
+    )
+
+    # 6. Operationalized H2, Kendall's W orientation, H6, oracle isolation & CP-07 normalization checks
     hyps = {h["id"]: h for h in proto["research_hypotheses"]}
+    h2_op = hyps["H2"]["operational_definition"]
+    kw = h2_op["kendalls_w_secondary_descriptive"]
+    h6_op = hyps["H6"]["operational_definition"]
+    oracle_iso = h6_op["plan_b_secondary_oracle_isolation"]
+    stat_plan = proto["statistical_analysis_plan"]
     hypotheses_operationalized = (
-        "operational_definition" in hyps["H2"]
-        and "operational_definition" in hyps["H6"]
-        and hyps["H2"]["operational_definition"]["num_held_out_groups"] == 10
-        and "Kendall" in hyps["H2"]["operational_definition"]["summary_statistic"]
-        and "1 / 15" in hyps["H6"]["operational_definition"]["group_weighting_and_policy_criterion"]
+        h2_op["independent_statistical_unit"] == "true_two_window_sequence_group"
+        and h2_op["df_paired_t_plan_a"] == 4
+        and h2_op["df_paired_t_plan_b"] == 9
+        and h2_op["tie_tolerance"] == 1e-12
+        and "6 primary pairwise comparisons" in h2_op["multiple_comparisons"]
+        and kw["status"] == "secondary_descriptive_only_not_primary_h2_measure"
+        and kw["objects_ranked"] == list(H2_ENCODING_ORDER)
+        and stat_plan["secondary_kendalls_w"]["higher_feasibility_gets_rank_1"] is True
+        and "1/G_train" in h6_op["group_weighting"]
+        and len(h6_op["policy_tie_break_hierarchy"]) == 4
+        and oracle_iso["classification"] == "IN_SAMPLE_ORACLE_DIAGNOSTIC_NOT_GENERALIZATION"
+        and oracle_iso["influences_primary_policy"] is False
+        and oracle_iso["influences_primary_zero_shot_evaluation"] is False
+        and proto["train_test_and_transfer_protocol"]["secondary_design"]["influences_primary_policy"] is False
         and proto["qaoa_optimization_config"]["implementation_reference"]["verified_match_cp07"] is True
     )
 
-    # 6. Unit-separated Plan A & Plan B budget verification
-    pa = proto["execution_plans"]["plan_a_conservative"]
+    # 7. Unit-separated Plan A & Plan B reconciled budget verification
     pb = proto["execution_plans"]["plan_b_full_benchmark"]
     plan_a_consistent = (
         pa["instances"]["total"] == 30
@@ -702,18 +1307,25 @@ def validate_cp14_protocol_consistency(
         and pa["instances"]["test"] == 15
         and pa["instances"]["train_sequence_groups"] == 5
         and pa["instances"]["test_sequence_groups"] == 5
-        and pa["optimizer_objective_evaluations"]["primary_train_optimization_problems"] == 15 * 3 * 2
-        and pa["optimizer_objective_evaluations"]["primary_train_restarts"] == 90 * 4
-        and pa["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 360 * 200
+        and pa["optimizer_objective_evaluations"]["evaluation_count_semantics"] == "maximum_permitted_evaluations_not_actual_measured"
+        and pa["optimizer_objective_evaluations"]["primary_train_optimization_problems"] == 15 * 3 * 2 == 90
+        and pa["optimizer_objective_evaluations"]["primary_train_restarts"] == 90 * 4 == 360
+        and pa["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 360 * 200 == 72000
         and pa["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 0
-        and pa["optimizer_objective_evaluations"]["combined_optimizer_max_evaluations"] == 72000
+        and pa["optimizer_objective_evaluations"]["total_max_optimizer_evaluations"] == 72000
         and pa["unique_circuit_configurations"]["includes_p0_p1_p2"] is True
-        and pa["unique_circuit_configurations"]["frozen_policy_eval_circuits_total"] == 30 * 3 * 3
-        and pa["unique_circuit_configurations"]["frozen_policy_eval_circuits_train"] == 135
-        and pa["unique_circuit_configurations"]["frozen_policy_eval_circuits_test"] == 135
-        and pa["aer_simulation_runs"]["unique_transpiled_circuits"] == 270
-        and pa["aer_simulation_runs"]["total_aer_runs"] == 270 * 5
-        and pa["shots"]["total_aer_shots"] == 1350 * 2048
+        and pa["unique_circuit_configurations"]["primary_circuit_configurations"] == 30 * 3 * 3 == 270
+        and pa["unique_circuit_configurations"]["additional_oracle_circuit_configurations"] == 0
+        and pa["unique_circuit_configurations"]["total_circuit_configurations"] == 270
+        and pa["aer_simulation_runs"]["primary_aer_runs"] == 270 * 5 == 1350
+        and pa["aer_simulation_runs"]["additional_oracle_aer_runs"] == 0
+        and pa["aer_simulation_runs"]["total_aer_runs"] == 1350
+        and pa["shots"]["primary_measurement_shots"] == 1350 * 2048 == 2764800
+        and pa["shots"]["additional_oracle_measurement_shots"] == 0
+        and pa["shots"]["total_measurement_shots"] == 2764800
+        and math.isclose(pa["estimated_serial_execution_time"]["level_a_primary_optimizer_minutes"], 14.40, abs_tol=1e-9)
+        and math.isclose(pa["estimated_serial_execution_time"]["level_a_primary_policy_eval_minutes"], 0.054, abs_tol=1e-9)
+        and math.isclose(pa["estimated_serial_execution_time"]["level_b_aer_total_hours"], 3.00, abs_tol=1e-9)
         and pa["estimated_serial_execution_time"]["is_measured_runtime"] is False
         and pa["potential_qpu_circuit_submissions"]["authorized_in_cp14"] is False
     )
@@ -723,26 +1335,33 @@ def validate_cp14_protocol_consistency(
         and pb["instances"]["test"] == 30
         and pb["instances"]["train_sequence_groups"] == 15
         and pb["instances"]["test_sequence_groups"] == 10
-        and pb["optimizer_objective_evaluations"]["primary_train_optimization_problems"] == 45 * 3 * 2
-        and pb["optimizer_objective_evaluations"]["primary_train_restarts"] == 270 * 8
-        and pb["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 2160 * 250
-        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_problems"] == 30 * 3 * 2
-        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_restarts"] == 180 * 8
-        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 1440 * 250
-        and pb["optimizer_objective_evaluations"]["combined_optimizer_max_evaluations"] == 540000 + 360000
+        and pb["optimizer_objective_evaluations"]["evaluation_count_semantics"] == "maximum_permitted_evaluations_not_actual_measured"
+        and pb["optimizer_objective_evaluations"]["primary_train_optimization_problems"] == 45 * 3 * 2 == 270
+        and pb["optimizer_objective_evaluations"]["primary_train_restarts"] == 270 * 8 == 2160
+        and pb["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 2160 * 250 == 540000
+        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_problems"] == 30 * 3 * 2 == 180
+        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_restarts"] == 180 * 8 == 1440
+        and pb["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 1440 * 250 == 360000
+        and pb["optimizer_objective_evaluations"]["total_max_optimizer_evaluations"] == 540000 + 360000 == 900000
         and pb["unique_circuit_configurations"]["includes_p0_p1_p2"] is True
-        and pb["unique_circuit_configurations"]["frozen_policy_eval_circuits_total"] == 75 * 3 * 3
-        and pb["unique_circuit_configurations"]["frozen_policy_eval_circuits_train"] == 405
-        and pb["unique_circuit_configurations"]["frozen_policy_eval_circuits_test"] == 270
-        and pb["unique_circuit_configurations"]["secondary_oracle_eval_circuits_test"] == 180
-        and pb["aer_simulation_runs"]["unique_transpiled_circuits"] == 675
-        and pb["aer_simulation_runs"]["total_aer_runs"] == 675 * 10
-        and pb["shots"]["total_aer_shots"] == 6750 * 2048
+        and pb["unique_circuit_configurations"]["primary_circuit_configurations"] == 75 * 3 * 3 == 675
+        and pb["unique_circuit_configurations"]["additional_oracle_circuit_configurations"] == 180
+        and pb["unique_circuit_configurations"]["total_circuit_configurations"] == 675 + 180 == 855
+        and pb["aer_simulation_runs"]["primary_aer_runs"] == 675 * 10 == 6750
+        and pb["aer_simulation_runs"]["additional_oracle_aer_runs"] == 180 * 10 == 1800
+        and pb["aer_simulation_runs"]["total_aer_runs"] == 6750 + 1800 == 8550
+        and pb["shots"]["primary_measurement_shots"] == 6750 * 2048 == 13824000
+        and pb["shots"]["additional_oracle_measurement_shots"] == 1800 * 2048 == 3686400
+        and pb["shots"]["total_measurement_shots"] == 13824000 + 3686400 == 17510400
+        and math.isclose(pb["estimated_serial_execution_time"]["level_a_primary_optimizer_minutes"], 108.00, abs_tol=1e-9)
+        and math.isclose(pb["estimated_serial_execution_time"]["level_a_secondary_oracle_minutes"], 72.00, abs_tol=1e-9)
+        and math.isclose(pb["estimated_serial_execution_time"]["level_a_primary_policy_eval_minutes"], 0.135, abs_tol=1e-9)
+        and math.isclose(pb["estimated_serial_execution_time"]["level_b_aer_total_hours"], 19.00, abs_tol=1e-9)
         and pb["estimated_serial_execution_time"]["is_measured_runtime"] is False
         and pb["potential_qpu_circuit_submissions"]["authorized_in_cp14"] is False
     )
 
-    # 7. Markdown agreement across hashes, layouts, normalization, H2/H6, budgets, stats & limits
+    # 8. Markdown agreement across hashes, layouts, Plan A selection, H2/Kendall/H6, reconciled budgets & limits
     md_required_tokens = (
         EXPECTED_CP13_ARRAYS_SHA256,
         EXPECTED_CP13_MANIFEST_SHA256,
@@ -750,16 +1369,13 @@ def validate_cp14_protocol_consistency(
         EXPECTED_CP10_NOISE_MODEL_SHA256,
         "[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]",
         "[0, 1, 2, 3, 4, 16, 5, 23, 6, 22]",
-        "A->B",
-        "B->D",
-        "C->A",
-        "D->E",
-        "E->C",
-        "A->D",
-        "B->A",
-        "C->E",
-        "D->D",
-        "E->B",
+        CP14_2_PLAN_A_HASH_SALT,
+        *recomputed_plan_a["train_groups_subset"],
+        *recomputed_plan_a["test_groups_subset"],
+        "df = 4",
+        "df = 9",
+        "2026142",
+        "Holm",
         "Kendall",
         "72,000",
         "540,000",
@@ -767,10 +1383,20 @@ def validate_cp14_protocol_consistency(
         "900,000",
         "270",
         "675",
+        "180",
+        "855",
         "1,350",
         "6,750",
+        "1,800",
+        "8,550",
         "2,764,800",
         "13,824,000",
+        "3,686,400",
+        "17,510,400",
+        "19.00 hr",
+        "14.40 min",
+        "108.00 min",
+        "72.00 min",
         "COBYLA",
         "rhobeg = 0.5",
         "tol = 1e-4",
@@ -781,11 +1407,12 @@ def validate_cp14_protocol_consistency(
         all(tok in md_text for tok in md_required_tokens)
         and "sequence group" in md_text.lower()
         and "no quantum advantage" in md_text.lower()
+        and "is_measured_runtime = false" in md_text.lower()
         and "900,675" not in md_text
         and "72,270" not in md_text
     )
 
-    # 8. Historical artifact immutability
+    # 9. Historical artifact immutability
     hashes_ok = all(
         _file_sha256(root / rel) == exp for rel, exp in proto["protected_artifact_hashes"].items()
     )
@@ -795,6 +1422,7 @@ def validate_cp14_protocol_consistency(
         "dataset_matches_manifest": dataset_matches_manifest,
         "encodings_valid": encodings_valid,
         "layout_canonical_and_separated": layout_valid,
+        "plan_a_hash_selection_verified": plan_a_selection_valid,
         "hypotheses_and_cp07_verified": hypotheses_operationalized,
         "plan_a_budget_consistent": plan_a_consistent,
         "plan_b_budget_consistent": plan_b_consistent,
@@ -802,5 +1430,5 @@ def validate_cp14_protocol_consistency(
         "protected_hashes_preserved": hashes_ok,
     }
     if not all(checks.values()):
-        raise RuntimeError(f"CP-14.1 protocol consistency audit failed: {checks}")
+        raise RuntimeError(f"CP-14.2 protocol consistency audit failed: {checks}")
     return checks
