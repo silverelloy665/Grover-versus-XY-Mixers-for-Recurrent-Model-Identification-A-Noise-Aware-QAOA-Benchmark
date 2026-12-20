@@ -15,7 +15,7 @@ def main() -> None:
     pb = proto["execution_plans"]["plan_b_full_benchmark"]
     lb = proto["evaluation_hierarchy"]["level_b_frozen_aer"]
 
-    print("=== CP-14.2 Multi-Instance QAOA Benchmark Protocol Audit ===")
+    print("=== CP-14.3 Multi-Instance QAOA Benchmark Protocol Audit ===")
     print("Audit revision:", proto["audit_revision"])
     print("Execution status:", proto["execution_status"])
     print(
@@ -32,23 +32,29 @@ def main() -> None:
         f"Plan A hash selection ({pa['group_selection']['salt']}): "
         f"train={pa['train_groups_subset']} | test={pa['test_groups_subset']}"
     )
+    pa_h6 = pa["h6_candidate_scoring_evaluations"]
+    pb_h6 = pb["h6_candidate_scoring_evaluations"]
     print(
         f"Plan A budgets: {pa['instances']['total']} inst (15 train / 15 test) | "
-        f"Opt evals={pa['optimizer_objective_evaluations']['primary_train_max_evaluations']:,} | "
+        f"COBYLA={pa['optimizer_objective_evaluations']['primary_train_max_evaluations']:,} | "
+        f"H6 scoring={pa_h6['candidate_instance_scoring_evaluations']:,} "
+        f"({pa_h6['candidates_per_encoding_depth_pair']} cands x {pa_h6['training_instances']} inst x {pa_h6['encoding_depth_pairs']} pairs, "
+        f"est {pa['estimated_serial_execution_time']['level_a_h6_candidate_scoring_seconds']:.2f} s / {pa['estimated_serial_execution_time']['level_a_h6_candidate_scoring_minutes']:.3f} min) | "
+        f"Agg primary SV={pa_h6['aggregate_primary_statevector_objective_evaluations']:,} | "
         f"Circuits(p=0,1,2)={pa['unique_circuit_configurations']['total_circuit_configurations']:,} | "
-        f"Aer runs={pa['aer_simulation_runs']['total_aer_runs']:,} "
-        f"({pa['shots']['total_measurement_shots']:,} shots, est {pa['estimated_serial_execution_time']['level_b_aer_total_hours']:.2f} hr)"
+        f"Aer runs={pa['aer_simulation_runs']['total_aer_runs']:,} ({pa['shots']['total_measurement_shots']:,} shots)"
     )
     print(
         f"Plan B budgets: {pb['instances']['total']} inst (45 train / 30 test) | "
-        f"Opt evals={pb['optimizer_objective_evaluations']['primary_train_max_evaluations']:,} primary + "
+        f"COBYLA={pb['optimizer_objective_evaluations']['primary_train_max_evaluations']:,} primary + "
         f"{pb['optimizer_objective_evaluations']['secondary_test_oracle_max_evaluations']:,} secondary = "
         f"{pb['optimizer_objective_evaluations']['total_max_optimizer_evaluations']:,} | "
-        f"Circuits={pb['unique_circuit_configurations']['primary_circuit_configurations']:,} primary + "
-        f"{pb['unique_circuit_configurations']['additional_oracle_circuit_configurations']:,} oracle = "
-        f"{pb['unique_circuit_configurations']['total_circuit_configurations']:,} | "
-        f"Aer runs={pb['aer_simulation_runs']['total_aer_runs']:,} "
-        f"({pb['shots']['total_measurement_shots']:,} shots, est {pb['estimated_serial_execution_time']['level_b_aer_total_hours']:.2f} hr)"
+        f"H6 scoring={pb_h6['candidate_instance_scoring_evaluations']:,} "
+        f"({pb_h6['candidates_per_encoding_depth_pair']} cands x {pb_h6['training_instances']} inst x {pb_h6['encoding_depth_pairs']} pairs, "
+        f"est {pb['estimated_serial_execution_time']['level_a_h6_candidate_scoring_seconds']:.2f} s / {pb['estimated_serial_execution_time']['level_a_h6_candidate_scoring_minutes']:.3f} min) | "
+        f"Agg primary SV={pb_h6['aggregate_primary_statevector_objective_evaluations']:,} | "
+        f"Circuits={pb['unique_circuit_configurations']['total_circuit_configurations']:,} | "
+        f"Aer runs={pb['aer_simulation_runs']['total_aer_runs']:,} ({pb['shots']['total_measurement_shots']:,} shots)"
     )
     print("Consistency checks:", checks)
 

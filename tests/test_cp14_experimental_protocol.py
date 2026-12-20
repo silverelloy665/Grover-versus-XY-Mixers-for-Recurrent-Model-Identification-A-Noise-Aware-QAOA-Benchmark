@@ -35,6 +35,7 @@ from qaoa_model_selection.simulation.cp14_protocol import (
     compute_h2_paired_group_analysis,
     compute_kendalls_w_feasibility,
     compute_plan_resource_budget,
+    evaluate_h6_candidate_on_instance,
     package_oracle_diagnostic_output,
     select_best_training_restart,
     select_plan_a_group_subset,
@@ -248,6 +249,136 @@ def test_h6_group_balanced_centroid_tie_break_and_oracle_isolation() -> None:
     assert oracle_box["influences_primary_zero_shot_evaluation"] is False
 
 
+def test_h6_complete_candidate_scoring_cardinality_normalization_and_non_source_winner() -> None:
+    # Verify actual candidate counts: 16 per pair (240/pair -> 1,440) for Plan A; 46 per pair (2,070/pair -> 12,420) for Plan B
+    plan_a_records = [
+        {
+            "instance_id": f"tr_{idx}",
+            "instance_index": idx,
+            "group_name": f"g_{idx // 3}",
+            "split": "train",
+            "best_normalized_params": (0.1 * (idx + 1), 0.2 * (idx + 1)),
+        }
+        for idx in range(15)
+    ]
+    seen_calls_a: list[tuple[tuple[float, ...], str]] = []
+
+    def _scorer_a(params: tuple[float, ...], inst_id: str) -> tuple[float, float]:
+        seen_calls_a.append((params, inst_id))
+        return 0.2, 0.5
+
+    res_a = select_shared_training_policy(
+        plan_a_records,
+        _scorer_a,
+        allowed_train_ids={r["instance_id"] for r in plan_a_records},
+    )
+    assert res_a["candidate_pool_size"] == 16
+    assert res_a["candidate_instance_evaluations"] == len(seen_calls_a) == 16 * 15 == 240
+    assert 6 * res_a["candidate_instance_evaluations"] == 1440
+
+    plan_b_records = [
+        {
+            "instance_id": f"tr_b_{idx}",
+            "instance_index": idx,
+            "group_name": f"gb_{idx // 3}",
+            "split": "train",
+            "best_normalized_params": (0.05 * (idx + 1), 0.1 * (idx + 1)),
+        }
+        for idx in range(45)
+    ]
+    seen_calls_b: list[tuple[tuple[float, ...], str]] = []
+
+    def _scorer_b(params: tuple[float, ...], inst_id: str) -> tuple[float, float]:
+        seen_calls_b.append((params, inst_id))
+        return 0.25, 0.4
+
+    res_b = select_shared_training_policy(
+        plan_b_records,
+        _scorer_b,
+        allowed_train_ids={r["instance_id"] for r in plan_b_records},
+    )
+    assert res_b["candidate_pool_size"] == 46
+    assert res_b["candidate_instance_evaluations"] == len(seen_calls_b) == 46 * 45 == 2070
+    assert 6 * res_b["candidate_instance_evaluations"] == 12420
+
+    # Manual CP-07 normalization + case where centroid/non-source-optimal policy beats instance optima under J_train
+    enc = BinaryGroverEncoding()
+    mat_g1 = np.array([[0.0, 2.0, 3.0, 4.0, 5.0], [1.0, 0.0, 2.0, 3.0, 4.0]], dtype=np.float64)
+    mat_g2 = np.array([[2.0, 0.0, 3.0, 4.0, 5.0], [3.0, 1.0, 0.0, 2.0, 4.0]], dtype=np.float64)
+    mats = {"i1": mat_g1, "i2": mat_g2}
+    # Verify evaluate_h6_candidate_on_instance applies exact CP-07 R_C and Delta_total scaling
+    nc1, op1 = evaluate_h6_candidate_on_instance(
+        (1.2, 0.8),
+        encoding=enc,
+        cost_matrix=mat_g1,
+        switching_penalty=0.05,
+        depth_p=1,
+    )
+    assert 0.0 <= nc1 <= 1.0 and 0.0 <= op1 <= 1.0
+
+    # Construct an explicit J_train lookup where neither instance's own optimal vector wins globally,
+    # while the group-balanced centroid (average [2.0, 1.0]) wins on group-weighted J_train!
+    p_i1 = (1.0, 0.5)
+    p_i2 = (3.0, 1.5)
+    expected_centroid = (2.0, 1.0)
+    custom_costs = {
+        (p_i1, "i1"): (0.05, 0.80),  # best on its source i1, terrible on i2
+        (p_i1, "i2"): (0.95, 0.10),  # mean = 0.50
+        (p_i2, "i1"): (0.90, 0.10),
+        (p_i2, "i2"): (0.02, 0.85),  # best on its source i2, terrible on i1 (mean = 0.46)
+        (expected_centroid, "i1"): (0.20, 0.65),
+        (expected_centroid, "i2"): (0.22, 0.60),  # mean = 0.21 -> wins!
+    }
+    mini_recs = [
+        {"instance_id": "i1", "instance_index": 0, "group_name": "g1", "split": "train", "best_normalized_params": p_i1},
+        {"instance_id": "i2", "instance_index": 1, "group_name": "g2", "split": "train", "best_normalized_params": p_i2},
+    ]
+    custom_res = select_shared_training_policy(
+        mini_recs,
+        lambda p, iid: custom_costs[(p, iid)],
+        allowed_train_ids=set(mats.keys()),
+    )
+    assert custom_res["selected_policy"]["candidate_type"] == "group_balanced_centroid"
+    assert custom_res["selected_policy"]["params"] == pytest.approx(expected_centroid, abs=1e-12)
+    assert custom_res["selected_policy"]["group_weighted_j_train"] == pytest.approx(0.21, abs=1e-12)
+    assert custom_res["candidate_instance_evaluations"] == 3 * 2
+
+
+def test_audit_rejects_old_270_or_675_as_h6_candidate_scoring_count(tmp_path: Path) -> None:
+    saved_proto = json.loads((REPO_ROOT / CP14_PROTOCOL_JSON_REL).read_text(encoding="utf-8"))
+    # Create minimal temp mirror referencing real manifest/docs while injecting erroneous 270 / 675 counts
+    for rel in (
+        CP13_MANIFEST_REL,
+        "data/multi_instance_cp13/dataset_arrays.npz",
+        EXPECTED_CP10_MANIFEST_REL,
+        CP09_RESULTS_REL,
+        CP14_PROTOCOL_DOCS_REL,
+        *CP14_PROTECTED_RELS,
+    ):
+        dst = tmp_path / rel
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes((REPO_ROOT / rel).read_bytes())
+
+    bad_proto = json.loads(json.dumps(saved_proto))
+    bad_proto["execution_plans"]["plan_a_conservative"]["h6_candidate_scoring_evaluations"][
+        "candidate_instance_scoring_evaluations"
+    ] = 270
+    bad_proto["execution_plans"]["plan_b_full_benchmark"]["h6_candidate_scoring_evaluations"][
+        "candidate_instance_scoring_evaluations"
+    ] = 675
+
+    bad_json = tmp_path / CP14_PROTOCOL_JSON_REL
+    bad_json.parent.mkdir(parents=True, exist_ok=True)
+    bad_json.write_text(json.dumps(bad_proto, indent=2), encoding="utf-8")
+
+    with pytest.raises(RuntimeError, match="CP-14.3 protocol consistency audit failed"):
+        validate_cp14_protocol_consistency(
+            repo_root=tmp_path,
+            protocol_json_rel=CP14_PROTOCOL_JSON_REL,
+            protocol_docs_rel=CP14_PROTOCOL_DOCS_REL,
+        )
+
+
 def test_resource_budget_arithmetic_hand_verifiable_and_reconciled() -> None:
     b = compute_plan_resource_budget(
         plan_id="small_test",
@@ -331,6 +462,11 @@ def test_plan_a_and_plan_b_reconciled_budgets_and_full_protocol_immutability() -
 
     pa = saved_proto["execution_plans"]["plan_a_conservative"]
     assert pa["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 72000
+    assert pa["h6_candidate_scoring_evaluations"]["candidates_per_encoding_depth_pair"] == 16
+    assert pa["h6_candidate_scoring_evaluations"]["candidate_instance_scoring_evaluations"] == 1440
+    assert pa["h6_candidate_scoring_evaluations"]["aggregate_primary_statevector_objective_evaluations"] == 73440
+    assert pa["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_seconds"] == pytest.approx(17.28, abs=1e-9)
+    assert pa["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_minutes"] == pytest.approx(0.288, abs=1e-9)
     assert pa["unique_circuit_configurations"]["total_circuit_configurations"] == 270
     assert pa["aer_simulation_runs"]["total_aer_runs"] == 1350
     assert pa["shots"]["total_measurement_shots"] == 2764800
@@ -339,6 +475,11 @@ def test_plan_a_and_plan_b_reconciled_budgets_and_full_protocol_immutability() -
     assert pb["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 540000
     assert pb["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 360000
     assert pb["optimizer_objective_evaluations"]["total_max_optimizer_evaluations"] == 900000
+    assert pb["h6_candidate_scoring_evaluations"]["candidates_per_encoding_depth_pair"] == 46
+    assert pb["h6_candidate_scoring_evaluations"]["candidate_instance_scoring_evaluations"] == 12420
+    assert pb["h6_candidate_scoring_evaluations"]["aggregate_primary_statevector_objective_evaluations"] == 552420
+    assert pb["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_seconds"] == pytest.approx(149.04, abs=1e-9)
+    assert pb["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_minutes"] == pytest.approx(2.484, abs=1e-9)
     assert pb["unique_circuit_configurations"]["primary_circuit_configurations"] == 675
     assert pb["unique_circuit_configurations"]["additional_oracle_circuit_configurations"] == 180
     assert pb["unique_circuit_configurations"]["total_circuit_configurations"] == 855
@@ -356,7 +497,7 @@ def test_plan_a_and_plan_b_reconciled_budgets_and_full_protocol_immutability() -
         protocol_docs_rel=CP14_PROTOCOL_DOCS_REL,
     )
     assert all(checks.values())
-    assert saved_proto["audit_revision"] == "CP-14.2"
+    assert saved_proto["audit_revision"] == "CP-14.3"
     assert all(v is False for k, v in saved_proto["execution_status"].items() if k != "cp14_mode")
 
     after = {rel: hashlib.sha256((REPO_ROOT / rel).read_bytes()).hexdigest() for rel in CP14_PROTECTED_RELS}

@@ -63,7 +63,7 @@ from qaoa_model_selection.simulation.matched_validation import (
 from qaoa_model_selection.simulation.noise_ablation import _holm_bonferroni
 
 CP14_SCHEMA_VERSION = "1.0.0"
-CP14_AUDIT_REVISION = "CP-14.2"
+CP14_AUDIT_REVISION = "CP-14.3"
 CP14_PROTOCOL_JSON_REL = "results/cp14_experimental_protocol.json"
 CP14_PROTOCOL_DOCS_REL = "docs/cp14_experimental_protocol.md"
 CP09_RESULTS_REL = "results/cp09_noisy_qaoa.json"
@@ -428,6 +428,45 @@ def select_best_training_restart(
     return prob_tied[0]
 
 
+def evaluate_h6_candidate_on_instance(
+    normalized_params: Sequence[float],
+    *,
+    encoding: Any,
+    cost_matrix: NDArray[np.float64],
+    switching_penalty: float,
+    depth_p: int,
+    trotter_steps: int = 1,
+) -> tuple[float, float]:
+    """Evaluate one shared candidate policy on one training instance using CP-07 normalization."""
+    from qaoa_model_selection.simulation.statevector import evaluate_qaoa_statevector
+
+    if len(normalized_params) != 2 * depth_p:
+        raise ValueError(
+            f"Expected 2*depth_p={2 * depth_p} normalized parameters, got {len(normalized_params)}."
+        )
+    norm_info = compute_cost_normalization(cost_matrix, switching_penalty)
+    _, mixer_total_width = mixer_spectral_width(encoding, num_windows=cost_matrix.shape[0])
+    gammas_norm = tuple(float(v) for v in normalized_params[:depth_p])
+    betas_norm = tuple(float(v) for v in normalized_params[depth_p:])
+    gammas_circ, betas_circ = normalized_to_circuit_angles(
+        gammas_norm,
+        betas_norm,
+        norm_info.cost_range,
+        mixer_total_width,
+    )
+    circuit_artifact = build_qaoa_circuit(
+        encoding=encoding,
+        cost_matrix=cost_matrix,
+        switching_penalty=switching_penalty,
+        gammas=gammas_circ,
+        betas=betas_circ,
+        trotter_steps=trotter_steps,
+    )
+    sim = evaluate_qaoa_statevector(circuit_artifact)
+    norm_cost = normalize_expected_cost(sim.expected_objective, norm_info)
+    return float(norm_cost), float(sim.optimal_assignment_probability)
+
+
 def compute_group_balanced_centroid(
     group_instance_vectors: Mapping[str, Sequence[Sequence[float]]],
 ) -> tuple[float, ...]:
@@ -501,6 +540,7 @@ def select_shared_training_policy(
         )
 
     evaluated_candidates: list[dict[str, Any]] = []
+    candidate_instance_evaluations = 0
     group_names = sorted(grouped_instances.keys())
     for cand in candidates:
         group_j_means: list[float] = []
@@ -510,6 +550,7 @@ def select_shared_training_policy(
             inst_probs: list[float] = []
             for rec in grouped_instances[g]:
                 norm_c, opt_p = candidate_scorer(cand["params"], str(rec["instance_id"]))
+                candidate_instance_evaluations += 1
                 inst_costs.append(float(norm_c))
                 inst_probs.append(float(opt_p))
             group_j_means.append(float(np.mean(np.asarray(inst_costs, dtype=np.float64))))
@@ -520,6 +561,12 @@ def select_shared_training_policy(
                 "group_weighted_j_train": float(np.mean(np.asarray(group_j_means, dtype=np.float64))),
                 "group_weighted_opt_prob": float(np.mean(np.asarray(group_p_means, dtype=np.float64))),
             }
+        )
+
+    expected_eval_count = len(evaluated_candidates) * len(train_instance_records)
+    if candidate_instance_evaluations != expected_eval_count:
+        raise RuntimeError(
+            f"Candidate-scoring evaluation mismatch: {candidate_instance_evaluations} != {expected_eval_count}."
         )
 
     min_j = min(c["group_weighted_j_train"] for c in evaluated_candidates)
@@ -534,6 +581,7 @@ def select_shared_training_policy(
         "num_train_groups": len(group_names),
         "num_train_instances": len(train_instance_records),
         "candidate_pool_size": len(evaluated_candidates),
+        "candidate_instance_evaluations": candidate_instance_evaluations,
         "held_out_instances_used": 0,
         "tie_tolerance": float(tie_tol),
     }
@@ -602,6 +650,13 @@ def compute_plan_resource_budget(
     sec_test_max_optimizer_evals = sec_test_opt_restarts * max_evals_per_restart
     combined_max_optimizer_evals = train_max_optimizer_evals + sec_test_max_optimizer_evals
 
+    # 1b. H6 shared-policy candidate-instance scoring evaluations (training set only)
+    encoding_depth_pairs = num_encodings * n_opt_depths
+    candidates_per_pair = num_train_instances + 1  # all training instance optima + 1 group-balanced centroid
+    h6_evals_per_pair = candidates_per_pair * num_train_instances
+    h6_candidate_scoring_evals = h6_evals_per_pair * encoding_depth_pairs
+    aggregate_primary_statevector_evals = train_max_optimizer_evals + h6_candidate_scoring_evals
+
     # 2. Unique circuit configurations (explicitly includes p=0, p=1, p=2 in eval_depths)
     primary_circuits_total = total_instances * num_encodings * n_eval_depths
     primary_circuits_train = num_train_instances * num_encodings * n_eval_depths
@@ -629,6 +684,10 @@ def compute_plan_resource_budget(
     est_level_a_frozen_eval_minutes = (
         primary_circuits_total * assumed_ms_per_statevector_eval
     ) / (1000.0 * 60.0)
+    est_level_a_h6_scoring_seconds = (
+        h6_candidate_scoring_evals * assumed_ms_per_statevector_eval
+    ) / 1000.0
+    est_level_a_h6_scoring_minutes = est_level_a_h6_scoring_seconds / 60.0
     est_level_b_primary_hours = (primary_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
     est_level_b_oracle_hours = (additional_oracle_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
     est_level_b_total_hours = (total_aer_runs * assumed_sec_per_aer_circuit_run) / 3600.0
@@ -666,6 +725,20 @@ def compute_plan_resource_budget(
             "total_max_optimizer_evaluations": int(combined_max_optimizer_evals),
             "note": "Maximum permitted COBYLA objective evaluations only; never mixed with circuit configs, Aer runs, or shots.",
         },
+        "h6_candidate_scoring_evaluations": {
+            "unit": "statevector_h6_candidate_instance_evaluations",
+            "training_instances": int(num_train_instances),
+            "candidates_per_encoding_depth_pair": int(candidates_per_pair),
+            "encoding_depth_pairs": int(encoding_depth_pairs),
+            "evaluations_per_encoding_depth_pair": int(h6_evals_per_pair),
+            "candidate_instance_scoring_evaluations": int(h6_candidate_scoring_evals),
+            "aggregate_primary_statevector_objective_evaluations": int(aggregate_primary_statevector_evals),
+            "includes_secondary_held_out_oracle": False,
+            "note": (
+                "Full H6 candidate-pool scoring on training instances only; kept strictly separate from COBYLA evals, "
+                "final zero-shot circuit configurations (270/675), oracle circuits (180), Aer runs, and shots."
+            ),
+        },
         "unique_circuit_configurations": {
             "unit": "unique_logical_and_transpiled_circuits",
             "evaluation_depths_included": list(eval_depths),
@@ -699,6 +772,8 @@ def compute_plan_resource_budget(
             "assumption_ms_per_statevector_eval": float(assumed_ms_per_statevector_eval),
             "level_a_primary_optimizer_minutes": round(est_level_a_primary_opt_minutes, 2),
             "level_a_secondary_oracle_minutes": round(est_level_a_secondary_opt_minutes, 2),
+            "level_a_h6_candidate_scoring_seconds": round(est_level_a_h6_scoring_seconds, 2),
+            "level_a_h6_candidate_scoring_minutes": round(est_level_a_h6_scoring_minutes, 3),
             "level_a_primary_policy_eval_minutes": round(est_level_a_frozen_eval_minutes, 4),
             "assumption_sec_per_aer_run": float(assumed_sec_per_aer_circuit_run),
             "level_b_aer_primary_hours": round(est_level_b_primary_hours, 2),
@@ -1299,8 +1374,30 @@ def validate_cp14_protocol_consistency(
         and proto["qaoa_optimization_config"]["implementation_reference"]["verified_match_cp07"] is True
     )
 
-    # 7. Unit-separated Plan A & Plan B reconciled budget verification
+    # 7. Unit-separated Plan A & Plan B reconciled budget verification (including H6 candidate scoring)
     pb = proto["execution_plans"]["plan_b_full_benchmark"]
+
+    def _h6_scoring_valid(plan: Mapping[str, Any], exp_train: int, exp_prim_opt: int) -> bool:
+        if "h6_candidate_scoring_evaluations" not in plan:
+            return False
+        h6b = plan["h6_candidate_scoring_evaluations"]
+        exp_cands = exp_train + 1
+        exp_pairs = 3 * 2
+        exp_evals = exp_cands * exp_train * exp_pairs
+        scored = h6b.get("candidate_instance_scoring_evaluations")
+        # Explicitly reject conflation with 270 / 675 final zero-shot circuit configurations
+        if scored in (270, 675):
+            return False
+        return (
+            h6b.get("training_instances") == exp_train
+            and h6b.get("candidates_per_encoding_depth_pair") == exp_cands
+            and h6b.get("encoding_depth_pairs") == exp_pairs
+            and h6b.get("evaluations_per_encoding_depth_pair") == exp_cands * exp_train
+            and scored == exp_evals
+            and h6b.get("aggregate_primary_statevector_objective_evaluations") == exp_prim_opt + exp_evals
+            and h6b.get("includes_secondary_held_out_oracle") is False
+        )
+
     plan_a_consistent = (
         pa["instances"]["total"] == 30
         and pa["instances"]["train"] == 15
@@ -1313,6 +1410,7 @@ def validate_cp14_protocol_consistency(
         and pa["optimizer_objective_evaluations"]["primary_train_max_evaluations"] == 360 * 200 == 72000
         and pa["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 0
         and pa["optimizer_objective_evaluations"]["total_max_optimizer_evaluations"] == 72000
+        and _h6_scoring_valid(pa, exp_train=15, exp_prim_opt=72000)
         and pa["unique_circuit_configurations"]["includes_p0_p1_p2"] is True
         and pa["unique_circuit_configurations"]["primary_circuit_configurations"] == 30 * 3 * 3 == 270
         and pa["unique_circuit_configurations"]["additional_oracle_circuit_configurations"] == 0
@@ -1324,6 +1422,8 @@ def validate_cp14_protocol_consistency(
         and pa["shots"]["additional_oracle_measurement_shots"] == 0
         and pa["shots"]["total_measurement_shots"] == 2764800
         and math.isclose(pa["estimated_serial_execution_time"]["level_a_primary_optimizer_minutes"], 14.40, abs_tol=1e-9)
+        and math.isclose(pa["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_seconds"], 17.28, abs_tol=1e-9)
+        and math.isclose(pa["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_minutes"], 0.288, abs_tol=1e-9)
         and math.isclose(pa["estimated_serial_execution_time"]["level_a_primary_policy_eval_minutes"], 0.054, abs_tol=1e-9)
         and math.isclose(pa["estimated_serial_execution_time"]["level_b_aer_total_hours"], 3.00, abs_tol=1e-9)
         and pa["estimated_serial_execution_time"]["is_measured_runtime"] is False
@@ -1343,6 +1443,7 @@ def validate_cp14_protocol_consistency(
         and pb["optimizer_objective_evaluations"]["secondary_test_oracle_restarts"] == 180 * 8 == 1440
         and pb["optimizer_objective_evaluations"]["secondary_test_oracle_max_evaluations"] == 1440 * 250 == 360000
         and pb["optimizer_objective_evaluations"]["total_max_optimizer_evaluations"] == 540000 + 360000 == 900000
+        and _h6_scoring_valid(pb, exp_train=45, exp_prim_opt=540000)
         and pb["unique_circuit_configurations"]["includes_p0_p1_p2"] is True
         and pb["unique_circuit_configurations"]["primary_circuit_configurations"] == 75 * 3 * 3 == 675
         and pb["unique_circuit_configurations"]["additional_oracle_circuit_configurations"] == 180
@@ -1355,6 +1456,8 @@ def validate_cp14_protocol_consistency(
         and pb["shots"]["total_measurement_shots"] == 13824000 + 3686400 == 17510400
         and math.isclose(pb["estimated_serial_execution_time"]["level_a_primary_optimizer_minutes"], 108.00, abs_tol=1e-9)
         and math.isclose(pb["estimated_serial_execution_time"]["level_a_secondary_oracle_minutes"], 72.00, abs_tol=1e-9)
+        and math.isclose(pb["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_seconds"], 149.04, abs_tol=1e-9)
+        and math.isclose(pb["estimated_serial_execution_time"]["level_a_h6_candidate_scoring_minutes"], 2.484, abs_tol=1e-9)
         and math.isclose(pb["estimated_serial_execution_time"]["level_a_primary_policy_eval_minutes"], 0.135, abs_tol=1e-9)
         and math.isclose(pb["estimated_serial_execution_time"]["level_b_aer_total_hours"], 19.00, abs_tol=1e-9)
         and pb["estimated_serial_execution_time"]["is_measured_runtime"] is False
@@ -1381,6 +1484,14 @@ def validate_cp14_protocol_consistency(
         "540,000",
         "360,000",
         "900,000",
+        "1,440",
+        "12,420",
+        "73,440",
+        "552,420",
+        "17.28 s",
+        "0.288 min",
+        "149.04 s",
+        "2.484 min",
         "270",
         "675",
         "180",
@@ -1430,5 +1541,5 @@ def validate_cp14_protocol_consistency(
         "protected_hashes_preserved": hashes_ok,
     }
     if not all(checks.values()):
-        raise RuntimeError(f"CP-14.2 protocol consistency audit failed: {checks}")
+        raise RuntimeError(f"CP-14.3 protocol consistency audit failed: {checks}")
     return checks

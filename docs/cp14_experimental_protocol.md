@@ -1,8 +1,8 @@
-# CP-14 / CP-14.2 — Multi-Instance Quantum Benchmark Experimental Protocol
+# CP-14 / CP-14.3 — Multi-Instance Quantum Benchmark Experimental Protocol
 
 ## 1. Purpose, Research Question & Non-Execution Scope
 
-Checkpoint 14 (finalized in **CP-14.2**) defines the experimental design, statistical tests, parameter-selection rules, and unit-separated resource budgets for benchmarking our three constraint-preserving QAOA encodings across the frozen **75-instance** switching Duffing dataset ([`manifest.json`](../data/multi_instance_cp13/manifest.json), `arrays SHA-256 = 1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748`, `manifest SHA-256 = f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670`):
+Checkpoint 14 (verified in **CP-14.3**) defines the experimental design, statistical tests, parameter-selection rules, H6 candidate-scoring cardinality, and unit-separated resource budgets for benchmarking our three constraint-preserving QAOA encodings across the frozen **75-instance** switching Duffing dataset ([`manifest.json`](../data/multi_instance_cp13/manifest.json), `arrays SHA-256 = 1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748`, `manifest SHA-256 = f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670`):
 
 > **Do the relative performance characteristics of one-hot XY, domain-wall path, and binary Grover-style rank-one projector mixers remain consistent across different underlying model sequences and noise realizations, and can their performance differences be explained by circuit resources and noise sensitivity?**
 
@@ -54,7 +54,20 @@ Selected strictly by sorting each existing CP-13 partition by ascending hexadeci
 
 ## 7. Reconciled Unit-Separated Resource Budgets (Heuristic Estimates Only — Zero Execution)
 
-All COBYLA evaluation counts are **maximum permitted evaluations** (not actual measured counts), and all runtime figures have `is_measured_runtime = false` (`12.0 ms / Statevector eval`, `8.0 s / Aer run`). Level C hardware proposals remain unauthorized and separate.
+All COBYLA evaluation counts are **maximum permitted evaluations** (not actual measured counts), and all runtime figures have `is_measured_runtime = false` (`12.0 ms / Statevector eval`, `8.0 s / Aer run`). **H6 shared-policy candidate-instance scoring evaluations** are tracked separately from COBYLA optimizer evaluations and from the `270` / `675` final zero-shot primary circuit configurations (`p = 0, 1, 2`). Level C hardware proposals remain unauthorized and separate.
+
+### H6 Shared-Policy Candidate-Instance Scoring Evaluations (Training Set Only)
+
+| H6 Candidate-Scoring Resource | Plan A | Plan B |
+|---|---:|---:|
+| Training instances (`N_train`) | `15` | `45` |
+| Candidates per `(encoding, depth)` pair (`N_train + 1` centroid) | `16` | `46` |
+| Optimized `(encoding, depth)` pairs (`3 × 2`) | `6` | `6` |
+| **Candidate-instance scoring evaluations** *(Statevector)* | **`1,440`** (`16 × 15 × 6`) | **`12,420`** (`46 × 45 × 6`) |
+| Heuristic H6 scoring time (`12 ms/eval`; `is_measured_runtime = false`) | `17.28 s` (`0.288 min`) | `149.04 s` (`2.484 min`) |
+| Aggregate primary Statevector objective evals *(COBYLA + H6 scoring)* | `73,440` (`72,000 + 1,440`) | `552,420` (`540,000 + 12,420`) |
+
+### Complete Optimizer, Circuit, Aer & Shot Budgets
 
 | Resource | Plan A (Conservative Subset) | Plan B (Full 75-Instance Benchmark) |
 |---|---:|---:|
@@ -62,6 +75,7 @@ All COBYLA evaluation counts are **maximum permitted evaluations** (not actual m
 | Held-out instances (`groups × 3`) | `15` (`5 × 3`) | `30` (`10 × 3`) |
 | Primary optimizer problems (`train × 3 enc × 2 depths`) | `90` | `270` |
 | **Maximum primary COBYLA evaluations** *(permitted cap)* | **`72,000`** (`90 × 4 × 200`) | **`540,000`** (`270 × 8 × 250`) |
+| **H6 candidate-instance scoring evaluations** *(separate unit)* | **`1,440`** (`16 × 15 × 6`) | **`12,420`** (`46 × 45 × 6`) |
 | Secondary oracle optimizer problems (`test × 3 enc × 2 depths`) | `0` | `180` |
 | **Maximum secondary oracle evaluations** *(permitted cap)* | **`0`** | **`360,000`** (`180 × 8 × 250`) |
 | **Total maximum optimizer evaluations** | **`72,000`** | **`900,000`** |
@@ -75,6 +89,7 @@ All COBYLA evaluation counts are **maximum permitted evaluations** (not actual m
 | Additional oracle measurement shots (`2,048` / run) | `0` | `3,686,400` |
 | **Total Level B measurement shots** | **`2,764,800`** | **`17,510,400`** |
 | Heuristic Level A primary optimizer time (`12 ms/eval`) | `14.40 min` | `108.00 min` |
+| Heuristic Level A H6 candidate-scoring time (`12 ms/eval`) | `0.288 min` (`17.28 s`) | `2.484 min` (`149.04 s`) |
 | Heuristic Level A secondary oracle time (`12 ms/eval`) | `0.00 min` | `72.00 min` |
 | Heuristic primary policy-evaluation time (`12 ms/eval`) | `0.054 min` | `0.135 min` |
 | **Heuristic Level B Aer time** (`8 s/run`; `is_measured_runtime = false`) | **`3.00 hr`** | **`19.00 hr`** (`15.00 hr` primary + `4.00 hr` oracle) |

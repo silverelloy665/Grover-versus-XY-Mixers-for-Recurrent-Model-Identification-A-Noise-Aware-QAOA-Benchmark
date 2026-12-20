@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
-  "audit_revision": "CP-14.2",
-  "created_utc": "2026-12-20T12:03:42.982113+00:00",
+  "audit_revision": "CP-14.3",
+  "created_utc": "2026-12-20T12:28:31.988329+00:00",
   "execution_status": {
     "cp14_mode": "design_and_protocol_definition_only",
     "qaoa_optimization_executed": false,
@@ -491,6 +491,17 @@
         "total_max_optimizer_evaluations": 72000,
         "note": "Maximum permitted COBYLA objective evaluations only; never mixed with circuit configs, Aer runs, or shots."
       },
+      "h6_candidate_scoring_evaluations": {
+        "unit": "statevector_h6_candidate_instance_evaluations",
+        "training_instances": 15,
+        "candidates_per_encoding_depth_pair": 16,
+        "encoding_depth_pairs": 6,
+        "evaluations_per_encoding_depth_pair": 240,
+        "candidate_instance_scoring_evaluations": 1440,
+        "aggregate_primary_statevector_objective_evaluations": 73440,
+        "includes_secondary_held_out_oracle": false,
+        "note": "Full H6 candidate-pool scoring on training instances only; kept strictly separate from COBYLA evals, final zero-shot circuit configurations (270/675), oracle circuits (180), Aer runs, and shots."
+      },
       "unique_circuit_configurations": {
         "unit": "unique_logical_and_transpiled_circuits",
         "evaluation_depths_included": [
@@ -528,6 +539,8 @@
         "assumption_ms_per_statevector_eval": 12.0,
         "level_a_primary_optimizer_minutes": 14.4,
         "level_a_secondary_oracle_minutes": 0.0,
+        "level_a_h6_candidate_scoring_seconds": 17.28,
+        "level_a_h6_candidate_scoring_minutes": 0.288,
         "level_a_primary_policy_eval_minutes": 0.054,
         "assumption_sec_per_aer_run": 8.0,
         "level_b_aer_primary_hours": 3.0,
@@ -763,6 +776,17 @@
         "total_max_optimizer_evaluations": 900000,
         "note": "Maximum permitted COBYLA objective evaluations only; never mixed with circuit configs, Aer runs, or shots."
       },
+      "h6_candidate_scoring_evaluations": {
+        "unit": "statevector_h6_candidate_instance_evaluations",
+        "training_instances": 45,
+        "candidates_per_encoding_depth_pair": 46,
+        "encoding_depth_pairs": 6,
+        "evaluations_per_encoding_depth_pair": 2070,
+        "candidate_instance_scoring_evaluations": 12420,
+        "aggregate_primary_statevector_objective_evaluations": 552420,
+        "includes_secondary_held_out_oracle": false,
+        "note": "Full H6 candidate-pool scoring on training instances only; kept strictly separate from COBYLA evals, final zero-shot circuit configurations (270/675), oracle circuits (180), Aer runs, and shots."
+      },
       "unique_circuit_configurations": {
         "unit": "unique_logical_and_transpiled_circuits",
         "evaluation_depths_included": [
@@ -800,6 +824,8 @@
         "assumption_ms_per_statevector_eval": 12.0,
         "level_a_primary_optimizer_minutes": 108.0,
         "level_a_secondary_oracle_minutes": 72.0,
+        "level_a_h6_candidate_scoring_seconds": 149.04,
+        "level_a_h6_candidate_scoring_minutes": 2.484,
         "level_a_primary_policy_eval_minutes": 0.135,
         "assumption_sec_per_aer_run": 8.0,
         "level_b_aer_primary_hours": 15.0,

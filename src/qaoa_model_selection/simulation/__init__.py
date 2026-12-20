@@ -33,6 +33,7 @@ from qaoa_model_selection.simulation.cp14_protocol import (
     select_best_training_restart,
     select_plan_a_group_subset,
     select_shared_training_policy,
+    evaluate_h6_candidate_on_instance,
     validate_cp14_protocol_consistency,
 )
 from qaoa_model_selection.simulation.hardware_pilot import (
@@ -239,6 +240,7 @@ __all__ = [
     "estimate_circuit_duration_seconds",
     "evaluate_10q_layout_calibration",
     "evaluate_counts_metrics",
+    "evaluate_h6_candidate_on_instance",
     "evaluate_qaoa_statevector",
     "exact_full_bitstring_ideal_distribution",
     "execute_approved_qpu_job",
