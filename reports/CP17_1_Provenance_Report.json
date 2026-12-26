@@ -1,0 +1,354 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.1",
+  "generated_utc": "2026-12-26T17:30:44.594670+00:00",
+  "repository_root": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark",
+  "branch": "main",
+  "head_at_verification": "fa1448d32f77d4b62f8b9e60423d4bda8322478e",
+  "all_checkpoint_ancestors_verified": true,
+  "all_pinned_hashes_verified": true,
+  "pyproject_capture_sys_present": true,
+  "kmp_duplicate_lib_ok_absent": true,
+  "execution_guardrails": {
+    "new_qaoa_optimization_executed": false,
+    "new_aer_simulations_executed": false,
+    "ibm_runtime_accessed": false,
+    "qpu_jobs_submitted": false,
+    "fresh_calibration_retrieved": false
+  },
+  "checkpoint_commits": [
+    {
+      "checkpoint": "CP-00",
+      "expected_commit": "cf21ccd3a04ccb6053d00316d063f6389533f51e",
+      "resolved_commit": "cf21ccd3a04ccb6053d00316d063f6389533f51e",
+      "subject": "chore: initialize quantum research project",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-01",
+      "expected_commit": "4bd32b9951cfa114027684cacb3e7cbd97b9cb54",
+      "resolved_commit": "4bd32b9951cfa114027684cacb3e7cbd97b9cb54",
+      "subject": "feat: implement switching Duffing simulator and weak-form modelling",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-02",
+      "expected_commit": "f95c929cfc2403f7357eefb3b17c597dbf0d53b8",
+      "resolved_commit": "f95c929cfc2403f7357eefb3b17c597dbf0d53b8",
+      "subject": "feat: implement exact classical model-selection solver",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-03",
+      "expected_commit": "f0114533c80ba5413575e1d8f1ab20fd46fe631b",
+      "resolved_commit": "f0114533c80ba5413575e1d8f1ab20fd46fe631b",
+      "subject": "feat: implement and verify quantum state encodings and preparation",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-04",
+      "expected_commit": "1646ca811eff4b3bc99bdf722f9a82b8b50a0080",
+      "resolved_commit": "1646ca811eff4b3bc99bdf722f9a82b8b50a0080",
+      "subject": "feat: implement and verify QAOA cost layers and switching oracles",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-05",
+      "expected_commit": "18924b340f850b7faef066835653883d4e2c8918",
+      "resolved_commit": "18924b340f850b7faef066835653883d4e2c8918",
+      "subject": "feat: implement and verify constraint-preserving QAOA mixers",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-05.1",
+      "expected_commit": "92e882085a5359ff377c0d110bce5fa0018e7c1c",
+      "resolved_commit": "92e882085a5359ff377c0d110bce5fa0018e7c1c",
+      "subject": "fix: remove unsafe OpenMP test workaround",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-06",
+      "expected_commit": "6fc84be21950cb5d86ae7690589dc8320f38d106",
+      "resolved_commit": "6fc84be21950cb5d86ae7690589dc8320f38d106",
+      "subject": "feat: integrate QAOA circuits and verify ideal statevector evolution",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-07",
+      "expected_commit": "44dbfa508c9dee5bed2a09ccd92a69d87a3cd06d",
+      "resolved_commit": "44dbfa508c9dee5bed2a09ccd92a69d87a3cd06d",
+      "subject": "feat: integrate QAOA circuits and verify ideal statevector evolution",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-08",
+      "expected_commit": "4155a53182e746b551868cea9c7dae8c959e01d2",
+      "resolved_commit": "4155a53182e746b551868cea9c7dae8c959e01d2",
+      "subject": "feat: add IBM backend calibration and noise model infrastructure",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-09",
+      "expected_commit": "c1702780f675266b4dbecea4d6c6dd9983d70fe3",
+      "resolved_commit": "c1702780f675266b4dbecea4d6c6dd9983d70fe3",
+      "subject": "feat: benchmark noisy QAOA across encodings using frozen IBM calibration",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-10",
+      "expected_commit": "c8b7bf9a20ebdcf025e5c4142e49c97121925a5d",
+      "resolved_commit": "c8b7bf9a20ebdcf025e5c4142e49c97121925a5d",
+      "subject": "feat: validate QAOA encodings on IBM quantum hardware",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-11",
+      "expected_commit": "dcff25ae63ab56c85a81c94229926e515c8c4340",
+      "resolved_commit": "dcff25ae63ab56c85a81c94229926e515c8c4340",
+      "subject": "feat: validate IBM hardware results against matched calibration simulation",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-11.1",
+      "expected_commit": "431c6cd35b8bcd451e6441b4b36b2c856af04d5b",
+      "resolved_commit": "431c6cd35b8bcd451e6441b4b36b2c856af04d5b",
+      "subject": "fix: correct CP-11 distribution distance and uncertainty reporting",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-11.2",
+      "expected_commit": "28553684bb95fe52fe61f57a435e3bb7a4640b06",
+      "resolved_commit": "28553684bb95fe52fe61f57a435e3bb7a4640b06",
+      "subject": "audit: clarify CP-11 statistical reporting and inference consistency",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-12",
+      "expected_commit": "3a83f7c2fd088f55e5ce3f48c8bc9c863880a409",
+      "resolved_commit": "3a83f7c2fd088f55e5ce3f48c8bc9c863880a409",
+      "subject": "feat: analyze QAOA sensitivity to IBM noise components",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-12.1",
+      "expected_commit": "6e0b0afeea639a387c8da6182d324acb71330f8e",
+      "resolved_commit": "6e0b0afeea639a387c8da6182d324acb71330f8e",
+      "subject": "fix: isolate thermal relaxation in noise ablation study",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-12.2",
+      "expected_commit": "2bbe8ce1e498f616e409383ac622da11da7c4c1f",
+      "resolved_commit": "2bbe8ce1e498f616e409383ac622da11da7c4c1f",
+      "subject": "audit: reconcile CP-12.1 statistical reporting and scientific claims",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-13",
+      "expected_commit": "108a08aaec128de1a92ede7964ced7220121172b",
+      "resolved_commit": "108a08aaec128de1a92ede7964ced7220121172b",
+      "subject": "chore(cp13): track compressed CP-13 dataset arrays archive",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-13.1",
+      "expected_commit": "b007ecabf3cc4646c245aff2700dd66df054e852",
+      "resolved_commit": "b007ecabf3cc4646c245aff2700dd66df054e852",
+      "subject": "audit: clarify CP-13 recovery metrics and held-out limitations",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-14",
+      "expected_commit": "00cc74a7325730bb3c47a409dda989f3ce0b99bb",
+      "resolved_commit": "00cc74a7325730bb3c47a409dda989f3ce0b99bb",
+      "subject": "docs: define CP-14 multi-instance benchmark protocol",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-14.1",
+      "expected_commit": "47bed4306366771fc5c1ff5e98d6231b1c5ad5f2",
+      "resolved_commit": "47bed4306366771fc5c1ff5e98d6231b1c5ad5f2",
+      "subject": "fix: reconcile CP-14 protocol and resource accounting",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-14.2",
+      "expected_commit": "df5a4e27943c7497d8beaf3dc2a72d8d6db705e9",
+      "resolved_commit": "df5a4e27943c7497d8beaf3dc2a72d8d6db705e9",
+      "subject": "fix: finalize CP-14 statistical definitions and resource budgets",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-14.3",
+      "expected_commit": "a8eb86ebc24d63374a6a8e79d06b9795cbcaa3c1",
+      "resolved_commit": "a8eb86ebc24d63374a6a8e79d06b9795cbcaa3c1",
+      "subject": "fix: account for complete H6 policy candidate scoring",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-15",
+      "expected_commit": "35d051aea52c7827ad08762d51483e5e8fcd3ba1",
+      "resolved_commit": "35d051aea52c7827ad08762d51483e5e8fcd3ba1",
+      "subject": "feat: run Plan A noiseless Statevector optimization",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-16A",
+      "expected_commit": "0ae0a1615f15c8012f88ab8a787584972a3e65d6",
+      "resolved_commit": "0ae0a1615f15c8012f88ab8a787584972a3e65d6",
+      "subject": "feat: evaluate Plan A QAOA policies under frozen Aer noise",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-16B",
+      "expected_commit": "1ffc07a523d9775c2bfe4324458b459442944b1b",
+      "resolved_commit": "1ffc07a523d9775c2bfe4324458b459442944b1b",
+      "subject": "feat: evaluate Plan A held-out zero-shot performance",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-16B.1",
+      "expected_commit": "cbd68742a62f8aa11edf81b126bf70e9e8ed6aad",
+      "resolved_commit": "cbd68742a62f8aa11edf81b126bf70e9e8ed6aad",
+      "subject": "audit: independently verify CP-16B inference and claims",
+      "is_ancestor_of_head": true
+    },
+    {
+      "checkpoint": "CP-17",
+      "expected_commit": "fa1448d32f77d4b62f8b9e60423d4bda8322478e",
+      "resolved_commit": "fa1448d32f77d4b62f8b9e60423d4bda8322478e",
+      "subject": "feat: optimize Plan B QAOA policies across training instances",
+      "is_ancestor_of_head": true
+    }
+  ],
+  "pinned_artifact_hashes": [
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_calibration_20261218T061346Z.json",
+      "exists": true,
+      "expected_sha256": "a07d33ec7bed8029926eddb0d821e36b36d8ec0e5afa8cfd2b7a69dd44f781d7",
+      "actual_sha256": "a07d33ec7bed8029926eddb0d821e36b36d8ec0e5afa8cfd2b7a69dd44f781d7",
+      "matches": true,
+      "size_bytes": 435160
+    },
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_noise_manifest_20261218T061346Z.json",
+      "exists": true,
+      "expected_sha256": "90d68f100e75b660d94aa0fb8a90351d19df72094276d30faf861c205fcff1fa",
+      "actual_sha256": "90d68f100e75b660d94aa0fb8a90351d19df72094276d30faf861c205fcff1fa",
+      "matches": true,
+      "size_bytes": 15876
+    },
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json",
+      "exists": true,
+      "expected_sha256": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "actual_sha256": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "matches": true,
+      "size_bytes": 434431
+    },
+    {
+      "relpath": "results/cp09_noisy_qaoa.json",
+      "exists": true,
+      "expected_sha256": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+      "actual_sha256": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+      "matches": true,
+      "size_bytes": 650026
+    },
+    {
+      "relpath": "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy",
+      "exists": true,
+      "expected_sha256": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "actual_sha256": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "matches": true,
+      "size_bytes": 425302
+    },
+    {
+      "relpath": "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json",
+      "exists": true,
+      "expected_sha256": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+      "actual_sha256": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+      "matches": true,
+      "size_bytes": 68210
+    },
+    {
+      "relpath": "results/cp10_qpu_hardware_results.json",
+      "exists": true,
+      "expected_sha256": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "actual_sha256": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "matches": true,
+      "size_bytes": 109514
+    },
+    {
+      "relpath": "results/cp10_submitted_job_receipt.json",
+      "exists": true,
+      "expected_sha256": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "actual_sha256": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "matches": true,
+      "size_bytes": 337
+    },
+    {
+      "relpath": "results/cp11_matched_calibration_validation.json",
+      "exists": true,
+      "expected_sha256": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+      "actual_sha256": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+      "matches": true,
+      "size_bytes": 626388
+    },
+    {
+      "relpath": "results/cp11_1_statistical_audit.json",
+      "exists": true,
+      "expected_sha256": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+      "actual_sha256": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+      "matches": true,
+      "size_bytes": 180507
+    },
+    {
+      "relpath": "results/cp11_2_reporting_consistency_audit.json",
+      "exists": true,
+      "expected_sha256": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+      "actual_sha256": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+      "matches": true,
+      "size_bytes": 185287
+    },
+    {
+      "relpath": "results/cp12_noise_component_ablation.json",
+      "exists": true,
+      "expected_sha256": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+      "actual_sha256": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+      "matches": true,
+      "size_bytes": 1685198
+    },
+    {
+      "relpath": "results/cp12_1_thermal_isolation_audit.json",
+      "exists": true,
+      "expected_sha256": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+      "actual_sha256": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+      "matches": true,
+      "size_bytes": 969016
+    },
+    {
+      "relpath": "data/multi_instance_cp13/dataset_arrays.npz",
+      "exists": true,
+      "expected_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "actual_sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "matches": true,
+      "size_bytes": 1399266
+    },
+    {
+      "relpath": "data/multi_instance_cp13/manifest.json",
+      "exists": true,
+      "expected_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "actual_sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "matches": true,
+      "size_bytes": 106123
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "exists": true,
+      "expected_sha256": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+      "actual_sha256": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+      "matches": true,
+      "size_bytes": 4861
+    }
+  ]
+}
