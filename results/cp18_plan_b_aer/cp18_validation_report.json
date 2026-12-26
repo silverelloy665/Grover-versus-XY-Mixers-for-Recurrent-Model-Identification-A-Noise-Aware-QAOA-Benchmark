@@ -1,0 +1,24 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "checks": {
+    "unique_circuits_match_expected": true,
+    "total_aer_runs_match_expected": true,
+    "total_shots_match_expected": true,
+    "zero_failed_runs": true,
+    "all_per_seed_shot_sums_exact": true,
+    "all_pooled_shot_sums_exact": true,
+    "no_duplicate_run_ids": true,
+    "all_noiseless_equivalence_passed": true,
+    "all_calibration_missing_zero": true,
+    "all_ideal_feasible_prob_one": true,
+    "all_per_seed_feasible_plus_invalid_eq_one": true,
+    "all_pooled_feasible_plus_invalid_eq_one": true,
+    "cp17_policies_held_out_zero": true,
+    "frozen_noise_model_sha256_verified": true,
+    "secondary_oracle_configs_excluded": true
+  },
+  "max_noiseless_equivalence_abs_diff": 1.2989609388114332e-14,
+  "min_pooled_feasible_shots": 10149,
+  "min_per_seed_feasible_shots": 966
+}

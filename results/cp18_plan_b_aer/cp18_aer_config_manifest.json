@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "simulation_method": "density_matrix",
+  "enable_truncation": true,
+  "optimization_level": 1,
+  "seed_transpiler": 42,
+  "trotter_steps": 1,
+  "shots_per_seed": 2048,
+  "num_seeds": 10,
+  "unconditional_objective_convention": "feasible_sum_zero_for_invalid_bitstrings_no_artificial_penalty",
+  "binary_mixer_description": "Binary encoding with rank-one Grover-style projector mixer (NOT Grover search)"
+}

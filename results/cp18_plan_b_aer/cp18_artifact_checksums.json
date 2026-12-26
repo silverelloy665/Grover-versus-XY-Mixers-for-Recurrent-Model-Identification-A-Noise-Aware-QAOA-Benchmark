@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp18_plan_b_aer/cp18_audit_and_execution_plan.md": "e594513b4b094dfc2c4a5edaf4dbb082b9cf4eb503298e4ddbe59816d24b151e",
+    "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+    "results/cp18_plan_b_aer/cp18_provenance_report.json": "67efc4383246f452000016149b1db2b9d930bcd9d4496d72d91db67fd342b96a",
+    "results/cp18_plan_b_aer/cp18_train_held_out_mapping.json": "20adc3af6936fb672c45cc7caebe8940d0f92b709138b20ba9491e0d5b4dc818",
+    "results/cp18_plan_b_aer/cp18_policy_verification_report.json": "38bb77933c9c1b1dea41f6793a5152ee07ca13e3bf71274ce4e7bb494e945fbb",
+    "results/cp18_plan_b_aer/cp18_frozen_noise_model_report.json": "8e55baae138bb5bb33ae99e7afb3ea52e3f154e3bd4c6b0c207c0ba0b5dbbee9",
+    "results/cp18_plan_b_aer/cp18_calibration_provenance.json": "13d41285b2dd46ace0a21e6d680ac812236bbd5500366ed08ec086040a4ca318",
+    "results/cp18_plan_b_aer/cp18_aer_config_manifest.json": "55f7a5df4f2a863a02d8b868041f8057ee7610674e42d7799bc8adb8528e3d7c",
+    "results/cp18_plan_b_aer/cp18_simulation_seed_manifest.json": "1cc8b5eb0092ebdeee928f3e31950796d14e30db36117d675a5a8ee920b49340",
+    "results/cp18_plan_b_aer/cp18_circuit_manifest_675.json": "5e1f0fa43493e3573dea27ec62bdd52892e3f3e9c963ddec3a488f60cceb941f",
+    "results/cp18_plan_b_aer/cp18_circuit_compilation_and_resources.json": "76764e9b1a08208bf5607e8ef7638a804e95099fba833fa8a51677307e6286bb",
+    "results/cp18_plan_b_aer/cp18_per_seed_raw_counts_6750.json": "2c408e2ba8704c14a1cfd11b0a30645c47961586559861e83810a53925f5f2d4",
+    "results/cp18_plan_b_aer/cp18_per_seed_metrics_6750.json": "0f64864c3e7f0b3837e48a6dccfcd1b3ebd80475a7fee0b07aa8a1b726c3089b",
+    "results/cp18_plan_b_aer/cp18_pooled_raw_counts_675.json": "6f857ebf8716242e646a20f41f287da8b8c629ca467935370b7402e205635458",
+    "results/cp18_plan_b_aer/cp18_pooled_circuit_metrics_675.json": "76ce6839e6e190ae5e7b7dd8342c9ae6fa72731c90dae804099048d2a18718ed",
+    "results/cp18_plan_b_aer/cp18_per_instance_metrics_675.json": "bd92e08b42f1d635d19142a35397c62e6998399e680f9397a62d832f4bd80053",
+    "results/cp18_plan_b_aer/cp18_per_group_summaries_225.json": "d6ac34447c1adfafb1fd47163806d66b797b492e8244acbdd63579fa81475cc9",
+    "results/cp18_plan_b_aer/cp18_train_vs_held_out_summary.json": "ef79137815259d3e52a1172364b6685f04c05c4cca680dc4ae71412190164fa3",
+    "results/cp18_plan_b_aer/cp18_resource_ledger.json": "44ff26df9652e7ae9cfb51e661402420b8ff87515a83f49d04c8b4d76f08fa36",
+    "results/cp18_plan_b_aer/cp18_failed_runs_and_retries_ledger.json": "f528b9f042dc6c16ffc43ab54fde14cc3c69365335929b4e3e84a95b05661167",
+    "results/cp18_plan_b_aer/cp18_validation_report.json": "67580093e9b2304e72cabc7bfc277179632cbf1dfb1bad9d8325600f2b36fd42",
+    "results/cp18_plan_b_aer/cp18_scientific_interpretation_and_limitations.json": "7d9c82ba774586aa060500a8bf4c736ee3c81ec79165eb8c164ea4fae544c9f1",
+    "results/cp18_plan_b_aer/cp18_per_instance_metrics_675.csv": "926d25399d5971caed6c5ae22008318874e48e411cb6daa77ed7df39b208835c",
+    "results/cp18_plan_b_aer/cp18_per_group_summaries_225.csv": "e263e71bb55d0f6c5107fa92218f329a5589d0f54f5784f03da7af012de4a5a6"
+  },
+  "verified_upstream_sha256": {
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "frozen_cp10_3_noise_model": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a"
+  }
+}

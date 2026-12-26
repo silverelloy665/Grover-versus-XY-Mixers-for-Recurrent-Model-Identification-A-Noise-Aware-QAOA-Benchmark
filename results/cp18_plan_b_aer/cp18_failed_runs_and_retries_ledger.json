@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0.0",
+  "configured_runs": 6750,
+  "successfully_executed_runs": 6750,
+  "failed_runs_count": 0,
+  "authorized_retries_count": 0,
+  "failed_runs": [],
+  "authorized_retries": [],
+  "retry_policy": "No blind retries; failures halted/recorded cleanly."
+}

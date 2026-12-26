@@ -1,0 +1,11 @@
+{
+  "schema_version": "1.0.0",
+  "scope_boundaries": [
+    "Zero parameter optimization occurred in CP-18; all six policies remain frozen identically as selected in CP-17.",
+    "Held-out instances (30 instances across 10 sequence groups) are strictly zero-shot evaluated.",
+    "Binary encoding uses a rank-one Grover-style projector mixer, NOT Grover amplitude amplification search.",
+    "180 secondary Plan B held-out oracle configurations are strictly excluded.",
+    "No confirmatory statistical significance testing, p-values, Kendall's W, universal superiority, actual QPU claims, or quantum advantage claims are made in CP-18 (deferred to CP-19+).",
+    "CP-13 failure groups D->E and E->D lie in Plan B training and do not establish quantum recovery; higher feasibility alone does not establish objective optimality."
+  ]
+}

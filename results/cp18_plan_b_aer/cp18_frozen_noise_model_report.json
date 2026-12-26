@@ -1,0 +1,72 @@
+{
+  "schema_version": "1.0.0",
+  "snapshot_file": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json",
+  "noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+  "reconstruction_method": "AerSimulator.from_backend(backend, method='density_matrix')",
+  "inspection": {
+    "is_ideal": false,
+    "basis_gates": [
+      "cz",
+      "delay",
+      "id",
+      "if_else",
+      "measure",
+      "measure_2",
+      "measure_reset",
+      "measure_reset_2",
+      "reset",
+      "reset_2",
+      "rz",
+      "sx",
+      "x",
+      "xslow"
+    ],
+    "noise_instructions": [
+      "cz",
+      "id",
+      "measure",
+      "measure_2",
+      "measure_reset",
+      "measure_reset_2",
+      "reset",
+      "reset_2",
+      "sx",
+      "x",
+      "xslow"
+    ],
+    "noise_qubit_count": 156,
+    "total_error_entries": 1912,
+    "quantum_error_entries": 1756,
+    "one_qubit_quantum_error_entries": 1404,
+    "two_qubit_quantum_error_entries": 352,
+    "readout_error_entries": 156,
+    "quantum_errors_by_operation": {
+      "cz": 352,
+      "id": 156,
+      "measure_2": 156,
+      "measure_reset": 156,
+      "measure_reset_2": 156,
+      "reset": 156,
+      "reset_2": 156,
+      "sx": 156,
+      "x": 156,
+      "xslow": 156
+    },
+    "readout_errors_by_operation": {
+      "measure": 156
+    },
+    "custom_noise_passes": [
+      "RelaxationNoisePass"
+    ],
+    "has_one_qubit_gate_errors": true,
+    "has_two_qubit_gate_errors": true,
+    "has_readout_errors": true,
+    "has_thermal_relaxation": true,
+    "serialization": {
+      "to_dict_available": true,
+      "from_dict_deprecated_in_aer_0_17": true,
+      "roundtrip_reliable": false,
+      "reproducibility_strategy": "Version-controlled calibration snapshot JSON + AerSimulator.from_backend(backend) construction manifest."
+    }
+  }
+}

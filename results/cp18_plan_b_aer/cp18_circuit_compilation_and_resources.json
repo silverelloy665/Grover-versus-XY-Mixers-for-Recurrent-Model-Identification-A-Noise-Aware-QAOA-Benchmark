@@ -1,0 +1,91 @@
+{
+  "schema_version": "1.0.0",
+  "num_circuits": 675,
+  "qpy_archive_relpath": "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy",
+  "qpy_archive_sha256": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+  "max_noiseless_equivalence_abs_diff": 1.2989609388114332e-14,
+  "max_calibration_missing_count": 0,
+  "by_encoding_depth": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "num_circuits": 75,
+      "mean_logical_depth": 1.0,
+      "mean_transpiled_depth": 343.0,
+      "mean_cz_count": 130.0,
+      "mean_swap_count": 26.0
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "num_circuits": 75,
+      "mean_logical_depth": 5.0,
+      "mean_transpiled_depth": 443.0,
+      "mean_cz_count": 197.0,
+      "mean_swap_count": 45.0
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "num_circuits": 75,
+      "mean_logical_depth": 9.0,
+      "mean_transpiled_depth": 601.0,
+      "mean_cz_count": 284.0,
+      "mean_swap_count": 60.0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "num_circuits": 75,
+      "mean_logical_depth": 1.0,
+      "mean_transpiled_depth": 161.0,
+      "mean_cz_count": 55.0,
+      "mean_swap_count": 11.0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "num_circuits": 75,
+      "mean_logical_depth": 7.0,
+      "mean_transpiled_depth": 236.0,
+      "mean_cz_count": 120.0,
+      "mean_swap_count": 26.0
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "num_circuits": 75,
+      "mean_logical_depth": 25.0,
+      "mean_transpiled_depth": 719.0,
+      "mean_cz_count": 337.0,
+      "mean_swap_count": 65.0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "num_circuits": 75,
+      "mean_logical_depth": 1.0,
+      "mean_transpiled_depth": 23.0,
+      "mean_cz_count": 10.0,
+      "mean_swap_count": 2.0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "num_circuits": 75,
+      "mean_logical_depth": 13.0,
+      "mean_transpiled_depth": 182.0,
+      "mean_cz_count": 108.0,
+      "mean_swap_count": 24.0
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "num_circuits": 75,
+      "mean_logical_depth": 18.0,
+      "mean_transpiled_depth": 270.0,
+      "mean_cz_count": 140.0,
+      "mean_swap_count": 28.0
+    }
+  ]
+}
