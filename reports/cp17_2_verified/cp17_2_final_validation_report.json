@@ -1,0 +1,31 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "completed_utc": "2026-12-26T17:59:47.871719+00:00",
+  "classification": "Verified with substantive documentation and diagram corrections",
+  "verified_deliverables": {
+    "workbook_relpath": "reports/cp17_2_verified/Grover_vs_XY_Mixers_Complete_Research_Results_verified.xlsx",
+    "workbook_sha256": "0b0d7fa2c943fd016e000f93726b8d2d504dda2506c96c1ac3d3829ff0916e28",
+    "atlas_pdf_relpath": "reports/cp17_2_verified/Circuit_Diagram_Atlas_verified.pdf",
+    "atlas_pdf_sha256": "15f64ed41b9d0d9c6cf6cbf6badb76dcc20a7a22fb912f98283baa0f495ae867",
+    "zip_relpath": "reports/cp17_2_verified/Research_Results_and_Circuit_Atlas_verified.zip",
+    "zip_sha256": "72483d793be806d0887459b81d25d597c2d068f94fdf506c302207e8e23cdaf0",
+    "zip_file_count": 138
+  },
+  "revalidation_checks": {
+    "verified_workbook_20_sheets": true,
+    "verified_workbook_landscape_and_print_area_all_20": true,
+    "verified_workbook_formula_cells": 20,
+    "verified_workbook_all_12_policies_canonical_text_and_anchors": true,
+    "verified_calibration_snapshot_table_present": true,
+    "verified_resource_ledger_cp17_validation_evals": true,
+    "verified_resource_ledger_cp17_p0_evals": true,
+    "verified_resource_ledger_cp17_capped_restarts": true,
+    "verified_atlas_44_diagrams_complete": true,
+    "verified_mixers_zero_empty_circuits": true,
+    "verified_zip_testzip_ok": true,
+    "verified_zip_broken_links_count": 0,
+    "verified_zip_gallery_thumbnails_44": true,
+    "original_cp17_1_files_preserved_untouched": true
+  }
+}

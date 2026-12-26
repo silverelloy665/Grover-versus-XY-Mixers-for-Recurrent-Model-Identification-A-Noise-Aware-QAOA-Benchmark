@@ -1,0 +1,45 @@
+diagram_id,filename,category,visual_status,legibility_status,main_issue,correction_required,final_verdict
+ARCH-01,arch_one_hot.png,architecture,PASS,"1950x994 std=43.2 margins=(58,34,43,22)",None,No,PASS
+ARCH-02,arch_domain_wall.png,architecture,PASS,"2043x994 std=42.6 margins=(58,34,43,22)",None,No,PASS
+ARCH-03,arch_binary_grover.png,architecture,PASS,"2268x994 std=40.3 margins=(58,34,43,20)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+PREP-01,prep_one_hot_logical.png,state_preparation,PASS,"1580x1716 std=23.5 margins=(20,19,21,31)",None,No,PASS
+PREP-02,prep_one_hot_decomposed_1w.png,state_preparation,PASS,"4900x4565 std=29.7 margins=(20,19,22,30)",None,No,PASS
+PREP-03,prep_domain_wall_logical.png,state_preparation,PASS,"1580x1431 std=25.3 margins=(20,18,21,31)",None,No,PASS
+PREP-04,prep_domain_wall_decomposed_1w.png,state_preparation,PASS,"4900x2433 std=30.1 margins=(20,19,22,30)",None,No,PASS
+PREP-05,prep_binary_grover_logical.png,state_preparation,PASS,"1517x1147 std=28.1 margins=(20,18,21,22)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+PREP-06,prep_binary_grover_decomposed_1w.png,state_preparation,PASS,"2020x721 std=33.0 margins=(20,19,21,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+COST-01,cost_one_hot_logical.png,cost_layers,PASS,"2607x1716 std=30.6 margins=(20,19,21,30)",None,No,PASS
+COST-02,cost_one_hot_switching_oracle.png,cost_layers,PASS,"2333x1716 std=32.0 margins=(20,19,21,30)",None,No,PASS
+COST-03,cost_domain_wall_logical.png,cost_layers,PASS,"4939x1580 std=31.5 margins=(20,20,22,30)",None,No,PASS
+COST-04,cost_domain_wall_switching_oracle.png,cost_layers,PASS,"4665x1572 std=33.3 margins=(20,18,22,30)",None,No,PASS
+COST-05,cost_binary_grover_logical.png,cost_layers,PASS,"2196x1147 std=30.6 margins=(20,18,21,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+COST-06,cost_binary_grover_switching_oracle.png,cost_layers,PASS,"1964x1147 std=31.8 margins=(20,18,21,19)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+MIX-01,mixer_one_hot_structured.png,mixers,PASS,"1295x1716 std=26.2 margins=(20,19,21,30)",None,No,PASS
+MIX-02,mixer_one_hot_decomposed_1w.png,mixers,PASS,"4802x1154 std=30.7 margins=(20,19,21,31)",None,No,PASS
+MIX-03,mixer_domain_wall_structured.png,mixers,PASS,"1702x672 std=25.3 margins=(20,19,21,385)",Depth=0 empty circuit due to CP-17 p=1 beta_1=0.0 skipping domain-wall gates,Yes,CORRECT_EMPTY_CIRCUIT
+MIX-04,mixer_domain_wall_decomposed_1w.png,mixers,PASS,"1702x672 std=25.0 margins=(20,19,21,478)",Depth=0 empty circuit due to CP-17 p=1 beta_1=0.0 skipping domain-wall gates,Yes,CORRECT_EMPTY_CIRCUIT
+MIX-05,mixer_binary_grover_structured.png,mixers,PASS,"2470x1147 std=26.9 margins=(20,18,21,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+MIX-06,mixer_binary_grover_decomposed_1w.png,mixers,PASS,"5487x869 std=30.5 margins=(20,18,22,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+QAOA-01,qaoa_one_hot_p0_logical.png,qaoa_full_circuits,PASS,"2912x1870 std=37.1 margins=(20,18,21,30)",None,No,PASS
+QAOA-02,qaoa_one_hot_p1_logical.png,qaoa_full_circuits,PASS,"5792x2006 std=34.6 margins=(20,19,22,30)",None,No,PASS
+QAOA-03,qaoa_one_hot_p2_logical.png,qaoa_full_circuits,PASS,"6341x3712 std=32.6 margins=(20,19,22,30)",None,No,PASS
+QAOA-04,qaoa_domain_wall_p0_logical.png,qaoa_full_circuits,PASS,"2638x1574 std=37.3 margins=(20,19,21,31)",None,No,PASS
+QAOA-05,qaoa_domain_wall_p1_logical.png,qaoa_full_circuits,PASS,"6341x3143 std=32.6 margins=(20,19,22,30)",None,No,PASS
+QAOA-06,qaoa_domain_wall_p2_logical.png,qaoa_full_circuits,PASS,"6341x4565 std=31.8 margins=(20,20,22,30)",None,No,PASS
+QAOA-07,qaoa_binary_grover_p0_logical.png,qaoa_full_circuits,PASS,"2089x1289 std=39.8 margins=(20,18,21,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+QAOA-08,qaoa_binary_grover_p1_logical.png,qaoa_full_circuits,PASS,"6204x1438 std=33.3 margins=(20,20,22,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+QAOA-09,qaoa_binary_grover_p2_logical.png,qaoa_full_circuits,PASS,"6341x2575 std=31.2 margins=(20,20,22,30)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+HW-00,layout_ibm_fez_cp09_vs_cp10_3.png,transpiled_hardware,PASS,"1869x964 std=41.7 margins=(53,30,43,43)",None,No,PASS
+HW-01,hw_ibm_fez_one_hot_p0.png,transpiled_hardware,PASS,"4343x5118 std=30.3 margins=(14,14,16,18)",None,No,PASS
+HW-02,hw_ibm_fez_one_hot_p1.png,transpiled_hardware,PASS,"4343x7562 std=29.9 margins=(14,14,16,18)",None,No,PASS
+HW-03,hw_ibm_fez_one_hot_p2.png,transpiled_hardware,PASS,"4343x9191 std=29.8 margins=(14,13,16,18)",None,No,PASS
+HW-04,hw_ibm_fez_domain_wall_p0.png,transpiled_hardware,PASS,"5814x6829 std=31.2 margins=(20,19,23,29)",None,No,PASS
+HW-05,hw_ibm_fez_domain_wall_p1.png,transpiled_hardware,PASS,"4343x5661 std=29.7 margins=(14,14,16,18)",None,No,PASS
+HW-06,hw_ibm_fez_domain_wall_p2.png,transpiled_hardware,PASS,"4343x9055 std=29.3 margins=(14,13,16,18)",None,No,PASS
+HW-07,hw_ibm_fez_binary_grover_p0.png,transpiled_hardware,PASS,"3926x1290 std=36.7 margins=(20,19,23,29)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+HW-08,hw_ibm_fez_binary_grover_p1.png,transpiled_hardware,PASS,"5814x5525 std=30.4 margins=(20,19,23,29)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+HW-09,hw_ibm_fez_binary_grover_p2.png,transpiled_hardware,PASS,"4343x4574 std=29.2 margins=(14,13,16,18)",Clarify title explicitly to Grover-style rank-one projector mixer,Yes,CORRECT_TERMINOLOGY
+DIAG-01,diag_prep_zero.png,diagnostics,PASS,"1148x672 std=39.0 margins=(20,19,21,34)",None,No,PASS
+DIAG-02,diag_prep_one.png,diagnostics,PASS,"1239x672 std=38.7 margins=(20,19,21,35)",None,No,PASS
+DIAG-03,diag_prep_plus.png,diagnostics,PASS,"1420x672 std=38.0 margins=(20,19,21,35)",None,No,PASS
+DIAG-04,diag_bell_pair.png,diagnostics,PASS,"1662x721 std=39.4 margins=(20,19,21,31)",None,No,PASS

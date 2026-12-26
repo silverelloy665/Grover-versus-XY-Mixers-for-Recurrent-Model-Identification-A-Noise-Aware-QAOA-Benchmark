@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:54:32.670108+00:00",
+  "zip_relpath": "reports/Research_Results_and_Circuit_Atlas.zip",
+  "zip_sha256": "0225100bf75b82312bfdb2307fa24dc3b7e6eedc075b44ece0ebeb282933b0cd",
+  "testzip_first_bad_file": null,
+  "file_count": 138,
+  "disallowed_files_found": [],
+  "extracted_workbook_opened_cleanly": true,
+  "extracted_pdf_valid": true,
+  "extracted_gallery_file_links_checked": 132,
+  "broken_extracted_file_links": [],
+  "extracted_gallery_thumbnails_intact": true,
+  "portability_passed": true
+}

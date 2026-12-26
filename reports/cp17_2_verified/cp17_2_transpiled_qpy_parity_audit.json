@@ -1,0 +1,388 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:54:22.947350+00:00",
+  "qpy_source": "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy",
+  "authoritative_layout": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    136,
+    123,
+    124,
+    122
+  ],
+  "legacy_cp09_layout": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    16,
+    5,
+    23,
+    6,
+    22
+  ],
+  "all_9_circuits_exact_parity": true,
+  "circuits": [
+    {
+      "qpy_circuit_name": "qaoa_one_hot_p0",
+      "diagram_id": "HW-01",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        122,
+        123,
+        124,
+        136,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q122",
+        "q123",
+        "q124",
+        "q136",
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 343,
+      "manifest_depth": 343,
+      "qpy_cz_count": 130,
+      "manifest_cz_count": 130,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 130,
+        "measure": 10,
+        "rz": 209,
+        "sx": 280
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_one_hot_p1",
+      "diagram_id": "HW-02",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        122,
+        123,
+        124,
+        136,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q122",
+        "q123",
+        "q124",
+        "q136",
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 488,
+      "manifest_depth": 488,
+      "qpy_cz_count": 213,
+      "manifest_cz_count": 213,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 213,
+        "measure": 10,
+        "rz": 335,
+        "sx": 460,
+        "x": 5
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_one_hot_p2",
+      "diagram_id": "HW-03",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        122,
+        123,
+        124,
+        136,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q122",
+        "q123",
+        "q124",
+        "q136",
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 601,
+      "manifest_depth": 601,
+      "qpy_cz_count": 284,
+      "manifest_cz_count": 284,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 284,
+        "measure": 10,
+        "rz": 448,
+        "sx": 626,
+        "x": 6
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_domain_wall_p0",
+      "diagram_id": "HW-04",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        123,
+        136,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q123",
+        "q136",
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 161,
+      "manifest_depth": 161,
+      "qpy_cz_count": 55,
+      "manifest_cz_count": 55,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 55,
+        "measure": 8,
+        "rz": 97,
+        "sx": 124
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_domain_wall_p1",
+      "diagram_id": "HW-05",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        123,
+        136,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q123",
+        "q136",
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 464,
+      "manifest_depth": 464,
+      "qpy_cz_count": 202,
+      "manifest_cz_count": 202,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 202,
+        "measure": 8,
+        "rz": 311,
+        "sx": 420,
+        "x": 2
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_domain_wall_p2",
+      "diagram_id": "HW-06",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        123,
+        136,
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q123",
+        "q136",
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 719,
+      "manifest_depth": 719,
+      "qpy_cz_count": 337,
+      "manifest_cz_count": 337,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 337,
+        "measure": 8,
+        "rz": 524,
+        "sx": 690,
+        "x": 4
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_binary_grover_p0",
+      "diagram_id": "HW-07",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 23,
+      "manifest_depth": 23,
+      "qpy_cz_count": 10,
+      "manifest_cz_count": 10,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 10,
+        "measure": 6,
+        "rz": 25,
+        "sx": 28
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_binary_grover_p1",
+      "diagram_id": "HW-08",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 175,
+      "manifest_depth": 175,
+      "qpy_cz_count": 106,
+      "manifest_cz_count": 106,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 106,
+        "measure": 6,
+        "rz": 124,
+        "sx": 213
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    },
+    {
+      "qpy_circuit_name": "qaoa_binary_grover_p2",
+      "diagram_id": "HW-09",
+      "full_qpy_width": 156,
+      "active_physical_qubits": [
+        140,
+        141,
+        142,
+        143,
+        144,
+        145
+      ],
+      "compact_qubit_names": [
+        "q140",
+        "q141",
+        "q142",
+        "q143",
+        "q144",
+        "q145"
+      ],
+      "qpy_depth": 457,
+      "manifest_depth": 457,
+      "qpy_cz_count": 208,
+      "manifest_cz_count": 208,
+      "qpy_gate_counts": {
+        "barrier": 1,
+        "cz": 208,
+        "measure": 6,
+        "rz": 293,
+        "sx": 425
+      },
+      "instruction_by_instruction_mismatches": 0,
+      "exact_parity_passed": true
+    }
+  ],
+  "contact_sheets_generated": [
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_architecture.png",
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_state_preparation.png",
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_cost_layers.png",
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_mixers.png",
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_qaoa_full_circuits.png",
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_transpiled_hardware.png",
+    "reports/cp17_2_verified/inspection_evidence/contact_sheet_diagnostics.png"
+  ]
+}

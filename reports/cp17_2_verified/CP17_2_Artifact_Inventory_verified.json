@@ -1,0 +1,2097 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.1",
+  "generated_utc": "2026-12-26T17:58:54.008376+00:00",
+  "total_files_inventoried": 231,
+  "counts_by_category": {
+    "repo_root": 4,
+    "src": 45,
+    "experiments": 26,
+    "tests": 37,
+    "docs": 23,
+    "configs": 4,
+    "data": 2,
+    "results": 90
+  },
+  "files": [
+    {
+      "relpath": "pyproject.toml",
+      "category": "repo_root",
+      "checkpoint_tag": "Repository",
+      "extension": ".toml",
+      "size_bytes": 882,
+      "sha256": "6b4269fc0af8af5e4c5e5ee73ffb400ee8bab8b4f2f8ddf4d235f565df73e2d2",
+      "git_tracked": true
+    },
+    {
+      "relpath": "requirements.txt",
+      "category": "repo_root",
+      "checkpoint_tag": "Repository",
+      "extension": ".txt",
+      "size_bytes": 191,
+      "sha256": "4f104b1cb8ce0817eec0e6d660aa4bbbe4c32367682b76f3b9abf125882423e2",
+      "git_tracked": true
+    },
+    {
+      "relpath": "README.md",
+      "category": "repo_root",
+      "checkpoint_tag": "Repository",
+      "extension": ".md",
+      "size_bytes": 29691,
+      "sha256": "52431e15495cc5da4fb71f838cd72fe7973adc28541e6c5b41d77957f09ce4db",
+      "git_tracked": true
+    },
+    {
+      "relpath": ".gitignore",
+      "category": "repo_root",
+      "checkpoint_tag": "Repository",
+      "extension": "",
+      "size_bytes": 1880,
+      "sha256": "7754085a39149a6035b019dcf8467901539a0bdedb6b17d73cfe86e9afe3af00",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 119,
+      "sha256": "a8ed007e81cb993fcebdfe5369d1fef65e0d5ca5046f6827c98a55c5e8843fb8",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/circuits/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "CP-04..CP-06",
+      "extension": ".py",
+      "size_bytes": 2580,
+      "sha256": "fdfb95d9a40d9003ecf628c7207c685abcd20f56de4d1f26de4a7a8d0a793460",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/circuits/cost_layers.py",
+      "category": "src",
+      "checkpoint_tag": "CP-04..CP-06",
+      "extension": ".py",
+      "size_bytes": 13162,
+      "sha256": "5c48bdc3b82df4a00fc0ff6744a1dede109a262364fbc89817a8d316e0e65456",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/circuits/mixers.py",
+      "category": "src",
+      "checkpoint_tag": "CP-04..CP-06",
+      "extension": ".py",
+      "size_bytes": 16968,
+      "sha256": "6330a071f22f874ede1faa7d4b2af9c66506fe0976b20a75edccf03f7882edef",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/circuits/preparation.py",
+      "category": "src",
+      "checkpoint_tag": "CP-04..CP-06",
+      "extension": ".py",
+      "size_bytes": 7004,
+      "sha256": "6db19cd6c4a12ed18252f8dd5a52765802866bbd5e5826a6a4f1111154d2b858",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/circuits/qaoa.py",
+      "category": "src",
+      "checkpoint_tag": "CP-04..CP-06",
+      "extension": ".py",
+      "size_bytes": 6891,
+      "sha256": "fb03d649b0d8d6fb1aed2803433587249848aeb32b19419272e1c4565cea80e2",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/circuits/switching_oracles.py",
+      "category": "src",
+      "checkpoint_tag": "CP-04..CP-06",
+      "extension": ".py",
+      "size_bytes": 5632,
+      "sha256": "b89705e64ceb0d2a245668ce9e2f18356ac882b2e05e76adb71a942e460914be",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 2409,
+      "sha256": "3dca2fcb12dec909afbebc57f11eb5ffc420a4360767e1be3517a50cd21db7be",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/candidate_models.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 5243,
+      "sha256": "af2e1ad2bc46d742e76995ab95f2e5387ae5b7a191f582df7548093e83a73ede",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/data_generation.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 6686,
+      "sha256": "aaa2d093bdd0817e100173dfa9e0fa4abba8078c1d98d1c948cfc23e9b2cc227",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/duffing.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 11888,
+      "sha256": "41196f8cad7f60522423842844c0ce0814970f6e9582092ae833a976be945c8c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/multi_instance.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 25840,
+      "sha256": "7b878e835d04e866909e662be7f7f9c580429487d4e20987d319a740468c3f52",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/multi_instance_audit.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 9533,
+      "sha256": "b39b8ac9e781df625c887c92868ed24427ddf187b7c561255f0718e668cf69fb",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/dynamics/weak_form.py",
+      "category": "src",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 14939,
+      "sha256": "55067501be95e872b146236ccb21596f4dc4525ddaa75c3890bd51cc501053ea",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/encodings/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "CP-03",
+      "extension": ".py",
+      "size_bytes": 874,
+      "sha256": "2b4a257c630e8f089c088e7b02028f6befe1d1a705c8bb0afa1a712b7dd0ca86",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/encodings/base.py",
+      "category": "src",
+      "checkpoint_tag": "CP-03",
+      "extension": ".py",
+      "size_bytes": 10687,
+      "sha256": "f9a55ecc11afea74f0885d619114fbfa8b6928d220ac61c593e0609ed0d867ba",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/encodings/binary_grover.py",
+      "category": "src",
+      "checkpoint_tag": "CP-03",
+      "extension": ".py",
+      "size_bytes": 1778,
+      "sha256": "f840f8a3b8fca31e3c551a4776cba5ced1ca2c62fffb74d3b31626c727bb3982",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/encodings/domain_wall.py",
+      "category": "src",
+      "checkpoint_tag": "CP-03",
+      "extension": ".py",
+      "size_bytes": 1752,
+      "sha256": "a4186eedb8955f62a5a4f3947ec786cc7ff3e6b1becbce58efd0e47943a9c5f3",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/encodings/one_hot.py",
+      "category": "src",
+      "checkpoint_tag": "CP-03",
+      "extension": ".py",
+      "size_bytes": 1556,
+      "sha256": "7fdd039d386a518c4d4011f369d34e3964c75765b629d0c4df7b4de260ea1956",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/optimisation/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "CP-02/CP-07",
+      "extension": ".py",
+      "size_bytes": 1415,
+      "sha256": "b71faf6c06eab82d73194159f98909272ae7d1fcf63a59e9d4634f00e3e0ee27",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/optimisation/exact_solver.py",
+      "category": "src",
+      "checkpoint_tag": "CP-02/CP-07",
+      "extension": ".py",
+      "size_bytes": 11143,
+      "sha256": "9cecfeb885d49eabb4ad7e3c43fbedc84f46416d59c8fa538d9ae6e80b380a7d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/optimisation/objective.py",
+      "category": "src",
+      "checkpoint_tag": "CP-02/CP-07",
+      "extension": ".py",
+      "size_bytes": 6041,
+      "sha256": "89cb99057babeaa02f8dbd23d9444e5775b1bf8aab47674c060deccd6e3cc6fe",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/optimisation/qaoa_optimizer.py",
+      "category": "src",
+      "checkpoint_tag": "CP-02/CP-07",
+      "extension": ".py",
+      "size_bytes": 17810,
+      "sha256": "5a44fc373706eb121ea745c2ff484bdd7c9ddbd719634be34ac061a14ee7e5d7",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/reporting/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 1015,
+      "sha256": "304ebfe005513b43fe1b5968e2fddf2d1d407682ef92b422a23f9e5f619f95f2",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/reporting/artifact_inventory.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 15233,
+      "sha256": "e47823ea293765a8d6db68de394f6a2f36895e743bc5d2d3e658e8b65fad710e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/reporting/audit_cp17_2.py",
+      "category": "src",
+      "checkpoint_tag": "CP-17",
+      "extension": ".py",
+      "size_bytes": 49228,
+      "sha256": "e4c52516d743bfa8d64cfe358640060bba888fb207f2d0f30d70efad8286ae30",
+      "git_tracked": false
+    },
+    {
+      "relpath": "src/qaoa_model_selection/reporting/build_cp17_1_deliverables.py",
+      "category": "src",
+      "checkpoint_tag": "CP-17.1",
+      "extension": ".py",
+      "size_bytes": 4848,
+      "sha256": "1caf6ed1a29d6a8ab4ac241fd9cf75665fe4d887b77ef823e0556fd39e7f9acf",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/reporting/circuit_atlas.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 56677,
+      "sha256": "7aa747742ce497444487878f9ed22494205e7c674c1859cd65d0dcf1ce11373b",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/reporting/workbook_builder.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 83037,
+      "sha256": "142a8ea43a5b5489bfb926bf27d79a986a6f1c41b06b2c283468b37a43503062",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/__init__.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 11570,
+      "sha256": "56726d89c24bf36455d1167f7299367eec894c630ddb03597909bf2296f94237",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp12_2_audit.py",
+      "category": "src",
+      "checkpoint_tag": "CP-12.2",
+      "extension": ".py",
+      "size_bytes": 43904,
+      "sha256": "b4ae040382668439437a2ffda7e22f711b98584e3a9dcab3cbb9c0509047ccca",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp14_protocol.py",
+      "category": "src",
+      "checkpoint_tag": "CP-14",
+      "extension": ".py",
+      "size_bytes": 81118,
+      "sha256": "8f2e0ed6e006d1120e17490dde0fbfd415fbfb26d2764056ad857770accab44f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp15_plan_a_level_a.py",
+      "category": "src",
+      "checkpoint_tag": "CP-15",
+      "extension": ".py",
+      "size_bytes": 43998,
+      "sha256": "a43530cd001b7dfaaf8f024a433381c2a5531b81f28ef78943d690dea1335d3e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp16a_plan_a_level_b.py",
+      "category": "src",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".py",
+      "size_bytes": 54750,
+      "sha256": "883c60dce6b89256c5b6d9c5706d92f9d85f790808ecc4987998ec0ac75c1daa",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp16b_1_audit.py",
+      "category": "src",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".py",
+      "size_bytes": 54939,
+      "sha256": "aa06c71e7c7ce77a06902d2abeb7e14d5b7a5770c6323b2331124c8beedcf390",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp16b_held_out_inference.py",
+      "category": "src",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".py",
+      "size_bytes": 67830,
+      "sha256": "1ddf9feeb63ca95f066feebbae196080469c42ef07c74a6c311b1250885a56e7",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/cp17_plan_b_level_a.py",
+      "category": "src",
+      "checkpoint_tag": "CP-17",
+      "extension": ".py",
+      "size_bytes": 54758,
+      "sha256": "28544e0f3c59ed6209095b8c9d4e024eee023cf14289aa887722bc9501264d19",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/hardware_pilot.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 66332,
+      "sha256": "d55956e4c89006112ef0bd649e000cb701297b56a2de6968dd8ea2aeac56efb0",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/matched_validation.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 57366,
+      "sha256": "0396066df6199b47ba8d77ec7063ad37a80ff3e2b32651482c34f33e6807ed59",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/noise_ablation.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 68810,
+      "sha256": "6c9954ef60e33e4dccfaedf1b90b600646b16da671c01604481dcd53ae128226",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/noise_model.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 51610,
+      "sha256": "15fb88cdbd19945feaf7f925b9f3735def7630d7e5f2aa19ef0bbd768bbc82b7",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/noisy_benchmark.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 25091,
+      "sha256": "b379b485ab5cfbaa53920b6f559ec19606a34d60c021272241c5682b5f5538b3",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/reporting_audit.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 19400,
+      "sha256": "44ea4e575f77e6b9046fdf0d2b268c69082d56288bd9d55971df951a0e499303",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/statevector.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 8590,
+      "sha256": "3b50e37295c81c880220f5ece33c6ee25dfa46f4b68293af3ae762e660d92205",
+      "git_tracked": true
+    },
+    {
+      "relpath": "src/qaoa_model_selection/simulation/statistical_audit.py",
+      "category": "src",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 43659,
+      "sha256": "18c312eb181f70d966fba337df5f39560f6ca94b9cdf55104184e16f9f0b036b",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp01_duffing_weak_form.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-01",
+      "extension": ".py",
+      "size_bytes": 2229,
+      "sha256": "f1f5a7c3baf0f136898ea01481eca9d90abc3c312baf0b2bf8517f37f0f73096",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp02_classical_reference.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-02",
+      "extension": ".py",
+      "size_bytes": 3519,
+      "sha256": "99cb65bf692f5430db09e60a389fba40bc896b68482bc7dd056f599ca7783b3a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp03_state_preparation.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-03",
+      "extension": ".py",
+      "size_bytes": 2822,
+      "sha256": "35b02d977689b8268e84cce8232062bf681748ba9d3618c183ff004e6d89ae6c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp04_cost_layer_verification.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-04",
+      "extension": ".py",
+      "size_bytes": 5245,
+      "sha256": "f0ffc8293b1a0a9fa4240168033ae705400bc3ae018419d69a41cce0a540d92c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp05_mixer_verification.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-05",
+      "extension": ".py",
+      "size_bytes": 5135,
+      "sha256": "203ceeb616b6f0e36f6c3b4e032d1dd5522d3b813870fdf4d8513416401c6ea6",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp06_qaoa_statevector.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-06",
+      "extension": ".py",
+      "size_bytes": 3939,
+      "sha256": "ff7ed04154346898f78be609de029662e78e03a52ebbd959edfe1f28b8154038",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp07_variational_optimization.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-07",
+      "extension": ".py",
+      "size_bytes": 8015,
+      "sha256": "e91dc46d29e1b28128b042cb0031862a200dd6390a37027a88d29ebd33baf7f0",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp08_backend_noise_model.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-08",
+      "extension": ".py",
+      "size_bytes": 6417,
+      "sha256": "c154af8002fe907e99d5aca5d12f2fe81f10aa7f5e35dd414ab3b921d9a75023",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp09_noisy_qaoa.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-09",
+      "extension": ".py",
+      "size_bytes": 19505,
+      "sha256": "c8206da1a6bc938eb9b0b78a244de2b70841e9b1a89df1f87c55190876428742",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp10_qpu_hardware_pilot.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-10",
+      "extension": ".py",
+      "size_bytes": 7744,
+      "sha256": "9d436f34870ce3bc1b55c63230cb08896746a37ae8927b02c68453cc36019228",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp11_1_statistical_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-11.1",
+      "extension": ".py",
+      "size_bytes": 3037,
+      "sha256": "b143ac6144d533bf65022d9a48c859cc275dd5f67fa6f92e12a66ba092567f75",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp11_2_reporting_consistency_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-11.2",
+      "extension": ".py",
+      "size_bytes": 2479,
+      "sha256": "bb4086bd57b1edb74515cf420afaf49291f0ee4f17f7cb607af25a60e07f1bd3",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp11_matched_calibration_validation.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-11",
+      "extension": ".py",
+      "size_bytes": 3711,
+      "sha256": "cd693a2494ac8b18d769bda75f1fa7defcd037285a045758bd73bcffea7cf2c6",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp12_1_thermal_isolation_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-12.1",
+      "extension": ".py",
+      "size_bytes": 3508,
+      "sha256": "5ce893b7d2f0c999e8ff40d239cbbc51dcfd7f314d9cf6ec855af5c3d3d83b40",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp12_2_statistical_consistency_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-12.2",
+      "extension": ".py",
+      "size_bytes": 3286,
+      "sha256": "351d1ac6e2847dd931bb2d1892f450d01236fe15aa82ee86fe48dba780fdf499",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp12_noise_component_ablation.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-12",
+      "extension": ".py",
+      "size_bytes": 2632,
+      "sha256": "52738cd1c47524c5472bdfbd7b78d5563076a7d495f1db6e57cd45b5dccddd98",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp13_1_reporting_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-13.1",
+      "extension": ".py",
+      "size_bytes": 2042,
+      "sha256": "bbc20ff39505adb686d2bbc3dea933797475446681c3c005431085edf19b5841",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp13_multi_instance_dataset.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-13",
+      "extension": ".py",
+      "size_bytes": 2266,
+      "sha256": "96471563d7b88c7304426ccc74feec44557f9bead0febdc77d606870b5c0303f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp14_protocol_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-14",
+      "extension": ".py",
+      "size_bytes": 3726,
+      "sha256": "3960e158ab4ea5044048d655f35a6fb8b0fd2a70ce67efbe181370fad716cb7f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp15_plan_a_level_a.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-15",
+      "extension": ".py",
+      "size_bytes": 1954,
+      "sha256": "3fd865ee7684c7085bc2c819a5a4aa2884a233e0ae68a2ab060992acd8dd4493",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp16a_plan_a_level_b.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".py",
+      "size_bytes": 1901,
+      "sha256": "7e22247fd4d8698ef1e8b376aff4d497f9a3534ab9a2bce2ad0a811b52c61eed",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp16b_1_statistical_audit.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".py",
+      "size_bytes": 1435,
+      "sha256": "dbf96d815bd27d9aab0eeffafb658d7cf6a4cd36e359e2e85c0b39cc1342aab5",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp16b_held_out_inference.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".py",
+      "size_bytes": 1991,
+      "sha256": "042f6961ec4891e7a5af26aab12710010c5fc4ac0b53e53734bd0713994674c1",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp17_1_workbook_and_atlas.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-17.1",
+      "extension": ".py",
+      "size_bytes": 572,
+      "sha256": "30d4d462945590daada3f2962c154b07e259d0093a26f4d7f59faa5816a35bae",
+      "git_tracked": true
+    },
+    {
+      "relpath": "experiments/cp17_2_audit_and_verify.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-17",
+      "extension": ".py",
+      "size_bytes": 567,
+      "sha256": "299edaac282e52ed8392f5f4851a014172e556bc752adff360b10a96fe368b59",
+      "git_tracked": false
+    },
+    {
+      "relpath": "experiments/cp17_plan_b_level_a.py",
+      "category": "experiments",
+      "checkpoint_tag": "CP-17",
+      "extension": ".py",
+      "size_bytes": 2182,
+      "sha256": "f3df5904d4ef9046e91297de02696c2ef91a0bac032b616025c56bb3597ddf08",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_binary_grover_mixer.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 2491,
+      "sha256": "4b321b916cb9acbd6f626734dc2310ff33fc7496fc2af28706e6c588510806f8",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cost_layers.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 7533,
+      "sha256": "fcce462f25aeb2f8dfb139d1a89c98fa3244d567d91622e05b0e8d01c3fe3441",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp12_2_statistical_consistency.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-12.2",
+      "extension": ".py",
+      "size_bytes": 6860,
+      "sha256": "5ed5eff09762f6c87c7d16ef81e61b6ed16e49b0d17e0ebb03f37852fe62e271",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp13_1_reporting_audit.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-13.1",
+      "extension": ".py",
+      "size_bytes": 6470,
+      "sha256": "23f82854b396bb78d8b5cd4cf4cdf0b3b1dddc4d3f273e398b15d197db9d3367",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp13_multi_instance_dataset.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-13",
+      "extension": ".py",
+      "size_bytes": 8291,
+      "sha256": "9fd640afac1ee0744eb8b562e93acd441fe3dede144c1c58b186e5635dad017d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp14_experimental_protocol.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-14",
+      "extension": ".py",
+      "size_bytes": 24458,
+      "sha256": "4e49f959af25bdedd4711ae29775057b9e54adee1454942b488a97b389c524e7",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp15_plan_a_level_a.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-15",
+      "extension": ".py",
+      "size_bytes": 9497,
+      "sha256": "2d5fec38f52ecb5b57188d7a1f1660180bc6c25e20897368ee03df96dbd0e7ff",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp16a_plan_a_level_b.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".py",
+      "size_bytes": 13209,
+      "sha256": "fc448d228c77f61fbdb341a8eb12ef19e34bc2c92b9fe42225a6b59913bdeb44",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp16b_1_statistical_audit.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".py",
+      "size_bytes": 10904,
+      "sha256": "6fb51298402911c22918a32a3214573887cd855869f8b688648271eae528f1de",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp16b_held_out_inference.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".py",
+      "size_bytes": 12088,
+      "sha256": "ce3a5906adf542761aafd570da66b5d2fd57f646b1f4f9291a490816c25c1c44",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp17_1_workbook_and_atlas.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-17.1",
+      "extension": ".py",
+      "size_bytes": 7248,
+      "sha256": "af279f6e79450ed02eeb5a05478c33ca3af8268f45b3ca6972e5c23af39ab111",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_cp17_2_audit_and_verified.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-17",
+      "extension": ".py",
+      "size_bytes": 8259,
+      "sha256": "e8361f150857b267029a6e00f6fe1a2216c47656645ae5f9c22375483e8ec3fe",
+      "git_tracked": false
+    },
+    {
+      "relpath": "tests/test_cp17_plan_b_level_a.py",
+      "category": "tests",
+      "checkpoint_tag": "CP-17",
+      "extension": ".py",
+      "size_bytes": 11031,
+      "sha256": "8ddeda6041f80da7fdcbbaf2a8dd58cfaf00f6e5950fb7d2779fb42156bf2524",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_domain_wall_mixer.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 3421,
+      "sha256": "eaf9c798454d6f676a10483e7b280ea858e190b1e44fe8fbae01997ca3bc2169",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_duffing.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 4127,
+      "sha256": "66087f9ae98d97447c1bbc8283ff73a84dc818fbcbc1d2d4a2fd354643865fd5",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_encodings.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 3973,
+      "sha256": "13aefea8f284074c6adc7ab5f831b71208fbedfb80fa302c052e0d6d4c273f34",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_environment.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 878,
+      "sha256": "de84e799f68b838d40ba7300a579a50626e3561f0f7ed37c14d2e4536ca9da42",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_exact_solver.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 9172,
+      "sha256": "fc32e1aaf9a9b53407a3f247500991be5d40cee99ddb6546d7484d0f56b8570d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_hardware_pilot.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 13840,
+      "sha256": "4f4fefc965bb9b66e73e06ae99061dd55ec4a4001ed6fedc4777466f27571b52",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_matched_validation.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 12998,
+      "sha256": "265ef5c1bbdcd0002b1000d037abc878b3be002ff0ccd79f09ba05cae576626e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_mixer_invariance.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 4878,
+      "sha256": "3c8baa9d67cdc034d0d21da3273e8d81a1d10d40def423d7ec6f2046bd577e59",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_noise_ablation.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 14355,
+      "sha256": "65676967bffd0cb6b9e777676a69eb528466e68fd0f9ce9d2653a3dc2e4da29a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_noise_model.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 7647,
+      "sha256": "6cef22e408f7f486d3377fc5996dacacaec3021b57e73c087bbf3cc136d52a5a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_noisy_benchmark.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 11098,
+      "sha256": "1cf9b5df034da9c91109de4cfb002abef62a37a75d6af8855cd89ab378394dc5",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_objective.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 3591,
+      "sha256": "45e4a5c541516683581469e01a19f87676e5a7bb6798bf17e1edb6b0729a37e9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_one_hot_mixer.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 3095,
+      "sha256": "09c35e7baf1169fc008eb0c1a076dbb4d4563d9d12f1b35176974f87113fb17a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_path_mixer_equivalence.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 3829,
+      "sha256": "09a5b0ee9e9cda19f7162a0696f0ca10d83072f6c8dd678ec9244cdca80539c9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_qaoa_circuit.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 5277,
+      "sha256": "8db10e9cb94fef885d692b616a6fd3a952679e1dfc8f66033d141a0f44c24506",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_qaoa_optimizer.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 7830,
+      "sha256": "9fd8ff35bfbe6a7f5f5639fa7ed42c787cfea2d4dc0d76c3b86f9e802b92ba39",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_qaoa_statevector.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 5516,
+      "sha256": "ba33bd8c3af9af04ea179c24e900dde224a003ea75105eb9a63126faa60f22ec",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_qubit_counts.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 1647,
+      "sha256": "f3749568de92e77d3d2e17467aa5f2def378d17ba9d284dac44d8866eff475d9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_reporting_audit.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 5615,
+      "sha256": "9e9a53b808a135fb459175c017eebbcc7cee613318ab81970716909b66f12b14",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_reproducibility.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 2362,
+      "sha256": "5a54c3c7a86894165b337954d4c2ad4d4f97174e5256f9bccb10e118f4888423",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_state_preparation.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 3949,
+      "sha256": "fc4225db7dcd862e8cff1dda15a1fcdc2804ec82ca381ff99c56082e9d17aad4",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_statistical_audit.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 8664,
+      "sha256": "1c531c17b5b466a2b7cb97da0f1f09a73ea265d21f3fcc7d2860fd6cfffff54f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_switching_oracles.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 4881,
+      "sha256": "117e419fafcffc7f630b12b67a8d9c8ae75a53f804a92d27c741b4343fb610cb",
+      "git_tracked": true
+    },
+    {
+      "relpath": "tests/test_weak_form.py",
+      "category": "tests",
+      "checkpoint_tag": "Repository",
+      "extension": ".py",
+      "size_bytes": 7024,
+      "sha256": "daf9778e3ea1edfb2ade6fb87686ff3698f3b9b064557112fffd5a47e8b5ef48",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp01_weak_form_modelling.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-01",
+      "extension": ".md",
+      "size_bytes": 8638,
+      "sha256": "907f5d19c084ef0dc8f23df9b72b0e28d1ef31a0e2a0251d0aad4b24d671126d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp02_classical_reference.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-02",
+      "extension": ".md",
+      "size_bytes": 7101,
+      "sha256": "ed5ee3b8f6463333763f29dc83e45dd45db519e45a39ef11de0f2c49442eab5c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp03_encodings_and_state_preparation.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-03",
+      "extension": ".md",
+      "size_bytes": 6502,
+      "sha256": "ed3635492d97cfe2dfd83877cf1a447ada43adc1997acdae82894563654d82b0",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp04_cost_hamiltonians.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-04",
+      "extension": ".md",
+      "size_bytes": 5999,
+      "sha256": "b52afcb34243a178cd6fca91032c576c512eee20078d0cd6ab3c2db36b083448",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp05_constraint_preserving_mixers.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-05",
+      "extension": ".md",
+      "size_bytes": 8261,
+      "sha256": "d1a66187c09cfd576b4fc4b7b81c2f40f2557cee04ab6a7b3a4f44c5654664fa",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp06_full_qaoa_statevector.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-06",
+      "extension": ".md",
+      "size_bytes": 6371,
+      "sha256": "b0188f6c58c6c32d9c11a1c3f94f2802d3c284dd2e81c071f241856d4f2ac08a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp07_variational_optimization.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-07",
+      "extension": ".md",
+      "size_bytes": 10414,
+      "sha256": "acadbcfe8af5cd5c81fe10ab20874d7888283e904ada69fd2301d2efc6b8d078",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp08_backend_noise_model.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-08",
+      "extension": ".md",
+      "size_bytes": 7060,
+      "sha256": "ad2df4c1ddc153a498de098d3c3250ed9e12dc299c840144b409b127a615ee53",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp09_noisy_qaoa.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-09",
+      "extension": ".md",
+      "size_bytes": 9560,
+      "sha256": "368988fbac0f4bbf0bf68e7a3809dd04b2a18eea1c3911637f0c0cadb2dd14b6",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp10_physical_qpu_validation.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-10",
+      "extension": ".md",
+      "size_bytes": 8821,
+      "sha256": "b4aabc478caf57909458e33937dcf0de565acff8a30124f8430a4a77ef2923e0",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp11_matched_calibration_validation.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-11",
+      "extension": ".md",
+      "size_bytes": 22848,
+      "sha256": "d5a5989250df000927fc1041eb92dea0917c8ae051a904fac95970f6532f66db",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp12_1_thermal_isolation_audit.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-12.1",
+      "extension": ".md",
+      "size_bytes": 12863,
+      "sha256": "03ff108082e5e042788a290deed9da2e0915e252b20a271f71f4a603d0806a86",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp12_2_statistical_consistency_audit.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-12.2",
+      "extension": ".md",
+      "size_bytes": 12293,
+      "sha256": "a242098d673cbfad15d3a70adbf01b015d0b1cf75a32d8b145fe7d6856741f97",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp12_noise_component_ablation.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-12",
+      "extension": ".md",
+      "size_bytes": 13356,
+      "sha256": "a71bd78478dbc45b0f059552047d86dc41d881d4121afc2bb25484d22fb4c119",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp13_multi_instance_dataset.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-13",
+      "extension": ".md",
+      "size_bytes": 7836,
+      "sha256": "fae204468db800d0d78cabf2fca6d56be48fbc854f39cd9353810f001af792cb",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp14_experimental_protocol.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-14",
+      "extension": ".md",
+      "size_bytes": 16918,
+      "sha256": "342917650ab2fe3caa55794517973086acb5fc453018f8b44e1e592e2747b13c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp15_plan_a_level_a.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-15",
+      "extension": ".md",
+      "size_bytes": 5013,
+      "sha256": "283447c9837296036b9a892026a2fe5b10b377384692abf1edc1ebed00c8f174",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp16a_plan_a_level_b.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".md",
+      "size_bytes": 9010,
+      "sha256": "1bb9b78552da543459870f8a77a6bf6b991a5f310260845055249dca9e2c80d9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp16b_1_statistical_audit.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".md",
+      "size_bytes": 4106,
+      "sha256": "22c193cf2dbef9ccc9e29785b0907a4b68128e71ec6709b3e299722d3fa68d0b",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp16b_plan_a_held_out_inference.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".md",
+      "size_bytes": 9882,
+      "sha256": "a1c9df9c396a676624dc81e1bed3a5d621dfbde140e79387ace309beff3e01af",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp17_1_workbook_and_atlas.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-17.1",
+      "extension": ".md",
+      "size_bytes": 3730,
+      "sha256": "defa3b390ffaee734484c66c5a5cca0fb0aea81318f612a0f9c6ad7add86771e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "docs/cp17_2_audit_report.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-17",
+      "extension": ".md",
+      "size_bytes": 3407,
+      "sha256": "10aee55ddfda64b189c4b94da3cb1605bda2f828f3e3ffbb6d2c8dcc827b803e",
+      "git_tracked": false
+    },
+    {
+      "relpath": "docs/cp17_plan_b_level_a.md",
+      "category": "docs",
+      "checkpoint_tag": "CP-17",
+      "extension": ".md",
+      "size_bytes": 4955,
+      "sha256": "4fcf449309c7cb5bd1ee10e522dd7c76e50f3ac64fd879ace904d572d8c6e561",
+      "git_tracked": true
+    },
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_calibration_20261218T061346Z.json",
+      "category": "configs",
+      "checkpoint_tag": "CP-08",
+      "extension": ".json",
+      "size_bytes": 435160,
+      "sha256": "a07d33ec7bed8029926eddb0d821e36b36d8ec0e5afa8cfd2b7a69dd44f781d7",
+      "git_tracked": true
+    },
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T100557Z.json",
+      "category": "configs",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 435055,
+      "sha256": "043898f448e03fd0310a188387c78ab527c7a742202615b7c8d03a78f9fef250",
+      "git_tracked": true
+    },
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json",
+      "category": "configs",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 434431,
+      "sha256": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "configs/backend_snapshots/ibm_fez_noise_manifest_20261218T061346Z.json",
+      "category": "configs",
+      "checkpoint_tag": "CP-08",
+      "extension": ".json",
+      "size_bytes": 15876,
+      "sha256": "90d68f100e75b660d94aa0fb8a90351d19df72094276d30faf861c205fcff1fa",
+      "git_tracked": true
+    },
+    {
+      "relpath": "data/multi_instance_cp13/dataset_arrays.npz",
+      "category": "data",
+      "checkpoint_tag": "CP-13",
+      "extension": ".npz",
+      "size_bytes": 1399266,
+      "sha256": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "git_tracked": true
+    },
+    {
+      "relpath": "data/multi_instance_cp13/manifest.json",
+      "category": "data",
+      "checkpoint_tag": "CP-13",
+      "extension": ".json",
+      "size_bytes": 106123,
+      "sha256": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp07_ideal_optimization.json",
+      "category": "results",
+      "checkpoint_tag": "CP-07",
+      "extension": ".json",
+      "size_bytes": 74857,
+      "sha256": "fa3546d6ae98917f4e2464884ea1944f57bcd1a4430640744c160fec6fcb3f03",
+      "git_tracked": false
+    },
+    {
+      "relpath": "results/cp08_backend_noise_validation.json",
+      "category": "results",
+      "checkpoint_tag": "CP-08",
+      "extension": ".json",
+      "size_bytes": 8865,
+      "sha256": "9ef8cb4f3e8a016606dd8bd4e9d67645eec363ff3583d711f0e5f4058813fc16",
+      "git_tracked": false
+    },
+    {
+      "relpath": "results/cp09_noisy_qaoa.json",
+      "category": "results",
+      "checkpoint_tag": "CP-09",
+      "extension": ".json",
+      "size_bytes": 650026,
+      "sha256": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp10_compiled_circuits.qpy",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".qpy",
+      "size_bytes": 443275,
+      "sha256": "e8143f991eb145ca24fda08dc2dbbf0078ab2cb7688004a4b5ceaea7b6ad5ad1",
+      "git_tracked": false
+    },
+    {
+      "relpath": "results/cp10_compiled_circuits_20261219T154053Z.qpy",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".qpy",
+      "size_bytes": 443275,
+      "sha256": "e8143f991eb145ca24fda08dc2dbbf0078ab2cb7688004a4b5ceaea7b6ad5ad1",
+      "git_tracked": false
+    },
+    {
+      "relpath": "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".qpy",
+      "size_bytes": 425302,
+      "sha256": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "git_tracked": false
+    },
+    {
+      "relpath": "results/cp10_qpu_hardware_results.json",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 109514,
+      "sha256": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp10_qpu_preflight.json",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 39181,
+      "sha256": "a60b3f03d3f63ba6c3c4bad383921419eb30e8627554f154671027af54d6366d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp10_qpu_preflight_20261219T154053Z.json",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 46211,
+      "sha256": "a7f9500f0115b3ddcd51183ecce404dd7fc792f824a3dc7f869ee7f925f33131",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 68210,
+      "sha256": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp10_submitted_job_receipt.json",
+      "category": "results",
+      "checkpoint_tag": "CP-10",
+      "extension": ".json",
+      "size_bytes": 337,
+      "sha256": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp11_1_statistical_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-11.1",
+      "extension": ".json",
+      "size_bytes": 180507,
+      "sha256": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp11_2_reporting_consistency_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-11.2",
+      "extension": ".json",
+      "size_bytes": 185287,
+      "sha256": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp11_matched_calibration_validation.json",
+      "category": "results",
+      "checkpoint_tag": "CP-11",
+      "extension": ".json",
+      "size_bytes": 626388,
+      "sha256": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp12_1_thermal_isolation_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-12.1",
+      "extension": ".json",
+      "size_bytes": 969016,
+      "sha256": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp12_2_statistical_consistency_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-12.2",
+      "extension": ".json",
+      "size_bytes": 294785,
+      "sha256": "76e95eef986b136a2929dac17c7bbda7cc0cc73c02ba08c431c5857c28810a37",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp12_noise_component_ablation.json",
+      "category": "results",
+      "checkpoint_tag": "CP-12",
+      "extension": ".json",
+      "size_bytes": 1685198,
+      "sha256": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp13_multi_instance_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-13",
+      "extension": ".json",
+      "size_bytes": 17671,
+      "sha256": "7735333c3cb98aceb4a9912fa9145fe2c2d4ffc6059656793c82e601bf45b152",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp14_experimental_protocol.json",
+      "category": "results",
+      "checkpoint_tag": "CP-14",
+      "extension": ".json",
+      "size_bytes": 42972,
+      "sha256": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_artifact_checksums.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 1111,
+      "sha256": "f022fdcf64df83e1cbebc9601c8014a67dcf881a915e227635f31fbb5adeff97",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_best_restarts.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 186412,
+      "sha256": "2155faf95586f101f463fe9cde41e039d179945c1fdaa56c32c92357da135a9f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_execution_manifest.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 7115,
+      "sha256": "a1566b037cf4111bd543d2db66726884f79c59ca3da403d073221c59f0dc1c8d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_h6_candidate_scoring.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 976282,
+      "sha256": "0d548a8ed043643d3d7dcbc342e67e4a2c81416642459053841faad9b052a1f3",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_h6_candidates.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 36199,
+      "sha256": "48a750acbe02c03dcb8e61e1046a9ad134be85d601e17d037da3117b65169f75",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_primary_restarts.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 547920,
+      "sha256": "60abca12ff8eca59f4fab9c9b26b121f1a0c07052aeb6d1c3fdc2bb4b8e77b8c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_resource_ledger.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 1803,
+      "sha256": "3acb381842d3be57ed952d60ddddcf85f366985ec3610e99424c05ecc0dcf8e4",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 4861,
+      "sha256": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp15_plan_a_level_a/cp15_validation_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-15",
+      "extension": ".json",
+      "size_bytes": 330,
+      "sha256": "1d5577e3d714d879761713da92040ee90d1aaa277ab92fdd0f957d1827e09d50",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_artifact_checksums.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 1801,
+      "sha256": "759e23c9c2c0abbf526e93123ac77a5bb05d7459eb8c4f80030f2b75d515f00b",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_circuit_policy_table.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 655596,
+      "sha256": "1ba6721d71746528d2f57956cb675323e8859f927cec559911db6fd749efe4bc",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_execution_manifest.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 10366,
+      "sha256": "e0f9fd1144ac451ba217bc2083485364920ceddde68d9db85264e4c753e3858d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_per_seed_runs.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 7791881,
+      "sha256": "afe061b0fcc3d2645688e94223c49d8552bb8a44730b08b32ad57c32a693d13e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_pooled_circuit_results.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 3172253,
+      "sha256": "5f95e8f4149462abef6e51a5eaa5f24eadf9722e75886c0dae222f0304eba097",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_resource_ledger.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 753,
+      "sha256": "df788910e15768f22f6cb11d3e1a0c4a480148629bfc2aa6a59a59429d0b9ab9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_summary_by_split_encoding_depth.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 68214,
+      "sha256": "8596443d2357d862a8ebf3c76005dd75453811176ec3c9bd5c931817dc1dbb52",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16a_plan_a_level_b/cp16a_validation_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16A",
+      "extension": ".json",
+      "size_bytes": 916,
+      "sha256": "6f49c05e685baeec681feaf6f59ddef5879d8ea62694c11623307f1e5f4d5e09",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_artifact_checksums.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 4967,
+      "sha256": "c152cebf67caa916fe8209c8fcc7b8186f19d8dfb68d9516f5af213ab150c451",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_audit_plan.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 1002,
+      "sha256": "f7d1f390e1b36338ed96c9c4f6954d438b23724adf2a0f9bb17fbf2b24acc33c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_corrected_interpretation.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 6688,
+      "sha256": "2d9a0174771e25a2b1dc131cddb33a84c5f77deb8785d57af66c2724daf954b5",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_independent_bootstrap.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 2933,
+      "sha256": "6bd45afd8e5abf3d79091743b6cc49a3c60ab9ebc4b56cb326e7d93ba4dd69d1",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_independent_h2_reconstruction.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".csv",
+      "size_bytes": 1837,
+      "sha256": "eb2be94dc2fa1aeffd285d6eb3625f2b8412912b2554f14430a867b67ec897ea",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_independent_h2_reconstruction.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 8654,
+      "sha256": "9f8bf43910f9310b2ade9842cb3eb2ede48c28d554968af5f948cebc6c27c82c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_independent_holm_correction.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 3009,
+      "sha256": "b21f0756a3b64886050d8dd898eb21b662c1b8e8fe70f4ca2383c4b068041807",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_independent_kendalls_w.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 3116,
+      "sha256": "e19892c00c2e9cfc4519aada8d8b8c8a4ae5ffaee1dae486221d696e50a09a8e",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_objective_normalization_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 94276,
+      "sha256": "0afc7d485ead2541b1f1570c15f7a0696791395ab47735c6e6444b7d302761aa",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_provenance_and_hashes.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 6496,
+      "sha256": "bb752a49690a362c6649f3b7bd9bb6f889cc775edacbcdc33e77c5963c156bc3",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_raw_vs_normalized_anomaly.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".csv",
+      "size_bytes": 8575,
+      "sha256": "79356b6ba162cc9a1a8f9136bd40ca3ce7589a1afca91d7e80cfd050ad8a758f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_raw_vs_normalized_anomaly.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 28778,
+      "sha256": "c729278b7ea757ad3fae9a4071cf952bd8080ed34a2da5ea34f626fbe3957d19",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_resource_ledger.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 256,
+      "sha256": "289532bfb10c7f30e7c6a8791876a6c473e581baad047c0e92c4fa0d0d0350c0",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_scientific_claim_audit.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 5226,
+      "sha256": "66457b23b1a96f17601d9014cb8027710c17fbfb562105272e131ea1fc33b694",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_secondary_authorization_table.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".csv",
+      "size_bytes": 13673,
+      "sha256": "bb85c78f2460a89fbfd06ab6c7d4b380e3883a03c5e8d580c0e104a90fe0e4e9",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_secondary_authorization_table.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 30222,
+      "sha256": "212cacbf47d936d773add89b5c776b5b6b07095fc5a81acc6ef666375a0294d8",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_1_statistical_audit/cp16b_1_validation_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B.1",
+      "extension": ".json",
+      "size_bytes": 1036,
+      "sha256": "d63a6eb4d18dd19a5419637d845442f8ac1642f966b8928bc5419ce4a74bc432",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_artifact_checksums.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 3360,
+      "sha256": "901615d6917ade5c5f1a796047b96f020f133c4f416d33be8baf8ab43c4c129c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_execution_manifest.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 1884,
+      "sha256": "11717e25b50eaea31e827e10692a7d8d5421ef0617e76b20440f3d0a133dc25c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_h2_group_cluster_bootstrap.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 3390,
+      "sha256": "2f1b2ebe1284f5520b2641a1823558ab24d0fd722fa5725399a3b445fcccb7bb",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_h2_holm_correction.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 3259,
+      "sha256": "42db84f52d92e14a8978753060ebbfd78b8c45bd942d73ee78aae462f97951fd",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".csv",
+      "size_bytes": 2188,
+      "sha256": "2ac1cb94d3bc26a690b417a59a120336d3cdce00e2329ef436f677c15e7ea9a2",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 21027,
+      "sha256": "751d11de54ceb57f1109034ab9ed21b60a8613bb6e3e19133a9020c4c4062d57",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_hash_verification_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 5312,
+      "sha256": "b5eb060bedef9f5cf9c3d116997809a971fc46a316767c20d69b873d03b37fa5",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_held_out_mapping.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 27605,
+      "sha256": "36872577f5f39997bdab3525ac146d61dc431e05fe855c7cace42b8ff9e7c290",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_kendalls_w.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 5862,
+      "sha256": "bb2de03d5aa9131bc6935f912d78accb8fcc4e728be01f5984d06f1021fd674d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_limitations_and_interpretation.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 1351,
+      "sha256": "b1ef1520ecbb70ae4863af31f001ef8744b97a1deeeec2105476072dd29297ce",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".csv",
+      "size_bytes": 7758,
+      "sha256": "edc0ae56e5a7db299c84940ed6cfb4a369c5d046e7e6d060692cb1edcf09910f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_per_group_metrics.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 56317,
+      "sha256": "94d902e6cade8a6c3999d277fa79b55fb91ea810fc1d9d87a98b1a25f17e3bab",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".csv",
+      "size_bytes": 37736,
+      "sha256": "0a9652f59c60ecfed2b6d510c48fccad1cd1c40e5659bd3363ba06953d60a605",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_per_instance_metrics.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 488406,
+      "sha256": "97e39cbf28916882a8d49c93c73bb9bb57de0400c4ac341a37f93056cceb10e4",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_resource_ledger.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 392,
+      "sha256": "7552abb719d0dd29fb45f08028a9ac0ce1ef7f9be626fe53fd0f56725b7ccdd4",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_secondary_comparisons.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 88467,
+      "sha256": "22e20b9255789239f5f69a94ba45ba104b955946b8c46b749800059c15f592ce",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_train_vs_held_out_summary.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 88727,
+      "sha256": "3db86d93406ecb5121e4fbd439e7990bf75c425c8c04cc9dbe0ab2dbe98e0443",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp16b_plan_a_held_out_inference/cp16b_validation_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-16B",
+      "extension": ".json",
+      "size_bytes": 864,
+      "sha256": "acd30b8093802a7ee78aead53f7864c7b08f2fa92b1c3e5b17301d0a8e27fa1a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_aggregate_training_results.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 6876,
+      "sha256": "fa357cc37e41550f60f65f2fa1d947d0a968a6ca78c8f644f8e32a1957c98d66",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_artifact_checksums.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 3048,
+      "sha256": "28d385093899bbd93100378c7d125ea0a9379af7a133ff45e7f9740891ffdcff",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_audit_and_execution_plan.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 603,
+      "sha256": "4d504196ed15db20cdee01d96b6dc862bf187cff74785c26acb79ed2398454ea",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_evaluation_count_ledger.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 2046,
+      "sha256": "4e6f69c104e738cfc86c048b80c2d3185814f811ec58e34385783892fa64cbac",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_execution_manifest.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 4257,
+      "sha256": "26a4632ddca83e6a3e27bf72ff8f812a4acf2bb3cc57c124babc642bbb8d5253",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_h6_candidate_pool.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 100807,
+      "sha256": "bfc802cfa449f3cd40c6ff68dadfd5ecdcb3835bf9dfde1ad0b789f383fee710",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_h6_candidate_scoring.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 8564914,
+      "sha256": "f6d313723bb9ee7f17fcd9f33bde0a3af34a7e40354cd1e1f3ace2a0e0287a0f",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_h6_centroid_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 13519,
+      "sha256": "55a8316f271d7d1d47a7453230e67ae6dc25c71a7cc19baed525d8e674457c1d",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_held_out_exclusion_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 1074,
+      "sha256": "0f8602754ada07b001d5cd6ea5ec75abfdb83b830ab94284802faa2dc8c1b4ad",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_optimization_config_and_seeds.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 5676,
+      "sha256": "fb3d784e3562a0b6f835ff93feafb6a1870f6bf0994acd81f1accb9674a1b862",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_p0_training_reference.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 73492,
+      "sha256": "84cb39a583b6dbad45a172bfd300be06f188bbbe5716cbe454dd0b389722946c",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_per_instance_best_results.csv",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".csv",
+      "size_bytes": 28828,
+      "sha256": "fc415fcfd33200cb8d56abbf1786f2dbda305eea274cc89e5b015094fab83b79",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_per_instance_best_results.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 553300,
+      "sha256": "9039f0914a163d02a5b9886849a02bdacf775890986f077598c827770db204cb",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_per_restart_results.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 3292667,
+      "sha256": "d6c9176d1cfc61a6e48e98aa563ec02f90408140f0f25d02f26273c5eeca4242",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_resource_ledger.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 606,
+      "sha256": "6ff0a8029e683aed8381615b913a489d10ff490658534162b1a55c7f38ed347a",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_scientific_interpretation.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 694,
+      "sha256": "76561eebe73b5b1533d33bf20347358d61aabbb7f3a0b56eb7bb576875db7f03",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 24894,
+      "sha256": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_training_instance_mapping.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 25058,
+      "sha256": "37521cb4be07686211aa546c4cb60d35708563f3f18f69e8f48cabbe9c5d62f6",
+      "git_tracked": true
+    },
+    {
+      "relpath": "results/cp17_plan_b_level_a/cp17_validation_report.json",
+      "category": "results",
+      "checkpoint_tag": "CP-17",
+      "extension": ".json",
+      "size_bytes": 545,
+      "sha256": "6274d101f33636a034cf31794b13f14fb1c5fc3413c6131e12dd8f603906bfa7",
+      "git_tracked": true
+    }
+  ]
+}

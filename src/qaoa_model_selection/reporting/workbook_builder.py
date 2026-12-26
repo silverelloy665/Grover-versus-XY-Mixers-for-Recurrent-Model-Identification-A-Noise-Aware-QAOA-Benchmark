@@ -156,6 +156,8 @@ def _write_table(
     table_name: str | None = None,
     freeze_pane: str | None = None,
     max_col_width: int = 44,
+    min_num_width: int = 11,
+    wrap_long_text: bool = False,
     start_col: int = 1,
 ) -> int:
     """Write formatted table with optional Excel Table object and return next empty row."""
@@ -166,13 +168,14 @@ def _write_table(
         cell.fill = FILL_HEADER
         cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=True)
         cell.border = THIN_BORDER
-    ws.row_dimensions[start_row].height = 24
+    ws.row_dimensions[start_row].height = 26 if wrap_long_text else 24
 
-    col_widths = [max(len(str(h)) + 3, 11) for h in headers]
+    col_widths = [max(len(str(h)) + 3, min_num_width) for h in headers]
 
     for r_offset, row_vals in enumerate(rows, start=1):
         curr_row = start_row + r_offset
         row_fill = FILL_STRIPE if r_offset % 2 == 1 else FILL_WHITE
+        max_wrapped_lines = 1
         for c_offset in range(n_cols):
             raw_v = row_vals[c_offset] if c_offset < len(row_vals) else None
             val = _excel_safe(raw_v)
@@ -185,11 +188,19 @@ def _write_table(
                 num_fmt = _guess_number_format(headers[c_offset], val)
                 if num_fmt:
                     cell.number_format = num_fmt
+                col_widths[c_offset] = max(col_widths[c_offset], max(16 if isinstance(val, float) else 12, min_num_width))
             else:
-                cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=False)
-                if val is not None:
-                    s_len = len(str(val).splitlines()[0]) if str(val) else 0
+                s_val = "" if val is None else str(val)
+                s_len = len(s_val.splitlines()[0]) if s_val else 0
+                if s_val:
                     col_widths[c_offset] = max(col_widths[c_offset], min(s_len + 3, max_col_width))
+                will_wrap = wrap_long_text and (s_len > max_col_width - 2 or "\n" in s_val)
+                cell.alignment = Alignment(horizontal="left", vertical="center", wrap_text=will_wrap)
+                if will_wrap:
+                    est_w = max(col_widths[c_offset], 20)
+                    max_wrapped_lines = max(max_wrapped_lines, max(1, (len(s_val) + est_w - 1) // est_w))
+        if wrap_long_text and max_wrapped_lines > 1:
+            ws.row_dimensions[curr_row].height = min(130.0, 14.5 * max_wrapped_lines + 6.0)
 
     for c_offset, w in enumerate(col_widths):
         col_letter = get_column_letter(start_col + c_offset)
@@ -225,12 +236,16 @@ def build_research_workbook(
     artifact_inventory: dict[str, Any],
     diagram_manifest: dict[str, Any],
     output_path: Path | None = None,
+    *,
+    verified_revision: bool = False,
 ) -> dict[str, Any]:
     """Assemble and save the complete 20-worksheet research workbook."""
     repo_root = repo_root.resolve()
     reports_dir = repo_root / "reports"
     reports_dir.mkdir(parents=True, exist_ok=True)
     xlsx_path = (output_path or (reports_dir / "Grover_vs_XY_Mixers_Complete_Research_Results.xlsx")).resolve()
+    tbl_wrap = verified_revision
+    tbl_max_w = 66 if verified_revision else 44
 
     # Load all repository result artifacts once.
     cp07 = _read_json(repo_root / "results/cp07_ideal_optimization.json")
@@ -322,8 +337,10 @@ def build_research_workbook(
         ["Binary Mixer Naming", "Described consistently as a rank-one Grover-style projector mixer U P_0(-beta) U^dagger, never Grover amplitude amplification search.", "CP-05 / CP-07"],
         ["Routed vs Unrouted Counts", "Unrouted [u, cx] estimates are explicitly flagged separate from heavy-hex ibm_fez routed CZ counts (~2-3x higher).", "CP-05.1 / CP-10.3"],
         ["CP-17 Budget-Bounded Optimization", "CP-17 records 175 max-evaluation hits (out of 2,160 restarts, 4,000-eval cap) explicitly as budget-bounded best restarts.", "CP-17"],
+        ["CP-17 Centroid & Plan B Scope", "Two-stage [0,2pi]^{2p} Euclidean centroid carries periodic wrap-around limitation; Plan B results cover ideal training ONLY (Aer/held-out/QPU deferred).", "CP-17"],
+        ["Excel Precision & Formula Policy", "Full 17-digit decimals are preserved in canonical text fields alongside float cells; summary formulas (=SUM/=AVERAGE) use openpyxl without cached Excel COM evaluation.", "CP-17.2"],
     ]
-    r = _write_table(ws, r, guard_rows[0], guard_rows[1:], table_name="TblReadMeGuardrails", freeze_pane="A5")
+    r = _write_table(ws, r, guard_rows[0], guard_rows[1:], table_name="TblReadMeGuardrails", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
 
     r = _write_section_heading(ws, r, "2. Worksheet Navigation Index (All 20 Tabs)", span_cols=6)
     nav_descriptions = {
@@ -392,13 +409,13 @@ def build_research_workbook(
     tbl1_start = r
     r = _write_table(ws, r, exec_p2_headers, exec_p2_rows, table_name="TblExecP2QPU", freeze_pane="A5")
 
-    r = _write_section_heading(ws, r, "2. Plan A Held-Out vs. Plan B Ideal Training (Normalized Optimality & Feasibility Summary)", span_cols=10)
+    r = _write_section_heading(ws, r, "2. Plan A Held-Out (Aer) vs. Plan B Ideal Training (Train ONLY — Plan B Aer/Held-Out Deferred)", span_cols=10)
     cp16a_strata = {(s["split"], s["encoding_name"], s["depth_p"]): s for s in cp16a_sum["strata_by_split_encoding_depth"]}
     cp17_agg_map = {(s["encoding_name"], s["depth_p"]): s for s in cp17_agg["summaries"]}
     exec_plan_headers = [
         "Encoding", "Depth p",
-        "Plan A Held-Out P(Feas)", "Plan A Held-Out P(Opt)", "Plan A Held-Out Norm Cond Gap", "Plan A Held-Out Uncond Obj",
-        "Plan B Train Ideal P(Opt)", "Plan B Train Ideal Norm Cost", "CP-17 H6 Policy J_train", "Source Artifact",
+        "Plan A Held-Out P(Feas) [Aer]", "Plan A Held-Out P(Opt) [Aer]", "Plan A Held-Out Norm Cond Gap [Aer]", "Plan A Held-Out Uncond Obj [Aer]",
+        "Plan B Train-Only P(Opt) [Ideal]", "Plan B Train-Only Norm Cost [Ideal]", "CP-17 H6 Policy J_train [Ideal]", "Source Artifact",
     ]
     cp17_pol_map = {(p["encoding_name"], p["depth_p"]): p for p in cp17_pol["selected_policies"]}
     exec_plan_rows = []
@@ -613,6 +630,36 @@ def build_research_workbook(
     # =========================================================================
     ws = sheets["Calibration & Aer Noise"]
     r = _style_banner(ws, "IBM Calibration Snapshots, CP-08 Diagnostics, CP-09 Benchmark & CP-12/12.1 Ablations", "Includes exact distinction between legacy CP-08/09 layout [0..22] and audited CP-10.3 layout [140..122], plus CP-12.1 thermal isolation fix.", max_col=12)
+    if verified_revision:
+        r = _write_section_heading(ws, r, "0. IBM Quantum ibm_fez Frozen Calibration Snapshot Comparison (CP-08/09 Dec 18 vs CP-10.3/16A Dec 19)", span_cols=12)
+        fcal09 = cp09["frozen_calibration"]
+        cal10 = cp10_pf["calibration_snapshot"]
+        meds = cal10["comparison_vs_cp08"]["device_wide_medians"]
+        snap_rows = [
+            [
+                "CP-08 / CP-09 (Historical)", "ibm_fez v1.3.37 (156Q)",
+                fcal09["calibration_last_update_utc"], fcal09["retrieval_timestamp_utc"],
+                "[0, 1, 2, 3, 4, 16, 5, 23, 6, 22]",
+                meds["cp08_t1_seconds"] * 1e6, meds["cp08_t2_seconds"] * 1e6,
+                meds["cp08_readout_error"], meds["cp08_cz_error"],
+                fcal09["snapshot_sha256"], fcal09["reconstructed_noise_model_sha256"],
+                fcal09["snapshot_file"],
+            ],
+            [
+                "CP-10.3 / CP-11 / CP-12 / CP-16A (Authoritative)", "ibm_fez v1.3.37 (156Q)",
+                cal10["calibration_last_update_utc"], cal10["retrieval_timestamp_utc"],
+                "[140, 141, 142, 143, 144, 145, 136, 123, 124, 122]",
+                meds["cp10_t1_seconds"] * 1e6, meds["cp10_t2_seconds"] * 1e6,
+                meds["cp10_readout_error"], meds["cp10_cz_error"],
+                cal10["snapshot_sha256"], cal10["cp10_local_aer_noise_model_sha256"],
+                cal10["snapshot_file"],
+            ],
+        ]
+        r = _write_table(
+            ws, r,
+            ["Snapshot Role", "Backend", "Cal Last Update UTC", "Retrieval UTC", "Physical Layout (10Q Prefix)", "Median T1 (us)", "Median T2 (us)", "Median RO Error", "Median CZ Error", "Canonical Snapshot SHA-256", "Aer Noise-Model SHA-256", "Snapshot File"],
+            snap_rows, table_name="TblCalibrationSnapshots", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap,
+        )
     r = _write_section_heading(ws, r, "1. CP-08 Diagnostic Circuits (q140, q141; 4,096 Shots)", span_cols=12)
     diag_rows = []
     for d in cp08["diagnostics"]:
@@ -704,7 +751,14 @@ def build_research_workbook(
             "cp10_qpu_hardware_results.json; cp11_1_statistical_audit.json",
         ])
     qtbl_start = r
-    r = _write_table(ws, r, qpu_headers, qpu_rows, table_name="TblIBM_QPU_CP10_11", freeze_pane="A5")
+    r = _write_table(ws, r, qpu_headers, qpu_rows, table_name="TblIBM_QPU_CP10_11", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
+    if verified_revision:
+        sum_row = r - 1
+        ws.cell(row=sum_row, column=1, value="Summary Formulas (Mean across 9 Circuits)").font = FONT_BOLD
+        ws.cell(row=sum_row, column=7, value=f"=AVERAGE(G{qtbl_start + 1}:G{qtbl_start + len(qpu_rows)})").number_format = "0.000000"
+        ws.cell(row=sum_row, column=8, value=f"=AVERAGE(H{qtbl_start + 1}:H{qtbl_start + len(qpu_rows)})").number_format = "0.000000"
+        ws.cell(row=sum_row, column=9, value=f"=AVERAGE(I{qtbl_start + 1}:I{qtbl_start + len(qpu_rows)})").number_format = "0.000000"
+        r = sum_row + 2
 
     qchart = BarChart()
     qchart.type = "col"
@@ -842,7 +896,30 @@ def build_research_workbook(
         ]
         for b in cp17_led["breakdown_by_encoding_depth"]
     ]
-    _write_table(ws, r, ["Encoding", "p", "Problems", "Restarts", "Max COBYLA Budget", "Actual COBYLA Evals", "Eval-Limit Hits (Budget-Bounded)", "Optimizer Success Count", "H6 Candidate Evals", "Source"], eval_rows, table_name="TblPlanBBudgetBreakdown")
+    pb_bgt_start = r
+    r = _write_table(ws, r, ["Encoding", "p", "Problems", "Restarts", "Max COBYLA Budget", "Actual COBYLA Evals", "Eval-Limit Hits (Budget-Bounded)", "Optimizer Success Count", "H6 Candidate Evals", "Source"], eval_rows, table_name="TblPlanBBudgetBreakdown", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
+    if verified_revision:
+        tot_r = r - 1
+        ws.cell(row=tot_r, column=1, value="Totals (Excel Formulas)").font = FONT_BOLD
+        for col_idx in (3, 4, 5, 6, 7, 8, 9):
+            c_let = get_column_letter(col_idx)
+            fc = ws.cell(row=tot_r, column=col_idx, value=f"=SUM({c_let}{pb_bgt_start + 1}:{c_let}{pb_bgt_start + len(eval_rows)})")
+            fc.font = FONT_BOLD
+            fc.number_format = "#,##0"
+        r = tot_r + 2
+        r = _write_section_heading(ws, r, "3. CP-17 Two-Stage Group-Balanced Euclidean Centroid Convention & Periodic-Angle Limitation", span_cols=10)
+        cent_rows = []
+        for c_ent in cp17_cent["centroids"]:
+            cent_rows.append([
+                c_ent["encoding_name"], c_ent["depth_p"], c_ent["parameter_domain"],
+                json.dumps(c_ent["group_balanced_euclidean_centroid"]),
+                "cp17_h6_centroid_report.json",
+            ])
+        _write_table(
+            ws, r,
+            ["Encoding", "p", "Parameter Domain & Convention", "Group-Balanced Euclidean Centroid [0,2pi]^{2p}", "Source Artifact"],
+            cent_rows, table_name="TblPlanBCentroids", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap,
+        )
 
     # =========================================================================
     # 13. Per-Instance Results
@@ -943,53 +1020,125 @@ def build_research_workbook(
     # 16. Selected Shared Policies
     # =========================================================================
     ws = sheets["Selected Shared Policies"]
-    r = _style_banner(ws, "Frozen H6 Selected Shared Policies — CP-15 Plan A (6 Policies) & CP-17 Plan B (6 Policies)", "Group-weighted normalized training objective selectors ready for zero-shot held-out generalization.", max_col=12)
-    sp_headers = [
-        "Plan", "Encoding", "p", "Selected Candidate ID", "Candidate Type", "Source Instance",
-        "Norm Gammas", "Norm Betas", "B->D Anchor Gammas", "B->D Anchor Betas",
-        "Group-Weighted J_train", "Group-Weighted P(Opt)", "Pool Size / Evals", "Source",
-    ]
-    sp_rows = []
-    for p in cp15_pol["selected_policies"]:
-        sp_rows.append([
-            "CP-15 Plan A", p["encoding_name"], p["depth_p"], p["candidate_id"], p["candidate_type"],
-            p["source_instance_id"], p["selected_normalized_gammas"], p["selected_normalized_betas"],
-            p.get("example_bd_anchor_circuit_gammas", []), p.get("example_bd_anchor_circuit_betas", []),
-            p["group_weighted_j_train"], p["group_weighted_opt_prob"],
-            f"{p['candidate_pool_size']} / {p['candidate_instance_evaluations']}",
-            "cp15_selected_shared_policies.json",
-        ])
-    for p in cp17_pol["selected_policies"]:
-        sp_rows.append([
-            "CP-17 Plan B", p["encoding_name"], p["depth_p"], p["candidate_id"], p["candidate_type"],
-            p["source_instance_id"], p["selected_normalized_gammas"], p["selected_normalized_betas"],
-            p["example_bd_anchor_circuit_gammas"], p["example_bd_anchor_circuit_betas"],
-            p["group_weighted_j_train"], p["group_weighted_opt_prob"],
-            f"{p['candidate_pool_size']} / {p['candidate_instance_evaluations']}",
-            "cp17_selected_shared_policies.json",
-        ])
-    _write_table(ws, r, sp_headers, sp_rows, table_name="TblSelectedPolicies", freeze_pane="A5")
+    r = _style_banner(ws, "Frozen H6 Selected Shared Policies — CP-15 Plan A (6 Policies) & CP-17 Plan B (6 Policies)", "Includes numeric scalar parameters alongside exact canonical full-decimal text fields to prevent IEEE/Excel truncation.", max_col=18 if verified_revision else 14)
+    if verified_revision:
+        r_c_bd = float(cp07["problem"]["cost_normalization"]["cost_range"])
+        delta_by_enc = {o["encoding_name"]: float(o["mixer_total_width"]) for o in cp07["optimization_summaries"]}
+        sp_headers = [
+            "Plan", "Encoding", "p", "Selected Candidate ID", "Candidate Type", "Source Instance",
+            "gamma_tilde_1", "gamma_tilde_2", "beta_tilde_1", "beta_tilde_2",
+            "bd_anchor_gamma_1", "bd_anchor_gamma_2", "bd_anchor_beta_1", "bd_anchor_beta_2",
+            "Group-Weighted J_train", "Group-Weighted P(Opt)",
+            "Selected Params Canonical JSON (Exact Text)", "B->D Anchor Params Canonical JSON (Exact Text)",
+            "J_train Canonical Decimal (Text)", "P(Opt) Canonical Decimal (Text)",
+            "Pool Size / Evals", "Source Artifact",
+        ]
+        sp_rows = []
+        for plan_lbl, src_obj, src_fn in (
+            ("CP-15 Plan A", cp15_pol, "cp15_selected_shared_policies.json (B->D anchor computed via CP-14 denorm rule)"),
+            ("CP-17 Plan B", cp17_pol, "cp17_selected_shared_policies.json"),
+        ):
+            for p in src_obj["selected_policies"]:
+                ng = [float(x) for x in p["selected_normalized_gammas"]]
+                nb = [float(x) for x in p["selected_normalized_betas"]]
+                enc_n = p["encoding_name"]
+                if "example_bd_anchor_circuit_gammas" in p:
+                    ag = [float(x) for x in p["example_bd_anchor_circuit_gammas"]]
+                    ab = [float(x) for x in p["example_bd_anchor_circuit_betas"]]
+                else:
+                    ag = [g / r_c_bd for g in ng]
+                    ab = [b / delta_by_enc[enc_n] for b in nb]
+                sp_rows.append([
+                    plan_lbl, ("Binary Grover-Style Rank-1 Projector (binary_grover)" if enc_n == "binary_grover" else enc_n), p["depth_p"],
+                    p["candidate_id"], p["candidate_type"], p["source_instance_id"],
+                    ng[0], (ng[1] if len(ng) > 1 else None), nb[0], (nb[1] if len(nb) > 1 else None),
+                    ag[0], (ag[1] if len(ag) > 1 else None), ab[0], (ab[1] if len(ab) > 1 else None),
+                    float(p["group_weighted_j_train"]), float(p["group_weighted_opt_prob"]),
+                    json.dumps({"normalized_gammas": p["selected_normalized_gammas"], "normalized_betas": p["selected_normalized_betas"]}),
+                    json.dumps({"anchor_circuit_gammas": ag, "anchor_circuit_betas": ab}),
+                    repr(p["group_weighted_j_train"]),
+                    repr(p["group_weighted_opt_prob"]),
+                    f"{p['candidate_pool_size']} / {p['candidate_instance_evaluations']}",
+                    src_fn,
+                ])
+        _write_table(ws, r, sp_headers, sp_rows, table_name="TblSelectedPolicies", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
+    else:
+        sp_headers = [
+            "Plan", "Encoding", "p", "Selected Candidate ID", "Candidate Type", "Source Instance",
+            "Norm Gammas", "Norm Betas", "B->D Anchor Gammas", "B->D Anchor Betas",
+            "Group-Weighted J_train", "Group-Weighted P(Opt)", "Pool Size / Evals", "Source",
+        ]
+        sp_rows = []
+        for p in cp15_pol["selected_policies"]:
+            sp_rows.append([
+                "CP-15 Plan A", p["encoding_name"], p["depth_p"], p["candidate_id"], p["candidate_type"],
+                p["source_instance_id"], p["selected_normalized_gammas"], p["selected_normalized_betas"],
+                p.get("example_bd_anchor_circuit_gammas", []), p.get("example_bd_anchor_circuit_betas", []),
+                p["group_weighted_j_train"], p["group_weighted_opt_prob"],
+                f"{p['candidate_pool_size']} / {p['candidate_instance_evaluations']}",
+                "cp15_selected_shared_policies.json",
+            ])
+        for p in cp17_pol["selected_policies"]:
+            sp_rows.append([
+                "CP-17 Plan B", p["encoding_name"], p["depth_p"], p["candidate_id"], p["candidate_type"],
+                p["source_instance_id"], p["selected_normalized_gammas"], p["selected_normalized_betas"],
+                p["example_bd_anchor_circuit_gammas"], p["example_bd_anchor_circuit_betas"],
+                p["group_weighted_j_train"], p["group_weighted_opt_prob"],
+                f"{p['candidate_pool_size']} / {p['candidate_instance_evaluations']}",
+                "cp17_selected_shared_policies.json",
+            ])
+        _write_table(ws, r, sp_headers, sp_rows, table_name="TblSelectedPolicies", freeze_pane="A5")
 
     # =========================================================================
     # 17. Resource Ledger
     # =========================================================================
     ws = sheets["Resource Ledger"]
-    r = _style_banner(ws, "Cross-Checkpoint Computational, Simulation & Quantum Hardware Resource Ledger", "Separates actual observed evaluation/shot counts from zero-cost audit checkpoints (CP-11.1, 11.2, 12.2, 13.1, 14.x, 16B, 16B.1, 17.1).", max_col=10)
-    led_rows = [
-        ["CP-07", "Canonical B->D Ideal Optimization", sum(o["mean_evaluations"] * o["num_restarts"] for o in cp07["optimization_summaries"]), 0, 0, 0, 0, 0, None, "cp07_ideal_optimization.json"],
-        ["CP-08", "IBM Calibration Diagnostics (4 circuits)", 0, 0, 4 * 2, 4 * 2 * 4096, 0, 0, None, "cp08_backend_noise_validation.json"],
-        ["CP-09", "Frozen Aer Benchmark (9 circuits x 5 seeds x 2arms)", 0, 0, 90, 90 * 2048, 0, 0, None, "cp09_noisy_qaoa.json"],
-        ["CP-10", f"Physical IBM QPU Pilot (job {cp10_rec['job_id']})", 0, 0, 0, 0, 1, cp10_rec["total_shots"], None, "cp10_submitted_job_receipt.json"],
-        ["CP-11", "Matched-Calibration Aer Validation (9 circuits x 5 seeds)", 0, 0, 45, 45 * 2048, 0, 0, None, "cp11_matched_calibration_validation.json"],
-        ["CP-12", "Noise-Component Ablation (9 variants x 9 x 5 seeds)", 0, 0, 405, 405 * 2048, 0, 0, None, "cp12_noise_component_ablation.json"],
-        ["CP-12.1", "Isolated Thermal Ablation Rerun (4 variants x 9 x 5)", 0, 0, 180, 180 * 2048, 0, 0, None, "cp12_1_thermal_isolation_audit.json"],
-        ["CP-15", "Plan A Level A Optimization & H6 Selection", cp15_led["optimizer_objective_evaluations"]["actual_cobyla_evaluations"], cp15_led["h6_candidate_scoring_evaluations"]["actual_evaluations"], 0, 0, 0, 0, cp15_led["measured_runtime"]["total_cp15_wall_seconds"], "cp15_resource_ledger.json"],
-        ["CP-16A", "Plan A Level B Aer Noise Evaluation (270 x 5 seeds)", cp16a_led["optimizer_objective_evaluations_executed"], 0, cp16a_led["total_aer_simulation_runs"], cp16a_led["total_measurement_shots"], cp16a_led["qpu_jobs_submitted"], cp16a_led["qpu_shots_executed"], cp16a_led["total_wall_seconds"], "cp16a_resource_ledger.json"],
-        ["CP-16B / 16B.1", "Held-Out Statistical Inference & Independent Audit", 0, 0, 0, 0, 0, 0, None, "cp16b_resource_ledger.json"],
-        ["CP-17", "Plan B Level A Optimization & H6 Selection", cp17_res["actual_cobyla_evaluations"], cp17_res["h6_candidate_scoring_evaluations"], 0, 0, 0, 0, cp17_res["total_wall_seconds"], "cp17_resource_ledger.json"],
-        ["CP-17.1", "Research Workbook & Circuit Atlas Build (Current)", 0, 0, 0, 0, 0, 0, None, "CP17_1_Provenance_Report.json"],
-    ]
-    _write_table(ws, r, ["Checkpoint", "Workload", "COBYLA Evals", "H6 Candidate Evals", "Aer Runs", "Aer Shots", "QPU Jobs", "QPU Shots", "Wall Seconds", "Source Artifact"], led_rows, table_name="TblResourceLedger", freeze_pane="A5")
+    r = _style_banner(ws, "Cross-Checkpoint Computational, Simulation & Quantum Hardware Resource Ledger", "Separates actual COBYLA, pre/post validation, p=0 reference, H6 candidate scoring, Aer, and IBM QPU shots cleanly.", max_col=13 if verified_revision else 10)
+    if verified_revision:
+        led_headers = [
+            "Checkpoint", "Workload", "COBYLA Evals", "Pre/Post Val Evals", "p=0 Ref Evals",
+            "H6 Candidate Evals", "Capped Restarts (Eval Limit)", "Aer Runs", "Aer Shots",
+            "QPU Jobs", "QPU Shots", "Wall Seconds", "Source Artifact",
+        ]
+        led_rows = [
+            ["CP-07", "Canonical B->D Ideal Optimization", sum(int(round(o["mean_evaluations"] * o["num_restarts"])) for o in cp07["optimization_summaries"]), 0, 3, 0, sum(int(o["eval_limit_hits"]) for o in cp07["optimization_summaries"]), 0, 0, 0, 0, None, "cp07_ideal_optimization.json"],
+            ["CP-08", "IBM Calibration Diagnostics (4 circuits)", 0, 0, 0, 0, 0, 8, 8 * 4096, 0, 0, None, "cp08_backend_noise_validation.json"],
+            ["CP-09", "Frozen Aer Benchmark (9 circuits x 5 seeds x 2 arms)", 0, 0, 0, 0, 0, 90, 90 * 2048, 0, 0, None, "cp09_noisy_qaoa.json"],
+            ["CP-10", f"Physical IBM QPU Pilot (job {cp10_rec['job_id']})", 0, 0, 0, 0, 0, 0, 0, 1, cp10_rec["total_shots"], None, "cp10_submitted_job_receipt.json"],
+            ["CP-11", "Matched-Calibration Aer Validation (9 circuits x 5 seeds)", 0, 0, 0, 0, 0, 45, 45 * 2048, 0, 0, None, "cp11_matched_calibration_validation.json"],
+            ["CP-12", "Noise-Component Ablation (9 variants x 9 x 5 seeds)", 0, 0, 0, 0, 0, 405, 405 * 2048, 0, 0, None, "cp12_noise_component_ablation.json"],
+            ["CP-12.1", "Isolated Thermal Ablation Rerun (4 variants x 9 x 5)", 0, 0, 0, 0, 0, 180, 180 * 2048, 0, 0, None, "cp12_1_thermal_isolation_audit.json"],
+            ["CP-15", "Plan A Level A Optimization & H6 Selection", cp15_led["optimizer_objective_evaluations"]["actual_cobyla_evaluations"], cp15_led["optimizer_objective_evaluations"]["pre_post_bookkeeping_evaluations"], 0, cp15_led["h6_candidate_scoring_evaluations"]["actual_evaluations"], cp15_led["optimizer_objective_evaluations"]["eval_limit_hits"], 0, 0, 0, 0, cp15_led["measured_runtime"]["total_cp15_wall_seconds"], "cp15_resource_ledger.json"],
+            ["CP-16A", "Plan A Level B Aer Noise Evaluation (270 x 5 seeds)", cp16a_led["optimizer_objective_evaluations_executed"], 0, 0, 0, 0, cp16a_led["total_aer_simulation_runs"], cp16a_led["total_measurement_shots"], cp16a_led["qpu_jobs_submitted"], cp16a_led["qpu_shots_executed"], cp16a_led["total_wall_seconds"], "cp16a_resource_ledger.json"],
+            ["CP-16B / 16B.1", "Held-Out Statistical Inference & Independent Audit", 0, 0, 0, 0, 0, 0, 0, 0, 0, None, "cp16b_resource_ledger.json"],
+            ["CP-17", "Plan B Level A Optimization & H6 Selection", cp17_res["actual_cobyla_evaluations"], cp17_res["actual_post_restart_validation_evaluations"], cp17_res["p0_training_reference_evaluations"], cp17_res["h6_candidate_scoring_evaluations"], cp17_led["reached_eval_limit_total"], 0, 0, 0, 0, cp17_res["total_wall_seconds"], "cp17_resource_ledger.json; cp17_evaluation_count_ledger.json"],
+            ["CP-17.1 / 17.2", "Research Workbook, Circuit Atlas & Quality Audit", 0, 0, 0, 0, 0, 0, 0, 0, 0, None, "CP17_1_Provenance_Report.json; cp17_2_final_validation_report.json"],
+        ]
+        led_start = r
+        r = _write_table(ws, r, led_headers, led_rows, table_name="TblResourceLedger", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
+        tot_r = r - 1
+        ws.cell(row=tot_r, column=1, value="Totals (Excel Formulas)").font = FONT_BOLD
+        for col_idx in range(3, 13):
+            c_let = get_column_letter(col_idx)
+            fc = ws.cell(row=tot_r, column=col_idx, value=f"=SUM({c_let}{led_start + 1}:{c_let}{led_start + len(led_rows)})")
+            fc.font = FONT_BOLD
+            fc.number_format = "0.00" if col_idx == 12 else "#,##0"
+    else:
+        led_rows = [
+            ["CP-07", "Canonical B->D Ideal Optimization", sum(o["mean_evaluations"] * o["num_restarts"] for o in cp07["optimization_summaries"]), 0, 0, 0, 0, 0, None, "cp07_ideal_optimization.json"],
+            ["CP-08", "IBM Calibration Diagnostics (4 circuits)", 0, 0, 4 * 2, 4 * 2 * 4096, 0, 0, None, "cp08_backend_noise_validation.json"],
+            ["CP-09", "Frozen Aer Benchmark (9 circuits x 5 seeds x 2arms)", 0, 0, 90, 90 * 2048, 0, 0, None, "cp09_noisy_qaoa.json"],
+            ["CP-10", f"Physical IBM QPU Pilot (job {cp10_rec['job_id']})", 0, 0, 0, 0, 1, cp10_rec["total_shots"], None, "cp10_submitted_job_receipt.json"],
+            ["CP-11", "Matched-Calibration Aer Validation (9 circuits x 5 seeds)", 0, 0, 45, 45 * 2048, 0, 0, None, "cp11_matched_calibration_validation.json"],
+            ["CP-12", "Noise-Component Ablation (9 variants x 9 x 5 seeds)", 0, 0, 405, 405 * 2048, 0, 0, None, "cp12_noise_component_ablation.json"],
+            ["CP-12.1", "Isolated Thermal Ablation Rerun (4 variants x 9 x 5)", 0, 0, 180, 180 * 2048, 0, 0, None, "cp12_1_thermal_isolation_audit.json"],
+            ["CP-15", "Plan A Level A Optimization & H6 Selection", cp15_led["optimizer_objective_evaluations"]["actual_cobyla_evaluations"], cp15_led["h6_candidate_scoring_evaluations"]["actual_evaluations"], 0, 0, 0, 0, cp15_led["measured_runtime"]["total_cp15_wall_seconds"], "cp15_resource_ledger.json"],
+            ["CP-16A", "Plan A Level B Aer Noise Evaluation (270 x 5 seeds)", cp16a_led["optimizer_objective_evaluations_executed"], 0, cp16a_led["total_aer_simulation_runs"], cp16a_led["total_measurement_shots"], cp16a_led["qpu_jobs_submitted"], cp16a_led["qpu_shots_executed"], cp16a_led["total_wall_seconds"], "cp16a_resource_ledger.json"],
+            ["CP-16B / 16B.1", "Held-Out Statistical Inference & Independent Audit", 0, 0, 0, 0, 0, 0, None, "cp16b_resource_ledger.json"],
+            ["CP-17", "Plan B Level A Optimization & H6 Selection", cp17_res["actual_cobyla_evaluations"], cp17_res["h6_candidate_scoring_evaluations"], 0, 0, 0, 0, cp17_res["total_wall_seconds"], "cp17_resource_ledger.json"],
+            ["CP-17.1", "Research Workbook & Circuit Atlas Build (Current)", 0, 0, 0, 0, 0, 0, None, "CP17_1_Provenance_Report.json"],
+        ]
+        _write_table(ws, r, ["Checkpoint", "Workload", "COBYLA Evals", "H6 Candidate Evals", "Aer Runs", "Aer Shots", "QPU Jobs", "QPU Shots", "Wall Seconds", "Source Artifact"], led_rows, table_name="TblResourceLedger", freeze_pane="A5")
 
     # =========================================================================
     # 18. Limitations & Claims
@@ -997,17 +1146,19 @@ def build_research_workbook(
     ws = sheets["Limitations & Claims"]
     r = _style_banner(ws, "Comprehensive Registry of Methodological Limitations, Audits & Verified Scope Claims", "Prevents overclaiming across ideal simulation, Aer device noise, ibm_fez QPU, and multi-instance statistics.", max_col=6)
     lim_rows = [
+        ["CP-05 / CP-07", "Binary Grover-Style Projector Mixer", "Verified Terminology", "Binary encoding uses a rank-one Grover-style projector mixer U P_0(-beta) U^dagger, NOT Grover amplitude amplification search.", "src/qaoa_model_selection/circuits/mixers.py"],
         ["CP-10 / CP-11", "Residual Aer-vs-QPU Discrepancy", "Open / Empirical", "Matched-calibration Aer reproduces feasibility hierarchy and ranking across p=0,1,2, but physical ibm_fez shows systematic residuals (e.g., coherent/crosstalk/non-Markovian effects omitted by local Pauli+thermal+RO channel).", "cp11_1_statistical_audit.json"],
         ["CP-11.2", "binary_grover_p0 ΔP(Feas) Interval vs p-value", "Resolved", "Newcombe-Wilson 95% CI [-0.0002, +0.0133] crosses 0 whereas asymptotic score p=0.039 does not; conclusion = non-significant under primary consistent interval reporting.", "cp11_2_reporting_consistency_audit.json"],
         ["CP-12.1", "Depolarizing Reallocation Confounder", "Resolved", "Disabling thermal_relaxation in Qiskit NoiseModel leaves full depolarizing gate error unless extracted and held fixed; CP-12.1 corrected all thermal ablations.", "cp12_1_thermal_isolation_audit.json"],
         ["CP-12.2", "Estimand Parity (Pooled vs Repetition-Paired)", "Resolved", "Pooled binary shot comparisons differ slightly in variance structure from 5-seed paired t-intervals; both reconciled with zero discrepancy.", "cp12_2_statistical_consistency_audit.json"],
-        ["CP-13.1", "Held-Out 100% Classical Recovery Caveat", "Documented", "6/75 failures occur in D->E and E->D (placed in training by split seed 202613). Held-out 30/30 reflects split assignment, not immunity to cubic-stiffness confounding.", "cp13_multi_instance_audit.json"],
-        ["CP-16B / CP-16B.1", "Statistical Power at n=5 Sequence Groups", "Documented", "Plan A held-out primary inference uses n=5 independent groups (df=4). Holm family (m=6) yields directional effects without claiming Plan B full statistical power yet.", "cp16b_1_scientific_claim_audit.json"],
+        ["CP-13.1", "Held-Out 100% Classical Recovery Caveat", "Documented", "6/75 failures occur in D->E and E->D (placed in training in both Plan A and Plan B). Held-out 30/30 reflects split assignment, and training presence does NOT imply quantum recovery.", "cp13_multi_instance_audit.json"],
+        ["CP-16B / CP-16B.1", "Statistical Power at n=5 Sequence Groups", "Documented", "Plan A held-out primary inference uses n=5 independent groups (df=4). Holm family (m=6) yields directional effects without claiming Plan B full statistical power or quantum advantage.", "cp16b_1_scientific_claim_audit.json"],
         ["CP-16B.1", "Secondary vs-p=0 Reclassification", "Resolved", "All 42 secondary instance/group comparisons vs p=0 are Exploratory / Descriptive only — never confirmatory.", "cp16b_1_secondary_authorization_table.json"],
-        ["CP-17", "175 Budget-Bounded COBYLA Restarts", "Documented", "175/2,160 Plan B restarts terminated at maxfev=4,000 (primarily binary_grover p=2 and domain_wall p=2); results represent budget-bounded optima.", "cp17_evaluation_count_ledger.json"],
-        ["CP-17.1", "Pending Plan B Held-Out Execution", "In Scope Boundary", "Plan B Level B Aer evaluation & held-out statistical inference are deferred to CP-18+ and strictly absent here.", "cp14_experimental_protocol.json"],
+        ["CP-17", "175 Budget-Bounded COBYLA Restarts", "Documented", "175/2,160 Plan B restarts terminated at maxfev=4,000 (primarily binary_grover p=2 and domain_wall p=2); capped runs must not be described as unconditionally converged.", "cp17_evaluation_count_ledger.json"],
+        ["CP-17", "Two-Stage [0,2pi]^{2p} Centroid Convention", "Documented", "H6 candidate pool includes a two-stage group-balanced Euclidean centroid over box-bounded [0,2pi]^{2p}; this domain is non-2pi-periodic under instance 1/R_C scaling.", "cp17_h6_centroid_report.json"],
+        ["CP-17.1 / 17.2", "Pending Plan B Level B & Held-Out", "In Scope Boundary", "CP-17 provides ideal training-only results. Plan B Aer evaluation, held-out evaluation, and IBM QPU validation are strictly deferred to CP-18+.", "cp14_experimental_protocol.json"],
     ]
-    _write_table(ws, r, ["Checkpoint", "Topic / Risk", "Status", "Audited Scientific Position", "Source Artifact"], lim_rows, table_name="TblLimitations", freeze_pane="A5")
+    _write_table(ws, r, ["Checkpoint", "Topic / Risk", "Status", "Audited Scientific Position", "Source Artifact"], lim_rows, table_name="TblLimitations", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
 
     # =========================================================================
     # 19. Circuit Diagram Gallery (with actual PNG thumbnails + file hyperlinks)
@@ -1069,14 +1220,23 @@ def build_research_workbook(
         ]
         for rec in diagram_manifest["diagrams"]
     ]
-    r = _write_table(ws, r, cat_headers, cat_rows, table_name="TblCircuitCatalog", freeze_pane="A5")
+    r = _write_table(ws, r, cat_headers, cat_rows, table_name="TblCircuitCatalog", freeze_pane="A5", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
 
     r = _write_section_heading(ws, r, "2. Pinned Historical Upstream Artifact SHA-256 Verification", span_cols=12)
     pin_rows = [
         [h["relpath"], h["exists"], h["matches"], h["size_bytes"], h["actual_sha256"], h["expected_sha256"]]
         for h in provenance_report["pinned_artifact_hashes"]
     ]
-    _write_table(ws, r, ["Repository Relpath", "Exists", "Matches Pinned SHA-256?", "Bytes", "Actual SHA-256", "Expected Pinned SHA-256"], pin_rows, table_name="TblPinnedArtifactHashes")
+    _write_table(ws, r, ["Repository Relpath", "Exists", "Matches Pinned SHA-256?", "Bytes", "Actual SHA-256", "Expected Pinned SHA-256"], pin_rows, table_name="TblPinnedArtifactHashes", max_col_width=tbl_max_w, wrap_long_text=tbl_wrap)
+
+    if verified_revision:
+        for s_ws in sheets.values():
+            s_ws.page_setup.orientation = s_ws.ORIENTATION_LANDSCAPE
+            s_ws.page_setup.paperSize = s_ws.PAPERSIZE_LETTER
+            s_ws.sheet_properties.pageSetUpPr.fitToPage = True
+            s_ws.page_setup.fitToWidth = 1
+            s_ws.page_setup.fitToHeight = 0
+            s_ws.print_area = f"A1:{get_column_letter(max(s_ws.max_column, 1))}{max(s_ws.max_row, 1)}"
 
     wb.save(xlsx_path)
 

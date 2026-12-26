@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:53:28.845473+00:00",
+  "repository_root": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark",
+  "branch": "main",
+  "head_at_audit_start": "930c30ca4428f6d7a175e907fd2d98976ac4bb9d",
+  "cp17_parent_is_ancestor": true,
+  "cp17_1_is_ancestor": true,
+  "initial_working_tree_status_short": "M src/qaoa_model_selection/reporting/__init__.py\n M src/qaoa_model_selection/reporting/circuit_atlas.py\n M src/qaoa_model_selection/reporting/workbook_builder.py\n?? experiments/cp17_2_audit_and_verify.py\n?? reports/cp17_2_verified/\n?? src/qaoa_model_selection/reporting/audit_cp17_2.py",
+  "workbook_manifest_self_consistent_on_disk_and_zip": true,
+  "workbook_discrepancy_explanation": "On disk and inside Research_Results_and_Circuit_Atlas.zip, Grover_vs_XY_Mixers_Complete_Research_Results.xlsx and CP17_1_Workbook_Validation.json agree identically on SHA-256 ca395deb9621f073b18ebba8a204a8438128c471466e2fa31eab42a5c638a312 (generated at 2026-12-26T17:31:04Z just before commit 930c30c). The hash 0e3f9c23431d7b0ca23587f770853b3f404d592eac1365bb139cc534dac05d3d cited in the CP-17.1 summary belonged to the superseded intermediate build prior to the final CP-17.1 rerun.",
+  "deliverable_hash_checks": [
+    {
+      "relpath": "reports/Grover_vs_XY_Mixers_Complete_Research_Results.xlsx",
+      "exists": true,
+      "prompt_expected_sha256": "0e3f9c23431d7b0ca23587f770853b3f404d592eac1365bb139cc534dac05d3d",
+      "actual_sha256": "ca395deb9621f073b18ebba8a204a8438128c471466e2fa31eab42a5c638a312",
+      "matches_prompt_expected": false,
+      "size_bytes": 10659393
+    },
+    {
+      "relpath": "reports/Circuit_Diagram_Atlas.pdf",
+      "exists": true,
+      "prompt_expected_sha256": "42f62d74587c338c6dedea32302022bf71b1254c976da903a59c23993d75cf7c",
+      "actual_sha256": "42f62d74587c338c6dedea32302022bf71b1254c976da903a59c23993d75cf7c",
+      "matches_prompt_expected": true,
+      "size_bytes": 968474
+    },
+    {
+      "relpath": "reports/Research_Results_and_Circuit_Atlas.zip",
+      "exists": true,
+      "prompt_expected_sha256": "0225100bf75b82312bfdb2307fa24dc3b7e6eedc075b44ece0ebeb282933b0cd",
+      "actual_sha256": "0225100bf75b82312bfdb2307fa24dc3b7e6eedc075b44ece0ebeb282933b0cd",
+      "matches_prompt_expected": true,
+      "size_bytes": 23917167
+    },
+    {
+      "relpath": "reports/CP17_1_Provenance_Report.json",
+      "exists": true,
+      "prompt_expected_sha256": "e2b4c9265d8242c19994d2e516589279f3bbd89e8df64b4fce600351e619d649",
+      "actual_sha256": "e2b4c9265d8242c19994d2e516589279f3bbd89e8df64b4fce600351e619d649",
+      "matches_prompt_expected": true,
+      "size_bytes": 15195
+    },
+    {
+      "relpath": "reports/CP17_1_Artifact_Inventory.json",
+      "exists": true,
+      "prompt_expected_sha256": "0d5b3706853892865da2b36e267b5dabd3526b38a79a0e4e455b4eb2157462a7",
+      "actual_sha256": "0d5b3706853892865da2b36e267b5dabd3526b38a79a0e4e455b4eb2157462a7",
+      "matches_prompt_expected": true,
+      "size_bytes": 72364
+    },
+    {
+      "relpath": "reports/CP17_1_Diagram_Manifest.json",
+      "exists": true,
+      "prompt_expected_sha256": "ad848f21bb70a97251a55312289d9f88f8c685d896ebab41b1a4583410283360",
+      "actual_sha256": "ad848f21bb70a97251a55312289d9f88f8c685d896ebab41b1a4583410283360",
+      "matches_prompt_expected": true,
+      "size_bytes": 52309
+    },
+    {
+      "relpath": "reports/CP17_1_Workbook_Validation.json",
+      "exists": true,
+      "prompt_expected_sha256": "7c6e53d99155501161132f28327bf175ac004824c0a737da7806da81cef607db",
+      "actual_sha256": "7c6e53d99155501161132f28327bf175ac004824c0a737da7806da81cef607db",
+      "matches_prompt_expected": true,
+      "size_bytes": 1809
+    }
+  ]
+}

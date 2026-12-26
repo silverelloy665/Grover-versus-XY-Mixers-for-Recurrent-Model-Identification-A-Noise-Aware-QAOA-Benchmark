@@ -9,6 +9,9 @@ from qaoa_model_selection.reporting.artifact_inventory import (
     compute_file_sha256,
     verify_provenance,
 )
+from qaoa_model_selection.reporting.audit_cp17_2 import (
+    execute_cp17_2_audit_and_verify,
+)
 from qaoa_model_selection.reporting.build_cp17_1_deliverables import (
     build_all_cp17_1_deliverables,
 )
@@ -22,6 +25,7 @@ __all__ = [
     "build_artifact_inventory",
     "build_research_workbook",
     "compute_file_sha256",
+    "execute_cp17_2_audit_and_verify",
     "generate_circuit_diagram_atlas",
     "verify_provenance",
 ]

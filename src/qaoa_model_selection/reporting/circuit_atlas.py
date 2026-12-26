@@ -575,17 +575,31 @@ def _add_atlas_cover_and_index(
         plt.close(fig)
 
 
+def _enc_display(encoding_key: str) -> str:
+    """Human-readable terminology complying with CP-17.2 Grover-style rank-one projector rules."""
+    mapping = {
+        "one_hot": "One-Hot XY (one_hot)",
+        "domain_wall": "Domain-Wall Path (domain_wall)",
+        "binary_grover": "Binary Grover-Style Rank-1 Projector (binary_grover)",
+    }
+    return mapping.get(encoding_key, encoding_key)
+
+
 def generate_circuit_diagram_atlas(
     repo_root: Path,
     reports_root: Path | None = None,
+    *,
+    verified_revision: bool = False,
+    atlas_pdf_filename: str = "Circuit_Diagram_Atlas.pdf",
 ) -> dict[str, Any]:
     """Generate the complete SVG/PNG/PDF diagram atlas and combined PDF book."""
     repo_root = repo_root.resolve()
     reports_dir = (reports_root or (repo_root / "reports")).resolve()
     diagrams_dir = reports_dir / "circuit_diagrams"
     diagrams_dir.mkdir(parents=True, exist_ok=True)
-    atlas_pdf_path = reports_dir / "Circuit_Diagram_Atlas.pdf"
+    atlas_pdf_path = reports_dir / atlas_pdf_filename
     timestamp_utc = datetime.now(timezone.utc).isoformat()
+    disp = _enc_display if verified_revision else (lambda k: k)
 
     # Load immutable upstream inputs.
     cp13_manifest = json.loads(
@@ -642,7 +656,7 @@ def generate_circuit_diagram_atlas(
             "category": "architecture",
             "encoding": enc_key,
             "depth_p": None,
-            "title": f"Encoding Architecture Schematic: {enc_key}",
+            "title": f"Encoding Architecture Schematic: {disp(enc_key)}",
             "source_artifact": f"src/qaoa_model_selection/encodings/{enc_key}.py",
             "qubit_count": enc_obj.qubits_per_window * 2,
             "gate_depth": None,
@@ -663,7 +677,7 @@ def generate_circuit_diagram_atlas(
             "category": "state_preparation",
             "encoding": enc_key,
             "depth_p": None,
-            "title": f"Initial-State Preparation (2 Windows, Composite): {enc_key}",
+            "title": f"Initial-State Preparation (2 Windows, Composite): {disp(enc_key)}",
             "source_artifact": "src/qaoa_model_selection/circuits/preparation.py",
             "qubit_count": qc_log.num_qubits,
             "gate_depth": int(qc_log.depth()),
@@ -676,7 +690,7 @@ def generate_circuit_diagram_atlas(
                 meta_log,
                 lambda qc=qc_log, ek=enc_key: _decorate_qiskit_figure(
                     qc,
-                    title=f"CP-03 Initial-State Preparation — {ek} (2 Windows, Composite Block)",
+                    title=f"CP-03 Initial-State Preparation — {disp(ek)} (2 Windows, Composite Block)",
                     subtitle=f"Uniform equal superposition over 25 joint feasible codewords | Qubits={qc.num_qubits}, Depth={qc.depth()}",
                     footer="Source: src/qaoa_model_selection/circuits/preparation.py | Exact StatePreparation gate blocks on w0 and w1",
                     fold=40,
@@ -695,7 +709,7 @@ def generate_circuit_diagram_atlas(
             "category": "state_preparation",
             "encoding": enc_key,
             "depth_p": None,
-            "title": f"Initial-State Preparation Decomposition (Single Window): {enc_key}",
+            "title": f"Initial-State Preparation Decomposition (Single Window): {disp(enc_key)}",
             "source_artifact": "src/qaoa_model_selection/circuits/preparation.py",
             "qubit_count": decomp_qc.num_qubits,
             "gate_depth": int(decomp_qc.depth()),
@@ -708,10 +722,10 @@ def generate_circuit_diagram_atlas(
                 meta_dec,
                 lambda qc=decomp_qc, ek=enc_key: _decorate_qiskit_figure(
                     qc,
-                    title=f"CP-03 Single-Window State Preparation Decomposition — {ek}",
+                    title=f"CP-03 Single-Window State Preparation Decomposition — {disp(ek)}",
                     subtitle=f"Basis [rz, sx, x, cx] (opt_level=0) applied identically to w0 and w1 | Qubits={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
                     footer=f"Gate counts (1 window): {_counts_dict(qc)} | Source: preparation.py",
-                    fold=34,
+                    fold=52 if verified_revision else 34,
                 ),
             )
         )
@@ -730,7 +744,7 @@ def generate_circuit_diagram_atlas(
             "category": "cost_layers",
             "encoding": enc_key,
             "depth_p": 1,
-            "title": f"Complete Cost Layer U_C(gamma_1): {enc_key}",
+            "title": f"Complete Cost Layer U_C(gamma_1): {disp(enc_key)}",
             "source_artifact": "src/qaoa_model_selection/circuits/cost_layers.py",
             "qubit_count": qc_c.num_qubits,
             "gate_depth": int(qc_c.depth()),
@@ -743,7 +757,7 @@ def generate_circuit_diagram_atlas(
                 meta_c,
                 lambda qc=qc_c, ek=enc_key, g1=gamma1: _decorate_qiskit_figure(
                     qc,
-                    title=f"CP-04 Complete Cost Unitary U_C(gamma_1) — {ek}",
+                    title=f"CP-04 Complete Cost Unitary U_C(gamma_1) — {disp(ek)}",
                     subtitle=f"Instantiated on cp13_B_D_r0 (gamma_s=0.05) with CP-17 p=1 angle gamma_1={g1:.6f} | Q={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
                     footer=f"Gate counts: {_counts_dict(qc)} | Source: cost_layers.py",
                     fold=40,
@@ -772,7 +786,7 @@ def generate_circuit_diagram_atlas(
             "category": "cost_layers",
             "encoding": enc_key,
             "depth_p": 1,
-            "title": f"Cross-Window Switching Oracle: {enc_key}",
+            "title": f"Cross-Window Switching Oracle: {disp(enc_key)}",
             "source_artifact": "src/qaoa_model_selection/circuits/switching_oracles.py",
             "qubit_count": orc_qc.num_qubits,
             "gate_depth": int(orc_qc.depth()),
@@ -785,7 +799,7 @@ def generate_circuit_diagram_atlas(
                 meta_o,
                 lambda qc=orc_qc, ek=enc_key, g1=gamma1: _decorate_qiskit_figure(
                     qc,
-                    title=f"CP-04 Cross-Window Switching Penalty Oracle exp(-i gamma_1 gamma_s 1[s_0!=s_1]) — {ek}",
+                    title=f"CP-04 Cross-Window Switching Penalty Oracle exp(-i gamma_1 gamma_s 1[s_0!=s_1]) — {disp(ek)}",
                     subtitle=f"gamma_s=0.05, gamma_1={g1:.6f} | Q={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
                     footer=f"Gate counts: {_counts_dict(qc)} | Source: switching_oracles.py",
                     fold=40,
@@ -797,8 +811,10 @@ def generate_circuit_diagram_atlas(
     # --- 4. Constraint-Preserving Mixers (6: 3 structured + 3 1-window decomposed) ---
     mix_counter = 1
     for enc_key, enc_obj in encodings:
-        pol_p1 = cp17_policies[(enc_key, 1)]
-        beta1 = float(pol_p1["example_bd_anchor_circuit_betas"][0])
+        # In verified revision, use CP-17 p=2 layer-1 non-zero mixer angle so domain_wall / binary / one_hot render full transitions.
+        mixer_src_depth = 2 if verified_revision else 1
+        pol_mix = cp17_policies[(enc_key, mixer_src_depth)]
+        beta1 = float(pol_mix["example_bd_anchor_circuit_betas"][0])
         mix_art = build_mixer(enc_obj, beta=beta1, num_windows=2, trotter_steps=1)
         qc_m = mix_art.circuit
         meta_m = {
@@ -806,8 +822,8 @@ def generate_circuit_diagram_atlas(
             "section": "4. Constraint-Preserving Mixers (CP-05)",
             "category": "mixers",
             "encoding": enc_key,
-            "depth_p": 1,
-            "title": f"Constraint-Preserving Mixer U_M(beta_1) (2 Windows): {enc_key}",
+            "depth_p": mixer_src_depth,
+            "title": f"Constraint-Preserving Mixer U_M(beta_1) (2 Windows): {disp(enc_key)}",
             "source_artifact": "src/qaoa_model_selection/circuits/mixers.py",
             "qubit_count": qc_m.num_qubits,
             "gate_depth": int(qc_m.depth()),
@@ -818,12 +834,12 @@ def generate_circuit_diagram_atlas(
         planned_specs.append(
             (
                 meta_m,
-                lambda qc=qc_m, ek=enc_key, b1=beta1, meth=mix_art.method: _decorate_qiskit_figure(
+                lambda qc=qc_m, ek=enc_key, b1=beta1, meth=mix_art.method, md=mixer_src_depth: _decorate_qiskit_figure(
                     qc,
-                    title=f"CP-05 Constraint-Preserving Mixer U_M(beta_1) — {ek}",
-                    subtitle=f"Method: {meth} | CP-17 p=1 beta_1={b1:.6f} | Q={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
+                    title=f"CP-05 Constraint-Preserving Mixer U_M(beta_1) — {disp(ek)}",
+                    subtitle=f"Method: {meth} | Non-zero CP-17 p={md} layer-1 beta_1={b1:.6f} | Q={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
                     footer=f"Gate counts: {_counts_dict(qc)} | Subspace leakage P_perp U_M P_F = 0 verified in CP-05",
-                    fold=40,
+                    fold=44 if verified_revision else 40,
                 ),
             )
         )
@@ -842,8 +858,8 @@ def generate_circuit_diagram_atlas(
             "section": "4. Constraint-Preserving Mixers (CP-05)",
             "category": "mixers",
             "encoding": enc_key,
-            "depth_p": 1,
-            "title": f"Mixer Decomposition (Single Window, [rz,sx,x,cx]): {enc_key}",
+            "depth_p": mixer_src_depth,
+            "title": f"Mixer Decomposition (Single Window, [rz,sx,x,cx]): {disp(enc_key)}",
             "source_artifact": "src/qaoa_model_selection/circuits/mixers.py",
             "qubit_count": m1_dec.num_qubits,
             "gate_depth": int(m1_dec.depth()),
@@ -856,10 +872,10 @@ def generate_circuit_diagram_atlas(
                 meta_md,
                 lambda qc=m1_dec, ek=enc_key, b1=beta1: _decorate_qiskit_figure(
                     qc,
-                    title=f"CP-05 Single-Window Mixer Basis Decomposition — {ek}",
+                    title=f"CP-05 Single-Window Mixer Basis Decomposition — {disp(ek)}",
                     subtitle=f"Basis [rz, sx, x, cx] (opt_level=0) | beta_1={b1:.6f} | Q={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
                     footer=f"Gate counts (1 window): {_counts_dict(qc)} | Applied identically to w0 and w1",
-                    fold=40,
+                    fold=52 if verified_revision else 40,
                 ),
             )
         )
@@ -881,6 +897,10 @@ def generate_circuit_diagram_atlas(
                     f"CP-17 policy {pol['candidate_id']} | gammas={[round(g, 5) for g in gammas]}, "
                     f"betas={[round(b, 5) for b in betas]}"
                 )
+                if verified_revision and depth_p == 1 and abs(betas[0]) < 1e-12:
+                    pol_note += " (beta_1~0 -> U_M reduces to I)"
+                elif verified_revision and depth_p == 2 and len(gammas) > 1 and abs(gammas[1]) < 1e-12:
+                    pol_note += " (gamma_2=0 -> layer-2 U_C reduces to I)"
             qaoa_art = build_qaoa_circuit(
                 encoding=enc_obj,
                 cost_matrix=anchor_cost,
@@ -897,7 +917,7 @@ def generate_circuit_diagram_atlas(
                 "category": "qaoa_full_circuits",
                 "encoding": enc_key,
                 "depth_p": depth_p,
-                "title": f"Full Logical QAOA Circuit (p={depth_p}): {enc_key}",
+                "title": f"Full Logical QAOA Circuit (p={depth_p}): {disp(enc_key)}",
                 "source_artifact": "src/qaoa_model_selection/circuits/qaoa.py; results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
                 "qubit_count": full_qc.num_qubits,
                 "gate_depth": int(full_qc.depth()),
@@ -910,7 +930,7 @@ def generate_circuit_diagram_atlas(
                     meta_q,
                     lambda qc=full_qc, ek=enc_key, dp=depth_p, pn=pol_note: _decorate_qiskit_figure(
                         qc,
-                        title=f"Full Logical QAOA Circuit — {ek}, depth p={dp} (cp13_B_D_r0, gamma_s=0.05)",
+                        title=f"Full Logical QAOA Circuit — {disp(ek)}, depth p={dp} (cp13_B_D_r0, gamma_s=0.05)",
                         subtitle=f"{pn} | Q={qc.num_qubits}, Depth={qc.depth()}, 2Q={_two_qubit_count(qc)}",
                         footer=f"Gate counts: {_counts_dict(qc)} | U_M(beta_p)U_C(gamma_p)...|psi_0> + computational measurement",
                         fold=44,
@@ -952,7 +972,7 @@ def generate_circuit_diagram_atlas(
             "category": "transpiled_hardware",
             "encoding": enc_key,
             "depth_p": dp,
-            "title": f"Compiled ibm_fez QPY Circuit (p={dp}): {enc_key}",
+            "title": f"Compiled ibm_fez QPY Circuit (p={dp}): {disp(enc_key)}",
             "source_artifact": "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy",
             "qubit_count": len(used_phys),
             "gate_depth": int(full_hw_qc.depth()),
@@ -965,11 +985,11 @@ def generate_circuit_diagram_atlas(
                 meta_hw,
                 lambda qc=compact_qc, fqc=full_hw_qc, up=used_phys, ek=enc_key, dpv=dp: _decorate_qiskit_figure(
                     qc,
-                    title=f"IBM ibm_fez Compiled Hardware Circuit — {ek}, p={dpv} (Active Qubits {len(up)} of 156)",
+                    title=f"IBM ibm_fez Compiled Hardware Circuit — {disp(ek)}, p={dpv} (Active Qubits {len(up)} of 156)",
                     subtitle=f"Physical qubits: {up} | Native Heron [rz, sx, x, cz] | Transpiled depth={fqc.depth()}, CZ={int(fqc.count_ops().get('cz', 0))}",
                     footer=f"Exact 156Q QPY op counts: {_counts_dict(fqc)} | Job dcjahae3bgfs73doqkgg (opt_level=1, seed=42; idle wires hidden cleanly)",
-                    fold=64 if int(fqc.depth()) > 250 else 44,
-                    scale=0.58 if int(fqc.depth()) > 250 else 0.78,
+                    fold=(76 if verified_revision else 64) if int(fqc.depth()) > 250 else 44,
+                    scale=(0.55 if verified_revision else 0.58) if int(fqc.depth()) > 250 else 0.78,
                 ),
             )
         )

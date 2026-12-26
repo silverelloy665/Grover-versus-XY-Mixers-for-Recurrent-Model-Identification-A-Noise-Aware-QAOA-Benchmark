@@ -1,0 +1,161 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:53:37.700333+00:00",
+  "formula_count": 0,
+  "formula_audit_note": "CP-17.1 workbook contains 0 Excel formula cells; summary totals are static floats/ints. In CP-17.2 verified revision, explicit Excel summary formulas (=SUM, =AVERAGE, =MIN) will be added cleanly outside Excel Filter Table ranges and cross-checked in Python.",
+  "openpyxl_calculation_limitation": "openpyxl writes/reads formulas cleanly without an embedded Excel recalculation engine (LibreOffice/Excel COM unavailable in sandbox); numeric values remain independently verified.",
+  "policy_precision_findings": [
+    {
+      "id": "PREC-01",
+      "severity": "precision_and_presentation",
+      "description": "Selected Shared Policies stores full vectors only as JSON array text and stores group_weighted_j_train / opt_prob only as Excel floats (15-digit Decimal truncation risk on extreme values like 1.2793056948401168e-20). Missing dedicated per-parameter numeric + canonical full-decimal text columns AND missing computed B->D anchor angles for the 6 CP-15 Plan A policies."
+    }
+  ],
+  "selected_policies_checks": [
+    {
+      "plan": "CP-15 Plan A",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "source_file": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": false,
+      "scalar_j_train_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "plan": "CP-15 Plan A",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "candidate_id": "one_hot_p2_cand_00_centroid",
+      "source_file": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": false,
+      "scalar_j_train_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "plan": "CP-15 Plan A",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "source_file": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": false,
+      "scalar_j_train_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "plan": "CP-15 Plan A",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "candidate_id": "domain_wall_p2_cand_00_centroid",
+      "source_file": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": false,
+      "scalar_j_train_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "plan": "CP-15 Plan A",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "source_file": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": false,
+      "scalar_j_train_abs_diff": 0.0
+    },
+    {
+      "plan": "CP-15 Plan A",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "candidate_id": "binary_grover_p2_cand_05_cp13_D_B_r1",
+      "source_file": "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": false,
+      "scalar_j_train_abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "plan": "CP-17 Plan B",
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "candidate_id": "one_hot_p1_cand_01_cp13_A_A_r0",
+      "source_file": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": true,
+      "scalar_j_train_abs_diff": 0.0
+    },
+    {
+      "plan": "CP-17 Plan B",
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "candidate_id": "one_hot_p2_cand_00_centroid",
+      "source_file": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": true,
+      "scalar_j_train_abs_diff": 0.0
+    },
+    {
+      "plan": "CP-17 Plan B",
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "candidate_id": "domain_wall_p1_cand_01_cp13_A_A_r0",
+      "source_file": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": true,
+      "scalar_j_train_abs_diff": 0.0
+    },
+    {
+      "plan": "CP-17 Plan B",
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "candidate_id": "domain_wall_p2_cand_00_centroid",
+      "source_file": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": true,
+      "scalar_j_train_abs_diff": 2.7755575615628914e-17
+    },
+    {
+      "plan": "CP-17 Plan B",
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "candidate_id": "binary_grover_p1_cand_01_cp13_A_A_r0",
+      "source_file": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": true,
+      "scalar_j_train_abs_diff": 5.551115123125783e-17
+    },
+    {
+      "plan": "CP-17 Plan B",
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "candidate_id": "binary_grover_p2_cand_07_cp13_A_C_r0",
+      "source_file": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+      "gammas_exact_list_text_match": true,
+      "betas_exact_list_text_match": true,
+      "has_dedicated_scalar_numeric_and_canonical_text_columns": false,
+      "cp15_anchor_gammas_populated": true,
+      "scalar_j_train_abs_diff": 4.163336342344337e-17
+    }
+  ]
+}

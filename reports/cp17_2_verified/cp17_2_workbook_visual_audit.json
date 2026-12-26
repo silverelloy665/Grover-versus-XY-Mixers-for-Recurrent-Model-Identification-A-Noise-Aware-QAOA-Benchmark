@@ -1,0 +1,545 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:53:38.152869+00:00",
+  "visual_defects": [
+    {
+      "id": "VIS-01",
+      "severity": "presentation",
+      "description": "All 20 sheets lack Landscape/Fit-to-1-page-wide print configuration (orient=None, print_area=None) and many prose/parameter/SHA-256 columns have unwrapped text overruns (up to 299 chars at width 44) or numeric widths 13-16 under 17-char scientific/fixed floats."
+    }
+  ],
+  "sheets": [
+    {
+      "sheet": "Read Me & Guide",
+      "max_row": 37,
+      "max_col": 6,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 40.0,
+          "max_unwrapped_len": 54
+        },
+        {
+          "col": "B",
+          "width": 44.0,
+          "max_unwrapped_len": 177
+        },
+        {
+          "col": "C",
+          "width": 44.0,
+          "max_unwrapped_len": 86
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Executive Dashboard",
+      "max_row": 17,
+      "max_col": 10,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 16.0,
+          "max_unwrapped_len": 92
+        },
+        {
+          "col": "J",
+          "width": 44.0,
+          "max_unwrapped_len": 80
+        }
+      ],
+      "charts_count": 2,
+      "images_count": 0
+    },
+    {
+      "sheet": "Checkpoint Index",
+      "max_row": 34,
+      "max_col": 6,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "C",
+          "width": 44.0,
+          "max_unwrapped_len": 74
+        },
+        {
+          "col": "E",
+          "width": 44.0,
+          "max_unwrapped_len": 152
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Classical Reference",
+      "max_row": 45,
+      "max_col": 8,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 25.0,
+          "max_unwrapped_len": 90
+        },
+        {
+          "col": "B",
+          "width": 15.0,
+          "max_unwrapped_len": 18
+        },
+        {
+          "col": "E",
+          "width": 44.0,
+          "max_unwrapped_len": 60
+        },
+        {
+          "col": "F",
+          "width": 44.0,
+          "max_unwrapped_len": 53
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Dataset & Multi-Instance",
+      "max_row": 86,
+      "max_col": 13,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 32.0,
+          "max_unwrapped_len": 55
+        },
+        {
+          "col": "E",
+          "width": 44.0,
+          "max_unwrapped_len": 84
+        },
+        {
+          "col": "H",
+          "width": 15.0,
+          "max_unwrapped_len": 21
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Encoding & Circuit Resources",
+      "max_row": 13,
+      "max_col": 14,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "N",
+          "width": 44.0,
+          "max_unwrapped_len": 57
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Ideal QAOA Results",
+      "max_row": 13,
+      "max_col": 12,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "F",
+          "width": 14.0,
+          "max_unwrapped_len": 19
+        },
+        {
+          "col": "G",
+          "width": 13.0,
+          "max_unwrapped_len": 17
+        },
+        {
+          "col": "H",
+          "width": 13.0,
+          "max_unwrapped_len": 17
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Calibration & Aer Noise",
+      "max_row": 96,
+      "max_col": 12,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 21.0,
+          "max_unwrapped_len": 97
+        },
+        {
+          "col": "F",
+          "width": 16.0,
+          "max_unwrapped_len": 19
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "IBM QPU Results",
+      "max_row": 13,
+      "max_col": 15,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "F",
+          "width": 15.0,
+          "max_unwrapped_len": 19
+        },
+        {
+          "col": "L",
+          "width": 13.0,
+          "max_unwrapped_len": 17
+        },
+        {
+          "col": "O",
+          "width": 44.0,
+          "max_unwrapped_len": 61
+        }
+      ],
+      "charts_count": 1,
+      "images_count": 0
+    },
+    {
+      "sheet": "Statistical Results & Audits",
+      "max_row": 68,
+      "max_col": 13,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 38.0,
+          "max_unwrapped_len": 84
+        },
+        {
+          "col": "B",
+          "width": 44.0,
+          "max_unwrapped_len": 59
+        },
+        {
+          "col": "C",
+          "width": 44.0,
+          "max_unwrapped_len": 56
+        },
+        {
+          "col": "D",
+          "width": 44.0,
+          "max_unwrapped_len": 49
+        },
+        {
+          "col": "E",
+          "width": 44.0,
+          "max_unwrapped_len": 299
+        },
+        {
+          "col": "F",
+          "width": 44.0,
+          "max_unwrapped_len": 78
+        },
+        {
+          "col": "H",
+          "width": 14.0,
+          "max_unwrapped_len": 21
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Plan A Results",
+      "max_row": 71,
+      "max_col": 15,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 17.0,
+          "max_unwrapped_len": 85
+        },
+        {
+          "col": "E",
+          "width": 15.0,
+          "max_unwrapped_len": 18
+        },
+        {
+          "col": "F",
+          "width": 14.0,
+          "max_unwrapped_len": 20
+        },
+        {
+          "col": "G",
+          "width": 13.0,
+          "max_unwrapped_len": 17
+        },
+        {
+          "col": "O",
+          "width": 15.0,
+          "max_unwrapped_len": 19
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Plan B Results",
+      "max_row": 23,
+      "max_col": 13,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 16.0,
+          "max_unwrapped_len": 69
+        },
+        {
+          "col": "C",
+          "width": 44.0,
+          "max_unwrapped_len": 50
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Per-Instance Results",
+      "max_row": 544,
+      "max_col": 17,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "K",
+          "width": 15.0,
+          "max_unwrapped_len": 19
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Per-Restart Optimization",
+      "max_row": 2524,
+      "max_col": 19,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "K",
+          "width": 13.0,
+          "max_unwrapped_len": 17
+        },
+        {
+          "col": "M",
+          "width": 15.0,
+          "max_unwrapped_len": 19
+        },
+        {
+          "col": "R",
+          "width": 14.0,
+          "max_unwrapped_len": 18
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "H6 Candidate Scores",
+      "max_row": 13864,
+      "max_col": 13,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Selected Shared Policies",
+      "max_row": 16,
+      "max_col": 14,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Resource Ledger",
+      "max_row": 16,
+      "max_col": 10,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "B",
+          "width": 44.0,
+          "max_unwrapped_len": 57
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Limitations & Claims",
+      "max_row": 13,
+      "max_col": 6,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "D",
+          "width": 44.0,
+          "max_unwrapped_len": 224
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    },
+    {
+      "sheet": "Circuit Diagram Gallery",
+      "max_row": 48,
+      "max_col": 12,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "B",
+          "width": 46.0,
+          "max_unwrapped_len": 53
+        },
+        {
+          "col": "E",
+          "width": 46.0,
+          "max_unwrapped_len": 70
+        },
+        {
+          "col": "I",
+          "width": 46.0,
+          "max_unwrapped_len": 75
+        },
+        {
+          "col": "J",
+          "width": 46.0,
+          "max_unwrapped_len": 75
+        },
+        {
+          "col": "K",
+          "width": 46.0,
+          "max_unwrapped_len": 75
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 44
+    },
+    {
+      "sheet": "Circuit Catalog",
+      "max_row": 68,
+      "max_col": 12,
+      "has_print_area": false,
+      "page_orientation": null,
+      "fit_to_width": null,
+      "unwrapped_text_or_number_overruns": [
+        {
+          "col": "A",
+          "width": 44.0,
+          "max_unwrapped_len": 52
+        },
+        {
+          "col": "H",
+          "width": 44.0,
+          "max_unwrapped_len": 128
+        },
+        {
+          "col": "I",
+          "width": 44.0,
+          "max_unwrapped_len": 64
+        },
+        {
+          "col": "J",
+          "width": 44.0,
+          "max_unwrapped_len": 64
+        },
+        {
+          "col": "K",
+          "width": 44.0,
+          "max_unwrapped_len": 64
+        },
+        {
+          "col": "L",
+          "width": 44.0,
+          "max_unwrapped_len": 105
+        }
+      ],
+      "charts_count": 0,
+      "images_count": 0
+    }
+  ],
+  "charts": [
+    {
+      "sheet": "Executive Dashboard",
+      "chart_index": 1,
+      "title": "p=2 Feasibility: Ideal vs Matched Aer vs IBM QPU (ibm_fez)",
+      "y_axis_title": "Feasible Probability",
+      "series_count": 3
+    },
+    {
+      "sheet": "Executive Dashboard",
+      "chart_index": 2,
+      "title": "Plan A Held-Out Feasibility & Opt Prob (Aer) vs Plan B Ideal Opt Prob",
+      "y_axis_title": "Probability",
+      "series_count": 2
+    },
+    {
+      "sheet": "IBM QPU Results",
+      "chart_index": 1,
+      "title": "Matched Aer vs. Physical IBM ibm_fez QPU Feasible Probability (9 Circuits)",
+      "y_axis_title": "Feasible Probability",
+      "series_count": 2
+    }
+  ]
+}

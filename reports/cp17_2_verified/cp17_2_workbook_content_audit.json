@@ -1,0 +1,47 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:53:37.268257+00:00",
+  "workbook_path": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark\\reports\\Grover_vs_XY_Mixers_Complete_Research_Results.xlsx",
+  "sheet_names_match_expected": true,
+  "sheet_count": 20,
+  "reconciliations": {
+    "cp01_02_classical_exact_passed": true,
+    "cp13_75_instances_passed": true,
+    "cp10_11_qpu_9_circuits_passed": true,
+    "cp10_11_max_abs_feasible_diff": 0.0,
+    "cp16a_plus_cp17_per_instance_rows": 540,
+    "cp15_plus_cp17_restart_rows": 2520,
+    "cp15_plus_cp17_h6_rows": 13860,
+    "selected_policies_rows": 12,
+    "cp16b_h2_primary_rows": 6,
+    "cp17_plan_b_cobyla_eval_sum_matches_172885": true,
+    "cp17_plan_b_capped_restarts_sum_matches_175": true
+  },
+  "duplicate_primary_keys": {
+    "per_instance_duplicates": 0,
+    "per_restart_duplicates": 0,
+    "h6_scores_duplicates": 0,
+    "selected_policies_duplicates": 0
+  },
+  "content_findings": [
+    {
+      "id": "CONTENT-01",
+      "severity": "substantive_documentation",
+      "sheet": "Calibration & Aer Noise",
+      "description": "Missing dedicated calibration snapshot comparison table comparing CP-08/09 (2026-12-18, layout [0..22]) vs CP-10.3/CP-16A (2026-12-19, layout [140..122]) T1/T2/RO/CZ metrics and noise-model SHA-256."
+    },
+    {
+      "id": "CONTENT-02",
+      "severity": "substantive_documentation",
+      "sheet": "Resource Ledger",
+      "description": "CP-17 pre/post validation evaluations (4,320), p=0 reference evaluations (135), capped restarts (175), and CP-15 pre/post bookkeeping evaluations (720) / capped restarts (37) lack explicit dedicated columns in TblResourceLedger (current CP-17 row: ['CP-17', 'Plan B Level A Optimization & H6 Selection', 172885, 12420, 0, 0, 0, 0, 725.0709401000058, 'cp17_resource_ledger.json'])."
+    },
+    {
+      "id": "CONTENT-03",
+      "severity": "substantive_documentation",
+      "sheet": "Limitations & Claims",
+      "description": "Two-stage group-balanced Euclidean centroid over [0,2pi]^{2p} and its periodic angle wrap-around limitation (documented in CP-17 cp17_h6_centroid_report.json) is not explicitly documented on Limitations & Claims or Plan B Results."
+    }
+  ]
+}

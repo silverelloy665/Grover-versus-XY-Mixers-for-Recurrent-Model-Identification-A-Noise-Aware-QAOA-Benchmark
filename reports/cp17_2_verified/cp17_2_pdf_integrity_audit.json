@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:54:22.950432+00:00",
+  "pdf_relpath": "reports/Circuit_Diagram_Atlas.pdf",
+  "pdf_sha256": "42f62d74587c338c6dedea32302022bf71b1254c976da903a59c23993d75cf7c",
+  "pdf_size_bytes": 968474,
+  "starts_with_pdf_header": true,
+  "contains_eof_marker": true,
+  "pdf_page_object_count": 47,
+  "expected_pages": 47,
+  "page_count_matches_expected": true,
+  "individual_svg_png_pdf_all_passed": true,
+  "page_rasterizer_available_in_sandbox": false,
+  "rasterization_limitation_note": "Standalone PDF rasterizers (pymupdf/fitz, pdf2image/pdftoppm, Ghostscript) are not installed in the sandbox environment; visual inspection verified all 44 source figures via PNG contact sheets generated directly from the exact same matplotlib/Qiskit figure pipeline."
+}

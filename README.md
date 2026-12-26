@@ -169,12 +169,14 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   └── statistical_audit.py
 │       ├── reporting/              # CP-17.1 workbook, circuit diagram atlas & provenance
 │       │   ├── artifact_inventory.py
+│       │   ├── audit_cp17_2.py
 │       │   ├── build_cp17_1_deliverables.py
 │       │   ├── circuit_atlas.py
 │       │   └── workbook_builder.py
 │       └── __init__.py
 ├── reports/                        # Generated Excel workbook, Circuit Atlas PDF, SVG/PNG/PDF diagrams & ZIP
 │   ├── circuit_diagrams/
+│   ├── cp17_2_verified/            # CP-17.2 independent audit reports & verified revised deliverables
 │   ├── Circuit_Diagram_Atlas.pdf
 │   ├── Grover_vs_XY_Mixers_Complete_Research_Results.xlsx
 │   ├── Research_Results_and_Circuit_Atlas.zip
@@ -192,6 +194,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_cp16b_1_statistical_audit.py
 │   ├── test_cp17_plan_b_level_a.py
 │   ├── test_cp17_1_workbook_and_atlas.py
+│   ├── test_cp17_2_audit_and_verified.py
 │   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
@@ -298,4 +301,6 @@ python experiments/cp16b_1_statistical_audit.py
 python experiments/cp17_plan_b_level_a.py
 # CP-17.1 research Excel workbook, 44-diagram vector Circuit Atlas & ZIP archive (strictly offline synthesis):
 python experiments/cp17_1_workbook_and_atlas.py
+# CP-17.2 independent workbook & circuit atlas quality audit + verified deliverables:
+python experiments/cp17_2_audit_and_verify.py
 ```

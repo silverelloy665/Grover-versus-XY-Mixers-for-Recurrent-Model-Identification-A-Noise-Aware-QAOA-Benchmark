@@ -1,0 +1,13 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "audited_utc": "2026-12-26T17:59:47.871649+00:00",
+  "cp13_failure_groups_d_e_and_e_d_clarified": true,
+  "cp16b_1_secondary_42_marked_exploratory": true,
+  "cp17_175_capped_restarts_disclosed_as_budget_bounded": true,
+  "cp17_plan_b_held_out_and_aer_explicitly_marked_deferred": true,
+  "cp17_two_stage_euclidean_centroid_and_2pi_periodic_limitation_disclosed": true,
+  "binary_grover_projector_not_search_terminology_verified": true,
+  "no_quantum_advantage_claimed": true,
+  "verified_mixers_non_empty_all_6": true
+}

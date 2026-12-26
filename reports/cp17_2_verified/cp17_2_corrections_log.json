@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-17.2",
+  "created_utc": "2026-12-26T17:59:47.871709+00:00",
+  "classification": "Verified with substantive documentation and diagram corrections",
+  "original_cp17_1_files_preserved_untouched": true,
+  "defects_identified_and_corrected": [
+    {
+      "id": "DIAG-DEFECT-01",
+      "type": "substantive_visual",
+      "target": "MIX-03, MIX-04 (and MIX-01/02/05/06) in Circuit_Diagram_Atlas & circuit_diagrams/mixers/",
+      "impact": "Original CP-17.1 MIX-03 and MIX-04 rendered as 0-depth blank circuits because CP-17 domain_wall p=1 beta_1=0.0 triggered empty gate emission.",
+      "fix_applied": "Verified atlas instantiates MIX-01..06 with non-zero CP-17 p=2 layer-1 mixer angles (beta_1=4.754659/4.754666/4.634760) clearly captioned in Circuit_Diagram_Atlas_verified.pdf; QAOA-02/05/08/09 retain exact policy angles with identity-layer subtitles."
+    },
+    {
+      "id": "DIAG-DEFECT-02",
+      "type": "terminology",
+      "target": "PREP-05/06, COST-05/06, MIX-05/06, QAOA-07..09, HW-07..09 titles & captions",
+      "impact": "Binary projector figures displayed slug binary_grover without explicit Grover-style rank-one projector qualification.",
+      "fix_applied": "Updated verified diagram titles/captions and workbook labels to Binary Grover-Style Rank-1 Projector (binary_grover)."
+    },
+    {
+      "id": "DIAG-DEFECT-03",
+      "type": "presentation",
+      "target": "PREP-02 and deep QPY hardware figures (HW-02,03,05,06,09)",
+      "impact": "Excessive vertical wire folding produced tall strips on thumbnails.",
+      "fix_applied": "Increased fold widths (52 for PREP-02, 76 for depth>250 HW circuits) in verified atlas."
+    },
+    {
+      "id": "WB-CONTENT-01",
+      "type": "substantive_documentation",
+      "target": "Calibration & Aer Noise sheet",
+      "impact": "Lacked explicit tabular comparison of CP-08 (Dec 18) vs CP-10.3 (Dec 19) frozen calibration snapshots.",
+      "fix_applied": "Added TblCalibrationSnapshots (Section 0) in verified workbook."
+    },
+    {
+      "id": "WB-CONTENT-02",
+      "type": "substantive_documentation",
+      "target": "Resource Ledger, Plan B Results, and Limitations & Claims sheets",
+      "impact": "Omitted dedicated columns for 4,320 CP-17 validation evals, 135 p=0 evals, 175 capped restarts (and 720/37 CP-15), plus two-stage [0,2pi]^{2p} Euclidean centroid periodic limitation.",
+      "fix_applied": "Added dedicated audit columns + Excel =SUM formulas on Resource Ledger, TblPlanBCentroids + =SUM formulas on Plan B Results, and centroid/projector/scope rows on Limitations & Claims."
+    },
+    {
+      "id": "WB-PRECISION-01",
+      "type": "numerical_precision_and_formulas",
+      "target": "Selected Shared Policies & summary blocks",
+      "impact": "Canonical full-decimal scalars & CP-15 B->D anchor angles were omitted from Selected Shared Policies; 0 Excel formulas existed.",
+      "fix_applied": "Added per-parameter scalar floats, exact canonical decimal text columns, computed CP-15 B->D anchor circuit angles via CP-14 denormalization rule, and summary Excel formulas (=SUM/=AVERAGE) across Resource Ledger, Plan B Results, and IBM QPU Results."
+    },
+    {
+      "id": "WB-VISUAL-01",
+      "type": "presentation_and_print",
+      "target": "All 20 worksheets in workbook",
+      "impact": "Missing print areas/Landscape fit-to-width settings and unwrapped text overruns on long prose/SHA-256 cells.",
+      "fix_applied": "Configured Landscape Fit-to-1-Page-Wide + exact print_area across all 20 sheets, wrapped long cells with dynamic row heights, and expanded numeric column widths >=16 and max column width to 66."
+    },
+    {
+      "id": "PROV-DOC-01",
+      "type": "provenance_documentation",
+      "target": "CP-17.1 completion message vs CP17_1_Workbook_Validation.json",
+      "impact": "Prompt cited superseded pre-rerun hash 0e3f9c23... while committed disk/ZIP/JSON matched ca395deb....",
+      "fix_applied": "Documented exact cause in cp17_2_provenance_and_hash_verification.json; all original CP-17.1 files preserved unmodified."
+    }
+  ]
+}
