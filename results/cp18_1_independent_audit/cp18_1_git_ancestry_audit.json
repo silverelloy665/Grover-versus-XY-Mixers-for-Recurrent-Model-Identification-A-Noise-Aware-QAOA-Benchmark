@@ -1,0 +1,112 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_J_Git_Ancestry_Audit",
+  "current_branch": "main",
+  "current_head": "e92c86ba71f7386899002d04f24f06e89cdf327b",
+  "cp18_commit": "e92c86ba71f7386899002d04f24f06e89cdf327b",
+  "cp18_parent": "26761bb241858cb3c70881c2151cc53a3b6c16a2",
+  "cp17_2_commit": "8e50943230c171ca1fd7f8dae438131c8b08f8d2",
+  "intervening_commit": "26761bb241858cb3c70881c2151cc53a3b6c16a2",
+  "intervening_commit_parent": "8e50943230c171ca1fd7f8dae438131c8b08f8d2",
+  "intervening_commit_detail": "26761bb241858cb3c70881c2151cc53a3b6c16a2 | 8e50943230c171ca1fd7f8dae438131c8b08f8d2 | 2026-12-26 23:50:31 +0530 | Aarush Mishra | exterior search algorithm boost\n\n .gitignore                                         |   2 +\n experiments/cp18_plan_b_aer.py                     |  24 +\n .../cp18_audit_and_execution_plan.md               |  23 +\n .../simulation/cp18_plan_b_aer.py                  | 967 +++++++++++++++++++++\n 4 files changed, 1016 insertions(+)",
+  "cp18_commit_detail": "e92c86ba71f7386899002d04f24f06e89cdf327b | 26761bb241858cb3c70881c2151cc53a3b6c16a2 | 2026-12-27 01:10:00 +0530 | Aarush Mishra | feat: evaluate Plan B frozen QAOA policies under Aer noise\n\n README.md                                          |      11 +-\n docs/cp18_plan_b_aer.md                            |     163 +\n .../cp18_plan_b_aer/cp18_aer_config_manifest.json  |      12 +\n .../cp18_plan_b_aer/cp18_artifact_checksums.json   |      36 +\n .../cp18_calibration_provenance.json               |      33 +\n .../cp18_circuit_compilation_and_resources.json    |      91 +\n .../cp18_plan_b_aer/cp18_circuit_manifest_675.json |   52581 +\n .../cp18_plan_b_aer/cp18_compiled_circuits_675.qpy |     Bin 0 -> 28822145 bytes\n .../cp18_failed_runs_and_retries_ledger.json       |      10 +\n .../cp18_frozen_noise_model_report.json            |      72 +\n .../cp18_per_group_summaries_225.csv               |     226 +\n .../cp18_per_group_summaries_225.json              |    5406 +\n .../cp18_per_instance_metrics_675.csv              |     676 +\n .../cp18_per_instance_metrics_675.json             |   16881 +\n .../cp18_per_seed_metrics_6750.json                |  249757 +++\n .../cp18_per_seed_raw_counts_6750.json             | 1410109 +++++++++++++++++\n .../cp18_policy_verification_report.json           |     719 +\n .../cp18_pooled_circuit_metrics_675.json           |  113332 ++\n .../cp18_pooled_raw_counts_675.json                |  222481 +++\n .../cp18_plan_b_aer/cp18_provenance_report.json    |      63 +\n results/cp18_plan_b_aer/cp18_resource_ledger.json  |      25 +\n ..._scientific_interpretation_and_limitations.json |      11 +\n .../cp18_simulation_seed_manifest.json             |      18 +\n .../cp18_train_held_out_mapping.json               |     118 +\n .../cp18_train_vs_held_out_summary.json            |    2276 +\n .../cp18_plan_b_aer/cp18_validation_report.json    |      24 +\n tests/test_cp18_plan_b_aer.py                      |     163 +\n 27 files changed, 2075292 insertions(+), 2 deletions(-)",
+  "ancestry_chain_complete": true,
+  "ancestry_checks": {
+    "CP-15_35d051aea52c7827ad08762d51483e5e8fcd3ba1": true,
+    "CP-16A_0ae0a1615f15c8012f88ab8a787584972a3e65d6": true,
+    "CP-16B_1ffc07a523d9775c2bfe4324458b459442944b1b": true,
+    "CP-16B.1_cbd68742a62f8aa11edf81b126bf70e9e8ed6aad": true,
+    "CP-17_fa1448d32f77d4b62f8b9e60423d4bda8322478e": true,
+    "CP-17.1_930c30ca4428f6d7a175e907fd2d98976ac4bb9d": true,
+    "CP-17.2_8e50943230c171ca1fd7f8dae438131c8b08f8d2": true,
+    "INTERVENING_26761BB_26761bb241858cb3c70881c2151cc53a3b6c16a2": true,
+    "CP-18_e92c86ba71f7386899002d04f24f06e89cdf327b": true
+  },
+  "history_rewritten_or_amended": false,
+  "prompt_cp16a_hash_typo_note": "Prompt listed 0ae0a1615f15c8012f88ab8a787584972a3a65d6; actual linear ancestor commit on main is 0ae0a1615f15c8012f88ab8a787584972a3e65d6 (character 24 is 'e', verified in commit history).",
+  "explanation_of_26761bb": "CP-18 preparation commit 26761bb ('exterior search algorithm boost', 2026-12-26 23:50:31 +0530) was committed on top of CP-17.2 (8e50943) containing .gitignore, src/qaoa_model_selection/simulation/cp18_plan_b_aer.py, experiments/cp18_plan_b_aer.py, and results/cp18_plan_b_aer/cp18_audit_and_execution_plan.md 29 seconds before task-2793 started. Therefore cp18_provenance_report.json accurately recorded HEAD=26761bb, and e92c86b (CP-18) has parent 26761bb whose parent is 8e50943 (CP-17.2).",
+  "recent_log_chain": [
+    [
+      "e92c86ba71f7386899002d04f24f06e89cdf327b",
+      "26761bb241858cb3c70881c2151cc53a3b6c16a2",
+      "2026-12-27 01:10:00 +0530",
+      "feat: evaluate Plan B frozen QAOA policies under Aer noise"
+    ],
+    [
+      "26761bb241858cb3c70881c2151cc53a3b6c16a2",
+      "8e50943230c171ca1fd7f8dae438131c8b08f8d2",
+      "2026-12-26 23:50:31 +0530",
+      "exterior search algorithm boost"
+    ],
+    [
+      "8e50943230c171ca1fd7f8dae438131c8b08f8d2",
+      "930c30ca4428f6d7a175e907fd2d98976ac4bb9d",
+      "2026-12-26 23:37:43 +0530",
+      "audit: verify research workbook and circuit atlas artifacts"
+    ],
+    [
+      "930c30ca4428f6d7a175e907fd2d98976ac4bb9d",
+      "fa1448d32f77d4b62f8b9e60423d4bda8322478e",
+      "2026-12-26 23:06:55 +0530",
+      "docs: add comprehensive research workbook and circuit diagram atlas"
+    ],
+    [
+      "fa1448d32f77d4b62f8b9e60423d4bda8322478e",
+      "cbd68742a62f8aa11edf81b126bf70e9e8ed6aad",
+      "2026-12-20 20:20:43 +0530",
+      "feat: optimize Plan B QAOA policies across training instances"
+    ],
+    [
+      "cbd68742a62f8aa11edf81b126bf70e9e8ed6aad",
+      "1ffc07a523d9775c2bfe4324458b459442944b1b",
+      "2026-12-20 19:43:40 +0530",
+      "audit: independently verify CP-16B inference and claims"
+    ],
+    [
+      "1ffc07a523d9775c2bfe4324458b459442944b1b",
+      "0ae0a1615f15c8012f88ab8a787584972a3e65d6",
+      "2026-12-20 19:20:29 +0530",
+      "feat: evaluate Plan A held-out zero-shot performance"
+    ],
+    [
+      "0ae0a1615f15c8012f88ab8a787584972a3e65d6",
+      "35d051aea52c7827ad08762d51483e5e8fcd3ba1",
+      "2026-12-20 19:06:22 +0530",
+      "feat: evaluate Plan A QAOA policies under frozen Aer noise"
+    ],
+    [
+      "35d051aea52c7827ad08762d51483e5e8fcd3ba1",
+      "a8eb86ebc24d63374a6a8e79d06b9795cbcaa3c1",
+      "2026-12-20 18:21:04 +0530",
+      "feat: run Plan A noiseless Statevector optimization"
+    ],
+    [
+      "a8eb86ebc24d63374a6a8e79d06b9795cbcaa3c1",
+      "df5a4e27943c7497d8beaf3dc2a72d8d6db705e9",
+      "2026-12-20 18:04:45 +0530",
+      "fix: account for complete H6 policy candidate scoring"
+    ],
+    [
+      "df5a4e27943c7497d8beaf3dc2a72d8d6db705e9",
+      "47bed4306366771fc5c1ff5e98d6231b1c5ad5f2",
+      "2026-12-20 17:40:16 +0530",
+      "fix: finalize CP-14 statistical definitions and resource budgets"
+    ],
+    [
+      "47bed4306366771fc5c1ff5e98d6231b1c5ad5f2",
+      "00cc74a7325730bb3c47a409dda989f3ce0b99bb",
+      "2026-12-20 00:36:28 +0530",
+      "fix: reconcile CP-14 protocol and resource accounting"
+    ]
+  ],
+  "pre_audit_git_status_lines": [
+    "M .gitignore",
+    " M README.md",
+    "?? docs/cp18_1_independent_audit.md",
+    "?? experiments/cp18_1_independent_audit.py",
+    "?? reports/~$Grover_vs_XY_Mixers_Complete_Research_Results.xlsx",
+    "?? results/cp18_1_independent_audit/",
+    "?? src/qaoa_model_selection/simulation/cp18_1_audit.py",
+    "?? tests/test_cp18_1_independent_audit.py"
+  ]
+}

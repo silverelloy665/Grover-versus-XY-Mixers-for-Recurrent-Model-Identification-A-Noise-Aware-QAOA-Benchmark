@@ -1,0 +1,23 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp18_1_independent_audit/cp18_1_audit_plan.md": "d366f7dcdf70e0cbe8d83071b6a538d8ffbf7367b2007abec7ab42e7ebbcc509",
+    "results/cp18_1_independent_audit/cp18_1_provenance_hash_report.json": "1c2822814bd6446a350ffdd55b64f614aa810235234646c6e95d0faf489ee3f3",
+    "results/cp18_1_independent_audit/cp18_1_expected_run_manifest.json": "17441f3944124ae2ff80ac1ee41742603ce488b7195e07d6501ca38be4937521",
+    "results/cp18_1_independent_audit/cp18_1_run_completeness_audit.json": "3622af719aed6de71e92e0569e950fa0f7b6fa6017175ba0bb47322c2b133f48",
+    "results/cp18_1_independent_audit/cp18_1_smoke_test_accounting.json": "418c67ff9942ccc871ffbc28cbec50ad8982c9da53c0046b1a29a4767aab8f11",
+    "results/cp18_1_independent_audit/cp18_1_metric_reconciliation.json": "1f935535e61d28b2def3c732d9d2bfff433c959c1366d327ebd3865f951a8704",
+    "results/cp18_1_independent_audit/cp18_1_policy_integrity_audit.json": "0ced1c14c92eacd83571a830f508eb819562ab0dae28d4141da89793a043ade2",
+    "results/cp18_1_independent_audit/cp18_1_qpy_circuit_integrity_audit.json": "ef60017f52c9ff9dc1f826330bb3e0f5cad7b3fbdc173117b7bf601226753c61",
+    "results/cp18_1_independent_audit/cp18_1_noise_model_provenance_audit.json": "0d72ca9280c8aab433033e76242faec2a2aed8f254003ea35b89c770c584b38d",
+    "results/cp18_1_independent_audit/cp18_1_resource_ledger_reconciliation.json": "d6d104c8be0ef253092c80882553f47a5bf23c775f43ba4df1267b831b9fb745",
+    "results/cp18_1_independent_audit/cp18_1_git_ancestry_audit.json": "dffa5e8c70391378623aa5175d0dde39cf78f13e58f058df85256e3be80270ad",
+    "results/cp18_1_independent_audit/cp18_1_scientific_claim_audit.json": "7432fc10f115291627c2bfbfedbf43f065a5b538b5cd7a47549f281d9447472b",
+    "results/cp18_1_independent_audit/cp18_1_historical_integrity_report.json": "141d5588260546c68f8ade4070d64a7c5d23a6a2e66a5a0d29246a4069119e39",
+    "results/cp18_1_independent_audit/cp18_1_validation_report.json": "d520faaedf7567f5324d27285cb324cdce28fc53c3fb6a01feecadd4b0f82ec3",
+    "results/cp18_1_independent_audit/cp18_1_independent_per_seed_metrics.csv": "640c87f547cebb4af8f3dbec4bff1845f50b242563eb3e0f3b38f38c690670c8",
+    "results/cp18_1_independent_audit/cp18_1_independent_pooled_metrics.csv": "265021683c1b4a7e9a35da2c67ec8e70d063ec64ef0581c2e4f8b6c99bc5a8ae",
+    "results/cp18_1_independent_audit/cp18_1_independent_per_instance_metrics.csv": "be59ec59ca97e77ddf7b8234da83f3237738c3977643a1d71e8b107380527d34",
+    "results/cp18_1_independent_audit/cp18_1_independent_per_group_metrics.csv": "fd37466e6a1319b9e62895f2f52fe3196117d3c05c67ab3bd42be7694bb5c0f6"
+  }
+}

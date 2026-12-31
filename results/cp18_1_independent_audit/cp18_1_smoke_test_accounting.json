@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_B_Smoke_Test_Accounting",
+  "failed_smoke_attempt": {
+    "task_id": "task-2776",
+    "command_call": "run_cp18_plan_b_aer('.', aer_seeds=(2000, 2001), shots_per_seed=128, max_workers=2, write_outputs=False, max_instances=1)",
+    "failure_stage": "load_and_verify_cp18_inputs (TypeError: unhashable type: 'list' before Stage 1/2)",
+    "aer_runs_executed": 0,
+    "shots_executed": 0
+  },
+  "executed_smoke_test": {
+    "task_id": "task-2781",
+    "timestamp_utc": "2026-12-26T18:19:02Z to 2026-12-26T18:20:47Z",
+    "total_wall_seconds_reported_by_task": 104,
+    "aer_simulation_wall_seconds": 65.27,
+    "num_instances": 1,
+    "instance_id": "cp13_A_A_r0",
+    "sequence_group": "A->A",
+    "split": "train",
+    "num_circuit_configurations": 9,
+    "encodings": [
+      "one_hot",
+      "domain_wall",
+      "binary_grover"
+    ],
+    "depths": [
+      0,
+      1,
+      2
+    ],
+    "simulation_seeds": [
+      2000,
+      2001
+    ],
+    "shots_per_execution": 128,
+    "aer_runs_executed": 18,
+    "shots_executed": 2304,
+    "used_frozen_noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+    "write_outputs": false,
+    "outputs_retained_or_discarded": "discarded_in_memory_never_written_to_disk",
+    "re_executed_in_main_campaign": true,
+    "overlap_with_main_campaign_config_seed_pairs": 18,
+    "included_in_primary_6750_dataset": false,
+    "included_in_cp18_resource_ledger": false
+  },
+  "accounting_table": [
+    {
+      "execution_category": "Smoke test",
+      "aer_runs": 18,
+      "shots": 2304,
+      "included_in_primary_dataset": false,
+      "note": "9 circuits (cp13_A_A_r0 x 3 enc x 3 depths) x 2 seeds (2000,2001) x 128 shots; write_outputs=False."
+    },
+    {
+      "execution_category": "Primary campaign",
+      "aer_runs": 6750,
+      "shots": 13824000,
+      "included_in_primary_dataset": true,
+      "note": "675 circuits x 10 seeds (2000..2009) x 2,048 shots."
+    },
+    {
+      "execution_category": "Authorized retries",
+      "aer_runs": 0,
+      "shots": 0,
+      "included_in_primary_dataset": false,
+      "note": "Zero failed Aer runs during main campaign."
+    },
+    {
+      "execution_category": "Total actual consumption",
+      "aer_runs": 6768,
+      "shots": 13826304,
+      "included_in_primary_dataset": null,
+      "note": "Exact sum across smoke test + primary campaign + retries (task-2776 failed before Aer with 0 runs)."
+    }
+  ],
+  "forensic_log_evidence": {
+    "log_source_available": true,
+    "task_2776_log_present": true,
+    "task_2781_log_present": true,
+    "task_2793_log_present": true,
+    "transcript_steps_verified": true,
+    "task_2776_excerpt": "Traceback (most recent call last):\n  File \"<string>\", line 3, in <module>\n    res = run_cp18_plan_b_aer('.', aer_seeds=(2000, 2001), shots_per_seed=128, max_workers=2, write_outputs=False, max_instances=1)\n  File \"C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark\\src\\qaoa_model_selection\\simulation\\cp18_plan_b_aer.py\", line 317, in run_cp18_plan_b_aer\n    inputs = load_and_verify_cp18_inputs(repo_root)\n  File \"C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark\\src\\qaoa_model_selection\\simulation\\cp18_plan_b_aer.py\", line 216, in load_and_verify_cp18_inputs\n    train_groups_actual = tuple(sorted(set(manifest[\"split_config\"][\"train_sequences\"])))\n                                       ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nTypeError: unhashable type: 'list'",
+    "task_2781_excerpt": "[CP-18] Starting 9 circuits x 2 seeds = 18 Aer runs across 2 workers...\n[CP-18] Progress 9/9 circuits (63.4s elapsed)\nSMOKE PASSED: True | runs: 18 | sim_s: 65.27",
+    "transcript_timestamps": {
+      "2775": {
+        "created_at": "2026-12-26T18:18:04Z",
+        "type": "PLANNER_RESPONSE"
+      },
+      "2776": {
+        "created_at": "2026-12-26T18:18:13Z",
+        "type": "GENERIC"
+      },
+      "2779": {
+        "created_at": "2026-12-26T18:18:49Z",
+        "type": "PLANNER_RESPONSE"
+      },
+      "2781": {
+        "created_at": "2026-12-26T18:19:02Z",
+        "type": "GENERIC"
+      },
+      "2789": {
+        "created_at": "2026-12-26T18:20:48Z",
+        "type": "SYSTEM_MESSAGE"
+      },
+      "2790": {
+        "created_at": "2026-12-26T18:20:49Z",
+        "type": "PLANNER_RESPONSE"
+      },
+      "2793": {
+        "created_at": "2026-12-26T18:21:00Z",
+        "type": "GENERIC"
+      },
+      "2812": {
+        "created_at": "2026-12-26T19:29:48Z",
+        "type": "SYSTEM_MESSAGE"
+      }
+    }
+  }
+}

@@ -68,6 +68,8 @@ results/*
 !results/cp17_plan_b_level_a/*
 !results/cp18_plan_b_aer/
 !results/cp18_plan_b_aer/*
+!results/cp18_1_independent_audit/
+!results/cp18_1_independent_audit/*
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz

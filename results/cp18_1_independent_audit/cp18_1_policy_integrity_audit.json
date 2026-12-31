@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_G1_Policy_Integrity",
+  "cp17_policies_relpath": "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json",
+  "cp17_policies_sha256_verified": true,
+  "six_policies_verified": {
+    "one_hot_p1": true,
+    "one_hot_p2": true,
+    "domain_wall_p1": true,
+    "domain_wall_p2": true,
+    "binary_grover_p1": true,
+    "binary_grover_p2": true
+  },
+  "all_six_policies_exact_match": true,
+  "circuit_angle_conversion_formula": "gamma_circuit = gamma_tilde / R_C; beta_circuit = beta_tilde / Delta_total",
+  "circuits_checked_for_angle_conversion": 675,
+  "policy_angle_mismatches_count": 0,
+  "held_out_instances_used_in_policy_selection": 0
+}

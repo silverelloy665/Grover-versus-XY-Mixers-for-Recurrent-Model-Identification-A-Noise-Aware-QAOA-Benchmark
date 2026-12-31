@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-18.1",
+  "generated_utc": "2026-12-31T01:46:45.715536+00:00",
+  "expected_digests": {
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+    "results/cp14_experimental_protocol.json": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92"
+  },
+  "observed_digests": {
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+    "results/cp14_experimental_protocol.json": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92"
+  },
+  "snapshot_canonical_sha256_expected": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+  "snapshot_canonical_sha256_observed": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+  "all_expected_digests_matched": true,
+  "digest_checks": {
+    "data/multi_instance_cp13/dataset_arrays.npz": true,
+    "data/multi_instance_cp13/manifest.json": true,
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": true,
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": true,
+    "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": true,
+    "results/cp14_experimental_protocol.json": true,
+    "cp10_3_canonical_snapshot_sha256": true
+  },
+  "cp14_protected_hashes": {
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": {
+      "expected": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "actual": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "match": true
+    },
+    "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy": {
+      "expected": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "actual": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "match": true
+    },
+    "results/cp10_qpu_preflight_20261219T154053Z_layout_cp10_3.json": {
+      "expected": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+      "actual": "25c5378f4c681568b968be9bed3ec66785d67954bcee1b43a5816e974c53b2a9",
+      "match": true
+    },
+    "results/cp10_qpu_hardware_results.json": {
+      "expected": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "actual": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "match": true
+    },
+    "results/cp10_submitted_job_receipt.json": {
+      "expected": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "actual": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "match": true
+    },
+    "results/cp09_noisy_qaoa.json": {
+      "expected": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+      "actual": "dffb8c60edba040306e2d1fdce19fb6563ce1d2fbdc3951fa371a5ce1f5eea95",
+      "match": true
+    },
+    "docs/cp09_noisy_qaoa.md": {
+      "expected": "368988fbac0f4bbf0bf68e7a3809dd04b2a18eea1c3911637f0c0cadb2dd14b6",
+      "actual": "368988fbac0f4bbf0bf68e7a3809dd04b2a18eea1c3911637f0c0cadb2dd14b6",
+      "match": true
+    },
+    "results/cp11_matched_calibration_validation.json": {
+      "expected": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+      "actual": "0991799d87a5e2a002321150d02d9e5159012f7ef021fa074532d181b06cc7fb",
+      "match": true
+    },
+    "results/cp11_1_statistical_audit.json": {
+      "expected": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+      "actual": "bf4ba777d61ba6d37c04358ee3b2e0db520b943d5587edcbf94852773d5cae06",
+      "match": true
+    },
+    "results/cp11_2_reporting_consistency_audit.json": {
+      "expected": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+      "actual": "9bd960a9e3f0b66d7bab704e982358b51bd5bff85aeaabfd30e5be57656717e0",
+      "match": true
+    },
+    "results/cp12_noise_component_ablation.json": {
+      "expected": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+      "actual": "59ac97d38b60ad0a9cb13bc79e8fd4b72c2dffc68e3033e6713e981ddc3ffa1d",
+      "match": true
+    },
+    "docs/cp12_noise_component_ablation.md": {
+      "expected": "a71bd78478dbc45b0f059552047d86dc41d881d4121afc2bb25484d22fb4c119",
+      "actual": "a71bd78478dbc45b0f059552047d86dc41d881d4121afc2bb25484d22fb4c119",
+      "match": true
+    },
+    "results/cp12_1_thermal_isolation_audit.json": {
+      "expected": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+      "actual": "924e05ea75dc679658a43868d1ea145f89e1f74a28bc53c8c89972841838d08d",
+      "match": true
+    },
+    "docs/cp12_1_thermal_isolation_audit.md": {
+      "expected": "03ff108082e5e042788a290deed9da2e0915e252b20a271f71f4a603d0806a86",
+      "actual": "03ff108082e5e042788a290deed9da2e0915e252b20a271f71f4a603d0806a86",
+      "match": true
+    },
+    "results/cp12_2_statistical_consistency_audit.json": {
+      "expected": "76e95eef986b136a2929dac17c7bbda7cc0cc73c02ba08c431c5857c28810a37",
+      "actual": "76e95eef986b136a2929dac17c7bbda7cc0cc73c02ba08c431c5857c28810a37",
+      "match": true
+    },
+    "docs/cp12_2_statistical_consistency_audit.md": {
+      "expected": "a242098d673cbfad15d3a70adbf01b015d0b1cf75a32d8b145fe7d6856741f97",
+      "actual": "a242098d673cbfad15d3a70adbf01b015d0b1cf75a32d8b145fe7d6856741f97",
+      "match": true
+    },
+    "experiments/cp01_duffing_weak_form.py": {
+      "expected": "f1f5a7c3baf0f136898ea01481eca9d90abc3c312baf0b2bf8517f37f0f73096",
+      "actual": "f1f5a7c3baf0f136898ea01481eca9d90abc3c312baf0b2bf8517f37f0f73096",
+      "match": true
+    },
+    "experiments/cp02_classical_reference.py": {
+      "expected": "99cb65bf692f5430db09e60a389fba40bc896b68482bc7dd056f599ca7783b3a",
+      "actual": "99cb65bf692f5430db09e60a389fba40bc896b68482bc7dd056f599ca7783b3a",
+      "match": true
+    },
+    "data/multi_instance_cp13/dataset_arrays.npz": {
+      "expected": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "actual": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "match": true
+    },
+    "data/multi_instance_cp13/manifest.json": {
+      "expected": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "actual": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "match": true
+    },
+    "results/cp13_multi_instance_audit.json": {
+      "expected": "7735333c3cb98aceb4a9912fa9145fe2c2d4ffc6059656793c82e601bf45b152",
+      "actual": "7735333c3cb98aceb4a9912fa9145fe2c2d4ffc6059656793c82e601bf45b152",
+      "match": true
+    },
+    "docs/cp13_multi_instance_dataset.md": {
+      "expected": "fae204468db800d0d78cabf2fca6d56be48fbc854f39cd9353810f001af792cb",
+      "actual": "fae204468db800d0d78cabf2fca6d56be48fbc854f39cd9353810f001af792cb",
+      "match": true
+    }
+  },
+  "historical_checkpoint_manifests": {
+    "cp16a": {
+      "manifest": "results/cp16a_plan_a_level_b/cp16a_artifact_checksums.json",
+      "verified": true,
+      "entries": 7
+    },
+    "cp16b": {
+      "manifest": "results/cp16b_plan_a_held_out_inference/cp16b_artifact_checksums.json",
+      "verified": true,
+      "entries": 17
+    },
+    "cp16b_1": {
+      "manifest": "results/cp16b_1_statistical_audit/cp16b_1_artifact_checksums.json",
+      "verified": true,
+      "entries": 16
+    },
+    "cp17": {
+      "manifest": "results/cp17_plan_b_level_a/cp17_artifact_checksums.json",
+      "verified": true,
+      "entries": 18
+    }
+  }
+}

@@ -1,0 +1,667 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_EF_Metric_And_Aggregation_Reconciliation",
+  "per_seed_6750": {
+    "feasible_probability": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "invalid_probability": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "optimal_probability": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "runner_up_probability": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "optimal_conditional_probability": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "runner_up_conditional_probability": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "conditional_expected_cost": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 3.132967136749627e-14,
+      "max_rel_discrepancy": 5.222210260940646e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "conditional_optimality_gap": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 3.132967136749627e-14,
+      "max_rel_discrepancy": 5.24797934138948e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "normalized_conditional_optimality_gap": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 2.220446049250313e-16,
+      "mean_abs_discrepancy": 2.681394201326165e-17,
+      "max_rel_discrepancy": 2.220446049250313e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "unconditional_feasible_sum_objective": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 2.3621137967421857e-14,
+      "max_rel_discrepancy": 6.030144015254383e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "tvd_full_vs_ideal_statevector": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 2.1316282072803006e-14,
+      "mean_abs_discrepancy": 8.49247832551075e-15,
+      "max_rel_discrepancy": 2.1316282072803006e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "tvd_conditional_feasible_vs_ideal_statevector": {
+      "records_audited": 6750,
+      "max_abs_discrepancy": 1.3822276656583199e-14,
+      "mean_abs_discrepancy": 2.2390669565355537e-15,
+      "max_rel_discrepancy": 1.3822276656583199e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    }
+  },
+  "pooled_675": {
+    "feasible_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "invalid_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "optimal_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "runner_up_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "optimal_conditional_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "runner_up_conditional_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "conditional_expected_cost": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 2.932173022903347e-14,
+      "max_rel_discrepancy": 4.548801646328553e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "conditional_optimality_gap": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 2.932173022903347e-14,
+      "max_rel_discrepancy": 4.553666632921056e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "normalized_conditional_optimality_gap": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 1.6653345369377348e-16,
+      "mean_abs_discrepancy": 2.954426826641389e-17,
+      "max_rel_discrepancy": 1.6653345369377348e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "unconditional_feasible_sum_objective": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 2.2737367544323206e-13,
+      "mean_abs_discrepancy": 2.1676158810266686e-14,
+      "max_rel_discrepancy": 4.620016007371351e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "tvd_full_vs_ideal_statevector": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 2.0594637106796654e-14,
+      "mean_abs_discrepancy": 8.950001233958776e-15,
+      "max_rel_discrepancy": 2.0594637106796654e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "tvd_conditional_feasible_vs_ideal_statevector": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 1.3822276656583199e-14,
+      "mean_abs_discrepancy": 2.3516065637983907e-15,
+      "max_rel_discrepancy": 1.3822276656583199e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    }
+  },
+  "per_instance_csv_675": {
+    "pooled_feasible_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_invalid_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_optimal_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_runner_up_probability": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_conditional_expected_cost": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 2.932173022903347e-14,
+      "max_rel_discrepancy": 4.548801646328553e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_conditional_optimality_gap": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 2.932173022903347e-14,
+      "max_rel_discrepancy": 4.553666632921056e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_normalized_conditional_optimality_gap": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 1.6653345369377348e-16,
+      "mean_abs_discrepancy": 2.954426826641389e-17,
+      "max_rel_discrepancy": 1.6653345369377348e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_unconditional_feasible_sum_objective": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 2.2737367544323206e-13,
+      "mean_abs_discrepancy": 2.1676158810266686e-14,
+      "max_rel_discrepancy": 4.620016007371351e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "pooled_tvd_full_vs_ideal_statevector": {
+      "records_audited": 675,
+      "max_abs_discrepancy": 2.0594637106796654e-14,
+      "mean_abs_discrepancy": 8.950001233958776e-15,
+      "max_rel_discrepancy": 2.0594637106796654e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    }
+  },
+  "per_group_csv_225": {
+    "mean_ideal_optimal_probability": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 8.104628079763643e-15,
+      "mean_abs_discrepancy": 7.977805337640771e-16,
+      "max_rel_discrepancy": 8.104628079763643e-15,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_ideal_expected_cost": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 2.9103830456733704e-11,
+      "mean_abs_discrepancy": 5.0761883585437315e-12,
+      "max_rel_discrepancy": 4.383642385985805e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_feasible_probability": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_invalid_probability": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_optimal_probability": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_runner_up_probability": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 0.0,
+      "mean_abs_discrepancy": 0.0,
+      "max_rel_discrepancy": 0.0,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_conditional_expected_cost": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 3.410605131648481e-13,
+      "mean_abs_discrepancy": 1.5856945386379568e-14,
+      "max_rel_discrepancy": 4.449271556516768e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_conditional_optimality_gap": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 4.547473508864641e-13,
+      "mean_abs_discrepancy": 1.9496503177328526e-14,
+      "max_rel_discrepancy": 4.094626969587442e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_normalized_conditional_optimality_gap": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 1.6653345369377348e-16,
+      "mean_abs_discrepancy": 2.0477446898641776e-17,
+      "max_rel_discrepancy": 1.6653345369377348e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_unconditional_feasible_sum_objective": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 3.410605131648481e-13,
+      "mean_abs_discrepancy": 1.660893644839234e-14,
+      "max_rel_discrepancy": 4.079756469292558e-16,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    },
+    "mean_tvd_full_vs_ideal_statevector": {
+      "records_audited": 225,
+      "max_abs_discrepancy": 1.9872992140790302e-14,
+      "mean_abs_discrepancy": 8.951296494154172e-15,
+      "max_rel_discrepancy": 1.9872992140790302e-14,
+      "mismatch_count": 0,
+      "mismatched_samples": [],
+      "passed": true
+    }
+  },
+  "train_vs_held_out_18_strata": {
+    "num_strata": 18,
+    "max_abs_discrepancy": 5.551115123125783e-17,
+    "equal_group_weighting_verified": true,
+    "strata": [
+      {
+        "split": "train",
+        "encoding_name": "one_hot",
+        "depth_p": 0,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.6976074218750001,
+        "equal_group_optimal_prob": 0.02818684895833333,
+        "equal_group_norm_cond_gap": 0.29225019809250974,
+        "instance_mean_opt_cond_prob": 0.04040503021394741,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "train",
+        "encoding_name": "one_hot",
+        "depth_p": 1,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.601728515625,
+        "equal_group_optimal_prob": 0.024065755208333334,
+        "equal_group_norm_cond_gap": 0.2913443368883507,
+        "instance_mean_opt_cond_prob": 0.039994359072865145,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "train",
+        "encoding_name": "one_hot",
+        "depth_p": 2,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.49973524305555556,
+        "equal_group_optimal_prob": 0.02451822916666667,
+        "equal_group_norm_cond_gap": 0.20689623636099577,
+        "instance_mean_opt_cond_prob": 0.04909872098596238,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "train",
+        "encoding_name": "domain_wall",
+        "depth_p": 0,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.866943359375,
+        "equal_group_optimal_prob": 0.034394531250000006,
+        "equal_group_norm_cond_gap": 0.29554835360854503,
+        "instance_mean_opt_cond_prob": 0.03967333145592793,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "train",
+        "encoding_name": "domain_wall",
+        "depth_p": 1,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.7856510416666667,
+        "equal_group_optimal_prob": 0.03091471354166667,
+        "equal_group_norm_cond_gap": 0.2966787941096595,
+        "instance_mean_opt_cond_prob": 0.039349218162422435,
+        "max_abs_diff_vs_cp18": 5.551115123125783e-17
+      },
+      {
+        "split": "train",
+        "encoding_name": "domain_wall",
+        "depth_p": 2,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.5807747395833333,
+        "equal_group_optimal_prob": 0.026845703125000005,
+        "equal_group_norm_cond_gap": 0.21777990999012334,
+        "instance_mean_opt_cond_prob": 0.0461000521658885,
+        "max_abs_diff_vs_cp18": 2.7755575615628914e-17
+      },
+      {
+        "split": "train",
+        "encoding_name": "binary_grover",
+        "depth_p": 0,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.97119140625,
+        "equal_group_optimal_prob": 0.039150390624999996,
+        "equal_group_norm_cond_gap": 0.29727061434736124,
+        "instance_mean_opt_cond_prob": 0.040311714429361496,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "train",
+        "encoding_name": "binary_grover",
+        "depth_p": 1,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.8897699652777777,
+        "equal_group_optimal_prob": 0.03574327256944444,
+        "equal_group_norm_cond_gap": 0.2956686079806605,
+        "instance_mean_opt_cond_prob": 0.04017135788368463,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "train",
+        "encoding_name": "binary_grover",
+        "depth_p": 2,
+        "num_groups": 15,
+        "num_instances": 45,
+        "equal_group_feasible_prob": 0.8736599392361111,
+        "equal_group_optimal_prob": 0.05501410590277778,
+        "equal_group_norm_cond_gap": 0.15195345338473099,
+        "instance_mean_opt_cond_prob": 0.06298927747466963,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "test",
+        "encoding_name": "one_hot",
+        "depth_p": 0,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.6976074218750001,
+        "equal_group_optimal_prob": 0.027788085937500002,
+        "equal_group_norm_cond_gap": 0.2729872062373486,
+        "instance_mean_opt_cond_prob": 0.03983341499265067,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "test",
+        "encoding_name": "one_hot",
+        "depth_p": 1,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.6017236328125,
+        "equal_group_optimal_prob": 0.023872070312499997,
+        "equal_group_norm_cond_gap": 0.2734156702669365,
+        "instance_mean_opt_cond_prob": 0.03967280620888107,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "test",
+        "encoding_name": "one_hot",
+        "depth_p": 2,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.4999788411458333,
+        "equal_group_optimal_prob": 0.012236328125000001,
+        "equal_group_norm_cond_gap": 0.1903633448431566,
+        "instance_mean_opt_cond_prob": 0.0243987437397291,
+        "max_abs_diff_vs_cp18": 2.7755575615628914e-17
+      },
+      {
+        "split": "test",
+        "encoding_name": "domain_wall",
+        "depth_p": 0,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.866943359375,
+        "equal_group_optimal_prob": 0.0349658203125,
+        "equal_group_norm_cond_gap": 0.27626733633847794,
+        "instance_mean_opt_cond_prob": 0.04033230076034921,
+        "max_abs_diff_vs_cp18": 5.551115123125783e-17
+      },
+      {
+        "split": "test",
+        "encoding_name": "domain_wall",
+        "depth_p": 1,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.7856396484375001,
+        "equal_group_optimal_prob": 0.032021484375,
+        "equal_group_norm_cond_gap": 0.2751456092953214,
+        "instance_mean_opt_cond_prob": 0.04075810530080252,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "test",
+        "encoding_name": "domain_wall",
+        "depth_p": 2,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.5845638020833333,
+        "equal_group_optimal_prob": 0.016975911458333333,
+        "equal_group_norm_cond_gap": 0.19171039948210294,
+        "instance_mean_opt_cond_prob": 0.029017327436732458,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "test",
+        "encoding_name": "binary_grover",
+        "depth_p": 0,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.97119140625,
+        "equal_group_optimal_prob": 0.0388720703125,
+        "equal_group_norm_cond_gap": 0.2788400360911175,
+        "instance_mean_opt_cond_prob": 0.040025138260432386,
+        "max_abs_diff_vs_cp18": 0.0
+      },
+      {
+        "split": "test",
+        "encoding_name": "binary_grover",
+        "depth_p": 1,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.8908756510416668,
+        "equal_group_optimal_prob": 0.03552734375,
+        "equal_group_norm_cond_gap": 0.27512801357696787,
+        "instance_mean_opt_cond_prob": 0.03987864262391613,
+        "max_abs_diff_vs_cp18": 5.551115123125783e-17
+      },
+      {
+        "split": "test",
+        "encoding_name": "binary_grover",
+        "depth_p": 2,
+        "num_groups": 10,
+        "num_instances": 30,
+        "equal_group_feasible_prob": 0.8732373046875,
+        "equal_group_optimal_prob": 0.05095052083333333,
+        "equal_group_norm_cond_gap": 0.1310050965801143,
+        "instance_mean_opt_cond_prob": 0.05834956968186797,
+        "max_abs_diff_vs_cp18": 0.0
+      }
+    ]
+  },
+  "pooled_vs_mean_of_seed_estimators_across_675_circuits": {
+    "feasible_probability": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 0.0,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 0.0
+    },
+    "invalid_probability": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 0.0,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 0.0
+    },
+    "optimal_probability": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 0.0,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 0.0
+    },
+    "runner_up_probability": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 0.0,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 0.0
+    },
+    "conditional_expected_cost": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 0.3645812748222852,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 0.03305191115982596
+    },
+    "normalized_conditional_optimality_gap": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 7.779121075079942e-05,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 1.8881523352331017e-05
+    },
+    "unconditional_feasible_sum_objective": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 2.2737367544323206e-13,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 1.9060308886764688e-14
+    },
+    "tvd_full_vs_ideal_statevector": {
+      "max_abs_diff_mean_of_seeds_vs_pooled": 0.01860546874999995,
+      "mean_abs_diff_mean_of_seeds_vs_pooled": 0.004351855877254566
+    }
+  },
+  "estimator_note": "With constant 2,048 shots across all 10 seeds, linear sample proportions (P_feas, P_invalid, P_opt, P_runner_up, unconditional_feasible_sum) coincide identically between pooled counts and arithmetic mean across seeds, whereas nonlinear ratio/L1 metrics (conditional_expected_cost, normalized_conditional_optimality_gap, tvd_full) differ slightly between the pooled estimator and the arithmetic mean of seed-level estimators.",
+  "all_passed": true
+}

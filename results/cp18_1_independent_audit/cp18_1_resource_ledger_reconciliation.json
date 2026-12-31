@@ -1,0 +1,89 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_I_Resource_Ledger_Reconciliation",
+  "cp18_recorded_ledger": {
+    "schema_version": "1.0.0",
+    "checkpoint": "CP-18",
+    "plan_id": "Plan_B_Level_B_Aer_Noise_Evaluation",
+    "cobyla_evaluations": 0,
+    "new_ideal_optimization_runs": 0,
+    "held_out_oracle_optimizations": 0,
+    "statevector_validation_evaluations": 675,
+    "unique_circuits_compiled": 675,
+    "configured_aer_runs": 6750,
+    "executed_aer_runs": 6750,
+    "failed_aer_runs": 0,
+    "authorized_retries": 0,
+    "shots_per_run": 2048,
+    "total_aer_shots": 13824000,
+    "ibm_runtime_calls": 0,
+    "calibration_retrievals": 0,
+    "qpu_jobs_submitted": 0,
+    "qpu_shots": 0,
+    "compilation_and_validation_wall_seconds": 177.6003579999997,
+    "aer_simulation_wall_seconds": 3902.5602619,
+    "metric_reconstruction_wall_seconds": 11.109578799998417,
+    "total_wall_seconds": 4107.469305299999,
+    "worker_processes_used": 8
+  },
+  "cp18_retry_ledger": {
+    "schema_version": "1.0.0",
+    "configured_runs": 6750,
+    "successfully_executed_runs": 6750,
+    "failed_runs_count": 0,
+    "authorized_retries_count": 0,
+    "failed_runs": [],
+    "authorized_retries": [],
+    "retry_policy": "No blind retries; failures halted/recorded cleanly."
+  },
+  "wall_time_reconciliation": {
+    "compilation_and_validation_wall_seconds": 177.6003579999997,
+    "aer_simulation_wall_seconds": 3902.5602619,
+    "metric_reconstruction_wall_seconds": 11.109578799998417,
+    "sum_of_three_reported_stages_seconds": 4091.270198699998,
+    "reported_total_wall_seconds": 4107.469305299999,
+    "exact_gap_seconds": 16.19910660000096,
+    "sum_of_6750_per_seed_worker_seconds": 30976.364102400046,
+    "post_total_wall_json_csv_write_and_process_overhead_seconds_approx": 10.530694700000822,
+    "attribution": "Inspecting src/qaoa_model_selection/simulation/cp18_plan_b_aer.py (lines 315-652) shows total_wall_s = time.perf_counter() - wall_t0 spans TWO uninstrumented interior blocks excluded from comp_t0..comp_elapsed_s, sim_t0..sim_elapsed_s, and recon_t0..recon_elapsed_s: (1) load_and_verify_cp18_inputs(repo_root) between wall_t0 and comp_t0 (loading 75-instance arrays/manifest, verifying upstream SHA-256 digests, and reconstructing the frozen CP-10.3 Aer noise model), and (2) qpy.dump(compiled_circuits_for_qpy) + _file_sha256(qpy_path) writing the 28.82 MB cp18_compiled_circuits_675.qpy between comp_elapsed_s and sim_t0. Individual sub-timers were not logged for those two blocks, so the 16.199107 s split between pre-compilation input/noise setup and QPY disk serialization cannot be subdivided post hoc without fabrication. In addition, JSON/CSV serialization (~86 MB written after line 652) + Python interpreter startup/exit occurred outside total_wall_s (process wall time 1h08m38s = ~4,118 s vs total_wall_seconds = 4,107.47 s)."
+  },
+  "simulator_run_and_shot_reconciliation": [
+    {
+      "execution_category": "Smoke test",
+      "aer_runs": 18,
+      "shots": 2304,
+      "included_in_primary_dataset": false,
+      "note": "9 circuits (cp13_A_A_r0 x 3 enc x 3 depths) x 2 seeds (2000,2001) x 128 shots; write_outputs=False."
+    },
+    {
+      "execution_category": "Primary campaign",
+      "aer_runs": 6750,
+      "shots": 13824000,
+      "included_in_primary_dataset": true,
+      "note": "675 circuits x 10 seeds (2000..2009) x 2,048 shots."
+    },
+    {
+      "execution_category": "Authorized retries",
+      "aer_runs": 0,
+      "shots": 0,
+      "included_in_primary_dataset": false,
+      "note": "Zero failed Aer runs during main campaign."
+    },
+    {
+      "execution_category": "Total actual consumption",
+      "aer_runs": 6768,
+      "shots": 13826304,
+      "included_in_primary_dataset": null,
+      "note": "Exact sum across smoke test + primary campaign + retries (task-2776 failed before Aer with 0 runs)."
+    }
+  ],
+  "prohibited_calls_check": {
+    "cobyla_evaluations": true,
+    "new_ideal_optimization_runs": true,
+    "held_out_oracle_optimizations": true,
+    "ibm_runtime_calls": true,
+    "calibration_retrievals": true,
+    "qpu_jobs_submitted": true,
+    "qpu_shots": true
+  }
+}

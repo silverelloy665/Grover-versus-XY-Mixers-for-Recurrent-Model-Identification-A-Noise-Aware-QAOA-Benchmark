@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_G2_QPY_Circuit_Integrity",
+  "qpy_relpath": "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy",
+  "qpy_sha256_expected": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+  "qpy_sha256_observed": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+  "qpy_sha256_match": true,
+  "total_circuits_in_qpy": 675,
+  "unique_circuits_matched": 675,
+  "duplicate_circuit_names": [],
+  "missing_circuit_ids": [],
+  "extra_circuit_ids": [],
+  "authoritative_layout_10q": [
+    140,
+    141,
+    142,
+    143,
+    144,
+    145,
+    136,
+    123,
+    124,
+    122
+  ],
+  "layout_mismatches_count": 0,
+  "measurement_mapping_mismatches_count": 0,
+  "transpiled_depth_mismatches_vs_manifest": 0,
+  "cz_count_mismatches_vs_manifest": 0,
+  "max_qpy_ideal_leakage_probability": 1.975377819551186e-29,
+  "max_qpy_vs_manifest_ideal_opt_prob_abs_diff": 8.520961713998076e-15,
+  "all_passed": true
+}

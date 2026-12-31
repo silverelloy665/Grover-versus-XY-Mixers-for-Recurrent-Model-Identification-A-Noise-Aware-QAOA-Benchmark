@@ -1,0 +1,190 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_K_Scientific_Claim_Consistency",
+  "held_out_9_rows_verified_from_raw_counts": true,
+  "max_diff_vs_6dp_reported_table": 4.84374999998316e-07,
+  "held_out_table_reconstructed": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "reconstructed_feasibility": 0.6976074218749998,
+      "reconstructed_optimal_probability": 0.027788085937500002,
+      "reconstructed_normalized_conditional_objective": 0.2729872062373486,
+      "reported_6dp": {
+        "feasibility": 0.697607,
+        "optimal_probability": 0.027788,
+        "normalized_conditional_objective": 0.272987
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 4.2187499982304644e-07,
+        "optimal_probability": 8.593750000160383e-08,
+        "normalized_conditional_objective": 2.0623734864333443e-07
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "reconstructed_feasibility": 0.6017236328125002,
+      "reconstructed_optimal_probability": 0.02387207031250001,
+      "reconstructed_normalized_conditional_objective": 0.2734156702669364,
+      "reported_6dp": {
+        "feasibility": 0.601724,
+        "optimal_probability": 0.023872,
+        "normalized_conditional_objective": 0.273416
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 3.671874998500968e-07,
+        "optimal_probability": 7.031250000982814e-08,
+        "normalized_conditional_objective": 3.297330635754214e-07
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "reconstructed_feasibility": 0.49997884114583324,
+      "reconstructed_optimal_probability": 0.012236328125000001,
+      "reconstructed_normalized_conditional_objective": 0.19036334484315662,
+      "reported_6dp": {
+        "feasibility": 0.499979,
+        "optimal_probability": 0.012236,
+        "normalized_conditional_objective": 0.190363
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 1.588541667651988e-07,
+        "optimal_probability": 3.2812500000076184e-07,
+        "normalized_conditional_objective": 3.44843156613317e-07
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "reconstructed_feasibility": 0.866943359375,
+      "reconstructed_optimal_probability": 0.0349658203125,
+      "reconstructed_normalized_conditional_objective": 0.2762673363384779,
+      "reported_6dp": {
+        "feasibility": 0.866943,
+        "optimal_probability": 0.034966,
+        "normalized_conditional_objective": 0.276267
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 3.5937499998084377e-07,
+        "optimal_probability": 1.7968749999736078e-07,
+        "normalized_conditional_objective": 3.3633847790204285e-07
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "reconstructed_feasibility": 0.7856396484375,
+      "reconstructed_optimal_probability": 0.032021484375,
+      "reconstructed_normalized_conditional_objective": 0.2751456092953214,
+      "reported_6dp": {
+        "feasibility": 0.78564,
+        "optimal_probability": 0.032021,
+        "normalized_conditional_objective": 0.275146
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 3.5156250000056843e-07,
+        "optimal_probability": 4.84374999998316e-07,
+        "normalized_conditional_objective": 3.90704678610021e-07
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "reconstructed_feasibility": 0.5845638020833334,
+      "reconstructed_optimal_probability": 0.016975911458333333,
+      "reconstructed_normalized_conditional_objective": 0.19171039948210294,
+      "reported_6dp": {
+        "feasibility": 0.584564,
+        "optimal_probability": 0.016976,
+        "normalized_conditional_objective": 0.19171
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 1.9791666661106433e-07,
+        "optimal_probability": 8.85416666686345e-08,
+        "normalized_conditional_objective": 3.994821029529305e-07
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "reconstructed_feasibility": 0.97119140625,
+      "reconstructed_optimal_probability": 0.0388720703125,
+      "reconstructed_normalized_conditional_objective": 0.2788400360911175,
+      "reported_6dp": {
+        "feasibility": 0.971191,
+        "optimal_probability": 0.038872,
+        "normalized_conditional_objective": 0.27884
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 4.0624999997351807e-07,
+        "optimal_probability": 7.031250000288924e-08,
+        "normalized_conditional_objective": 3.609111753899441e-08
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "reconstructed_feasibility": 0.8908756510416665,
+      "reconstructed_optimal_probability": 0.03552734375,
+      "reconstructed_normalized_conditional_objective": 0.27512801357696776,
+      "reported_6dp": {
+        "feasibility": 0.890876,
+        "optimal_probability": 0.035527,
+        "normalized_conditional_objective": 0.275128
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 3.4895833345149896e-07,
+        "optimal_probability": 3.437499999994764e-07,
+        "normalized_conditional_objective": 1.3576967772266357e-08
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "reconstructed_feasibility": 0.8732373046874999,
+      "reconstructed_optimal_probability": 0.05095052083333332,
+      "reconstructed_normalized_conditional_objective": 0.13100509658011428,
+      "reported_6dp": {
+        "feasibility": 0.873237,
+        "optimal_probability": 0.050951,
+        "normalized_conditional_objective": 0.131005
+      },
+      "abs_diff_vs_6dp_rounding": {
+        "feasibility": 3.0468749989687183e-07,
+        "optimal_probability": 4.791666666850714e-07,
+        "normalized_conditional_objective": 9.658011426716406e-08
+      }
+    }
+  ],
+  "claim_classifications": [
+    {
+      "claim": "All 9 held-out summary metrics in CP-18 match independent raw-count reconstruction to <= 1e-6 (exact agreement after 6-decimal rounding).",
+      "category": "verified_numerical_observation"
+    },
+    {
+      "claim": "Binary Grover-style rank-one projector mixer achieves higher noisy feasibility than domain-wall and one-hot across p=0, 1, 2 (0.873237 vs 0.584564 vs 0.499979 at p=2 held-out), co-varying with lower compiled CZ counts (140 vs 337 vs 284).",
+      "category": "descriptive_comparison"
+    },
+    {
+      "claim": "At p=2, frozen CP-17 policies reduce mean normalized conditional optimality gap vs p=0 and p=1 on both training and held-out splits descriptively.",
+      "category": "descriptive_comparison"
+    },
+    {
+      "claim": "Reduced two-qubit gate exposure under compact binary encoding plausibly reduces decoherence-induced leakage and objective degradation in the frozen Aer noise model.",
+      "category": "interpretation"
+    },
+    {
+      "claim": "Any claim of statistical significance, confidence intervals, Kendall's W concordance, universal mixer superiority, quantum advantage, or actual IBM QPU Plan B superiority without CP-19 inference and hardware validation.",
+      "category": "unsupported_or_overstated_claim"
+    }
+  ],
+  "required_distinctions_enforced": [
+    "Higher feasibility does not automatically imply lower conditional objective (e.g., p=1 binary_grover P_feas=0.890876 vs domain_wall p=2 P_feas=0.584564 while conditional norm gap is 0.275128 vs 0.191710).",
+    "Higher optimal-solution probability does not establish statistical significance without CP-19 paired group-level inference.",
+    "Binary encoding uses a rank-one Grover-style projector mixer, NOT Grover search.",
+    "Aer density-matrix simulation under frozen CP-10.3 calibration is not equivalent to live IBM QPU execution.",
+    "Training (15 groups including D->E, E->D) and held-out (10 groups) partitions represent distinct sequence groups."
+  ]
+}

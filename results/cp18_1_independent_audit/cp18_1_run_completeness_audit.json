@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "audit_id": "Audit_AC_Run_And_Raw_Count_Completeness",
+  "expected_primary_runs": 6750,
+  "actual_raw_run_records": 6750,
+  "missing_run_ids_count": 0,
+  "missing_run_ids": [],
+  "duplicate_run_ids_count": 0,
+  "duplicate_config_seed_pairs_count": 0,
+  "malformed_records_count": 0,
+  "metadata_mismatches_count": 0,
+  "shot_sum_failures_count": 0,
+  "noise_hash_mismatches_count": 0,
+  "expected_pooled_circuits": 675,
+  "stored_pooled_circuits_count": 675,
+  "pooled_shot_sum_failures_count": 0,
+  "pooled_dict_mismatches_count": 0,
+  "max_pooled_normalized_prob_diff": 0.0,
+  "all_passed": true
+}

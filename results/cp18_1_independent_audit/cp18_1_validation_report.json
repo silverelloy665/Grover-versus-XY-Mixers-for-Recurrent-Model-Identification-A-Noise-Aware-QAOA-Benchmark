@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "all_checks_passed": true,
+  "final_classification": "Verified with resource-accounting corrections",
+  "classification_rationale": "All 675 circuits, 6,750 primary Aer runs, 13,824,000 raw counts, 225 sequence-group summaries, 18 train/held-out strata, 6 frozen CP-17 policies, 675 QPY layouts/measurements/statevectors, and CP-10.3 frozen noise-model provenance match CP-18 outputs exactly (zero mismatches; empirical metrics abs discrepancy <= 4.55e-13, QPY ideal expected cost relative discrepancy <= 4.39e-14). Resource accounting is corrected explicitly to reflect the separate pre-campaign 1-instance smoke test (18 Aer runs, 2,304 shots, discarded in memory -> 6,768 actual runs / 13,826,304 actual shots total), the uninstrumented 16.199107 s interior wall-clock difference (input/noise setup + QPY serialization/hash), and intervening preparation commit 26761bb between CP-17.2 and CP-18.",
+  "checks": {
+    "expected_digests_matched": true,
+    "git_ancestry_complete": true,
+    "run_and_raw_count_completeness": true,
+    "per_seed_and_pooled_metrics_reconciled": true,
+    "policies_exact_match_cp17": true,
+    "qpy_circuits_675_verified": true,
+    "noise_model_provenance_verified_offline": true,
+    "smoke_test_accounted": true,
+    "wall_time_16_20s_explained": true,
+    "scientific_claims_verified": true,
+    "historical_artifacts_preserved": true,
+    "confirmatory_inference_executed": false,
+    "aer_or_qpu_executed_in_audit": false
+  },
+  "audit_wall_seconds": 40.019796199994744
+}
