@@ -10,6 +10,7 @@
     "cp21_claim_to_evidence_matrix.json": true,
     "cp21_references.bib": true,
     "cp21_reference_verification.json": true,
+    "cp21_policy_activity_table.json": true,
     "README.md": true,
     "figures/fig2_encoding_mixer_architectures.png": true,
     "figures/fig3_nested_plan_a_plan_b_design.png": true,
@@ -18,9 +19,9 @@
   "claims_summary": {
     "total_claims": 10,
     "status_counts": {
-      "Verified": 4,
-      "Qualified": 5,
-      "Removed": 1
+      "Qualified": 3,
+      "Verified": 5,
+      "Removed": 2
     },
     "missing_evidence_sources": [],
     "unresolved_unsupported_claims": []
@@ -30,8 +31,15 @@
     "verified_count": 27,
     "unverified_count": 0,
     "all_verified_in_bib": true,
-    "no_unverified_in_bib": true
+    "no_unverified_in_bib": true,
+    "xie_2025_pra_verified": true,
+    "choi_2026_qst_verified": true
   },
+  "terminology_summary": {
+    "zero_shot_counts": {},
+    "manuscript_and_supp_zero_shot_free": true
+  },
+  "policy_activity_rows": 12,
   "paired_differences_counts": {
     "plan_a_rows": 30,
     "plan_b_rows": 60
@@ -39,10 +47,10 @@
   "offline_ast_purity": true,
   "pdf_rendered": false,
   "pdf_disclosure": "PDF rendering skipped because no reliable LaTeX/Pandoc PDF toolchain is relied upon without modifying project dependencies; authoritative Markdown and DOCX are provided.",
-  "docx_sha256": "d0fe765706d2d29bff88ea66d2093b79a8f7a06081dcf17eb39833de1155851f",
+  "docx_sha256": "a9165a2fb912254db315b0fd96a1c71da673d2cff4c00296131d65dc7abced8a",
   "figure_sha256": {
     "docs/cp21_manuscript/figures/fig2_encoding_mixer_architectures.png": "afeaf7cb9260ad6958106db9408fa607db4a28fed12bba974d77edce819f0fb9",
-    "docs/cp21_manuscript/figures/fig3_nested_plan_a_plan_b_design.png": "e5caed3ad6e02e5cced6079f9a578d07069b008b62f4b1717048794ee90f0b5e",
+    "docs/cp21_manuscript/figures/fig3_nested_plan_a_plan_b_design.png": "f437df6dcf7ae040ef5c4ed8d01dfcd8b3ccde5689c182ff2e4df1122a6a6c1b",
     "docs/cp21_manuscript/figures/fig7_circuit_complexity_and_noise_ablation.png": "43b24de838e6c4eb69545345fa1f2673bcc73f23a75129f8461fa5cffdaf9c24"
   }
 }

@@ -23,12 +23,17 @@ def test_cp21_all_deliverables_and_audit_pass() -> None:
     audit = audit_cp21_manuscript_deliverables(REPO_ROOT)
     assert audit["all_passed"] is True
     assert all(audit["files_present"].values())
+    assert audit["claims_summary"]["total_claims"] == 10
     assert audit["claims_summary"]["missing_evidence_sources"] == []
     assert audit["claims_summary"]["unresolved_unsupported_claims"] == []
     assert audit["references_summary"]["verified_count"] == 27
     assert audit["references_summary"]["unverified_count"] == 0
     assert audit["references_summary"]["all_verified_in_bib"] is True
     assert audit["references_summary"]["no_unverified_in_bib"] is True
+    assert audit["references_summary"]["xie_2025_pra_verified"] is True
+    assert audit["references_summary"]["choi_2026_qst_verified"] is True
+    assert audit["terminology_summary"]["manuscript_and_supp_zero_shot_free"] is True
+    assert audit["policy_activity_rows"] == 12
     assert audit["paired_differences_counts"] == {"plan_a_rows": 30, "plan_b_rows": 60}
     assert audit["offline_ast_purity"] is True
 
@@ -77,9 +82,49 @@ def test_cp21_manuscript_terminology_and_no_pooling_guards() -> None:
     assert "A->D" in ms_text or "39/45" in ms_text
     assert "## 12. Plan A Results" in ms_text
     assert "## 13. Plan B Results" in ms_text
+    assert "## 14. Statistical Analysis and Degenerate-Policy Audit" in ms_text
     assert "## 17. Limitations and Threats to Validity" in ms_text
+    assert "10.1088/2058-9565/aebe5e" in ms_text
+    assert "10.1103/PhysRevA.111.012401" in ms_text
+    assert "frozen-policy held-out evaluation without per-instance reoptimization" in ms_text
+    assert "zero-shot" not in ms_text.lower()
+    supp_text = (CP21_DIR / "cp21_supplementary_material.md").read_text(encoding="utf-8")
+    assert "zero-shot" not in supp_text.lower()
     assert "Major Concerns" in rev_text
     assert "Minor Concerns" in rev_text
+
+
+def test_cp21_policy_activity_and_docx_sync() -> None:
+    """Verify policy physical-angle audit table (12 policies) and rendered DOCX match Markdown."""
+    import docx
+
+    activity = json.loads((CP21_DIR / "cp21_policy_activity_table.json").read_text(encoding="utf-8"))
+    rows = activity["policies"]
+    assert len(rows) == 12
+
+    p1_rows = [r for r in rows if r["nominal_depth_p"] == 1]
+    assert len(p1_rows) == 6
+    assert all(r["active_mixer_layers"] == 0 for r in p1_rows)
+    assert all(r["effective_unitary_cost_layers"] == 1 for r in p1_rows)
+    dw_p1_rows = [r for r in p1_rows if r["encoding_name"] == "domain_wall"]
+    assert all(r["layer_gate_counts"][0]["mixer_gates"] == 0 for r in dw_p1_rows)
+
+    bg_p2_rows = [r for r in rows if r["encoding_name"] == "binary_grover" and r["nominal_depth_p"] == 2]
+    assert len(bg_p2_rows) == 2
+    for row in bg_p2_rows:
+        assert row["normalized_gammas"][1] == 0.0
+        assert row["anchor_bd_physical_gammas"][1] == 0.0
+        assert row["layer_gate_counts"][1]["cost_gates"] == 0
+        assert row["active_cost_layers"] == 1
+        assert row["active_mixer_layers"] == 2
+        assert row["effective_unitary_cost_layers"] == 1
+
+    document = docx.Document(str(CP21_DIR / "cp21_full_manuscript.docx"))
+    docx_text = "\n".join(p.text for p in document.paragraphs)
+    assert "A Noise-Aware Comparison of Feasible-Subspace QAOA Mixers" in docx_text
+    assert "14. Statistical Analysis and Degenerate-Policy Audit" in docx_text
+    assert "10.1088/2058-9565/aebe5e" in docx_text
+    assert "zero-shot" not in docx_text.lower()
 
 
 @pytest.mark.parametrize(

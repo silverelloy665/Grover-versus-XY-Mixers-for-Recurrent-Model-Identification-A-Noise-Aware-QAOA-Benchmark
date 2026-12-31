@@ -1,4 +1,4 @@
-# CP-21 Independent Reviewer-Style Assessment
+# CP-21 Independent Reviewer-Style Assessment (Updated CP-21.1 Audit)
 
 *(Self-directed skeptical pre-submission audit. This document represents an internal critical evaluation and does NOT constitute external peer review or publication acceptance.)*
 
@@ -6,66 +6,55 @@
 
 ## 1. Overall Editorial Summary
 
-This manuscript presents a carefully engineered, computationally reproducible, and unusually transparent empirical comparison of three constraint-preserving QAOA architectures (`one_hot` XY, `domain_wall` conditional-`RX`, and `binary_grover` rank-one projector) on a synthetic two-window ($L=2$), five-model ($M=5$) switching-Duffing model-selection task under frozen `ibm_fez` calibration-derived density-matrix noise. The statistical discipline—respecting sequence-group clustering, enforcing Holm–Bonferroni correction, keeping nested Plan A (`df=4`) and Plan B (`df=9`) cohorts strictly unpooled, demoting exploratory `p=0` contrasts, and pairing observational CZ correlations with isolated `SuperOp` channel ablations—substantially exceeds typical NISQ benchmarking standards.
+This manuscript presents a carefully engineered, computationally reproducible, and unusually transparent empirical comparison of three constraint-preserving QAOA architectures (`one_hot` XY, `domain_wall` conditional-`RX`, and `binary_grover` symmetric rank-one projector) on a synthetic two-window ($L=2$), five-model ($M=5$) switching-Duffing model-selection task under frozen `ibm_fez` calibration-derived density-matrix noise. The **CP-21.1** revision resolved five critical scholarly and terminological weaknesses present in the initial draft: (1) updating **Choi, Lee, and Ryu (`2026`)** to its published journal record (*Quantum Sci. Technol.* `11(4), 0450e4`, `DOI:10.1088/2058-9565/aebe5e`) with an explicit mathematical comparison against its subsystem-local Grover mixers, and updating **Xie et al. (`2025`)** to *Phys. Rev. A* `111, 012401` (`DOI:10.1103/PhysRevA.111.012401`); (2) narrowing the novelty claim strictly to a controlled empirical benchmark rather than generic Grover-vs-XY novelty; (3) mathematically auditing `p=1` mixer-angle collapse and `p=2` binary cost-angle collapse ($\tilde{\gamma}_2 = 0$, effective unitary depth $p_{\mathrm{eff}} = 1$); (4) replacing unqualified transfer terminology with *"frozen-policy held-out evaluation without per-instance reoptimization"*; and (5) explicitly separating controlled experimental dimensions from differing architectural/compiled resources.
 
-However, from the standpoint of a demanding referee at *Physical Review A*, *Quantum*, *Quantum Science and Technology*, or *IEEE Transactions on Quantum Engineering*, several structural limitations govern suitability for publication and must be weighed candidly before submission.
+However, from the standpoint of a demanding referee at *Physical Review A*, *Quantum*, *Quantum Science and Technology*, or *IEEE Transactions on Quantum Engineering*, major experimental and structural barriers still preclude immediate journal submission.
 
 ---
 
 ## 2. Criterion-by-Criterion Assessment
 
 ### A. Novelty
-- **Assessment**: Moderate, application-and-benchmarking-focused novelty rather than algorithmic or theoretical novelty.
-- **Strengths**: The manuscript explicitly cites foundational prior art (`Wang et al. 2020`, `Chancellor 2019`, `Bärtschi & Eidenbenz 2020`, `Choi et al. 2026`, `Messenger & Bortz 2021`) and abandons the misleading *"Grover versus XY"* framing in favor of *"rank-one Grover-style projector mixer"*.
-- **Critique**: Individual encodings, mixers, weak-form Duffing projections, and Bellman DP are all known prior art; tensor-product local rank-one projector mixers versus partitioned XY mixers are already explored in recent work (`Choi et al. 2026`, `arXiv:2606.11530`). Thus, novelty rests purely on the controlled heavy-hex noise benchmark combining all three encodings (`10Q`, `8Q`, `6Q`), zero-shot parameter transfer, and channel-isolated noise diagnostics on a nonlinear dynamical selection objective.
+- **Assessment**: Narrow, defensible **benchmarking** novelty; zero algorithmic or theoretical novelty.
+- **Strengths**: Explicitly disclaims novelty for comparing Grover-style vs XY mixers in light of Choi et al. (`2026`, *Quantum Sci. Technol.* `11, 0450e4`) and Bärtschi & Eidenbenz (`2020`), citing Xie et al. (`2025`, *Phys. Rev. A* `111, 012401`) on analytical `GM-QAOA` depth bounds.
+- **Critique**: Individual encodings, mixers, local projector factorizations, weak-form ODE residuals, and Bellman DP are all known prior art; the project's contribution rests solely on its controlled 3-way `ibm_fez` calibration-noise comparison on `L=2, M=5` switching-Duffing selection.
 
 ### B. Mathematical Correctness
 - **Assessment**: High.
-- **Strengths**: Exact weak-form integral residuals, Bellman DP $O(LM^2)$ optimality, explicit little-endian wire bookkeeping, global-phase offset tracking, and accurate distinction between first-order product formulas (`one_hot`, `domain_wall`, `trotter_steps=1`) and exact per-window rank-one exponentiation (`binary_grover`).
-- **Minor Point**: Comparing `trotter_steps=1` product-formula path mixers against an exact rank-one projector implicitly mixes **structural encoding effects** with **Trotter discretization error** in noiseless expressivity (`CP-05`), although under `ibm_fez` hardware noise larger `trotter_steps` would only inflate CZ count further.
+- **Strengths**: Exact weak-form integral residuals, Bellman DP $O(LM^2)$ optimality, accurate distinction between `trotter_steps=1` product formulas (`one_hot`, `domain_wall`) vs exact symmetric per-window rank-one exponentiation (`binary_grover`), exact contrast vs Choi et al.'s independent $\beta^{(j)}$, and exact algebraic explanation of $p=1$ (`U_M(0)=I`, $U_C(\gamma_1)$ active) and binary $p=2$ ($\gamma_2=0 \implies U_M(\beta_1+\beta_2)U_C(\gamma_1)$, $p_{\mathrm{eff}}=1$).
+- **Minor Point**: Comparing `trotter_steps=1` path mixers against an exact projector mixes encoding geometry with Trotter discretization, though larger `trotter_steps` would worsen NISQ CZ counts further.
 
 ### C. Experimental Design
-- **Assessment**: Strong within a small fixed benchmark; structurally limited in problem scale.
-- **Strengths**: Zero held-out leakage in H6 selection; frozen parameter transfer; deterministic layout selection (`[140..122]`).
-- **Major Structural Critique**: (1) All experiments fix `M=5, L=2` (`25` states), which is trivial classically and too small to observe asymptotic scaling where `binary_grover`'s general `StatePreparation` unitary $U$ may become expensive relative to local XY swaps (`M >= 16`). (2) `p=1` H6 selection collapsed to $\tilde{\beta}_1 \approx 0$ across every encoding, meaning `p=1` tests primarily passive state preservation of $|\psi_0\rangle$ under `U_C(\gamma_1)` rather than active mixing. (3) The frozen Plan B `binary_grover` $p=2$ policy selected $\tilde{\gamma}_2 = 0$, skipping half of the cost-layer CZ gates (`140` vs `208` CZ) — a legitimate optimizer exploit that partially favors binary `p=2` depth. (4) Both classical failure groups (`D->E`, `E->D`) lie exclusively in training, leaving out-of-sample hard-regime recovery untested.
+- **Assessment**: Rigorous within fixed `(M=5, L=2)` bounds; structurally narrow in scale and active circuit depth.
+- **Major Structural Critique**: (1) All runs use `M=5, L=2` (`25` states), trivial classically and too small to observe the crossover where dense `StatePreparation` $U$ loses its CZ advantage over local Dicke/domain-wall circuits (`M >= 16`). (2) Every encoding collapses at `p=1` ($\tilde{\beta}_1 \le 3.34\times 10^{-18}$), and `binary_grover` collapses $\tilde{\gamma}_2 = 0.0$ at nominal $p=2$ (`p_eff = 1` unitary expressivity, `140` vs `208` CZ), so binary superiority at $p=2$ relies partially on skipping half the cost layer. (3) Both classical failure groups (`D->E`, `E->D`) sit exclusively inside training.
 
 ### D. Statistical Validity
-- **Assessment**: Sound and transparent, with careful qualification required for sample size and precision.
-- **Strengths**: Sequence-group aggregation removes `3x` realization and `10x` seed pseudoreplication; `B=2,000` cluster bootstraps and Holm adjustment across all 6 contrasts match exactly.
-- **Major Critique**: Plan A (`df=4`) and Plan B (`df=9`) are small nested cohorts. While $t$-statistics up to `-3370.45` are mathematically genuine consequences of uniform circuit skeletons giving cross-group $\mathrm{SD} \sim 1.7\times 10^{-4}$, referees will rightly note that $n=10$ fixed switching-Duffing pairs from one synthetic parameter template cannot support universal claims beyond the tested distribution.
+- **Assessment**: Sound and transparent (`df=4` Plan A, `df=9` Plan B kept nested and unpooled; 6-test Holm control; `B=2,000` bootstrap; exploratory `p=0`/H3/H4 demoted). Large $|t|$ (`<= -3370.45`) is properly explained as tiny cross-group variance under shared `p=1` skeletons rather than universal hardware effect size.
 
 ### E. Reproducibility
-- **Assessment**: Exceptional. Frozen QPY archives, SHA-256 calibration snapshots, raw shot dictionaries, from-scratch audit scripts, and machine-readable claim registers leave virtually zero computational opacity.
+- **Assessment**: Exceptional (`27/27` verified refs, frozen QPYs, SHA-256 calibration & policy-activity manifests, exact paired diffs).
 
 ### F. Hardware Claims
-- **Assessment**: Appropriately bounded in the revised text, but empirically sparse for hardware-first venues.
-- **Critique**: Only a single 18,432-shot `B->D` pilot (`dcjahae3bgfs73doqkgg`, `8` QPU seconds) ran on physical `ibm_fez` hardware. Furthermore, `domain_wall` degraded far worse on real hardware (`0.3223` vs `0.5731` matched Aer at `p=2`), leaving open hardware crosstalk/multi-controlled gate vulnerabilities that Aer density-matrix simulations did not capture, and zero error mitigation (dynamical decoupling or Pauli twirling) was tested.
+- **Assessment**: Scoped accurately (one single-instance `18,432`-shot `B->D` job on `ibm_fez`), though too sparse to support multi-instance hardware claims or explain hardware-only `domain_wall` degradation without error-mitigation ablations.
 
-### G. Presentation
-- **Assessment**: Clear, concise, well-organized (21 sections), consistent symbol table, zero promotional hyperbole, and 8 cleanly formatted figures.
-
-### H. Publication Readiness
-- **Barrier to Peer-Reviewed Journal Submission**: Small problem size (`M=5, L=2`), single-job hardware evidence, absence of larger-`M` scaling cross-over experiments, and `p=1` mixer-angle collapse.
+### G. Presentation & H. Publication Readiness
+- **Assessment**: Well-structured and candid; ready for internal/supervisor review, while larger-`(M, L)` scaling and expanded hardware data remain the key gaps before journal submission.
 
 ---
 
 ## 3. Categorized Findings & Actionable Revisions
 
-### Major Concerns (Before External Journal Submission)
-1. **Single problem scale (`M=5, L=2`)**: Without `M in {8, 12, 16}` or `L >= 3` resource/noise scaling (even via transpilation + tensor-product/noisy simulation benchmarks), reviewers can argue that the `6Q` binary preparation unitary wins merely because `M=5` (`3` qubits) has tiny $U$ decomposition cost.
-2. **Sparse physical QPU validation**: One `2,048`-shot-per-circuit job on `B->D` cannot substantiate multi-instance QPU generalization across heterogeneous `R_C` regimes or assess stability across calibration cycles.
-3. **Exploratory `H3` vs. `p=1` collapse**: At `p=1`, all encodings froze at $\tilde{\beta}_1 \approx 0$, so genuine mixer dynamics under noise are only probed at `p=2`—where `binary_grover` simultaneously skipped layer-2 cost unitaries ($\tilde{\gamma}_2 = 0$).
+### Major Concerns (Remaining Before External Journal Submission)
+1. **Single tiny problem scale (`M=5, L=2`)**: Without $M \in \{8, 12, 16\}$ or $L \ge 3$ resource/noise scaling, referees can rightly note that `3`-qubit `StatePreparation` avoids the exponential scaling bottleneck of general projector mixers.
+2. **Degenerate `p=1` and binary `p=2` policies ($\tilde{\gamma}_2=0.0$)**: Nominal `p=2` binary achieves `140` CZ only by zeroing layer-2 cost (`p_eff=1` unitary depth); a fair active-2-layer comparison or constrained depth-$p=2$ sweep (`gamma_l >= eps`) would clarify whether `binary_grover` still leads when both cost layers remain active (as seen in `CP-10` where `208` CZ yielded `0.7563` QPU feasibility).
+3. **Sparse physical QPU validation**: One `B->D` job (`dcjahae3bgfs73doqkgg`, `8` QPU s) cannot replace a multi-instance QPU campaign with Pauli twirling or dynamical decoupling ablations.
+4. **`D->E`/`E->D` absent from held-out**: Hard regime transitions remain untested out-of-sample.
 
 ### Minor Concerns
-1. Ensure Section 6 explicitly notes that larger `trotter_steps >= 2` would resolve XY/domain-wall Trotter error only at linearly higher CZ cost under NISQ noise.
-2. Verify all tables report uniform decimal precision (`4` decimal places in main prose/tables alongside full precision in supplementary CSV/JSONs).
-3. Include an explicit scaling plot or discussion bounding `StatePreparation` CX/CZ scaling ($O(2^n)$ vs Dicke $O(M)$) as $M$ increases.
-
-### Claims Removed or Strictly Qualified
-- **Removed**: "Grover search versus XY mixers", "quantum advantage over classical solvers", "15 independent held-out groups", "universal superiority of binary Grover mixers", and confirmatory `p`-values for `p=0`, `P*`, `H3`, and `H4` comparisons.
-- **Strictly Qualified**: All Plan A/Plan B H2 conclusions bounded to tested synthetic Duffing distributions, frozen policies, layout `[140..122]`, and CP-10.3 Aer noise; `r = -0.8869` flagged as observational across strata; `ibm_fez` QPU pilot scoped strictly to one `B->D` job.
+1. Verify any subsequent TeX/journal typesetting keeps identical Section 1–20 numbering and symbol consistency.
+2. Note in future multi-$M$ studies whether structured sparse Dicke/prefix prep replaces generic `StatePreparation`.
 
 ### Recommended Additional Research Before Target Journal Submission
-1. Add a **resource-scaling experiment across $M \in \{5, 8, 12, 16\}$ and $L \in \{2, 3, 4\}$** (at minimum via transpiled CZ/depth/noise-survival scaling without new QPU runs) to locate the crossover point where compact binary `StatePreparation` ceases to beat linear Dicke + XY / domain-wall mixers.
-2. Execute a **multi-instance `ibm_fez` Level C QPU campaign** covering representative low-`R_C` and high-`R_C` held-out sequence groups with Pauli twirling and dynamical decoupling ablations.
-3. Construct an **out-of-sample hard-transition benchmark** containing unseen high-stiffness switching pairs analogous to `D->E` and `E->D`.
+1. Add **compiled CZ/depth and noise-survival scaling across $M \in \{5, 8, 12, 16\}$ and $L \in \{2, 3, 4\}$** to map the crossover against Choi et al. (2026) and Xie et al. (2025).
+2. Execute a **multi-instance `ibm_fez` Level C QPU campaign** with randomized error mitigation (`DD`, Pauli twirling) across representative low- and high-$R_C$ held-out groups.
+3. Evaluate **non-degenerate $p \ge 2$ parameter regimes** (or structured warm-starts) and an **out-of-sample hard-transition split** containing `D->E`/`E->D` analogs.

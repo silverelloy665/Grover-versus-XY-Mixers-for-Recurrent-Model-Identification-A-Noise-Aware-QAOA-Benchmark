@@ -13,7 +13,7 @@
 
 ## S2. Encoding Conventions, Mixer Hamiltonians & Circuit Construction Details
 
-Qiskit orders register wires in **little-endian** (`w[0]` is least-significant bit of a codeword), whereas codewords below are written MSB-first (`b_{n-1}...b_0`, so logical left-most bit `j=0` sits on wire `w[n-1]`):
+This comparison evaluates three **architecturally distinct** feasible-subspace encodings (`one_hot`: `10` qubits, `domain_wall`: `8` qubits, `binary_grover`: `6` qubits) using a shared problem instance, shared `ibm_fez` calibration snapshot, fixed transpiler settings (`optimization_level=1`, `seed_transpiler=42`), fixed shot budget (`2,048` shots/circuit), and shared training/held-out instance partitions—without attempting to equalize qubit count, compiled CZ count, or physical depth across architectures. Qiskit orders register wires in **little-endian** (`w[0]` is least-significant bit of a codeword), whereas codewords below are written MSB-first (`b_{n-1}...b_0`, so logical left-most bit `j=0` sits on wire `w[n-1]`):
 
 | Encoding | Qubits / Window ($n$) | Total Qubits ($L=2$) | Codewords `A, B, C, D, E` (MSB-first) | Invalid States | Local Spectral Width $\Delta_{\mathrm{local}}$ | Total Width $\Delta_{\mathrm{total}}$ |
 |---|---:|---:|---|---:|---:|---:|
@@ -29,7 +29,7 @@ Qiskit orders register wires in **little-endian** (`w[0]` is least-significant b
 - **Mixers (`CP-05`, `mixers.py`)**:
   - `one_hot`: Nearest-neighbor XY path Hamiltonian implemented via **first-order even–odd product formula** (`trotter_steps=1`) with `XXPlusYYGate(2*beta)` on pairs `(0,1),(2,3)` then `(1,2),(3,4)` per window.
   - `domain_wall`: Adjacent path transitions implemented via **first-order even–odd product formula** (`trotter_steps=1`) using 1-controlled `RX(2*beta)` at endpoints `(0,1),(3,4)` and `X`-conjugated 2-controlled `mcrx(2*beta)` on `(1,2),(2,3)`.
-  - `binary_grover`: Exact per-window **rank-one Grover-style projector mixer** $U e^{-i\beta |000\rangle\langle 000|} U^\dagger$ implemented via $U^\dagger \rightarrow X^{\otimes 3} \rightarrow \mathrm{mcphase}(-\beta) \rightarrow X^{\otimes 3} \rightarrow U$ (zero Trotter approximation error; strictly distinct from Grover amplitude amplification).
+  - `binary_grover`: Exact per-window **rank-one Grover-style projector mixer** $U e^{-i\beta |000\rangle\langle 000|} U^\dagger$ implemented via $U^\dagger \rightarrow X^{\otimes 3} \rightarrow \mathrm{mcphase}(-\beta) \rightarrow X^{\otimes 3} \rightarrow U$ (zero Trotter approximation error; strictly distinct from Grover amplitude amplification, and distinct from **Choi, Lee, & Ryu (2026)** [`DOI:10.1088/2058-9565/aebe5e`, `arXiv:2606.11530`] because both windows share one scalar angle $\beta_l = \tilde{\beta}_l/2.0$ rather than independent subsystem angles $\beta^{(1)}, \beta^{(2)}$; sampled with at best quadratic enhancement bound per **Xie et al. (2025)** [`Phys. Rev. A 111, 012401`, `DOI:10.1103/PhysRevA.111.012401`, `arXiv:2405.03173`]).
 
 ---
 
@@ -52,7 +52,16 @@ Fixed COBYLA bounds $(\tilde{\boldsymbol{\gamma}}, \tilde{\boldsymbol{\beta}}) \
 | Plan B (`CP-17`) | `binary_grover_p1` | `binary_grover_p1_cand_01_cp13_A_A_r0` | instance | `[5.783185307179586]` | `[3.3443599229673008e-18]` | `0.296289` | `0.040000` |
 | Plan B (`CP-17`) | `binary_grover_p2` | `binary_grover_p2_cand_07_cp13_A_C_r0` | instance | `[1.3503883193854387, 0.0]` | `[4.634759958772582, 5.542886206601758]` | `0.119110` | `0.067752` |
 
-*(Full 16-digit floating-point Plan A centroids reside in [`results/cp15_plan_a_level_a/cp15_selected_shared_policies.json`](../../results/cp15_plan_a_level_a/cp15_selected_shared_policies.json).)*
+*(Full 16-digit floating-point Plan A centroids reside in [`results/cp15_plan_a_level_a/cp15_selected_shared_policies.json`](../../results/cp15_plan_a_level_a/cp15_selected_shared_policies.json). Complete per-policy physical angles and layer gate counts reside in [`cp21_policy_activity_table.json`](cp21_policy_activity_table.json).)*
+
+### S3b. Frozen Policy Physical Angles & Degenerate Layer Activity (`B->D` Anchor, $R_C = 36.43868003116026$)
+
+Using `normalized_to_circuit_angles()` ($\gamma_l = \tilde{\gamma}_l / R_C$ where $R_C = \max C - \min C$, and $\beta_l = \tilde{\beta}_l / \Delta_{\mathrm{total}}$ with $\Delta_{\mathrm{total}} = 4\sqrt{3}$ for XY/domain-wall and $2.0$ for binary):
+
+1. **All six $p=1$ frozen policies collapse onto non-mixing diagonal evolution ($U_M(\beta_1) \approx I$)**:
+   Because $\langle \psi_0 | H_C | \psi_0 \rangle = J_{\mathrm{unif}}$ commutes diagonally with Z-basis measurements, small COBYLA steps at $p=1$ either hit exact `0.0` (`domain_wall`: $\tilde{\beta}_1 = 0.0 \implies$ `0` mixer gates emitted, `layer_gate_counts=[(20, 0)]`, `120` CZ) or tiny positive boundary residuals (`one_hot`: $\tilde{\beta}_1 \approx 1.28\times 10^{-20}$, $\beta_1 \approx 1.85\times 10^{-21}$, `layer_gate_counts=[(15, 8)]`, `197` CZ; `binary_grover`: $\tilde{\beta}_1 \approx 3.34\times 10^{-18}$, $\beta_1 \approx 1.67\times 10^{-18}$, `layer_gate_counts=[(21, 18)]`, `108` CZ). Since `mixers.py` skips gate emission only on strict `beta == 0.0`, `one_hot` and `binary_grover` execute full noisy mixer gates physically while remaining unitarily indistinguishable from $p=0$ ($P^\star_{\mathrm{ideal}} = 0.040000$).
+2. **Plan A & Plan B `binary_grover` $p=2$ collapse onto effective unitary depth $p_{\mathrm{eff}} = 1$ ($\tilde{\gamma}_2 = 0.0$ exact)**:
+   Both `binary_grover_p2_cand_05_cp13_D_B_r1` (Plan A: $\tilde{\gamma}=[2.401554, 0.0]$, $\tilde{\beta}=[5.785348, 4.218443]$) and `binary_grover_p2_cand_07_cp13_A_C_r0` (Plan B: $\tilde{\gamma}=[1.3503883193854387, 0.0]$, $\tilde{\beta}=[4.634759958772582, 5.542886206601758]$, physical $\gamma=[0.03705919968096167, 0.0]$, $\beta=[2.317379979386291, 2.771443103300879]$) select exact $\gamma_2 = 0.0$. Because $U_C(0) = I$ emits `0` layer-2 cost gates (`layer_gate_counts=[(21, 18), (0, 18)]`), the two exact rank-one projector mixers commute and combine unitarily into $U_M(\beta_1 + \beta_2) U_C(\gamma_1) |\psi_0\rangle$ while still compiling two physical mixer blocks (`140` CZ vs `208` CZ when $\gamma_2 \neq 0$, `p_eff = 1`). Plan A and Plan B `one_hot_p2` (`[(15,8),(15,8)]`) and `domain_wall_p2` (`[(20,20),(20,20)]`) remain fully non-degenerate ($p_{\mathrm{eff}} = 2$).
 
 ---
 

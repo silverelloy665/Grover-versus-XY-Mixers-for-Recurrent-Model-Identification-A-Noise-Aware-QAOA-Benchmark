@@ -9,6 +9,7 @@ from pathlib import Path
 from qaoa_model_selection.simulation.cp21_manuscript_tools import (
     CP21_DIR_REL,
     audit_cp21_manuscript_deliverables,
+    extract_frozen_policy_activity_table,
     extract_group_paired_differences,
     generate_cp21_figures,
     render_markdown_to_docx,
@@ -31,8 +32,13 @@ def main() -> None:
 
     fig_hashes = generate_cp21_figures(repo_root)
     diffs = extract_group_paired_differences(repo_root)
+    policy_tbl = extract_frozen_policy_activity_table(repo_root)
     (cp21_dir / "cp21_group_paired_differences.json").write_text(
         json.dumps(diffs, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    (cp21_dir / "cp21_policy_activity_table.json").write_text(
+        json.dumps(policy_tbl, indent=2) + "\n",
         encoding="utf-8",
     )
 

@@ -27,6 +27,18 @@ import numpy as np
 from docx import Document
 from docx.shared import Inches, Pt
 
+from qaoa_model_selection.circuits.qaoa import build_qaoa_circuit
+from qaoa_model_selection.encodings import (
+    BinaryGroverEncoding,
+    DomainWallEncoding,
+    OneHotEncoding,
+)
+from qaoa_model_selection.optimisation.qaoa_optimizer import (
+    compute_cost_normalization,
+    mixer_spectral_width,
+    normalized_to_circuit_angles,
+)
+
 CP21_DIR_REL = "docs/cp21_manuscript"
 CP21_FIGURES_DIR_REL = "docs/cp21_manuscript/figures"
 
@@ -267,7 +279,7 @@ def generate_cp21_figures(repo_root: Path) -> dict[str, str]:
     )
     axes[1].text(0.08, 0.84, steps_txt, ha="left", va="top", fontsize=8.3, color="#17202a")
     axes[1].set_title("Protocol Separation & Inference Controls", fontsize=10.5, fontweight="bold")
-    fig.suptitle("Experimental Design: Plan A vs. Plan B Nested Splits and Zero-Shot Transfer Controls", fontsize=11.5, fontweight="bold")
+    fig.suptitle("Experimental Design: Plan A vs. Plan B Nested Splits and Frozen-Policy Controls", fontsize=11.5, fontweight="bold")
     fig.tight_layout()
     p_fig3 = fig_dir / "fig3_nested_plan_a_plan_b_design.png"
     fig.savefig(p_fig3, dpi=300)
@@ -430,10 +442,80 @@ def render_markdown_to_docx(md_path: Path, docx_path: Path, repo_root: Path) -> 
     return file_sha256(docx_path)
 
 
+def extract_frozen_policy_activity_table(repo_root: Path) -> dict[str, Any]:
+    """Compute exact normalized/physical angles and per-layer gate activity for all 12 frozen policies."""
+    m13 = json.loads((repo_root / "data/multi_instance_cp13/manifest.json").read_text(encoding="utf-8"))
+    npz = np.load(repo_root / "data/multi_instance_cp13/dataset_arrays.npz")
+    raw_costs = npz["raw_costs"]
+    bd_idx = next(idx for idx, item in enumerate(m13["instances"]) if item["instance_id"] == "cp13_B_D_r0")
+    bd_rc = float(compute_cost_normalization(raw_costs[bd_idx], 0.05).cost_range)
+
+    encs = {
+        "one_hot": OneHotEncoding(),
+        "domain_wall": DomainWallEncoding(),
+        "binary_grover": BinaryGroverEncoding(),
+    }
+    rows: list[dict[str, Any]] = []
+    for plan_name, rel_path in (
+        ("Plan A (CP-15)", "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json"),
+        ("Plan B (CP-17)", "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json"),
+    ):
+        pol_data = json.loads((repo_root / rel_path).read_text(encoding="utf-8"))
+        for p in pol_data["selected_policies"]:
+            ek = str(p["encoding_name"])
+            dp = int(p["depth_p"])
+            g_norm = [float(v) for v in p["selected_normalized_gammas"]]
+            b_norm = [float(v) for v in p["selected_normalized_betas"]]
+            loc_w, tot_w = mixer_spectral_width(encs[ek], num_windows=2)
+            g_phys, b_phys = normalized_to_circuit_angles(g_norm, b_norm, bd_rc, tot_w)
+            art = build_qaoa_circuit(encs[ek], raw_costs[bd_idx], 0.05, g_phys, b_phys, trotter_steps=1)
+            layer_gates = [
+                {"layer": idx + 1, "cost_gates": la[0].circuit.size(), "mixer_gates": la[1].circuit.size()}
+                for idx, la in enumerate(art.layer_artifacts)
+            ]
+            active_cost = sum(1 for gp in g_phys if abs(gp) > 1e-12)
+            active_mixer = sum(1 for bp in b_phys if abs(bp) > 1e-12)
+            if dp == 1 and active_mixer == 0:
+                interp = (
+                    "p=1 mixer collapses (beta~0 -> U_M(beta)~I); cost layer U_C(gamma_1) stays physically active "
+                    "(emitted gates add hardware/Aer noise) but commutes with Z measurement so ideal P(x)=1/25."
+                )
+            elif dp == 2 and active_cost == 1 and active_mixer == 2 and ek == "binary_grover":
+                interp = (
+                    "Layer-2 cost angle gamma_2=0.0 exactly (U_C(0)=I skipped, 0 gates); both exact rank-one "
+                    "mixers commute and compose unitarily to U_M(beta_1+beta_2) U_C(gamma_1), giving effective "
+                    "unitary depth p_eff=1 while executing 2 mixer blocks physically (140 CZ vs 208 CZ when gamma_2!=0)."
+                )
+            else:
+                interp = f"Fully parameterized p_eff={dp} circuit ({active_cost} active cost, {active_mixer} active mixer layers)."
+
+            rows.append(
+                {
+                    "plan": plan_name,
+                    "encoding_name": ek,
+                    "nominal_depth_p": dp,
+                    "candidate_id": str(p["candidate_id"]),
+                    "normalized_gammas": g_norm,
+                    "normalized_betas": b_norm,
+                    "anchor_bd_cost_range_rc": bd_rc,
+                    "mixer_total_width": float(tot_w),
+                    "anchor_bd_physical_gammas": [float(v) for v in g_phys],
+                    "anchor_bd_physical_betas": [float(v) for v in b_phys],
+                    "layer_gate_counts": layer_gates,
+                    "active_cost_layers": active_cost,
+                    "active_mixer_layers": active_mixer,
+                    "effective_unitary_cost_layers": active_cost,
+                    "interpretation": interp,
+                }
+            )
+    return {"anchor_instance": "cp13_B_D_r0", "anchor_rc": bd_rc, "policies": rows}
+
+
 def audit_cp21_manuscript_deliverables(repo_root: Path) -> dict[str, Any]:
-    """Run offline numerical, reference, and claim-to-evidence consistency checks on CP-21 outputs."""
+    """Run offline numerical, reference, terminology, and claim-to-evidence checks on CP-21 outputs."""
     cp21_dir = repo_root / CP21_DIR_REL
     paired_diffs = extract_group_paired_differences(repo_root)
+    policy_table = extract_frozen_policy_activity_table(repo_root)
 
     # Check claims matrix
     claims_path = cp21_dir / "cp21_claim_to_evidence_matrix.json"
@@ -451,13 +533,33 @@ def audit_cp21_manuscript_deliverables(repo_root: Path) -> dict[str, Any]:
         if status == "unsupported":
             unresolved_unsupported.append(c["claim_id"])
 
-    # Check references & bib consistency
+    # Check references & bib consistency (incl. Choi 2026 QST & Xie 2025 PRA)
     ref_ver = json.loads((cp21_dir / "cp21_reference_verification.json").read_text(encoding="utf-8"))
     bib_text = (cp21_dir / "cp21_references.bib").read_text(encoding="utf-8")
     verified_keys = [r["bib_key"] for r in ref_ver["references"] if r["verification_status"] == "verified"]
     unverified_keys = [r["bib_key"] for r in ref_ver["references"] if r["verification_status"] != "verified"]
     all_verified_in_bib = all(f"{{{k}," in bib_text for k in verified_keys)
     no_unverified_in_bib = all(f"{{{k}," not in bib_text for k in unverified_keys)
+    xie_pra_verified = "10.1103/PhysRevA.111.012401" in bib_text and "Xie2025GroverBound" in bib_text
+    choi_qst_verified = "10.1088/2058-9565/aebe5e" in bib_text and "2606.11530" in bib_text
+
+    # Terminology checks across authored CP-21 markdown deliverables
+    zero_shot_hits: dict[str, int] = {}
+    for md_name in (
+        "cp21_full_manuscript.md",
+        "cp21_supplementary_material.md",
+        "cp21_novelty_and_literature_review.md",
+        "cp21_independent_reviewer_assessment.md",
+    ):
+        md_txt = (cp21_dir / md_name).read_text(encoding="utf-8")
+        # Allow explaining why we avoided/replaced "zero-shot" only in reviewer notes if clearly quoted,
+        # but check exact phrase count cleanly.
+        cnt = len(re.findall(r"zero-shot", md_txt, flags=re.IGNORECASE))
+        if cnt > 0:
+            zero_shot_hits[md_name] = cnt
+
+    # Enforce zero occurrences of "zero-shot" in main manuscript and supplementary material
+    ms_clean_zero_shot = zero_shot_hits.get("cp21_full_manuscript.md", 0) == 0 and zero_shot_hits.get("cp21_supplementary_material.md", 0) == 0
 
     # AST strictly offline check on CP-21 tools/experiment scripts
     forbidden_roots = {"qiskit_aer", "qiskit_ibm_runtime"}
@@ -484,6 +586,7 @@ def audit_cp21_manuscript_deliverables(repo_root: Path) -> dict[str, Any]:
         "cp21_claim_to_evidence_matrix.json",
         "cp21_references.bib",
         "cp21_reference_verification.json",
+        "cp21_policy_activity_table.json",
         "README.md",
         "figures/fig2_encoding_mixer_architectures.png",
         "figures/fig3_nested_plan_a_plan_b_design.png",
@@ -497,9 +600,13 @@ def audit_cp21_manuscript_deliverables(repo_root: Path) -> dict[str, Any]:
         and not unresolved_unsupported
         and all_verified_in_bib
         and no_unverified_in_bib
+        and xie_pra_verified
+        and choi_qst_verified
+        and ms_clean_zero_shot
         and offline_clean
         and len(paired_diffs["plan_a_paired_diffs"]) == 30
         and len(paired_diffs["plan_b_paired_diffs"]) == 60
+        and len(policy_table["policies"]) == 12
     )
 
     return {
@@ -518,7 +625,14 @@ def audit_cp21_manuscript_deliverables(repo_root: Path) -> dict[str, Any]:
             "unverified_count": len(unverified_keys),
             "all_verified_in_bib": all_verified_in_bib,
             "no_unverified_in_bib": no_unverified_in_bib,
+            "xie_2025_pra_verified": xie_pra_verified,
+            "choi_2026_qst_verified": choi_qst_verified,
         },
+        "terminology_summary": {
+            "zero_shot_counts": zero_shot_hits,
+            "manuscript_and_supp_zero_shot_free": ms_clean_zero_shot,
+        },
+        "policy_activity_rows": len(policy_table["policies"]),
         "paired_differences_counts": {
             "plan_a_rows": len(paired_diffs["plan_a_paired_diffs"]),
             "plan_b_rows": len(paired_diffs["plan_b_paired_diffs"]),
