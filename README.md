@@ -39,11 +39,11 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 | **Phase 4** | Constraint-preserving QAOA mixers, full $p$-layer circuit integration, & variational optimization (CP-05–CP-07) | **Completed** (CP-05–CP-07) |
 | **Phase 5** | Ideal statevector verification & benchmarking (CP-06–CP-07); Qiskit Aer device noise infrastructure (CP-08) & frozen-calibration noisy QAOA benchmarks (CP-09) | **Completed** (CP-06–CP-09) |
 | **Phase 6** | Hardware execution on IBM Quantum (`ibm_fez`; `ibm_marrakesh` retired Dec 2026) | **Completed** (CP-10 Pilot) |
-| **Phase 7** | Noise-component ablation & audits (CP-12–CP-12.2), multi-instance dataset & protocol (CP-13–CP-14.3), Plan A & Plan B optimization/Aer/inference (CP-15–CP-19), integrated synthesis (CP-20) | **Completed** (CP-12–CP-20); Extended Hardware Scaling Proposed |
+| **Phase 7** | Noise-component ablation & audits (CP-12–CP-12.2), multi-instance dataset & protocol (CP-13–CP-14.3), Plan A & Plan B optimization/Aer/inference (CP-15–CP-19), integrated synthesis & peer-review manuscript (CP-20–CP-21) | **Completed** (CP-12–CP-21); Scaling & Extended Hardware Proposed |
 
 ## Current Development Status
 
-### Completed (CP-00 to CP-20)
+### Completed (CP-00 to CP-21)
 - **CP-00**: Verified the Python 3.13.12 scientific and quantum computing stack (`qiskit`, `qiskit-aer`, `qiskit-ibm-runtime`, `numpy`, `scipy`, `matplotlib`, `pytest`), established the `src`-layout repository structure, dependency pins, and `.gitignore`.
 - **CP-01**: Implemented the piecewise switching Duffing oscillator simulator (`src/qaoa_model_selection/dynamics/duffing.py`), configurable candidate model library A–E (`candidate_models.py`), derivative-free weak-form reconstruction and cost matrix builder (`weak_form.py`), reproducible position-only dataset generator (`data_generation.py`), mathematical documentation ([`docs/cp01_weak_form_modelling.md`](docs/cp01_weak_form_modelling.md)), and reproducible `B -> D` example ([`experiments/cp01_duffing_weak_form.py`](experiments/cp01_duffing_weak_form.py)).
 - **CP-02**: Implemented the exact classical reference solvers (`src/qaoa_model_selection/optimisation/objective.py` and `exact_solver.py`) using both exhaustive enumeration and $\mathcal{O}(LM^2)$ Bellman dynamic programming, validated against CP-01 raw costs with switching-penalty sensitivity analysis ([`docs/cp02_classical_reference.md`](docs/cp02_classical_reference.md), [`experiments/cp02_classical_reference.py`](experiments/cp02_classical_reference.py)).
@@ -67,6 +67,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-18.1**: Completed strictly offline independent audit of CP-18 raw counts (`6,750` runs, `13,824,000` primary shots), compiled QPY archive (`675` circuits), frozen CP-17 policies, CP-10.3 noise-model provenance, and `225` group / `18` stratum aggregations (zero mismatches; empirical metrics `<= 4.55e-13`), reconciling pre-campaign smoke-test consumption (`18` runs, `2,304` shots $\rightarrow$ `6,768` runs / `13,826,304` total shots), the uninstrumented `16.20 s` wall-time gap, and Git commit `26761bb` (`src/qaoa_model_selection/simulation/cp18_1_audit.py`, [`docs/cp18_1_independent_audit.md`](docs/cp18_1_independent_audit.md), [`results/cp18_1_independent_audit/cp18_1_validation_report.json`](results/cp18_1_independent_audit/cp18_1_validation_report.json), [`experiments/cp18_1_independent_audit.py`](experiments/cp18_1_independent_audit.py)).
 - **CP-19**: Executed strictly offline preregistered Plan B held-out inference over all `10` held-out sequence groups (`30` instances, `270` circuits, `5,529,600` shots) using equal-realization pooled-count group means (`df = 9`, `B = 2,000` `SeedSequence(2026142)` cluster bootstrap, 6-comparison Holm–Bonferroni **H2** family; all 6 contrasts `0/0/10` with `p_holm <= 5.548e-10`; secondary Kendall's $W = 1.0000$ at $p=1,2$; exploratory `p=0`/H3/H4/H5 strictly without $p$-values), independently verified from scratch to `<= 4.55e-13` (`src/qaoa_model_selection/simulation/cp19_plan_b_inference.py`, `cp19_independent_check.py`, [`docs/cp19_plan_b_held_out_inference.md`](docs/cp19_plan_b_held_out_inference.md), [`results/cp19_plan_b_held_out_inference/cp19_validation_report.json`](results/cp19_plan_b_held_out_inference/cp19_validation_report.json), [`experiments/cp19_plan_b_held_out_inference.py`](experiments/cp19_plan_b_held_out_inference.py)).
 - **CP-20**: Completed strictly offline integrated scientific synthesis, cross-plan consistency check (keeping nested Plan A `df=4` and Plan B `df=9` strictly unpooled), verified `26`-sheet workbook ([`reports/Grover_vs_XY_Mixers_CP20_Integrated_Workbook.xlsx`](reports/Grover_vs_XY_Mixers_CP20_Integrated_Workbook.xlsx)), `4` publication figures, master scientific claims register, and independent reproducibility audit (`<= 3.33e-16` strata / `<= 7.86e-19` H2 parity; `0` Aer/COBYLA/QPU calls) (`src/qaoa_model_selection/simulation/cp20_synthesis.py`, `cp20_independent_audit.py`, [`docs/cp20_scientific_synthesis_report.md`](docs/cp20_scientific_synthesis_report.md), [`results/cp20_scientific_synthesis/cp20_validation_report.json`](results/cp20_scientific_synthesis/cp20_validation_report.json), [`experiments/cp20_scientific_synthesis.py`](experiments/cp20_scientific_synthesis.py)).
+- **CP-21**: Prepared full 21-section academic manuscript ([`docs/cp21_manuscript/cp21_full_manuscript.md`](docs/cp21_manuscript/cp21_full_manuscript.md) & formatted DOCX), complete supplementary tables with all `30` Plan A and `60` Plan B raw group-level paired differences, `27` DOI/arXiv-verified scholarly references, skeptical independent reviewer-style assessment, claim-to-evidence register, and `3` structural/mechanism figures (`src/qaoa_model_selection/simulation/cp21_manuscript_tools.py`, [`experiments/cp21_generate_manuscript_artifacts.py`](experiments/cp21_generate_manuscript_artifacts.py), [`docs/cp21_manuscript/cp21_manuscript_audit.json`](docs/cp21_manuscript/cp21_manuscript_audit.json)).
 
 ### Proposed / Not Yet Implemented
 - Extended multi-seed / multi-day IBM hardware scaling campaigns and error-mitigation ablations.
@@ -215,6 +216,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── test_cp18_1_independent_audit.py
 │   ├── test_cp19_plan_b_inference.py
 │   ├── test_cp20_scientific_synthesis.py
+│   ├── test_cp21_manuscript_artifacts.py
 │   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
@@ -331,4 +333,6 @@ python experiments/cp18_1_independent_audit.py
 python experiments/cp19_plan_b_held_out_inference.py
 # Offline CP-20 integrated scientific synthesis, claims register & 26-sheet workbook audit (zero Aer/COBYLA/QPU):
 python experiments/cp20_scientific_synthesis.py
+# Offline CP-21 manuscript figures, DOCX, and claim/reference audit (zero Aer/COBYLA/QPU):
+python experiments/cp21_generate_manuscript_artifacts.py
 ```
