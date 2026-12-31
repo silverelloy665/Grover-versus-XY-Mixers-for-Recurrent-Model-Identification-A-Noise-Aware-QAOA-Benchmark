@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp19_plan_b_held_out_inference/figures/cp19_held_out_feasibility_by_group.png": "d0422e84dbc80e53708f9fbb449a7db8497e543b3fe02b0cf2dd42db93b47a47",
+    "results/cp19_plan_b_held_out_inference/figures/cp19_h2_paired_differences_forest.png": "894e4ae7d3cd0fb207414f0d9dbf21764efb89ce039d2dcff922990cb3288c86",
+    "results/cp19_plan_b_held_out_inference/figures/cp19_feasibility_vs_quality_decoupling.png": "37db14edeed914068ca7495060877e33d712a0acafa8fe67fe85ba0f41dafba6",
+    "results/cp19_plan_b_held_out_inference/cp19_provenance_and_protocol.json": "2a6081b371810b15f88d2f2e917c8bbebae70eef9d71b972356beb8613fbb764",
+    "results/cp19_plan_b_held_out_inference/cp19_held_out_instance_metrics.json": "a997c59bc5d196c1d353daec65cb30f62639263f18b43fcc61d33df535ff96c8",
+    "results/cp19_plan_b_held_out_inference/cp19_held_out_group_metrics.json": "d35c930c04510fead74c7398f27842c2576ba1c1b2f526d96858f42535d5b03b",
+    "results/cp19_plan_b_held_out_inference/cp19_h2_primary_comparisons.json": "b522fdcaba540539845db5f728082aa0658084c676b5007bdddab113fe6ab141",
+    "results/cp19_plan_b_held_out_inference/cp19_kendalls_w.json": "a5f3ade1546d15502dba4a723f4c673a61f801572b19eaf4db36147d655028de",
+    "results/cp19_plan_b_held_out_inference/cp19_exploratory_and_descriptive.json": "e455baca54f6644fb4aff6433782d01907d2fc11c945f7df012619ddcc184102",
+    "results/cp19_plan_b_held_out_inference/cp19_limitations_and_claims.json": "d9ec1e21366d0b3eaaa346f9f8777f0f3142cd58c22fc259206b768bfd916220",
+    "results/cp19_plan_b_held_out_inference/cp19_held_out_instance_metrics.csv": "cdb4b470a6ae3776fa1cf2ee67670f48a38196a1b1087b1a3421682676c232e4",
+    "results/cp19_plan_b_held_out_inference/cp19_held_out_group_metrics.csv": "7cbb2e77fbc40e148ef4ff49b44b049a1b95d65bd77a9259cecd7ccaad6db2c7",
+    "results/cp19_plan_b_held_out_inference/cp19_h2_primary_comparisons.csv": "30c29910d66f05d7c49a2abfb7897e4d1bb1cfd09a8aa290962c1f6ab85d4cbc",
+    "results/cp19_plan_b_held_out_inference/cp19_independent_reproducibility_audit.json": "e8f93a92ecc0f3df41a8e30b2a3fba10e03abed690810b725a46fef15171d6a4",
+    "results/cp19_plan_b_held_out_inference/cp19_validation_report.json": "8bf444cdcdda1e26c9a59d0fe8b5d8c76832df14682e690be66f0e477f186fa0"
+  }
+}

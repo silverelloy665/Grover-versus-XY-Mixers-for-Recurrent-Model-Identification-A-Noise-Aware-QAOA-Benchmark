@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "checks": {
+    "cp18_1_audit_passed": true,
+    "held_out_groups_eq_10": true,
+    "held_out_instances_eq_30": true,
+    "held_out_circuits_eq_270": true,
+    "raw_count_reconstruction_matched": true,
+    "group_aggregation_matched_cp18_csv": true,
+    "six_h2_comparisons_present": true,
+    "all_h2_df_eq_9": true,
+    "independent_reproducibility_passed": true,
+    "zero_p_values_in_exploratory": true,
+    "aer_or_qpu_executed": false,
+    "optimization_executed": false
+  }
+}

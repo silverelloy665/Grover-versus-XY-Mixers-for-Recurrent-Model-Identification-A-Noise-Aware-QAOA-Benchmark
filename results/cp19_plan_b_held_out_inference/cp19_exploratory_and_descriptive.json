@@ -1,0 +1,1726 @@
+{
+  "schema_version": "1.0.0",
+  "status": "exploratory_and_descriptive_only_not_confirmatory",
+  "reclassification_note": "Per CP-16B.1, all comparisons against p=0 and non-H2 metrics (P*, raw/normalized conditional objective, unconditional feasible-sum objective, TVD, H3/H4/H5 diagnostics) are reported purely descriptively without p-values and excluded from the 6-test Holm primary H2 family.",
+  "held_out_vs_train_descriptive_by_encoding_depth": [
+    {
+      "encoding_name": "one_hot",
+      "encoding_label": "One-hot XY",
+      "depth_p": 0,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 130.0,
+      "mean_transpiled_depth": 343.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.6976074218750001,
+          "std": 1.1702778228589004e-16,
+          "sem": 3.700743415417188e-17,
+          "median": 0.697607421875,
+          "min": 0.697607421875,
+          "max": 0.697607421875
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.027788085937500002,
+          "std": 0.0019982379462749845,
+          "sem": 0.0006318983217206125,
+          "median": 0.028076171875,
+          "min": 0.025000000000000005,
+          "max": 0.031494140625
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.039833414992650654,
+          "std": 0.0028644161223288084,
+          "sem": 0.0009058079113066525,
+          "median": 0.04024637782599566,
+          "min": 0.03583677469027788,
+          "max": 0.045145936865682086
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 296.98791770287795,
+          "std": 399.2565675034942,
+          "sem": 126.25601240918081,
+          "median": 85.59908894344758,
+          "min": 8.02201959596328,
+          "max": 1083.0604413407332
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.2729872062373487,
+          "std": 0.07127647481040197,
+          "sem": 0.022539600398848836,
+          "median": 0.233660213520542,
+          "min": 0.22429329558349598,
+          "max": 0.41260916636061423
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 207.18097559672938,
+          "std": 278.5243447227745,
+          "sem": 88.07713131298664,
+          "median": 59.714559752687286,
+          "min": 5.596220408570674,
+          "max": 755.5510022185085
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.3023925781249952,
+          "std": 0.0,
+          "sem": 0.0,
+          "median": 0.3023925781249952,
+          "min": 0.3023925781249952,
+          "max": 0.3023925781249952
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.6976074218750001,
+          "std": 1.1491900087240784e-16,
+          "sem": 2.967195843610875e-17,
+          "median": 0.697607421875,
+          "min": 0.697607421875,
+          "max": 0.697607421875
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.02818684895833333,
+          "std": 0.0016195999239956565,
+          "sem": 0.000418178902210265,
+          "median": 0.027783203125,
+          "min": 0.026318359375,
+          "max": 0.031689453125
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.29225019809250974,
+          "std": 0.07882806985940895,
+          "sem": 0.020353320118611046,
+          "median": 0.23453929519623098,
+          "min": 0.22207114459731878,
+          "max": 0.4108187047482015
+        }
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "encoding_label": "One-hot XY",
+      "depth_p": 1,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 197.0,
+      "mean_transpiled_depth": 443.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.6017236328125,
+          "std": 2.358622517286655e-05,
+          "sem": 7.458619295185695e-06,
+          "median": 0.601708984375,
+          "min": 0.601708984375,
+          "max": 0.6017578125
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.023872070312499997,
+          "std": 0.0014124472369126493,
+          "sem": 0.0004466550343455425,
+          "median": 0.023828125000000002,
+          "min": 0.022119140624999995,
+          "max": 0.025830078125
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.03967280620888108,
+          "std": 0.0023471816052187187,
+          "sem": 0.000742243995454131,
+          "median": 0.039599126750660824,
+          "min": 0.0367605290919419,
+          "max": 0.04292785847602045
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 298.060489745885,
+          "std": 398.979151038164,
+          "sem": 126.16828562009316,
+          "median": 86.70496080679509,
+          "min": 7.999278926831702,
+          "max": 1068.804089126149
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.2734156702669365,
+          "std": 0.06970998157509185,
+          "sem": 0.022044231742566228,
+          "median": 0.23433096506772355,
+          "min": 0.2274113042363285,
+          "max": 0.4114394975886735
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 179.34586310115384,
+          "std": 240.06919064079693,
+          "sem": 75.91654384580958,
+          "median": 52.17115390733085,
+          "min": 4.813628588587593,
+          "max": 643.109022963942
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.39827636718749526,
+          "std": 2.358622517281675e-05,
+          "sem": 7.458619295169948e-06,
+          "median": 0.39829101562499525,
+          "min": 0.3982421874999953,
+          "max": 0.3982910156249953
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.601728515625,
+          "std": 2.476037855653329e-05,
+          "sem": 6.393102253016311e-06,
+          "median": 0.601708984375,
+          "min": 0.601708984375,
+          "max": 0.6017578125
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.024065755208333334,
+          "std": 0.001491328043049129,
+          "sem": 0.0003850592449640916,
+          "median": 0.024658203125,
+          "min": 0.021093750000000005,
+          "max": 0.025927734375
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.2913443368883507,
+          "std": 0.07884177927519631,
+          "sem": 0.020356859874546423,
+          "median": 0.23722773804269104,
+          "min": 0.2217251896171609,
+          "max": 0.4096168014657014
+        }
+      }
+    },
+    {
+      "encoding_name": "one_hot",
+      "encoding_label": "One-hot XY",
+      "depth_p": 2,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 284.0,
+      "mean_transpiled_depth": 601.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.4999788411458333,
+          "std": 0.003064490941984086,
+          "sem": 0.0009690771245624627,
+          "median": 0.49845377604166663,
+          "min": 0.4966959635416666,
+          "max": 0.5037760416666667
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.012236328125000001,
+          "std": 0.010481357465394012,
+          "sem": 0.0033144962561054547,
+          "median": 0.0107666015625,
+          "min": 0.0017252604166666666,
+          "max": 0.031982421875
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.024398743739729105,
+          "std": 0.02080144337153853,
+          "sem": 0.006577993967307389,
+          "median": 0.021536211260926124,
+          "min": 0.0034668603776495097,
+          "max": 0.06351617857018176
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 177.7213257174934,
+          "std": 237.94390661230102,
+          "sem": 75.24447002532706,
+          "median": 48.508490498532694,
+          "min": 6.836102615813048,
+          "max": 636.9772962014803
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.19036334484315662,
+          "std": 0.09236625075595563,
+          "sem": 0.029208773131906913,
+          "median": 0.1398376735735662,
+          "min": 0.12218151006764276,
+          "max": 0.3516114625510904
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 89.39265601834613,
+          "std": 119.90508147075987,
+          "sem": 37.917316047565336,
+          "median": 24.109766358824615,
+          "min": 3.4019187067037895,
+          "max": 320.7383734460709
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.5029286882585583,
+          "std": 0.005385894238217153,
+          "sem": 0.0017031693029543693,
+          "median": 0.5031330561728241,
+          "min": 0.4969592534946106,
+          "max": 0.5128189161810842
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.49973524305555556,
+          "std": 0.0026369158540134464,
+          "sem": 0.000680848745862959,
+          "median": 0.4993977864583334,
+          "min": 0.49562174479166665,
+          "max": 0.5041178385416666
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.02451822916666667,
+          "std": 0.024381977459774714,
+          "sem": 0.006295399509954139,
+          "median": 0.014208984375000002,
+          "min": 0.001708984375,
+          "max": 0.07939453125
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.20689623636099577,
+          "std": 0.09782649802643817,
+          "sem": 0.025258693178279182,
+          "median": 0.13990749117656665,
+          "min": 0.11320732884154121,
+          "max": 0.3503428036234291
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "encoding_label": "Domain-wall path mixer",
+      "depth_p": 0,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 55.0,
+      "mean_transpiled_depth": 161.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.866943359375,
+          "std": 0.0,
+          "sem": 0.0,
+          "median": 0.866943359375,
+          "min": 0.866943359375,
+          "max": 0.866943359375
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.0349658203125,
+          "std": 0.0015234322833110468,
+          "sem": 0.00048175158762938286,
+          "median": 0.034521484375,
+          "min": 0.032763671875,
+          "max": 0.037255859375
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.0403323007603492,
+          "std": 0.0017572454611213897,
+          "sem": 0.0005556898065136453,
+          "median": 0.039819769079132636,
+          "min": 0.03779217121937482,
+          "max": 0.042973810194311464
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 301.8282524510988,
+          "std": 406.13759417080064,
+          "sem": 128.43198410008543,
+          "median": 86.73777660418438,
+          "min": 8.069998553410478,
+          "max": 1102.4924088981381
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.27626733633847794,
+          "std": 0.07095992179389721,
+          "sem": 0.022439497545613644,
+          "median": 0.23735982587317125,
+          "min": 0.22727091606809172,
+          "max": 0.4150769710416727
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 261.6679991342412,
+          "std": 352.0982902589144,
+          "sem": 111.34325574692467,
+          "median": 75.19673943394989,
+          "min": 6.9962316560450715,
+          "max": 955.7984726555882
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.13305664062499672,
+          "std": 0.0,
+          "sem": 0.0,
+          "median": 0.13305664062499672,
+          "min": 0.13305664062499672,
+          "max": 0.13305664062499672
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.866943359375,
+          "std": 0.0,
+          "sem": 0.0,
+          "median": 0.866943359375,
+          "min": 0.866943359375,
+          "max": 0.866943359375
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.034394531250000006,
+          "std": 0.0014073056088851719,
+          "sem": 0.00036336474574910393,
+          "median": 0.03447265625,
+          "min": 0.031982421875,
+          "max": 0.036865234375
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.29554835360854503,
+          "std": 0.07808842997460669,
+          "sem": 0.020162345921542382,
+          "median": 0.23876242384149418,
+          "min": 0.22561465237831047,
+          "max": 0.41325349224355706
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "encoding_label": "Domain-wall path mixer",
+      "depth_p": 1,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 120.0,
+      "mean_transpiled_depth": 236.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.7856396484375001,
+          "std": 0.0001714014793867556,
+          "sem": 5.420190691845481e-05,
+          "median": 0.785693359375,
+          "min": 0.785302734375,
+          "max": 0.785888671875
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.032021484375,
+          "std": 0.002352301925264272,
+          "sem": 0.0007438631828234276,
+          "median": 0.0318603515625,
+          "min": 0.02900390625,
+          "max": 0.03564453125
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.04075810530080252,
+          "std": 0.0029883796762941173,
+          "sem": 0.0009450086290446099,
+          "median": 0.04055173684560097,
+          "min": 0.03692651995524058,
+          "max": 0.045364156102411145
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 298.97538354225736,
+          "std": 404.3794545158644,
+          "sem": 127.8760115246593,
+          "median": 84.74129888933504,
+          "min": 8.219419250756017,
+          "max": 1110.6453949618017
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.2751456092953214,
+          "std": 0.07493611461588265,
+          "sem": 0.023696880118962284,
+          "median": 0.23458851209362283,
+          "min": 0.22178445593745463,
+          "max": 0.4227624439626743
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 234.87902093315432,
+          "std": 317.6954342114425,
+          "sem": 100.46411743443376,
+          "median": 66.57879001717069,
+          "min": 6.458344462068642,
+          "max": 872.6809421740876
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.21436035156249672,
+          "std": 0.00017140147938669278,
+          "sem": 5.4201906918434955e-05,
+          "median": 0.2143066406249968,
+          "min": 0.21411132812499667,
+          "max": 0.21469726562499658
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.7856510416666667,
+          "std": 0.00017397645323501847,
+          "sem": 4.4920527067430665e-05,
+          "median": 0.7856933593749998,
+          "min": 0.78525390625,
+          "max": 0.785888671875
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.03091471354166667,
+          "std": 0.0022328519149108685,
+          "sem": 0.000576519885399809,
+          "median": 0.031884765625,
+          "min": 0.026464843750000005,
+          "max": 0.034033203125
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.2966787941096595,
+          "std": 0.08083114181549235,
+          "sem": 0.020870511073755454,
+          "median": 0.24059104919857632,
+          "min": 0.223869435417819,
+          "max": 0.4210862639048916
+        }
+      }
+    },
+    {
+      "encoding_name": "domain_wall",
+      "encoding_label": "Domain-wall path mixer",
+      "depth_p": 2,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 337.0,
+      "mean_transpiled_depth": 719.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.5845638020833333,
+          "std": 0.008871370775758274,
+          "sem": 0.002805373761925101,
+          "median": 0.587890625,
+          "min": 0.571044921875,
+          "max": 0.5935384114583333
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.016975911458333333,
+          "std": 0.011074283284120488,
+          "sem": 0.003501995863175033,
+          "median": 0.017130533854166668,
+          "min": 0.002376302083333333,
+          "max": 0.03600260416666667
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.029017327436732458,
+          "std": 0.018989793993446635,
+          "sem": 0.006005100131667596,
+          "median": 0.029346386232721608,
+          "min": 0.004100660616858392,
+          "max": 0.06257779539512036
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 176.48009450342306,
+          "std": 240.7597342927049,
+          "sem": 76.13491292218956,
+          "median": 46.91355739863021,
+          "min": 7.489885561699327,
+          "max": 677.0015860333982
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.19171039948210294,
+          "std": 0.09936065947028311,
+          "sem": 0.0314205993742474,
+          "median": 0.13400571250050727,
+          "min": 0.12079362277972211,
+          "max": 0.38523880827161183
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 103.3093599852422,
+          "std": 140.19875612586065,
+          "sem": 44.334739448020386,
+          "median": 27.753755409301235,
+          "min": 4.340330047783803,
+          "max": 389.4962835639608
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.4390132806941166,
+          "std": 0.02078085981982365,
+          "sem": 0.006571484876731901,
+          "median": 0.43151665060264166,
+          "min": 0.41853688874134476,
+          "max": 0.4893418337783581
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.5807747395833333,
+          "std": 0.005562955529814559,
+          "sem": 0.0014363489415109496,
+          "median": 0.5799641927083333,
+          "min": 0.5734700520833332,
+          "max": 0.5940592447916667
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.026845703125000005,
+          "std": 0.023626871414371732,
+          "sem": 0.0061004319673897195,
+          "median": 0.017317708333333334,
+          "min": 0.0029947916666666664,
+          "max": 0.07783203125
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.21777990999012334,
+          "std": 0.10621675865090235,
+          "sem": 0.02742504915620516,
+          "median": 0.1474333714960038,
+          "min": 0.12346488316402382,
+          "max": 0.38243706532718763
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "encoding_label": "Binary rank-one Grover-style projector mixer",
+      "depth_p": 0,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 10.0,
+      "mean_transpiled_depth": 23.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.97119140625,
+          "std": 0.0,
+          "sem": 0.0,
+          "median": 0.97119140625,
+          "min": 0.97119140625,
+          "max": 0.97119140625
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.0388720703125,
+          "std": 0.0018684796588913286,
+          "sem": 0.0005908651483791081,
+          "median": 0.0387451171875,
+          "min": 0.03642578125,
+          "max": 0.04243164062500001
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.04002513826043238,
+          "std": 0.0019239046462591408,
+          "sem": 0.0006083920683159429,
+          "median": 0.03989441930618401,
+          "min": 0.03750628456510809,
+          "max": 0.04369029663147309
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 304.31521089324076,
+          "std": 408.36209454827406,
+          "sem": 129.13543288495745,
+          "median": 88.0920584631341,
+          "min": 8.105180521712605,
+          "max": 1102.0104837041076
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.2788400360911175,
+          "std": 0.07091283927610328,
+          "sem": 0.022424608746193224,
+          "median": 0.23958427320238548,
+          "min": 0.2308516975280103,
+          "max": 0.41688655891890786
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 295.5483176106718,
+          "std": 396.59775686353373,
+          "sem": 125.41522266024432,
+          "median": 85.55425013826842,
+          "min": 7.871681668792174,
+          "max": 1070.263111370835
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.03651367187500019,
+          "std": 7.314236392868128e-18,
+          "sem": 2.3129646346357427e-18,
+          "median": 0.03651367187500018,
+          "min": 0.03651367187500018,
+          "max": 0.03651367187500018
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.97119140625,
+          "std": 0.0,
+          "sem": 0.0,
+          "median": 0.97119140625,
+          "min": 0.97119140625,
+          "max": 0.97119140625
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.039150390624999996,
+          "std": 0.0019816210832035385,
+          "sem": 0.0005116523635827204,
+          "median": 0.039013671875,
+          "min": 0.036328125,
+          "max": 0.04243164062500001
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.2972706143473612,
+          "std": 0.07871945229894312,
+          "sem": 0.020325275185091723,
+          "median": 0.24057817288849337,
+          "min": 0.22737740911597362,
+          "max": 0.4152043124882066
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "encoding_label": "Binary rank-one Grover-style projector mixer",
+      "depth_p": 1,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 108.0,
+      "mean_transpiled_depth": 182.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.8908756510416668,
+          "std": 0.0027806076893475136,
+          "sem": 0.0008793053577716059,
+          "median": 0.8923583984375001,
+          "min": 0.8864583333333332,
+          "max": 0.893212890625
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.03552734375,
+          "std": 0.0016708448807594015,
+          "sem": 0.0005283675440032155,
+          "median": 0.035131835937499994,
+          "min": 0.033642578125,
+          "max": 0.03818359375
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.03987864262391614,
+          "std": 0.0018611938694269004,
+          "sem": 0.000588561179453103,
+          "median": 0.039362069763543756,
+          "min": 0.037926882661996494,
+          "max": 0.042781333770994044
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 298.2936035672497,
+          "std": 401.7525937147152,
+          "sem": 127.0453252018747,
+          "median": 85.45622917672574,
+          "min": 8.172267400093316,
+          "max": 1094.6587290252558
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.2751280135769678,
+          "std": 0.07402856986065398,
+          "sem": 0.023409889268456028,
+          "median": 0.23410146779533447,
+          "min": 0.22372308316624964,
+          "max": 0.4203371766897206
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 266.1500087510869,
+          "std": 358.4283886911295,
+          "sem": 113.34500863281073,
+          "median": 76.30054357109482,
+          "min": 7.248896952641366,
+          "max": 976.2666838694481
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.10912434895833334,
+          "std": 0.0027806076893474125,
+          "sem": 0.0008793053577715739,
+          "median": 0.10764160156250005,
+          "min": 0.10678710937500002,
+          "max": 0.11354166666666654
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.8897699652777777,
+          "std": 0.002516289176366916,
+          "sem": 0.0006497030716207362,
+          "median": 0.890283203125,
+          "min": 0.886328125,
+          "max": 0.8925292968750002
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.03574327256944444,
+          "std": 0.0023945265550239015,
+          "sem": 0.0006182640979772658,
+          "median": 0.035791015625,
+          "min": 0.030517578125,
+          "max": 0.039453125
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.2956686079806605,
+          "std": 0.08089358916027446,
+          "sem": 0.020886634908845854,
+          "median": 0.23701446581299881,
+          "min": 0.22436276193950222,
+          "max": 0.4184712739943211
+        }
+      }
+    },
+    {
+      "encoding_name": "binary_grover",
+      "encoding_label": "Binary rank-one Grover-style projector mixer",
+      "depth_p": 2,
+      "n_held_out_groups": 10,
+      "n_train_groups": 15,
+      "mean_cz_count": 140.0,
+      "mean_transpiled_depth": 270.0,
+      "held_out_group_means": {
+        "feasible_probability": {
+          "n": 10,
+          "mean": 0.8732373046875,
+          "std": 0.0020300522739078665,
+          "sem": 0.0006419588954752866,
+          "median": 0.8732421875000002,
+          "min": 0.8706217447916668,
+          "max": 0.8775227864583334
+        },
+        "optimal_probability": {
+          "n": 10,
+          "mean": 0.05095052083333333,
+          "std": 0.008650604116536403,
+          "sem": 0.0027355612144683685,
+          "median": 0.04648437500000001,
+          "min": 0.04389648437500001,
+          "max": 0.06552734375
+        },
+        "optimal_conditional_probability": {
+          "n": 10,
+          "mean": 0.058349569681867955,
+          "std": 0.009929753453628757,
+          "sem": 0.003140063751739003,
+          "median": 0.05320434507320963,
+          "min": 0.05019541874781521,
+          "max": 0.07526499790271383
+        },
+        "conditional_expected_cost": {
+          "n": 10,
+          "mean": 104.5128876955026,
+          "std": 137.10204405487323,
+          "sem": 43.35547310781465,
+          "median": 30.249609102812485,
+          "min": 5.137257781774022,
+          "max": 373.3242025915763
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 10,
+          "mean": 0.1310050965801143,
+          "std": 0.08156764369007853,
+          "sem": 0.02579395374337096,
+          "median": 0.0829119091713464,
+          "min": 0.07475214110462307,
+          "max": 0.2642310783939082
+        },
+        "unconditional_feasible_sum_objective": {
+          "n": 10,
+          "mean": 91.30221714702452,
+          "std": 119.79756554843812,
+          "sem": 37.88331652763829,
+          "median": 26.417449722243994,
+          "min": 4.472608335573404,
+          "max": 326.3487890135249
+        },
+        "tvd_full_vs_ideal_statevector": {
+          "n": 10,
+          "mean": 0.1565049318049539,
+          "std": 0.004772745733391733,
+          "sem": 0.0015092747210368623,
+          "median": 0.1583982033000638,
+          "min": 0.1450631812708236,
+          "max": 0.16043128493258343
+        }
+      },
+      "train_group_means": {
+        "feasible_probability": {
+          "n": 15,
+          "mean": 0.8736599392361111,
+          "std": 0.002013025250008341,
+          "sem": 0.0005197608845851551,
+          "median": 0.8740071614583332,
+          "min": 0.8698567708333332,
+          "max": 0.8762044270833335
+        },
+        "optimal_probability": {
+          "n": 15,
+          "mean": 0.05501410590277778,
+          "std": 0.009782037351437496,
+          "sem": 0.002525711183606422,
+          "median": 0.04912109374999999,
+          "min": 0.042626953125,
+          "max": 0.07119140625
+        },
+        "normalized_conditional_optimality_gap": {
+          "n": 15,
+          "mean": 0.15195345338473099,
+          "std": 0.08177435917494029,
+          "sem": 0.021114048748755162,
+          "median": 0.10224379621306269,
+          "min": 0.07906828584721796,
+          "max": 0.2635695416744715
+        }
+      }
+    }
+  ],
+  "exploratory_depth_contrasts_no_p_values": [
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p1_minus_p0",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.09588378906250003,
+      "std_diff": 2.358622517286655e-05,
+      "ci95_group_cluster_bootstrap": [
+        -0.09589355468750003,
+        -0.095869140625
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p1_minus_p0",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.003916015625000002,
+      "std_diff": 0.0015107463608382541,
+      "ci95_group_cluster_bootstrap": [
+        -0.004765625000000003,
+        -0.0030173339843750004
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p1_minus_p0",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": 0.0004284640295878078,
+      "std_diff": 0.0030690878794683504,
+      "ci95_group_cluster_bootstrap": [
+        -0.0013382541164830473,
+        0.0021840788286833245
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p1_minus_p0",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": 1.0725720430069943,
+      "std_diff": 7.189228754353331,
+      "ci95_group_cluster_bootstrap": [
+        -3.045403597213075,
+        4.9431879922535105
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p1_minus_p0",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -27.83511249557551,
+      "std_diff": 38.73578842003363,
+      "ci95_group_cluster_bootstrap": [
+        -50.701148491158584,
+        -5.9956314170543346
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p0",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.1976285807291667,
+      "std_diff": 0.003064490941984086,
+      "ci95_group_cluster_bootstrap": [
+        -0.19940783691406255,
+        -0.1958005777994792
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p0",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.0155517578125,
+      "std_diff": 0.011324804476265276,
+      "ci95_group_cluster_bootstrap": [
+        -0.021890218098958334,
+        -0.008873413085937502
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p0",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.08262386139419205,
+      "std_diff": 0.023223145138501117,
+      "ci95_group_cluster_bootstrap": [
+        -0.09515380829961259,
+        -0.06784652478706565
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p0",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -119.26659198538462,
+      "std_diff": 161.4750061495063,
+      "ci95_group_cluster_bootstrap": [
+        -217.3708075220257,
+        -27.486583290485857
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p0",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -117.78831957838324,
+      "std_diff": 158.6803775681679,
+      "ci95_group_cluster_bootstrap": [
+        -214.84418538191926,
+        -26.70286243784422
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p1",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.10174479166666668,
+      "std_diff": 0.003074566816529254,
+      "ci95_group_cluster_bootstrap": [
+        -0.10352408854166668,
+        -0.09990714518229166
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p1",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.011635742187499997,
+      "std_diff": 0.011073821995107206,
+      "ci95_group_cluster_bootstrap": [
+        -0.017873209635416668,
+        -0.005065104166666663
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p1",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.08305232542377983,
+      "std_diff": 0.024745634867831788,
+      "ci95_group_cluster_bootstrap": [
+        -0.09625088917284379,
+        -0.06701238054712674
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p1",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -120.33916402839156,
+      "std_diff": 161.08972996775933,
+      "ci95_group_cluster_bootstrap": [
+        -219.22538522366776,
+        -27.77535756147811
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "one_hot",
+      "contrast": "p2_minus_p1",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -89.95320708280772,
+      "std_diff": 120.18850358002148,
+      "ci95_group_cluster_bootstrap": [
+        -163.58071091048043,
+        -20.723809741563734
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p1_minus_p0",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.0813037109375,
+      "std_diff": 0.00017140147938675561,
+      "ci95_group_cluster_bootstrap": [
+        -0.08141113281249998,
+        -0.08121081542968746
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p1_minus_p0",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.002944335937500002,
+      "std_diff": 0.0023495129975702237,
+      "ci95_group_cluster_bootstrap": [
+        -0.004238525390625002,
+        -0.0015526123046875012
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p1_minus_p0",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.0011217270431565312,
+      "std_diff": 0.004886446844926043,
+      "ci95_group_cluster_bootstrap": [
+        -0.003784457216920652,
+        0.0018759703598633392
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p1_minus_p0",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -2.8528689088414785,
+      "std_diff": 7.389156040875713,
+      "ci95_group_cluster_bootstrap": [
+        -7.250631300234558,
+        1.1202317202419596
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p1_minus_p0",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -26.78897820108687,
+      "std_diff": 34.920063796036224,
+      "ci95_group_cluster_bootstrap": [
+        -48.19257119286271,
+        -6.049726583785496
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p0",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.28237955729166664,
+      "std_diff": 0.008871370775758274,
+      "ci95_group_cluster_bootstrap": [
+        -0.2878157958984375,
+        -0.27732564290364586
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p0",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.01798990885416667,
+      "std_diff": 0.011867929501475125,
+      "ci95_group_cluster_bootstrap": [
+        -0.02494974772135417,
+        -0.010964599609375004
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p0",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.08455693685637497,
+      "std_diff": 0.028642771961941208,
+      "ci95_group_cluster_bootstrap": [
+        -0.09960859937364633,
+        -0.0660968669167347
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p0",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -125.34815794767576,
+      "std_diff": 166.2622623456637,
+      "ci95_group_cluster_bootstrap": [
+        -226.00653610734463,
+        -28.694444919393796
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p0",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -158.358639148999,
+      "std_diff": 212.0522869397895,
+      "ci95_group_cluster_bootstrap": [
+        -287.39232507876955,
+        -35.36095002812971
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p1",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.2010758463541667,
+      "std_diff": 0.00897575599752603,
+      "ci95_group_cluster_bootstrap": [
+        -0.20655822753906253,
+        -0.19599812825520832
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p1",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.015045572916666666,
+      "std_diff": 0.010144372789534457,
+      "ci95_group_cluster_bootstrap": [
+        -0.0212196044921875,
+        -0.009171020507812504
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p1",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.08343520981321843,
+      "std_diff": 0.02483029452484772,
+      "ci95_group_cluster_bootstrap": [
+        -0.09639967074049301,
+        -0.06726807382026283
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p1",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -122.49528903883427,
+      "std_diff": 164.03945977001356,
+      "ci95_group_cluster_bootstrap": [
+        -221.18514309415937,
+        -27.703577675089612
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "domain_wall",
+      "contrast": "p2_minus_p1",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -131.56966094791213,
+      "std_diff": 177.54706964894504,
+      "ci95_group_cluster_bootstrap": [
+        -240.26265178388726,
+        -29.12520838241521
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p1_minus_p0",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.08031575520833331,
+      "std_diff": 0.0027806076893475136,
+      "ci95_group_cluster_bootstrap": [
+        -0.08209020996093754,
+        -0.07889457194010413
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p1_minus_p0",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": -0.0033447265625,
+      "std_diff": 0.0028490279966179176,
+      "ci95_group_cluster_bootstrap": [
+        -0.005200439453125001,
+        -0.0017430419921874996
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p1_minus_p0",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.003712022514149732,
+      "std_diff": 0.0038646737038232986,
+      "ci95_group_cluster_bootstrap": [
+        -0.005769593367529741,
+        -0.0012954659567507654
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p1_minus_p0",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -6.021607325991062,
+      "std_diff": 8.743878138401415,
+      "ci95_group_cluster_bootstrap": [
+        -11.56446795542567,
+        -1.3766985665084526
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p1_minus_p0",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -29.398308859584933,
+      "std_diff": 38.51354357696006,
+      "ci95_group_cluster_bootstrap": [
+        -53.01780424430353,
+        -6.571247672808012
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p0",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.09795410156249998,
+      "std_diff": 0.002030052273907866,
+      "ci95_group_cluster_bootstrap": [
+        -0.09907722981770829,
+        -0.09665340169270835
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p0",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": 0.012078450520833334,
+      "std_diff": 0.007601174588927764,
+      "ci95_group_cluster_bootstrap": [
+        0.007998046875000008,
+        0.016903076171874993
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p0",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.14783493951100324,
+      "std_diff": 0.016045441984494646,
+      "ci95_group_cluster_bootstrap": [
+        -0.15588863734643374,
+        -0.1369621133042183
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p0",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -199.80232319773816,
+      "std_diff": 271.2865898168784,
+      "ci95_group_cluster_bootstrap": [
+        -366.48490983451876,
+        -42.5513600979862
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p0",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -204.24610046364734,
+      "std_diff": 276.8231571174097,
+      "ci95_group_cluster_bootstrap": [
+        -374.3447348662479,
+        -43.687311649104984
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p1",
+      "metric": "feasible_probability",
+      "n_groups": 10,
+      "mean_diff": -0.017638346354166657,
+      "std_diff": 0.0033388245351932975,
+      "ci95_group_cluster_bootstrap": [
+        -0.019365397135416608,
+        -0.015413330078124973
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p1",
+      "metric": "optimal_probability",
+      "n_groups": 10,
+      "mean_diff": 0.015423177083333331,
+      "std_diff": 0.008917532176697314,
+      "ci95_group_cluster_bootstrap": [
+        0.010761718750000005,
+        0.02123067220052083
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p1",
+      "metric": "normalized_conditional_optimality_gap",
+      "n_groups": 10,
+      "mean_diff": -0.1441229169968535,
+      "std_diff": 0.015153116767277201,
+      "ci95_group_cluster_bootstrap": [
+        -0.15179569973545085,
+        -0.13361003546052558
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p1",
+      "metric": "conditional_expected_cost",
+      "n_groups": 10,
+      "mean_diff": -193.7807158717471,
+      "std_diff": 264.6854508243277,
+      "ci95_group_cluster_bootstrap": [
+        -355.3824790756609,
+        -40.894719178733666
+      ]
+    },
+    {
+      "status": "exploratory_descriptive_only_zero_confirmatory_p_value",
+      "encoding_name": "binary_grover",
+      "contrast": "p2_minus_p1",
+      "metric": "unconditional_feasible_sum_objective",
+      "n_groups": 10,
+      "mean_diff": -174.84779160406237,
+      "std_diff": 238.6596928667973,
+      "ci95_group_cluster_bootstrap": [
+        -320.6233657631744,
+        -36.95345693697555
+      ]
+    }
+  ],
+  "held_out_scale_heterogeneity_10_groups": [
+    {
+      "sequence_group": "A->D",
+      "mean_cost_range_r_c": 3188.4541548737157,
+      "one_hot_p2_feasible": 0.503662109375,
+      "one_hot_p2_opt_prob": 0.027441406250000005,
+      "one_hot_p2_norm_gap": 0.14166825353190968,
+      "one_hot_p2_minus_p0_raw_cond_cost": -292.64626049603277,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.0917831172850826,
+      "domain_wall_p2_feasible": 0.5935384114583333,
+      "domain_wall_p2_opt_prob": 0.03232421875,
+      "domain_wall_p2_norm_gap": 0.13378776049046823,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -329.5598400581166,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.1033603804816382,
+      "binary_grover_p2_feasible": 0.8732421875000002,
+      "binary_grover_p2_opt_prob": 0.04755859375000001,
+      "binary_grover_p2_norm_gap": 0.08098283885496026,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -508.29345363850217,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.1594168927132319
+    },
+    {
+      "sequence_group": "A->E",
+      "mean_cost_range_r_c": 3190.324695113888,
+      "one_hot_p2_feasible": 0.5037760416666667,
+      "one_hot_p2_opt_prob": 0.009912109375,
+      "one_hot_p2_norm_gap": 0.14186446374137499,
+      "one_hot_p2_minus_p0_raw_cond_cost": -293.5244813041665,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.09200459248271672,
+      "domain_wall_p2_feasible": 0.5934895833333332,
+      "domain_wall_p2_opt_prob": 0.014697265625000002,
+      "domain_wall_p2_norm_gap": 0.1337906865392503,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -331.09465452280114,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.10378082423498577,
+      "binary_grover_p2_feasible": 0.8732421875000002,
+      "binary_grover_p2_opt_prob": 0.04912109374999999,
+      "binary_grover_p2_norm_gap": 0.08172143184402733,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -507.63141977029403,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.1591159346898743
+    },
+    {
+      "sequence_group": "B->A",
+      "mean_cost_range_r_c": 4615.177210295287,
+      "one_hot_p2_feasible": 0.5035319010416667,
+      "one_hot_p2_opt_prob": 0.031982421875,
+      "one_hot_p2_norm_gap": 0.13800709361522268,
+      "one_hot_p2_minus_p0_raw_cond_cost": -446.0831451392529,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.09665569418544132,
+      "domain_wall_p2_feasible": 0.5753255208333333,
+      "domain_wall_p2_opt_prob": 0.03600260416666667,
+      "domain_wall_p2_norm_gap": 0.1466794426934159,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -425.4908228647399,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.09219379393847471,
+      "binary_grover_p2_feasible": 0.874169921875,
+      "binary_grover_p2_opt_prob": 0.04541015625,
+      "binary_grover_p2_norm_gap": 0.0808796920577388,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -728.6862811125313,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.15788912277884004
+    },
+    {
+      "sequence_group": "B->B",
+      "mean_cost_range_r_c": 51.15282984193262,
+      "one_hot_p2_feasible": 0.49925130208333335,
+      "one_hot_p2_opt_prob": 0.00244140625,
+      "one_hot_p2_norm_gap": 0.3052720566441831,
+      "one_hot_p2_minus_p0_raw_cond_cost": -1.992008137923067,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.03894237445221277,
+      "domain_wall_p2_feasible": 0.571044921875,
+      "domain_wall_p2_opt_prob": 0.00751953125,
+      "domain_wall_p2_norm_gap": 0.29397828997525144,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -2.6923673238115136,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.05263382325603222,
+      "binary_grover_p2_feasible": 0.8775227864583334,
+      "binary_grover_p2_opt_prob": 0.06201171875,
+      "binary_grover_p2_norm_gap": 0.23873572457051204,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -5.713700406389096,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.11169861597599381
+    },
+    {
+      "sequence_group": "B->C",
+      "mean_cost_range_r_c": 444.7849771343185,
+      "one_hot_p2_feasible": 0.50283203125,
+      "one_hot_p2_opt_prob": 0.01357421875,
+      "one_hot_p2_norm_gap": 0.1298319432013791,
+      "one_hot_p2_minus_p0_raw_cond_cost": -45.2695918574645,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.10177855925032911,
+      "domain_wall_p2_feasible": 0.5737792968750001,
+      "domain_wall_p2_opt_prob": 0.01956380208333333,
+      "domain_wall_p2_norm_gap": 0.13422073846176424,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -45.014885056069126,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.10120605921001444,
+      "binary_grover_p2_feasible": 0.874169921875,
+      "binary_grover_p2_opt_prob": 0.0453125,
+      "binary_grover_p2_norm_gap": 0.08603536674778035,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -66.65658855615456,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.1498624781709718
+    },
+    {
+      "sequence_group": "C->B",
+      "mean_cost_range_r_c": 386.222911147891,
+      "one_hot_p2_feasible": 0.49765624999999997,
+      "one_hot_p2_opt_prob": 0.01591796875,
+      "one_hot_p2_norm_gap": 0.12218151006764276,
+      "one_hot_p2_minus_p0_raw_cond_cost": -40.78744551106551,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.10560599355360457,
+      "domain_wall_p2_feasible": 0.5908040364583335,
+      "domain_wall_p2_opt_prob": 0.0212890625,
+      "domain_wall_p2_norm_gap": 0.12079362277972211,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -42.49736732542699,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.11003330317752733,
+      "binary_grover_p2_feasible": 0.87451171875,
+      "binary_grover_p2_opt_prob": 0.04389648437500001,
+      "binary_grover_p2_norm_gap": 0.08410238649866547,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -58.0499350637801,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.15030163994226747
+    },
+    {
+      "sequence_group": "C->D",
+      "mean_cost_range_r_c": 370.4274921322606,
+      "one_hot_p2_feasible": 0.4966959635416666,
+      "one_hot_p2_opt_prob": 0.01162109375,
+      "one_hot_p2_norm_gap": 0.13079544139113128,
+      "one_hot_p2_minus_p0_raw_cond_cost": -34.661865047079225,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.0935725671745572,
+      "domain_wall_p2_feasible": 0.5914876302083333,
+      "domain_wall_p2_opt_prob": 0.020068359375,
+      "domain_wall_p2_norm_gap": 0.1264725410657379,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -37.3624785608935,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.10086307914716097,
+      "binary_grover_p2_feasible": 0.871923828125,
+      "binary_grover_p2_opt_prob": 0.04389648437500001,
+      "binary_grover_p2_norm_gap": 0.07536323903312053,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -57.62128303511088,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.1555534631598256
+    },
+    {
+      "sequence_group": "C->E",
+      "mean_cost_range_r_c": 370.5911435927856,
+      "one_hot_p2_feasible": 0.4973470052083333,
+      "one_hot_p2_opt_prob": 0.00419921875,
+      "one_hot_p2_norm_gap": 0.13078159228536176,
+      "one_hot_p2_minus_p0_raw_cond_cost": -34.6545490235246,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.09351170329813421,
+      "domain_wall_p2_feasible": 0.59169921875,
+      "domain_wall_p2_opt_prob": 0.008642578125,
+      "domain_wall_p2_norm_gap": 0.1264955197144899,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -37.34656784744332,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.1007753963536018,
+      "binary_grover_p2_feasible": 0.8720540364583332,
+      "binary_grover_p2_opt_prob": 0.04472656249999999,
+      "binary_grover_p2_norm_gap": 0.07475214110462307,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -57.849119971266134,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.15609955642338724
+    },
+    {
+      "sequence_group": "D->D",
+      "mean_cost_range_r_c": 19.441965031488902,
+      "one_hot_p2_feasible": 0.4976399739583333,
+      "one_hot_p2_opt_prob": 0.0017252604166666666,
+      "one_hot_p2_norm_gap": 0.3516114625510904,
+      "one_hot_p2_minus_p0_raw_cond_cost": -1.1859169801502327,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.06099770380952385,
+      "domain_wall_p2_feasible": 0.5794921875,
+      "domain_wall_p2_opt_prob": 0.002376302083333333,
+      "domain_wall_p2_norm_gap": 0.38523880827161183,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -0.5801129917111512,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.02983816277006085,
+      "binary_grover_p2_feasible": 0.8706217447916668,
+      "binary_grover_p2_opt_prob": 0.06552734375,
+      "binary_grover_p2_norm_gap": 0.2642310783939082,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -2.967922739938582,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.15265548052499966
+    },
+    {
+      "sequence_group": "E->B",
+      "mean_cost_range_r_c": 36.20914001344257,
+      "one_hot_p2_feasible": 0.4973958333333333,
+      "one_hot_p2_opt_prob": 0.0035481770833333333,
+      "one_hot_p2_norm_gap": 0.3116196314022704,
+      "one_hot_p2_minus_p0_raw_cond_cost": -1.8606563571867323,
+      "one_hot_p2_minus_p0_norm_cond_gap": -0.051386308450318,
+      "domain_wall_p2_feasible": 0.5849772135416667,
+      "domain_wall_p2_opt_prob": 0.007275390625,
+      "domain_wall_p2_norm_gap": 0.3156465848293177,
+      "domain_wall_p2_minus_p0_raw_cond_cost": -1.8424829257443243,
+      "domain_wall_p2_minus_p0_norm_cond_gap": -0.050884545994253405,
+      "binary_grover_p2_feasible": 0.8709147135416666,
+      "binary_grover_p2_opt_prob": 0.06204427083333333,
+      "binary_grover_p2_norm_gap": 0.24324706669580698,
+      "binary_grover_p2_minus_p0_raw_cond_cost": -4.553527683414869,
+      "binary_grover_p2_minus_p0_norm_cond_gap": -0.12575621073064053
+    }
+  ],
+  "h4_exploratory_associational": {
+    "pearson_r_mean_cz_vs_mean_feasibility_across_9_strata": -0.8868587342319324,
+    "note": "Observational association across 9 encoding x depth strata; does not prove causation."
+  },
+  "held_out_group_coverage_note": {
+    "n_held_out_groups": 10,
+    "n_train_groups": 15,
+    "absent_from_held_out": [
+      "D->E",
+      "E->D"
+    ],
+    "note": "D->E and E->D lie strictly inside Plan B training; held-out generalization is conditional on the 10 realized held-out groups."
+  }
+}

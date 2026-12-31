@@ -1,0 +1,16 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "held_out_groups_verified": 10,
+  "held_out_instances_verified": 30,
+  "max_group_feasibility_diff": 1.1102230246251565e-16,
+  "max_h2_metric_diff": 4.547473508864641e-13,
+  "max_h2_csv_diff": 5.551115123125783e-17,
+  "max_kendalls_w_diff": 0.0,
+  "antipseudoreplication_note": {
+    "registered_valid_df": 9,
+    "invalid_instance_level_df_if_pooled": 29,
+    "invalid_instance_level_t_example_oh_vs_dw_p2": -49.194007433208895,
+    "registered_valid_t_oh_vs_dw_p2": -27.41304489185405
+  }
+}

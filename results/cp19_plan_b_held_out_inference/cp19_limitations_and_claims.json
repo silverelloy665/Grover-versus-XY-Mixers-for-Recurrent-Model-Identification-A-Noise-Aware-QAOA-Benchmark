@@ -1,0 +1,22 @@
+{
+  "schema_version": "1.0.0",
+  "confirmed_primary_claims": [
+    "p1_one_hot_minus_domain_wall: mean_d=-0.183916, 95% t-CI=[-0.18403945528667315, -0.18379257596332688], 95% boot-CI=[-0.1840087890625, -0.18380859374999997], p_raw=9.0715e-29, p_holm=5.4429e-28 (significant=True).",
+    "p1_one_hot_minus_binary_grover: mean_d=-0.289152, 95% t-CI=[-0.2911578033759347, -0.28714623308239867], 95% boot-CI=[-0.2905877278645834, -0.2873629150390624], p_raw=1.2202e-19, p_holm=4.8809e-19 (significant=True).",
+    "p1_domain_wall_minus_binary_grover: mean_d=-0.105236, 95% t-CI=[-0.10722841968933532, -0.10324358551899805], 95% boot-CI=[-0.1066685791015625, -0.103479736328125], p_raw=1.0233e-15, p_holm=3.0698e-15 (significant=True).",
+    "p2_one_hot_minus_domain_wall: mean_d=-0.084585, 95% t-CI=[-0.09156501280713493, -0.07760490906786509], 95% boot-CI=[-0.09010119628906253, -0.07879768880208332], p_raw=5.5476e-10, p_holm=5.5476e-10 (significant=True).",
+    "p2_one_hot_minus_binary_grover: mean_d=-0.373258, 95% t-CI=[-0.3754263818872975, -0.3710905451960359], 95% boot-CI=[-0.3751857096354166, -0.3715608317057292], p_raw=2.4681e-20, p_holm=1.2340e-19 (significant=True).",
+    "p2_domain_wall_minus_binary_grover: mean_d=-0.288674, 95% t-CI=[-0.2957992093124521, -0.28154779589588136], 95% boot-CI=[-0.2948815917968751, -0.28308166503906257], p_raw=1.1119e-14, p_holm=2.2237e-14 (significant=True)."
+  ],
+  "secondary_claims": [
+    "Kendall's W at p=1: W=1.000000, 95% boot-CI=[1.0, 1.0].",
+    "Kendall's W at p=2: W=1.000000, 95% boot-CI=[1.0, 1.0]."
+  ],
+  "prohibited_overclaims": [
+    "No claim of quantum advantage or classical-solver replacement (CP-13 D->E and E->D lie in training, not held-out).",
+    "No claim of physical QPU hardware validation from Aer-only CP-18/CP-19 analysis.",
+    "No claim of universal mixer superiority beyond tested frozen CP-17 policies, switching-Duffing instances, and CP-10.3 ibm_fez noise model.",
+    "Plan A (5 held-out groups) and Plan B (10 held-out groups, which include Plan A's 5 groups) are nested, never independent.",
+    "Higher feasibility does not establish optimality gap superiority without separate confirmatory testing."
+  ]
+}

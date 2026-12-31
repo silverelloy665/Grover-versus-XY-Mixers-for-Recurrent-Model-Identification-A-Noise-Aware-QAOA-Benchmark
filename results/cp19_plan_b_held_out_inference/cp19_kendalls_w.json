@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0.0",
+  "status": "secondary_descriptive_only_not_primary_h2_measure",
+  "depth_p1": {
+    "status": "secondary_descriptive_only_not_primary_h2_measure",
+    "objects_ranked": [
+      "one_hot",
+      "domain_wall",
+      "binary_grover"
+    ],
+    "raters_unit": "held_out_sequence_groups",
+    "n_raters_groups": 10,
+    "higher_feasibility_gets_better_rank_1": true,
+    "tie_handling": "average mid-ranks within tie_tol=1e-12 with standard Kendall tie correction",
+    "kendalls_w": 1.0,
+    "tie_correction_sum": 0.0,
+    "mean_ranks_by_encoding": {
+      "one_hot": 3.0,
+      "domain_wall": 2.0,
+      "binary_grover": 1.0
+    },
+    "ci95_group_cluster_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 2026142,
+    "interpretation_limitation": "Measures agreement among held-out sequence groups on the relative ordering of the three encodings; does not independently establish that any encoding is universally superior."
+  },
+  "depth_p2": {
+    "status": "secondary_descriptive_only_not_primary_h2_measure",
+    "objects_ranked": [
+      "one_hot",
+      "domain_wall",
+      "binary_grover"
+    ],
+    "raters_unit": "held_out_sequence_groups",
+    "n_raters_groups": 10,
+    "higher_feasibility_gets_better_rank_1": true,
+    "tie_handling": "average mid-ranks within tie_tol=1e-12 with standard Kendall tie correction",
+    "kendalls_w": 1.0,
+    "tie_correction_sum": 0.0,
+    "mean_ranks_by_encoding": {
+      "one_hot": 3.0,
+      "domain_wall": 2.0,
+      "binary_grover": 1.0
+    },
+    "ci95_group_cluster_bootstrap": [
+      1.0,
+      1.0
+    ],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 2026142,
+    "interpretation_limitation": "Measures agreement among held-out sequence groups on the relative ordering of the three encodings; does not independently establish that any encoding is universally superior."
+  }
+}

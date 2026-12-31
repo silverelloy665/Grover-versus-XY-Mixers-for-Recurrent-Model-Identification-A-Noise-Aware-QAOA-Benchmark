@@ -1,0 +1,111 @@
+{
+  "provenance": {
+    "schema_version": "1.0.0",
+    "checkpoint": "CP-19",
+    "created_utc": "2026-12-31T04:11:12.072815+00:00",
+    "git": {
+      "repo_root": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark",
+      "branch": "main",
+      "head_commit": "418da539b8d8cfa533469889a091e776ef36998c",
+      "cp18_is_ancestor": true,
+      "cp18_1_is_ancestor": true,
+      "expected_cp18_commit": "e92c86ba71f7386899002d04f24f06e89cdf327b",
+      "expected_cp18_1_commit": "418da539b8d8cfa533469889a091e776ef36998c",
+      "pre_existing_status_lines": [
+        "M .gitignore",
+        " M README.md",
+        "?? docs/cp19_plan_b_held_out_inference.md",
+        "?? experiments/cp19_plan_b_held_out_inference.py",
+        "?? reports/~$Grover_vs_XY_Mixers_Complete_Research_Results.xlsx",
+        "?? results/cp19_plan_b_held_out_inference/",
+        "?? src/qaoa_model_selection/simulation/cp19_independent_check.py",
+        "?? src/qaoa_model_selection/simulation/cp19_plan_b_inference.py",
+        "?? tests/test_cp19_plan_b_inference.py"
+      ]
+    },
+    "software_versions": {
+      "python": "3.13.12",
+      "qiskit": "2.3.1",
+      "qiskit-aer": "0.17.2",
+      "qiskit-ibm-runtime": "0.45.1",
+      "numpy": "2.4.3",
+      "scipy": "1.17.1",
+      "matplotlib": "3.10.8",
+      "pytest": "9.1.1"
+    },
+    "execution_guardrails": {
+      "offline_only": true,
+      "aer_simulations_executed": 0,
+      "cobyla_evaluations": 0,
+      "ibm_runtime_calls": 0,
+      "calibration_retrievals": 0,
+      "qpu_jobs_submitted": 0,
+      "new_confirmatory_tests_added_beyond_h2_family": 0,
+      "excel_lock_file_untouched": true
+    },
+    "verified_input_sha256": {
+      "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+      "results/cp17_plan_b_level_a/cp17_execution_manifest.json": "26a4632ddca83e6a3e27bf72ff8f812a4acf2bb3cc57c124babc642bbb8d5253",
+      "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "cp10_3_snapshot_canonical_sha256": "8679a79a6323b5c07ef15acc11ef390cf1aef1899c0f780416d3f2907ee3c511",
+      "cp10_3_noise_model_sha256": "b66e897b813a46c3f46ca9a1d26f3a6ad9ca7db7d9c934329d211bdb0268c25a",
+      "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699"
+    },
+    "dataset_validation": {
+      "held_out_groups": [
+        "A->D",
+        "A->E",
+        "B->A",
+        "B->B",
+        "B->C",
+        "C->B",
+        "C->D",
+        "C->E",
+        "D->D",
+        "E->B"
+      ],
+      "num_held_out_groups": 10,
+      "num_held_out_instances": 30,
+      "num_held_out_circuits": 270,
+      "num_held_out_aer_runs": 2700,
+      "num_held_out_shots": 5529600,
+      "plan_a_5_groups_nested_subset_identified": [
+        "A->E",
+        "B->B",
+        "A->D",
+        "D->D",
+        "B->C"
+      ],
+      "max_raw_count_reconstruction_diff": 6.821210263296962e-13,
+      "max_group_aggregation_diff_vs_cp18_csv": 1.6653345369377348e-16,
+      "train_groups_excluded_from_inference": true
+    }
+  },
+  "protocol_reconstruction": {
+    "schema_version": "1.0.0",
+    "reconstructed_from": [
+      "results/cp14_experimental_protocol.json",
+      "src/qaoa_model_selection/simulation/cp14_protocol.py",
+      "src/qaoa_model_selection/simulation/cp16b_held_out_inference.py",
+      "src/qaoa_model_selection/simulation/cp16b_1_audit.py",
+      "results/cp18_plan_b_aer/",
+      "results/cp18_1_independent_audit/"
+    ],
+    "table": {
+      "primary_hypothesis": "H2: Under the frozen CP-10 ibm_fez noise model at p in {1, 2}, held-out sequence-group-level feasibility probability differs consistently between encodings.",
+      "primary_metric": "Pooled-count feasibility probability P_feas = N_feasible / N_pooled (20,480 shots across seeds 2000..2009) averaged equally over 3 realizations/group.",
+      "inferential_unit": "true_two_window_sequence_group",
+      "sample_size": "10 held-out Plan B sequence groups (30 nested instances; df = 9).",
+      "statistical_test": "Two-sided depth-specific paired Student's t-test (ttest_rel) across 10 group means; depths p=1 and p=2 never pooled.",
+      "test_direction": "two-sided",
+      "effect_estimate": "Mean paired group difference d_bar_{a,b,p} = (1/10) sum_g (P_bar_{feas,a,g,p} - P_bar_{feas,b,g,p}) over (one_hot-domain_wall, one_hot-binary_grover, domain_wall-binary_grover).",
+      "confidence_interval": "95% Student-t CI (df=9) AND 95% group-cluster percentile bootstrap CI.",
+      "bootstrap": "B=2000 replications resampling complete 3-realization sequence groups with replacement, 2.5th/97.5th percentiles, numpy.random.SeedSequence(2026142).",
+      "multiplicity": "Single Holm-Bonferroni step-down family (alpha = 0.05) across all 6 primary H2 comparisons (3 encoding pairs x 2 depths).",
+      "secondary_analysis": "Tie-corrected Kendall's W (objects=3 encodings, raters=10 held-out groups, higher P_feas=rank 1, tie_tol=1e-12) at p=1 and p=2 with B=2,000 SeedSequence(2026142) group-cluster bootstrap 95% CI; descriptive only.",
+      "exploratory_analyses": "All p=0 vs p={1,2} contrasts, P*, conditional/unconditional cost, TVD, H3/H4/H5 associations, and train-vs-test comparisons remain exploratory/descriptive with zero confirmatory p-values."
+    }
+  }
+}

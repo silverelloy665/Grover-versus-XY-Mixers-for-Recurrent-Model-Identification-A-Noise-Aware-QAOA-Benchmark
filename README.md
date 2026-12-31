@@ -65,6 +65,7 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 - **CP-17**: Executed Plan B Level A noiseless `Statevector` COBYLA optimization across all `270` training problems (`45` Plan B training instances × `3` encodings × `2` depths `p={1,2}`, `2,160` restarts, `172,885 / 540,000` actual/max COBYLA evals, `0` held-out leakage), **H6** shared-policy selection (`12,420` candidate-instance evals across `46` candidates/pair, `725.07 s` wall time across `8` workers), and `135` training `p=0` baselines (`0` Aer/QPU runs) (`src/qaoa_model_selection/simulation/cp17_plan_b_level_a.py`, [`docs/cp17_plan_b_level_a.md`](docs/cp17_plan_b_level_a.md), [`results/cp17_plan_b_level_a/cp17_execution_manifest.json`](results/cp17_plan_b_level_a/cp17_execution_manifest.json), [`experiments/cp17_plan_b_level_a.py`](experiments/cp17_plan_b_level_a.py)).
 - **CP-18**: Executed strictly zero-shot Plan B Level B frozen-calibration Aer `density_matrix` noise evaluation across all `75` CP-13 instances (`45` train + `30` held-out × `3` encodings × `3` depths `p={0,1,2}` = `675` compiled circuits on layout `[140..122]` × `10` seeds `2000..2009` × `2,048` shots = `6,750` runs, `13,824,000` shots, `0` failed runs, `4,107.47 s` wall time; `0` optimizer evals, `0` confirmatory tests, `0` QPU jobs) (`src/qaoa_model_selection/simulation/cp18_plan_b_aer.py`, [`docs/cp18_plan_b_aer.md`](docs/cp18_plan_b_aer.md), [`results/cp18_plan_b_aer/cp18_validation_report.json`](results/cp18_plan_b_aer/cp18_validation_report.json), [`experiments/cp18_plan_b_aer.py`](experiments/cp18_plan_b_aer.py)).
 - **CP-18.1**: Completed strictly offline independent audit of CP-18 raw counts (`6,750` runs, `13,824,000` primary shots), compiled QPY archive (`675` circuits), frozen CP-17 policies, CP-10.3 noise-model provenance, and `225` group / `18` stratum aggregations (zero mismatches; empirical metrics `<= 4.55e-13`), reconciling pre-campaign smoke-test consumption (`18` runs, `2,304` shots $\rightarrow$ `6,768` runs / `13,826,304` total shots), the uninstrumented `16.20 s` wall-time gap, and Git commit `26761bb` (`src/qaoa_model_selection/simulation/cp18_1_audit.py`, [`docs/cp18_1_independent_audit.md`](docs/cp18_1_independent_audit.md), [`results/cp18_1_independent_audit/cp18_1_validation_report.json`](results/cp18_1_independent_audit/cp18_1_validation_report.json), [`experiments/cp18_1_independent_audit.py`](experiments/cp18_1_independent_audit.py)).
+- **CP-19**: Executed strictly offline preregistered Plan B held-out inference over all `10` held-out sequence groups (`30` instances, `270` circuits, `5,529,600` shots) using equal-realization pooled-count group means (`df = 9`, `B = 2,000` `SeedSequence(2026142)` cluster bootstrap, 6-comparison Holm–Bonferroni **H2** family; all 6 contrasts `0/0/10` with `p_holm <= 5.548e-10`; secondary Kendall's $W = 1.0000$ at $p=1,2$; exploratory `p=0`/H3/H4/H5 strictly without $p$-values), independently verified from scratch to `<= 4.55e-13` (`src/qaoa_model_selection/simulation/cp19_plan_b_inference.py`, `cp19_independent_check.py`, [`docs/cp19_plan_b_held_out_inference.md`](docs/cp19_plan_b_held_out_inference.md), [`results/cp19_plan_b_held_out_inference/cp19_validation_report.json`](results/cp19_plan_b_held_out_inference/cp19_validation_report.json), [`experiments/cp19_plan_b_held_out_inference.py`](experiments/cp19_plan_b_held_out_inference.py)).
 
 ### Proposed / Not Yet Implemented
 - Multi-seed / multi-day hardware campaigns, error-mitigation ablations, and publication figures (Phase 7).
@@ -99,7 +100,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp16b_1_statistical_audit.md
 │   ├── cp17_plan_b_level_a.md
 │   ├── cp18_plan_b_aer.md
-│   └── cp18_1_independent_audit.md
+│   ├── cp18_1_independent_audit.md
+│   └── cp19_plan_b_held_out_inference.md
 ├── experiments/                    # Reproducible benchmark scripts
 │   ├── cp01_duffing_weak_form.py
 │   ├── cp02_classical_reference.py
@@ -126,7 +128,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── cp16b_1_statistical_audit.py
 │   ├── cp17_plan_b_level_a.py
 │   ├── cp18_plan_b_aer.py
-│   └── cp18_1_independent_audit.py
+│   ├── cp18_1_independent_audit.py
+│   └── cp19_plan_b_held_out_inference.py
 ├── results/                        # Simulation/hardware JSONs (CP-09–CP-12 artifacts tracked)
 ├── src/
 │   └── qaoa_model_selection/       # Core research Python package
@@ -167,6 +170,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │       │   ├── cp17_plan_b_level_a.py
 │       │   ├── cp18_plan_b_aer.py
 │       │   ├── cp18_1_audit.py
+│       │   ├── cp19_independent_check.py
+│       │   ├── cp19_plan_b_inference.py
 │       │   ├── hardware_pilot.py
 │       │   ├── matched_validation.py
 │       │   ├── noise_ablation.py
@@ -204,7 +209,8 @@ The benchmark application is **recurrent regime identification in nonlinear dyna
 │   ├── test_cp17_1_workbook_and_atlas.py
 │   ├── test_cp17_2_audit_and_verified.py
 │   ├── test_cp18_plan_b_aer.py
-│   ├── test_cp18_1_independent_audit.py
+│       │   ├── test_cp18_1_independent_audit.py
+│   ├── test_cp19_plan_b_inference.py
 │   ├── test_domain_wall_mixer.py
 │   ├── test_duffing.py
 │   ├── test_encodings.py
@@ -317,4 +323,6 @@ python experiments/cp17_2_audit_and_verify.py
 python experiments/cp18_plan_b_aer.py
 # Offline CP-18.1 independent raw-count, QPY, noise-model, and resource-ledger audit (zero Aer/QPU):
 python experiments/cp18_1_independent_audit.py
+# Offline CP-19 Plan B held-out inference & independent reproducibility audit (zero Aer/COBYLA/QPU):
+python experiments/cp19_plan_b_held_out_inference.py
 ```

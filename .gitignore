@@ -70,6 +70,10 @@ results/*
 !results/cp18_plan_b_aer/*
 !results/cp18_1_independent_audit/
 !results/cp18_1_independent_audit/*
+!results/cp19_plan_b_held_out_inference/
+!results/cp19_plan_b_held_out_inference/*
+!results/cp19_plan_b_held_out_inference/figures/
+!results/cp19_plan_b_held_out_inference/figures/*
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz
