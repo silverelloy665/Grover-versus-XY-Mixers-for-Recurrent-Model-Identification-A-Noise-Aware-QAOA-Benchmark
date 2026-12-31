@@ -74,6 +74,10 @@ results/*
 !results/cp19_plan_b_held_out_inference/*
 !results/cp19_plan_b_held_out_inference/figures/
 !results/cp19_plan_b_held_out_inference/figures/*
+!results/cp20_scientific_synthesis/
+!results/cp20_scientific_synthesis/*
+!results/cp20_scientific_synthesis/figures/
+!results/cp20_scientific_synthesis/figures/*
 *.npy
 *.npz
 !data/multi_instance_cp13/dataset_arrays.npz

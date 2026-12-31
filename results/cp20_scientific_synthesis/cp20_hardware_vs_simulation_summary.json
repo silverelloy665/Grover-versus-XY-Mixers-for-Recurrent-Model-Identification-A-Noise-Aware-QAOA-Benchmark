@@ -1,0 +1,110 @@
+{
+  "schema_version": "1.0.0",
+  "cp10_job_receipt": {
+    "job_id": "dcjahae3bgfs73doqkgg",
+    "backend_name": "ibm_fez",
+    "submission_timestamp_utc": "2026-12-19T15:54:16.467325+00:00",
+    "shots_per_circuit": 2048,
+    "num_pubs": 9,
+    "total_shots": 18432,
+    "manifest_sha256": "8d6c9c0e8a49124d12913ce17d14eae915c76b5f4df919aba591da190599c4f6",
+    "initial_job_status": "QUEUED"
+  },
+  "cp10_qpu_summary": [
+    {
+      "circuit_id": "one_hot_p0",
+      "shots": 2048,
+      "feasible_probability": 0.67431640625,
+      "optimal_probability": 0.01806640625,
+      "conditional_expected_cost": 12.759196265245096,
+      "matched_aer_feasible_probability": 0.697607421875,
+      "matched_aer_optimal_probability": 0.02734375,
+      "matched_aer_conditional_expected_cost": 13.00400800595247
+    },
+    {
+      "circuit_id": "one_hot_p1",
+      "shots": 2048,
+      "feasible_probability": 0.5068359375,
+      "optimal_probability": 0.01220703125,
+      "conditional_expected_cost": 12.118260165185037,
+      "matched_aer_feasible_probability": 0.576513671875,
+      "matched_aer_optimal_probability": 0.017626953125,
+      "matched_aer_conditional_expected_cost": 13.268179113356315
+    },
+    {
+      "circuit_id": "one_hot_p2",
+      "shots": 2048,
+      "feasible_probability": 0.341796875,
+      "optimal_probability": 0.015625,
+      "conditional_expected_cost": 8.922527802960413,
+      "matched_aer_feasible_probability": 0.501904296875,
+      "matched_aer_optimal_probability": 0.022314453125,
+      "matched_aer_conditional_expected_cost": 8.799743821781604
+    },
+    {
+      "circuit_id": "domain_wall_p0",
+      "shots": 2048,
+      "feasible_probability": 0.78662109375,
+      "optimal_probability": 0.03271484375,
+      "conditional_expected_cost": 12.693332101314425,
+      "matched_aer_feasible_probability": 0.866943359375,
+      "matched_aer_optimal_probability": 0.031982421875,
+      "matched_aer_conditional_expected_cost": 13.057630316879065
+    },
+    {
+      "circuit_id": "domain_wall_p1",
+      "shots": 2048,
+      "feasible_probability": 0.45068359375,
+      "optimal_probability": 0.0107421875,
+      "conditional_expected_cost": 13.93691324028382,
+      "matched_aer_feasible_probability": 0.6876953125,
+      "matched_aer_optimal_probability": 0.019921875,
+      "matched_aer_conditional_expected_cost": 12.982060141994724
+    },
+    {
+      "circuit_id": "domain_wall_p2",
+      "shots": 2048,
+      "feasible_probability": 0.322265625,
+      "optimal_probability": 0.0146484375,
+      "conditional_expected_cost": 12.122139656168287,
+      "matched_aer_feasible_probability": 0.57314453125,
+      "matched_aer_optimal_probability": 0.02197265625,
+      "matched_aer_conditional_expected_cost": 9.268008812582337
+    },
+    {
+      "circuit_id": "binary_grover_p0",
+      "shots": 2048,
+      "feasible_probability": 0.978515625,
+      "optimal_probability": 0.03173828125,
+      "conditional_expected_cost": 12.776353494964125,
+      "matched_aer_feasible_probability": 0.97119140625,
+      "matched_aer_optimal_probability": 0.036376953125,
+      "matched_aer_conditional_expected_cost": 13.2009574216428
+    },
+    {
+      "circuit_id": "binary_grover_p1",
+      "shots": 2048,
+      "feasible_probability": 0.8525390625,
+      "optimal_probability": 0.0322265625,
+      "conditional_expected_cost": 12.212751224681076,
+      "matched_aer_feasible_probability": 0.89462890625,
+      "matched_aer_optimal_probability": 0.03544921875,
+      "matched_aer_conditional_expected_cost": 12.995171902898226
+    },
+    {
+      "circuit_id": "binary_grover_p2",
+      "shots": 2048,
+      "feasible_probability": 0.75634765625,
+      "optimal_probability": 0.08203125,
+      "conditional_expected_cost": 9.914204702961284,
+      "matched_aer_feasible_probability": 0.83095703125,
+      "matched_aer_optimal_probability": 0.090625,
+      "matched_aer_conditional_expected_cost": 7.779021123609279
+    }
+  ],
+  "cp11_2_matched_validation_note": "CP-11.2 resolved 3 legacy unpooled Wald-vs-Newcombe contradictions via pooled score and Fisher exact tests across all 36 circuit-metric comparisons; domain_wall_p1/p2 exhibited the largest QPU-vs-matched-Aer degradation (domain_wall_p2 P_feas = 0.3223 QPU vs 0.5731 CP-11 matched Aer; binary_grover_p2 retained P_feas = 0.7563, P* = 0.0820).",
+  "cp12_1_ablation_note": "Isolated thermal-relaxation and gate ablations under frozen CP-10.3 Aer noise confirm CZ errors are the #1 driver and thermal relaxation is #2 for p=2 feasibility degradation across all three encodings, while readout dominates shallow binary_grover_p0.",
+  "cp11_2_legacy_contradictions_resolved": 3,
+  "cp12_1_schema": "1.0.0",
+  "hardware_scope_warning": "CP-10 is ONE 2,048-shot single-instance (B->D) pilot on ibm_fez (job dcjahae3bgfs73doqkgg, 8 quantum seconds); Plan A (CP-16A) and Plan B (CP-18) multi-instance benchmarks ran exclusively on frozen AerSimulator, NOT physical hardware."
+}

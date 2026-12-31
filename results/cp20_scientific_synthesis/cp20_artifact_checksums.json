@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0.0",
+  "sha256": {
+    "results/cp20_scientific_synthesis/figures/cp20_research_workflow_and_design.png": "dca9194551ad5540a87e8b7a8692aef8a77a4c61b3e79a79d790869069ae8054",
+    "results/cp20_scientific_synthesis/figures/cp20_cross_plan_feasibility_and_h2.png": "737e2359f660917d3cc5f239320e06e3d97937faadbec1fd411f5ea5e9f1e3ab",
+    "results/cp20_scientific_synthesis/figures/cp20_depth_vs_feasibility_and_quality.png": "548cbefb6c202f67a7d7092e564e06b491e1e86187cbe51b0e0b8f92b9d266c7",
+    "results/cp20_scientific_synthesis/figures/cp20_pilot_aer_vs_qpu.png": "d3b7cffd1a84f508f25d40471e7caa1861ea85ac11ad92df98d1f8c40eb9e361",
+    "reports/Grover_vs_XY_Mixers_CP20_Integrated_Workbook.xlsx": "ee4f3050659609b394619f56001c403891ce03ada457a1de567b9441086308fb",
+    "results/cp20_scientific_synthesis/cp20_provenance_report.json": "4e0cf8514ecc6faf5a1e95230f4f8f5b3738fac6d401590a4c25329e5f7baca2",
+    "results/cp20_scientific_synthesis/cp20_research_design_and_architecture.json": "3ea022f73bdb6b7f72a966a463984b440939ecb8e7d6857b21e135b46c8134f7",
+    "results/cp20_scientific_synthesis/cp20_integrated_results_matrix.json": "822bd455c8fa7dfe69afc245fd996c4eec8f70fca7e6d1e47d220af4910bd698",
+    "results/cp20_scientific_synthesis/cp20_cross_plan_h2_and_kendalls_w.json": "f971cf1bfd57376b90b6899606ef0fdeaf476bcd458cec21c7eb423ad0860f3b",
+    "results/cp20_scientific_synthesis/cp20_claims_register.json": "9b13695675fbf689e9324fe80f02e1cf0e0c11e0ad711470a11801ffe5b59f29",
+    "results/cp20_scientific_synthesis/cp20_hardware_vs_simulation_summary.json": "38419cdd05e28467e27f80c2aabdbcce145c4b9ecf4fe29628bdf68ba21cb29f",
+    "results/cp20_scientific_synthesis/cp20_integrated_results_matrix.csv": "75a2d4898d1aee17e7fceac64d44964082e3e6b43fb20dfd4b3532c8ee8d9ec3",
+    "results/cp20_scientific_synthesis/cp20_claims_register.csv": "5c969967ac9ce8609609769cc750b0b509ae2bd6c40e6895bc9a67e0019d3b6a",
+    "results/cp20_scientific_synthesis/cp20_independent_reproducibility_audit.json": "f81d9365f6a337af3cf7f30e81027646098e20eb4de540a1e10fca556506ceef",
+    "results/cp20_scientific_synthesis/cp20_validation_report.json": "8842b17dbcb5aecbac5709ad83c7baa6931deb37603f2ee1f807602fa16cade0"
+  }
+}

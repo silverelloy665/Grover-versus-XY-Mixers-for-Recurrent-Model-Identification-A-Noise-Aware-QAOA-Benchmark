@@ -1,0 +1,71 @@
+{
+  "schema_version": "1.0.0",
+  "research_question": "Across noisy two-window switching-Duffing model-selection instances under frozen IBM Heron (ibm_fez) calibration noise, how do three constraint-preserving QAOA encodings and mixers\u2014one-hot XY, domain-wall path, and binary rank-one Grover-style projector\u2014compare in noisy feasibility preservation, conditional/unconditional optimization quality, circuit resource overhead, and out-of-sample sequence-group transfer?",
+  "problem_formulation": {
+    "ode": "x'' + delta * x' + alpha_r * x + beta_r * x^3 = F * cos(omega * t)",
+    "candidate_models": {
+      "A": {
+        "alpha": 0.2,
+        "beta": 0.3,
+        "regime": "soft_hardening"
+      },
+      "B": {
+        "alpha": 1.0,
+        "beta": 1.5,
+        "regime": "moderate_hardening"
+      },
+      "C": {
+        "alpha": -1.0,
+        "beta": 1.0,
+        "regime": "bistable_double_well"
+      },
+      "D": {
+        "alpha": 2.5,
+        "beta": 3.5,
+        "regime": "strong_hardening"
+      },
+      "E": {
+        "alpha": 4.5,
+        "beta": 0.4,
+        "regime": "linear_dominated_stiff"
+      }
+    },
+    "weak_form": "Derivative-free integration by parts against 8 clamped (1-u^2)^4 test functions using position-only x(t) observations.",
+    "objective": "C(i, j) = D_{1,i} + D_{2,j} + gamma_s * 1(i != j), with gamma_s = 0.05 and no model-count penalty.",
+    "classical_reference": "CP-02 exact O(L * M^2) Bellman dynamic programming cross-checked against exhaustive 25-state enumeration."
+  },
+  "encodings_and_mixers": [
+    {
+      "encoding_name": "one_hot",
+      "qubits_per_window": 5,
+      "total_logical_qubits": 10,
+      "initial_state": "|W_5> tensor |W_5>",
+      "mixer_name": "One-hot XY path mixer",
+      "implementation": "First-order even-odd product-formula approximation (trotter_steps=1) via nearest-neighbor XXPlusYYGate(2*beta).",
+      "is_exact_matrix_exp": false
+    },
+    {
+      "encoding_name": "domain_wall",
+      "qubits_per_window": 4,
+      "total_logical_qubits": 8,
+      "initial_state": "Symmetric uniform superposition over monotonic |0000>,|1000>,|1100>,|1110>,|1111>",
+      "mixer_name": "Domain-wall path mixer",
+      "implementation": "First-order even-odd product-formula approximation (trotter_steps=1) over adjacent 1- and 2-controlled RX(2*beta) transitions.",
+      "is_exact_matrix_exp": false
+    },
+    {
+      "encoding_name": "binary_grover",
+      "qubits_per_window": 3,
+      "total_logical_qubits": 6,
+      "initial_state": "|s_5> tensor |s_5> over {|000>,|001>,|010>,|011>,|100>}",
+      "mixer_name": "Binary rank-one Grover-style projector mixer (NOT Grover search)",
+      "implementation": "Exact rank-one projector evolution U exp(-i*beta*|000><000|) U^dagger implemented per window via U^dagger + X + mcphase(-beta) + X + U.",
+      "is_exact_matrix_exp": true
+    }
+  ],
+  "qaoa_methodology": {
+    "cost_layer": "Exact diagonal exp(-i * theta * C(i,j)) up to explicit omitted global phase constant.",
+    "optimization": "Level A noiseless Statevector COBYLA optimizing CP-07 range-normalized (gamma_tilde, beta_tilde), mapped zero-shot via gamma = gamma_tilde / R_C, beta = beta_tilde / Delta_total.",
+    "noisy_evaluation": "Level B frozen CP-10.3 ibm_fez AerSimulator(method='density_matrix', enable_truncation=True) on authoritative layout [140,141,142,143,144,145,136,123,124,122]."
+  }
+}

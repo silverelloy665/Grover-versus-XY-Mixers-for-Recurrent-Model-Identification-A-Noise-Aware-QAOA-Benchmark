@@ -1,0 +1,136 @@
+{
+  "schema_version": "1.0.0",
+  "git": {
+    "repo_root": "C:\\Users\\Aarush\\Desktop\\A QAOA Benchmark on IBM Quantum Hardware\\Grover-versus-XY-Mixers-for-Recurrent-Model-Identification-A-Noise-Aware-QAOA-Benchmark",
+    "branch": "main",
+    "starting_head": "133385f7302524c8b96aaaba681b301337ca8733",
+    "all_expected_ancestors_verified": true,
+    "ancestor_checks": {
+      "CP-16B.1": true,
+      "CP-17": true,
+      "CP-17.1": true,
+      "CP-17.2": true,
+      "CP-18": true,
+      "CP-18.1": true,
+      "CP-19": true
+    },
+    "pre_existing_status_lines": [
+      "M .gitignore",
+      "?? experiments/cp20_scientific_synthesis.py",
+      "?? reports/Grover_vs_XY_Mixers_CP20_Integrated_Workbook.xlsx",
+      "?? results/cp20_scientific_synthesis/",
+      "?? src/qaoa_model_selection/simulation/cp20_independent_audit.py",
+      "?? src/qaoa_model_selection/simulation/cp20_synthesis.py"
+    ]
+  },
+  "software_versions": {
+    "python": "3.13.12",
+    "qiskit": "2.3.1",
+    "qiskit-aer": "0.17.2",
+    "qiskit-ibm-runtime": "0.45.1",
+    "numpy": "2.4.3",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "pytest": "9.1.1",
+    "openpyxl": "3.1.5"
+  },
+  "protected_files_verified": {
+    "data/multi_instance_cp13/dataset_arrays.npz": {
+      "expected": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "observed": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+      "match": true
+    },
+    "data/multi_instance_cp13/manifest.json": {
+      "expected": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "observed": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+      "match": true
+    },
+    "results/cp14_experimental_protocol.json": {
+      "expected": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92",
+      "observed": "7c484c4ac064403f694d0ebd07e79429714ed30dad2c5834c69e8971d5e6ef92",
+      "match": true
+    },
+    "results/cp15_plan_a_level_a/cp15_selected_shared_policies.json": {
+      "expected": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+      "observed": "fc8811fcb8bb5f9a4477d74312e8d953a2494469e6af9a03b1a22fd661cc73cd",
+      "match": true
+    },
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": {
+      "expected": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+      "observed": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+      "match": true
+    },
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": {
+      "expected": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "observed": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+      "match": true
+    },
+    "results/cp10_compiled_circuits_20261219T154053Z_layout_cp10_3.qpy": {
+      "expected": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "observed": "002d8e03e1877fa34917c434ec27cfd9f5ce91ff7d53bc1a2e2435def5dbe2ed",
+      "match": true
+    },
+    "results/cp10_qpu_hardware_results.json": {
+      "expected": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "observed": "ac95265c6968552d7d2c19dc6bfdc980d264a18f5d475b2d9773758f0c4e3434",
+      "match": true
+    },
+    "results/cp10_submitted_job_receipt.json": {
+      "expected": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "observed": "67faf18ead2daa9486c5b140987a0a5705ff913ba12e6c219b746ffabdba6763",
+      "match": true
+    },
+    "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": {
+      "expected": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+      "observed": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+      "match": true
+    }
+  },
+  "checkpoint_manifests_verified": {
+    "cp16a": {
+      "manifest": "results/cp16a_plan_a_level_b/cp16a_artifact_checksums.json",
+      "files_verified": 7,
+      "all_matched": true
+    },
+    "cp16b": {
+      "manifest": "results/cp16b_plan_a_held_out_inference/cp16b_artifact_checksums.json",
+      "files_verified": 17,
+      "all_matched": true
+    },
+    "cp16b_1": {
+      "manifest": "results/cp16b_1_statistical_audit/cp16b_1_artifact_checksums.json",
+      "files_verified": 16,
+      "all_matched": true
+    },
+    "cp17": {
+      "manifest": "results/cp17_plan_b_level_a/cp17_artifact_checksums.json",
+      "files_verified": 18,
+      "all_matched": true
+    },
+    "cp18": {
+      "manifest": "results/cp18_plan_b_aer/cp18_artifact_checksums.json",
+      "files_verified": 24,
+      "all_matched": true
+    },
+    "cp18_1": {
+      "manifest": "results/cp18_1_independent_audit/cp18_1_sha256_manifest.json",
+      "files_verified": 18,
+      "all_matched": true
+    },
+    "cp19": {
+      "manifest": "results/cp19_plan_b_held_out_inference/cp19_artifact_checksums.json",
+      "files_verified": 15,
+      "all_matched": true
+    }
+  },
+  "excel_lock_file_present": true,
+  "excel_lock_file_untouched": true,
+  "offline_guardrails": {
+    "aer_simulations_executed": 0,
+    "statevector_simulations_executed": 0,
+    "cobyla_evaluations": 0,
+    "ibm_runtime_calls": 0,
+    "qpu_jobs_submitted": 0,
+    "plan_a_and_plan_b_samples_pooled": false
+  }
+}

@@ -1,0 +1,242 @@
+{
+  "schema_version": "1.0.0",
+  "nested_split_disclosure": "Plan A (5 held-out groups) is strictly nested inside Plan B (10 held-out groups); never combined as n=15.",
+  "integrated_matrix": [
+    {
+      "dimension": "Training groups",
+      "plan_a": "5 (A->A, D->B, D->E, E->A, E->D)",
+      "plan_b": "15 (all CP-13 train groups incl. D->E, E->D)",
+      "source": "cp15_execution_manifest.json; manifest.json"
+    },
+    {
+      "dimension": "Held-out groups (nested)",
+      "plan_a": "5 (A->D, A->E, B->B, B->C, D->D)",
+      "plan_b": "10 (includes all 5 Plan A held-out groups)",
+      "source": "cp15_execution_manifest.json; cp19_provenance_and_protocol.json"
+    },
+    {
+      "dimension": "Training / Held-out instances",
+      "plan_a": "15 / 15 (30 total)",
+      "plan_b": "45 / 30 (75 total)",
+      "source": "cp16a_resource_ledger.json; cp18_resource_ledger.json"
+    },
+    {
+      "dimension": "Ideal optimization",
+      "plan_a": "CP-15 (90 problems, 360 restarts, 23834 COBYLA evals)",
+      "plan_b": "CP-17 (270 problems, 2,160 restarts, 172885 COBYLA evals)",
+      "source": "cp15_execution_manifest.json; cp17_resource_ledger.json"
+    },
+    {
+      "dimension": "Noisy Aer evaluation",
+      "plan_a": "CP-16A (270 circuits x 5 seeds = 1350 runs, 2764800 shots)",
+      "plan_b": "CP-18 (675 circuits x 10 seeds = 6750 runs, 13824000 shots; +18 smoke runs in CP-18.1)",
+      "source": "cp16a_resource_ledger.json; cp18_resource_ledger.json; cp18_1"
+    },
+    {
+      "dimension": "Primary inference & audit",
+      "plan_a": "CP-16B & CP-16B.1 (df=4, 6-test Holm)",
+      "plan_b": "CP-19 & CP-18.1/CP-19 check (df=9, 6-test Holm)",
+      "source": "cp16b_1_statistical_audit.json; cp19_h2_primary_comparisons.json"
+    },
+    {
+      "dimension": "Held-out one_hot P_feas (p=0 / p=1 / p=2)",
+      "plan_a": "0.700098 / 0.603457 / 0.497168",
+      "plan_b": "0.697607 / 0.601724 / 0.499979",
+      "source": "cp16a_summary; cp18_train_vs_held_out_summary"
+    },
+    {
+      "dimension": "Held-out domain_wall P_feas (p=0 / p=1 / p=2)",
+      "plan_a": "0.869824 / 0.791270 / 0.584160",
+      "plan_b": "0.866943 / 0.785640 / 0.584564",
+      "source": "cp16a_summary; cp18_train_vs_held_out_summary"
+    },
+    {
+      "dimension": "Held-out binary_grover P_feas (p=0 / p=1 / p=2)",
+      "plan_a": "0.972754 / 0.888066 / 0.867578",
+      "plan_b": "0.971191 / 0.890876 / 0.873237",
+      "source": "cp16a_summary; cp18_train_vs_held_out_summary"
+    },
+    {
+      "dimension": "Primary H2 statistical conclusions",
+      "plan_a": "All 6 pairwise diffs significant (0/0/5 each; p_holm <= 1.405e-04)",
+      "plan_b": "All 6 pairwise diffs significant (0/0/10 each; p_holm <= 5.548e-10)",
+      "source": "cp16b_h2_primary_comparisons; cp19_h2_primary_comparisons"
+    },
+    {
+      "dimension": "Secondary findings (Kendall's W, norm gap)",
+      "plan_a": "W=1.0000 (p=1), W=1.0000 (p=2); p=2 norm_gap binary=0.2017 vs OH=0.2714 / DW=0.2747",
+      "plan_b": "W=1.0000 (p=1), W=1.0000 (p=2); p=2 norm_gap binary=0.1310 vs OH=0.1904 / DW=0.1917",
+      "source": "cp16b_kendalls_w; cp19_kendalls_w; strata summaries"
+    },
+    {
+      "dimension": "Key limitations",
+      "plan_a": "n=5 groups only; R_C span 164x (A->E vs D->D); D->E/E->D absent; Aer noise only",
+      "plan_b": "Plan A 5 groups nested inside Plan B's 10 groups (never pooled as n=15); D->E/E->D absent from held-out; Aer noise only",
+      "source": "cp16b_1_scientific_claim_audit; cp19_limitations_and_claims"
+    }
+  ],
+  "strata_comparison": [
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 0,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 130.0,
+      "plan_a_mean_depth": 343.0,
+      "plan_a_feasible_prob": 0.7000976562499999,
+      "plan_a_optimal_prob": 0.0278125,
+      "plan_a_cond_cost": 322.31774950677243,
+      "plan_a_norm_cond_gap": 0.2902280203555242,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 130.0,
+      "plan_b_mean_depth": 343.0,
+      "plan_b_feasible_prob": 0.6976074218749998,
+      "plan_b_optimal_prob": 0.027788085937500002,
+      "plan_b_cond_cost": 296.987917702878,
+      "plan_b_norm_cond_gap": 0.2729872062373486
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 1,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 197.0,
+      "plan_a_mean_depth": 443.0,
+      "plan_a_feasible_prob": 0.6034570312499999,
+      "plan_a_optimal_prob": 0.023710937500000005,
+      "plan_a_cond_cost": 325.26068117096906,
+      "plan_a_norm_cond_gap": 0.291527250939782,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 197.0,
+      "plan_b_mean_depth": 443.0,
+      "plan_b_feasible_prob": 0.6017236328125002,
+      "plan_b_optimal_prob": 0.02387207031250001,
+      "plan_b_cond_cost": 298.060489745885,
+      "plan_b_norm_cond_gap": 0.2734156702669364
+    },
+    {
+      "encoding_name": "one_hot",
+      "depth_p": 2,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 284.0,
+      "plan_a_mean_depth": 601.0,
+      "plan_a_feasible_prob": 0.4971679687500001,
+      "plan_a_optimal_prob": 0.009733072916666665,
+      "plan_a_cond_cost": 370.9856098102836,
+      "plan_a_norm_cond_gap": 0.2713720852327805,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 284.0,
+      "plan_b_mean_depth": 601.0,
+      "plan_b_feasible_prob": 0.49997884114583324,
+      "plan_b_optimal_prob": 0.012236328125000001,
+      "plan_b_cond_cost": 177.7213257174934,
+      "plan_b_norm_cond_gap": 0.19036334484315662
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 0,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 55.0,
+      "plan_a_mean_depth": 161.0,
+      "plan_a_feasible_prob": 0.8698242187500003,
+      "plan_a_optimal_prob": 0.03587890625,
+      "plan_a_cond_cost": 324.66688592628884,
+      "plan_a_norm_cond_gap": 0.2925792776667826,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 55.0,
+      "plan_b_mean_depth": 161.0,
+      "plan_b_feasible_prob": 0.866943359375,
+      "plan_b_optimal_prob": 0.0349658203125,
+      "plan_b_cond_cost": 301.8282524510988,
+      "plan_b_norm_cond_gap": 0.27626733633847794
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 1,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 120.0,
+      "plan_a_mean_depth": 236.0,
+      "plan_a_feasible_prob": 0.7912695312500001,
+      "plan_a_optimal_prob": 0.0333984375,
+      "plan_a_cond_cost": 323.80578316810573,
+      "plan_a_norm_cond_gap": 0.29430932521797676,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 120.0,
+      "plan_b_mean_depth": 236.0,
+      "plan_b_feasible_prob": 0.7856396484375,
+      "plan_b_optimal_prob": 0.032021484375,
+      "plan_b_cond_cost": 298.97538354225725,
+      "plan_b_norm_cond_gap": 0.2751456092953214
+    },
+    {
+      "encoding_name": "domain_wall",
+      "depth_p": 2,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 337.0,
+      "plan_a_mean_depth": 719.0,
+      "plan_a_feasible_prob": 0.58416015625,
+      "plan_a_optimal_prob": 0.013756510416666664,
+      "plan_a_cond_cost": 358.71539557369243,
+      "plan_a_norm_cond_gap": 0.2747084848276282,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 337.0,
+      "plan_b_mean_depth": 719.0,
+      "plan_b_feasible_prob": 0.5845638020833334,
+      "plan_b_optimal_prob": 0.016975911458333333,
+      "plan_b_cond_cost": 176.4800945034231,
+      "plan_b_norm_cond_gap": 0.19171039948210294
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 0,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 10.0,
+      "plan_a_mean_depth": 23.0,
+      "plan_a_feasible_prob": 0.9727539062500001,
+      "plan_a_optimal_prob": 0.040312499999999994,
+      "plan_a_cond_cost": 335.7454120194417,
+      "plan_a_norm_cond_gap": 0.2979996564973035,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 10.0,
+      "plan_b_mean_depth": 23.0,
+      "plan_b_feasible_prob": 0.97119140625,
+      "plan_b_optimal_prob": 0.0388720703125,
+      "plan_b_cond_cost": 304.3152108932408,
+      "plan_b_norm_cond_gap": 0.2788400360911175
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 1,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 108.0,
+      "plan_a_mean_depth": 182.0,
+      "plan_a_feasible_prob": 0.8880664062500002,
+      "plan_a_optimal_prob": 0.03542968749999999,
+      "plan_a_cond_cost": 323.73359736596615,
+      "plan_a_norm_cond_gap": 0.29368903676693636,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 108.0,
+      "plan_b_mean_depth": 182.0,
+      "plan_b_feasible_prob": 0.8908756510416665,
+      "plan_b_optimal_prob": 0.03552734375,
+      "plan_b_cond_cost": 298.2936035672497,
+      "plan_b_norm_cond_gap": 0.27512801357696776
+    },
+    {
+      "encoding_name": "binary_grover",
+      "depth_p": 2,
+      "plan_a_held_out_groups": 5,
+      "plan_a_mean_cz": 140.0,
+      "plan_a_mean_depth": 270.0,
+      "plan_a_feasible_prob": 0.8675781249999999,
+      "plan_a_optimal_prob": 0.060716145833333325,
+      "plan_a_cond_cost": 299.3725721949984,
+      "plan_a_norm_cond_gap": 0.20170479738155936,
+      "plan_b_held_out_groups": 10,
+      "plan_b_mean_cz": 140.0,
+      "plan_b_mean_depth": 270.0,
+      "plan_b_feasible_prob": 0.8732373046874999,
+      "plan_b_optimal_prob": 0.05095052083333332,
+      "plan_b_cond_cost": 104.5128876955026,
+      "plan_b_norm_cond_gap": 0.13100509658011428
+    }
+  ]
+}

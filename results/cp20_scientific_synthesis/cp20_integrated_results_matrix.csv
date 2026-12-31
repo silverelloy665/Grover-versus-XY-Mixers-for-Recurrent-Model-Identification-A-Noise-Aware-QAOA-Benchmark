@@ -1,0 +1,13 @@
+dimension,plan_a,plan_b,source
+Training groups,"5 (A->A, D->B, D->E, E->A, E->D)","15 (all CP-13 train groups incl. D->E, E->D)",cp15_execution_manifest.json; manifest.json
+Held-out groups (nested),"5 (A->D, A->E, B->B, B->C, D->D)",10 (includes all 5 Plan A held-out groups),cp15_execution_manifest.json; cp19_provenance_and_protocol.json
+Training / Held-out instances,15 / 15 (30 total),45 / 30 (75 total),cp16a_resource_ledger.json; cp18_resource_ledger.json
+Ideal optimization,"CP-15 (90 problems, 360 restarts, 23834 COBYLA evals)","CP-17 (270 problems, 2,160 restarts, 172885 COBYLA evals)",cp15_execution_manifest.json; cp17_resource_ledger.json
+Noisy Aer evaluation,"CP-16A (270 circuits x 5 seeds = 1350 runs, 2764800 shots)","CP-18 (675 circuits x 10 seeds = 6750 runs, 13824000 shots; +18 smoke runs in CP-18.1)",cp16a_resource_ledger.json; cp18_resource_ledger.json; cp18_1
+Primary inference & audit,"CP-16B & CP-16B.1 (df=4, 6-test Holm)","CP-19 & CP-18.1/CP-19 check (df=9, 6-test Holm)",cp16b_1_statistical_audit.json; cp19_h2_primary_comparisons.json
+Held-out one_hot P_feas (p=0 / p=1 / p=2),0.700098 / 0.603457 / 0.497168,0.697607 / 0.601724 / 0.499979,cp16a_summary; cp18_train_vs_held_out_summary
+Held-out domain_wall P_feas (p=0 / p=1 / p=2),0.869824 / 0.791270 / 0.584160,0.866943 / 0.785640 / 0.584564,cp16a_summary; cp18_train_vs_held_out_summary
+Held-out binary_grover P_feas (p=0 / p=1 / p=2),0.972754 / 0.888066 / 0.867578,0.971191 / 0.890876 / 0.873237,cp16a_summary; cp18_train_vs_held_out_summary
+Primary H2 statistical conclusions,All 6 pairwise diffs significant (0/0/5 each; p_holm <= 1.405e-04),All 6 pairwise diffs significant (0/0/10 each; p_holm <= 5.548e-10),cp16b_h2_primary_comparisons; cp19_h2_primary_comparisons
+"Secondary findings (Kendall's W, norm gap)","W=1.0000 (p=1), W=1.0000 (p=2); p=2 norm_gap binary=0.2017 vs OH=0.2714 / DW=0.2747","W=1.0000 (p=1), W=1.0000 (p=2); p=2 norm_gap binary=0.1310 vs OH=0.1904 / DW=0.1917",cp16b_kendalls_w; cp19_kendalls_w; strata summaries
+Key limitations,n=5 groups only; R_C span 164x (A->E vs D->D); D->E/E->D absent; Aer noise only,Plan A 5 groups nested inside Plan B's 10 groups (never pooled as n=15); D->E/E->D absent from held-out; Aer noise only,cp16b_1_scientific_claim_audit; cp19_limitations_and_claims

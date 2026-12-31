@@ -1,0 +1,12 @@
+{
+  "schema_version": "1.0.0",
+  "all_passed": true,
+  "nested_plan_a_subset_plan_b_verified": true,
+  "max_cross_plan_strata_diff": 3.3306690738754696e-16,
+  "max_cross_plan_h2_diff": 7.860465750519907e-19,
+  "workbook_base_sheets_preserved": true,
+  "workbook_num_historical_sheets": 20,
+  "workbook_num_total_sheets": 26,
+  "workbook_h2_max_cell_diff": 5.551115123125783e-17,
+  "figures_verified": true
+}

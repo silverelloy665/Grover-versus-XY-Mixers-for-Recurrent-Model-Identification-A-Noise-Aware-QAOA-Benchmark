@@ -1,0 +1,235 @@
+{
+  "schema_version": "1.0.0",
+  "plan_a_held_out_groups": [
+    "A->D",
+    "A->E",
+    "B->B",
+    "B->C",
+    "D->D"
+  ],
+  "plan_b_held_out_groups": [
+    "A->D",
+    "A->E",
+    "B->A",
+    "B->B",
+    "B->C",
+    "C->B",
+    "C->D",
+    "C->E",
+    "D->D",
+    "E->B"
+  ],
+  "plan_a_nested_in_plan_b_held_out": true,
+  "h2_cross_plan": [
+    {
+      "comparison_id": "p1_one_hot_minus_domain_wall",
+      "depth_p": 1,
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "plan_a_df": 4,
+      "plan_a_mean_diff": -0.18781249999999997,
+      "plan_a_t_stat": -1284.9920511147093,
+      "plan_a_raw_p": 2.200633562975631e-12,
+      "plan_a_holm_p": 1.3203801377853786e-11,
+      "plan_a_t_ci95": [
+        -0.18821830102878268,
+        -0.18740669897121726
+      ],
+      "plan_a_boot_ci95": [
+        -0.18804736328125002,
+        -0.18755859374999992
+      ],
+      "plan_a_wtl": "0/0/5",
+      "plan_b_df": 9,
+      "plan_b_mean_diff": -0.183916015625,
+      "plan_b_t_stat": -3370.447767436969,
+      "plan_b_raw_p": 9.071539860215868e-29,
+      "plan_b_holm_p": 5.4429239161295205e-28,
+      "plan_b_t_ci95": [
+        -0.18403945528667315,
+        -0.18379257596332688
+      ],
+      "plan_b_boot_ci95": [
+        -0.1840087890625,
+        -0.18380859374999997
+      ],
+      "plan_b_wtl": "0/0/10",
+      "both_plans_holm_significant": true
+    },
+    {
+      "comparison_id": "p1_one_hot_minus_binary_grover",
+      "depth_p": 1,
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "plan_a_df": 4,
+      "plan_a_mean_diff": -0.28460937500000005,
+      "plan_a_t_stat": -204.16894857022095,
+      "plan_a_raw_p": 3.4524152628971144e-09,
+      "plan_a_holm_p": 1.3809661051588458e-08,
+      "plan_a_t_ci95": [
+        -0.2884797103847188,
+        -0.2807390396152813
+      ],
+      "plan_a_boot_ci95": [
+        -0.28689453125,
+        -0.28222656250000017
+      ],
+      "plan_a_wtl": "0/0/5",
+      "plan_b_df": 9,
+      "plan_b_mean_diff": -0.2891520182291667,
+      "plan_b_t_stat": -326.11035645001414,
+      "plan_b_raw_p": 1.2202228757305133e-19,
+      "plan_b_holm_p": 4.880891502922053e-19,
+      "plan_b_t_ci95": [
+        -0.2911578033759347,
+        -0.28714623308239867
+      ],
+      "plan_b_boot_ci95": [
+        -0.2905877278645834,
+        -0.2873629150390624
+      ],
+      "plan_b_wtl": "0/0/10",
+      "both_plans_holm_significant": true
+    },
+    {
+      "comparison_id": "p1_domain_wall_minus_binary_grover",
+      "depth_p": 1,
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "plan_a_df": 4,
+      "plan_a_mean_diff": -0.09679687500000009,
+      "plan_a_t_stat": -66.44422672866727,
+      "plan_a_raw_p": 3.0737370930772637e-07,
+      "plan_a_holm_p": 9.221211279231791e-07,
+      "plan_a_t_ci95": [
+        -0.10084163890235792,
+        -0.09275211109764225
+      ],
+      "plan_a_boot_ci95": [
+        -0.09925781250000001,
+        -0.09429687500000014
+      ],
+      "plan_a_wtl": "0/0/5",
+      "plan_b_df": 9,
+      "plan_b_mean_diff": -0.10523600260416668,
+      "plan_b_t_stat": -119.48320401755548,
+      "plan_b_raw_p": 1.0232680192626676e-15,
+      "plan_b_holm_p": 3.069804057788003e-15,
+      "plan_b_t_ci95": [
+        -0.10722841968933532,
+        -0.10324358551899805
+      ],
+      "plan_b_boot_ci95": [
+        -0.1066685791015625,
+        -0.103479736328125
+      ],
+      "plan_b_wtl": "0/0/10",
+      "both_plans_holm_significant": true
+    },
+    {
+      "comparison_id": "p2_one_hot_minus_domain_wall",
+      "depth_p": 2,
+      "encoding_a": "one_hot",
+      "encoding_b": "domain_wall",
+      "plan_a_df": 4,
+      "plan_a_mean_diff": -0.08699218750000005,
+      "plan_a_t_stat": -14.259045435427499,
+      "plan_a_raw_p": 0.000140501805234487,
+      "plan_a_holm_p": 0.000140501805234487,
+      "plan_a_t_ci95": [
+        -0.10393084123166779,
+        -0.07005353376833232
+      ],
+      "plan_a_boot_ci95": [
+        -0.09785807291666673,
+        -0.07680338541666672
+      ],
+      "plan_a_wtl": "0/0/5",
+      "plan_b_df": 9,
+      "plan_b_mean_diff": -0.08458496093750001,
+      "plan_b_t_stat": -27.413044891854067,
+      "plan_b_raw_p": 5.547558854397652e-10,
+      "plan_b_holm_p": 5.547558854397652e-10,
+      "plan_b_t_ci95": [
+        -0.09156501280713493,
+        -0.07760490906786509
+      ],
+      "plan_b_boot_ci95": [
+        -0.09010119628906253,
+        -0.07879768880208332
+      ],
+      "plan_b_wtl": "0/0/10",
+      "both_plans_holm_significant": true
+    },
+    {
+      "comparison_id": "p2_one_hot_minus_binary_grover",
+      "depth_p": 2,
+      "encoding_a": "one_hot",
+      "encoding_b": "binary_grover",
+      "plan_a_df": 4,
+      "plan_a_mean_diff": -0.37041015625,
+      "plan_a_t_stat": -245.3487740350475,
+      "plan_a_raw_p": 1.6556463849727445e-09,
+      "plan_a_holm_p": 8.278231924863722e-09,
+      "plan_a_t_ci95": [
+        -0.3746018359079915,
+        -0.3662184765920085
+      ],
+      "plan_a_boot_ci95": [
+        -0.373046875,
+        -0.3678450520833333
+      ],
+      "plan_a_wtl": "0/0/5",
+      "plan_b_df": 9,
+      "plan_b_mean_diff": -0.3732584635416667,
+      "plan_b_t_stat": -389.4839067982263,
+      "plan_b_raw_p": 2.468083048118445e-20,
+      "plan_b_holm_p": 1.2340415240592226e-19,
+      "plan_b_t_ci95": [
+        -0.3754263818872975,
+        -0.3710905451960359
+      ],
+      "plan_b_boot_ci95": [
+        -0.3751857096354166,
+        -0.3715608317057292
+      ],
+      "plan_b_wtl": "0/0/10",
+      "both_plans_holm_significant": true
+    },
+    {
+      "comparison_id": "p2_domain_wall_minus_binary_grover",
+      "depth_p": 2,
+      "encoding_a": "domain_wall",
+      "encoding_b": "binary_grover",
+      "plan_a_df": 4,
+      "plan_a_mean_diff": -0.2834179687499999,
+      "plan_a_t_stat": -61.17066961647373,
+      "plan_a_raw_p": 4.2776470451727834e-07,
+      "plan_a_holm_p": 9.221211279231791e-07,
+      "plan_a_t_ci95": [
+        -0.2962818859997977,
+        -0.2705540515002021
+      ],
+      "plan_a_boot_ci95": [
+        -0.29104166666666653,
+        -0.2751888020833333
+      ],
+      "plan_a_wtl": "0/0/5",
+      "plan_b_df": 9,
+      "plan_b_mean_diff": -0.28867350260416674,
+      "plan_b_t_stat": -91.64351809017933,
+      "plan_b_raw_p": 1.1118652692631025e-14,
+      "plan_b_holm_p": 2.223730538526205e-14,
+      "plan_b_t_ci95": [
+        -0.2957992093124521,
+        -0.28154779589588136
+      ],
+      "plan_b_boot_ci95": [
+        -0.2948815917968751,
+        -0.28308166503906257
+      ],
+      "plan_b_wtl": "0/0/10",
+      "both_plans_holm_significant": true
+    }
+  ]
+}
