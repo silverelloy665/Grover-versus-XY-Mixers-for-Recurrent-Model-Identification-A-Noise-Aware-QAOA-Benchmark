@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-22",
+  "generated_utc": "2027-01-01T12:35:00Z",
+  "repository": {
+    "branch": "main",
+    "starting_head": "db6241b7d3322e90c788ee181cf63eeb644b80e5",
+    "expected_ancestors": {
+      "CP-20": "28b900944cfe18a72b4f66e02619b26f4e729533",
+      "CP-21": "735d71b2af6fca9fc8c5a1a9352f6ddd91218fff",
+      "CP-21.1": "449c3e817f3c79e20d40415d7877b3e984ce95c2"
+    },
+    "all_expected_ancestors_present": true
+  },
+  "execution_boundaries": {
+    "cp22_mode": "research_design_and_preregistration_only",
+    "new_datasets_generated": 0,
+    "ode_campaigns_run": 0,
+    "aer_simulations_run": 0,
+    "statevector_simulations_run": 0,
+    "cobyla_evaluations_run": 0,
+    "qpy_circuits_compiled": 0,
+    "ibm_runtime_calls": 0,
+    "qpu_jobs_submitted": 0
+  },
+  "inspected_source_files_sha256": {
+    "src/qaoa_model_selection/circuits/cost_layers.py": "5c48bdc3b82df4a00fc0ff6744a1dede109a262364fbc89817a8d316e0e65456",
+    "src/qaoa_model_selection/circuits/mixers.py": "6330a071f22f874ede1faa7d4b2af9c66506fe0976b20a75edccf03f7882edef",
+    "src/qaoa_model_selection/circuits/preparation.py": "6db19cd6c4a12ed18252f8dd5a52765802866bbd5e5826a6a4f1111154d2b858",
+    "src/qaoa_model_selection/circuits/qaoa.py": "fb03d649b0d8d6fb1aed2803433587249848aeb32b19419272e1c4565cea80e2",
+    "src/qaoa_model_selection/circuits/switching_oracles.py": "b89705e64ceb0d2a245668ce9e2f18356ac882b2e05e76adb71a942e460914be",
+    "src/qaoa_model_selection/dynamics/candidate_models.py": "af2e1ad2bc46d742e76995ab95f2e5387ae5b7a191f582df7548093e83a73ede",
+    "src/qaoa_model_selection/dynamics/duffing.py": "41196f8cad7f60522423842844c0ce0814970f6e9582092ae833a976be945c8c",
+    "src/qaoa_model_selection/dynamics/weak_form.py": "55067501be95e872b146236ccb21596f4dc4525ddaa75c3890bd51cc501053ea",
+    "src/qaoa_model_selection/dynamics/multi_instance.py": "7b878e835d04e866909e662be7f7f9c580429487d4e20987d319a740468c3f52",
+    "src/qaoa_model_selection/encodings/base.py": "f9a55ecc11afea74f0885d619114fbfa8b6928d220ac61c593e0609ed0d867ba",
+    "src/qaoa_model_selection/encodings/one_hot.py": "7fdd039d386a518c4d4011f369d34e3964c75765b629d0c4df7b4de260ea1956",
+    "src/qaoa_model_selection/encodings/domain_wall.py": "a4186eedb8955f62a5a4f3947ec786cc7ff3e6b1becbce58efd0e47943a9c5f3",
+    "src/qaoa_model_selection/encodings/binary_grover.py": "f840f8a3b8fca31e3c551a4776cba5ced1ca2c62fffb74d3b31626c727bb3982",
+    "src/qaoa_model_selection/optimisation/exact_solver.py": "9cecfeb885d49eabb4ad7e3c43fbedc84f46416d59c8fa538d9ae6e80b380a7d",
+    "src/qaoa_model_selection/optimisation/qaoa_optimizer.py": "5a44fc373706eb121ea745c2ff484bdd7c9ddbd719634be34ac061a14ee7e5d7",
+    "src/qaoa_model_selection/simulation/noise_model.py": "15fb88cdbd19945feaf7f925b9f3735def7630d7e5f2aa19ef0bbd768bbc82b7",
+    "src/qaoa_model_selection/simulation/cp14_protocol.py": "8f2e0ed6e006d1120e17490dde0fbfd415fbfb26d2764056ad857770accab44f",
+    "src/qaoa_model_selection/simulation/cp19_plan_b_inference.py": "258d0d900708b5c717790c1b8a5c4fb2190987ac1028925d53d2842812560750"
+  },
+  "historical_artifacts_sha256": {
+    "data/multi_instance_cp13/manifest.json": "f0ea6152e01fac855c7e271d9143cd0f8b865ee02a173ad7abfb28ec64c84670",
+    "data/multi_instance_cp13/dataset_arrays.npz": "1008854d4c1c9eabbfe308763fdb18d1f3fdf6b37d11ff130ed7002a6e3c9748",
+    "configs/backend_snapshots/ibm_fez_calibration_cp10_20261219T154053Z.json": "da9a385864e89352849dacf31b81b79791ec39242338b83c8a8d868063dcc36e",
+    "results/cp16b_plan_a_held_out_inference/cp16b_h2_primary_comparisons.json": "751d11de54ceb57f1109034ab9ed21b60a8613bb6e3e19133a9020c4c4062d57",
+    "results/cp17_plan_b_level_a/cp17_selected_shared_policies.json": "9b2b7ae370db317760215af846fbfdcc62f59348086043b622a33eb652015605",
+    "results/cp18_plan_b_aer/cp18_compiled_circuits_675.qpy": "aaf9e1ec8f1fa40eda8b996e0779e90f7c8b01813e6194c94c68078a5388e699",
+    "results/cp19_plan_b_held_out_inference/cp19_h2_primary_comparisons.json": "b522fdcaba540539845db5f728082aa0658084c676b5007bdddab113fe6ab141",
+    "results/cp19_plan_b_held_out_inference/cp19_validation_report.json": "8bf444cdcdda1e26c9a59d0fe8b5d8c76832df14682e690be66f0e477f186fa0",
+    "results/cp20_scientific_synthesis/cp20_validation_report.json": "8842b17dbcb5aecbac5709ad83c7baa6931deb37603f2ee1f807602fa16cade0",
+    "docs/cp21_manuscript/cp21_full_manuscript.md": "936898c135c6dd5e5a21cbad6840143735cba61e07659c3047e9edc678e5eafa",
+    "docs/cp21_manuscript/cp21_manuscript_audit.json": "44d11592f42f457027dee4903f82ed9ac56e9b9f3ed07aec416bef6b1f19b87d"
+  }
+}

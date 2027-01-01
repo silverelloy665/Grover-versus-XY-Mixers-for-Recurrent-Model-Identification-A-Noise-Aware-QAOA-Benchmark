@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0.0",
+  "checkpoint": "CP-22",
+  "preregistration_version": "CP-22-v1.0.0",
+  "date_utc": "2027-01-01T12:35:00Z",
+  "status": "PREREGISTERED_NOT_EXECUTED",
+  "starting_git_head": "db6241b7d3322e90c788ee181cf63eeb644b80e5",
+  "design_only_prohibitions": {
+    "dataset_generated": false,
+    "ode_campaigns_executed": false,
+    "statevector_simulations_executed": false,
+    "aer_simulations_executed": false,
+    "cobyla_optimizations_executed": false,
+    "qpy_circuits_compiled": false,
+    "ibm_runtime_accessed": false,
+    "qpu_jobs_submitted": false,
+    "p_values_computed_for_cp22": false,
+    "historical_cp00_cp21_1_modified": false
+  },
+  "tracks": {
+    "track_a": {
+      "name": "candidate_space_scalability",
+      "proposed_candidate_counts": [5, 8, 12, 16],
+      "window_count": 2,
+      "switching_penalty": 0.05,
+      "assignment_counts": {"M5": 25, "M8": 64, "M12": 144, "M16": 256},
+      "qubit_counts_by_M": {
+        "5": {"one_hot": 10, "domain_wall": 8, "binary_grover": 6, "binary_invalid_per_window": 3},
+        "8": {"one_hot": 16, "domain_wall": 14, "binary_grover": 6, "binary_invalid_per_window": 0},
+        "12": {"one_hot": 24, "domain_wall": 22, "binary_grover": 8, "binary_invalid_per_window": 4},
+        "16": {"one_hot": 32, "domain_wall": 30, "binary_grover": 8, "binary_invalid_per_window": 0}
+      },
+      "nested_candidate_library": [
+        {"index": 0, "label": "A", "tier": 5, "alpha": 0.2, "beta": 0.3, "identifier": "soft_hardening", "decision_status": "Verified existing design"},
+        {"index": 1, "label": "B", "tier": 5, "alpha": 1.0, "beta": 1.5, "identifier": "moderate_hardening", "decision_status": "Verified existing design"},
+        {"index": 2, "label": "C", "tier": 5, "alpha": -1.0, "beta": 1.0, "identifier": "bistable_double_well", "decision_status": "Verified existing design"},
+        {"index": 3, "label": "D", "tier": 5, "alpha": 2.5, "beta": 3.5, "identifier": "strong_hardening", "decision_status": "Verified existing design"},
+        {"index": 4, "label": "E", "tier": 5, "alpha": 4.5, "beta": 0.4, "identifier": "linear_dominated_stiff", "decision_status": "Verified existing design"},
+        {"index": 5, "label": "F", "tier": 8, "alpha": -2.0, "beta": 2.5, "identifier": "deep_double_well", "decision_status": "Proposed new design"},
+        {"index": 6, "label": "G", "tier": 8, "alpha": 3.5, "beta": 2.0, "identifier": "balanced_hard_moderate_nonlin", "decision_status": "Proposed new design"},
+        {"index": 7, "label": "H", "tier": 8, "alpha": 0.0, "beta": 4.0, "identifier": "pure_cubic_dominant", "decision_status": "Proposed new design"},
+        {"index": 8, "label": "I", "tier": 12, "alpha": 6.0, "beta": 1.2, "identifier": "very_stiff_linear_dominant", "decision_status": "Proposed new design"},
+        {"index": 9, "label": "J", "tier": 12, "alpha": -0.5, "beta": 3.0, "identifier": "shallow_double_well_hard", "decision_status": "Proposed new design"},
+        {"index": 10, "label": "K", "tier": 12, "alpha": 2.0, "beta": 0.2, "identifier": "moderate_quasi_linear", "decision_status": "Proposed new design"},
+        {"index": 11, "label": "L", "tier": 12, "alpha": 5.0, "beta": 4.5, "identifier": "combined_stiff_cubic", "decision_status": "Proposed new design"},
+        {"index": 12, "label": "M", "tier": 16, "alpha": 7.5, "beta": 0.6, "identifier": "ultrastiff_quasi_linear", "decision_status": "Proposed new design"},
+        {"index": 13, "label": "N", "tier": 16, "alpha": 1.5, "beta": 5.5, "identifier": "ultra_hardening_cubic", "decision_status": "Proposed new design"},
+        {"index": 14, "label": "O", "tier": 16, "alpha": -2.5, "beta": 0.8, "identifier": "broad_double_well", "decision_status": "Proposed new design"},
+        {"index": 15, "label": "P", "tier": 16, "alpha": 3.2, "beta": 0.15, "identifier": "stiff_near_linear", "decision_status": "Proposed new design"}
+      ],
+      "classical_reference": {
+        "method": "Bellman_dynamic_programming",
+        "time_complexity": "O(L * M^2)",
+        "space_complexity": "O(L * M)",
+        "exhaustive_cross_check_max_assignments": 256,
+        "decision_status": "Verified existing design"
+      }
+    },
+    "track_b": {
+      "name": "out_of_distribution_stiff_regime_generalization",
+      "dynamical_regimes": {
+        "standard": {
+          "delta": 0.2,
+          "forcing_amplitude": 2.5,
+          "forcing_frequency": 1.4,
+          "primary_solver": "DOP853",
+          "weak_form_variant": "WF-orig",
+          "decision_status": "Verified existing design"
+        },
+        "stiff_s1_dissipative": {
+          "delta": 12.0,
+          "forcing_amplitude": 12.0,
+          "forcing_frequency": 1.4,
+          "shared_candidate_library": true,
+          "primary_solver": "Radau",
+          "cross_check_solver": "DOP853",
+          "weak_form_variant": "WF-orig",
+          "classification_criteria": {
+            "require_overdamped": "delta^2 > 4 * max_t(alpha + 3 * beta * x(t)^2)",
+            "min_rho_diss": 10.0,
+            "min_solver_nfev_ratio_dop853_over_radau": 2.0
+          },
+          "decision_status": "Proposed new design"
+        },
+        "stiff_s2_oscillatory_co_test": {
+          "delta": 0.8,
+          "forcing_amplitude": 18.0,
+          "forcing_frequency": 1.4,
+          "candidate_scale_multiplier": 10.0,
+          "primary_solver": "Radau",
+          "weak_form_variant": "WF-refined",
+          "classification_criteria": {
+            "min_freq_ratio_lambda_over_omega": 4.0,
+            "min_kappa_osc": 60.0,
+            "min_samples_per_shortest_cycle": 20
+          },
+          "decision_status": "Open decision requiring approval"
+        }
+      }
+    }
+  },
+  "dataset_and_split_rules": {
+    "master_seed": 20270122,
+    "realizations_per_sequence_group": 3,
+    "anchor_train_sequence": ["B", "D"],
+    "independent_inferential_unit": "true_two_window_sequence_group",
+    "cp13_untouched_invariant": true,
+    "splits_by_M": {
+      "5": {"total_sequences": 25, "train_groups": 15, "standard_test_groups": 10, "stiff_test_groups": 10, "sequence_disjoint_std_vs_stiff": false, "note": "OOD stiff test reuses non-training 10 sequences due to M^2=25 finite ceiling"},
+      "8": {"total_sequences": 64, "train_groups": 16, "standard_test_groups": 24, "stiff_test_groups": 24, "sequence_disjoint_std_vs_stiff": true},
+      "12": {"total_sequences": 144, "train_groups": 24, "standard_test_groups": 30, "stiff_test_groups": 30, "sequence_disjoint_std_vs_stiff": true},
+      "16": {"total_sequences": 256, "train_groups": 32, "standard_test_groups": 30, "stiff_test_groups": 30, "sequence_disjoint_std_vs_stiff": true}
+    },
+    "decision_status": "Proposed new design"
+  },
+  "statistical_analysis_plan": {
+    "primary_confirmatory_depths": [1, 2],
+    "exploratory_depths": [0, 3],
+    "bootstrap_resamples": 2000,
+    "bootstrap_seed": 2027142,
+    "primary_family_F1": {
+      "endpoint": "held_out_feasible_probability_group_mean",
+      "multiplicity_method": "Holm-Bonferroni",
+      "family_alpha": 0.025,
+      "family_size": 32,
+      "structure_explanation": "M in {5,12} (2 scales x 2 regimes x 2 depths x 3 pairs = 24) + M in {8,16} (2 scales x 2 regimes x 2 depths x 1 constrained pair one_hot_minus_domain_wall = 8); binary_grover has 0 invalid states at M=8,16",
+      "statistical_test": "two_sided_paired_student_t_across_sequence_groups",
+      "decision_status": "Proposed new design"
+    },
+    "co_primary_family_F2": {
+      "endpoint": "held_out_exact_optimum_probability_P_star_group_mean",
+      "multiplicity_method": "Holm-Bonferroni",
+      "family_alpha": 0.025,
+      "family_size": 48,
+      "structure_explanation": "4 candidate counts x 2 regimes x 2 depths x 3 pairs = 48",
+      "statistical_test": "two_sided_paired_student_t_across_sequence_groups",
+      "decision_status": "Open decision requiring approval"
+    },
+    "exploratory_endpoints": [
+      "p0_parameter_free_baselines",
+      "p3_depth_extension",
+      "conditional_expected_cost",
+      "normalized_conditional_optimality_gap",
+      "binary_vs_path_feasibility_at_M8_M16",
+      "kendalls_w_concordance",
+      "compiled_cz_and_depth_correlations",
+      "wf_orig_vs_wf_refined_sensitivity",
+      "classical_dp_and_optimizer_walltimes"
+    ]
+  },
+  "power_analysis_summary": {
+    "reference_observed_min_effect": {"comparison": "CP19_p2_one_hot_minus_domain_wall", "delta": 0.084585, "sd": 0.009757, "cohens_dz": 8.6692},
+    "target_group_count_n30_df29": {
+      "power_observed_bonf_48": 1.0,
+      "power_moderate_dz_1_6917_bonf_48": 1.0,
+      "power_substantial_dz_0_8333_bonf_48": 0.805,
+      "power_substantial_dz_0_8333_bonf_32": 0.8423,
+      "power_small_dz_0_6667_bonf_48": 0.5146
+    }
+  },
+  "resource_metrics": [
+    "logical_qubits",
+    "active_physical_qubits",
+    "one_qubit_gate_count",
+    "cz_gate_count",
+    "two_qubit_gate_count",
+    "swap_count",
+    "compiled_depth",
+    "two_qubit_depth",
+    "stage_prep_2q_gates",
+    "stage_mixer_2q_gates",
+    "stage_cost_2q_gates",
+    "transpilation_wall_seconds",
+    "qpy_byte_size",
+    "required_shots",
+    "aer_simulator_method_and_ram_gb",
+    "classical_dp_transitions_and_wall_seconds",
+    "cobyla_evaluations"
+  ],
+  "design_decisions_registry": [
+    {"id": "DD-01", "topic": "Keep L=2 for Track A M-scaling", "status": "Proposed new design"},
+    {"id": "DD-02", "topic": "Nested coercive candidate library A..P (beta >= 0.15, d_min >= 1.118)", "status": "Proposed new design"},
+    {"id": "DD-03", "topic": "Reuse arbitrary-(L,M) Bellman DP solver unmodified", "status": "Verified existing design"},
+    {"id": "DD-04", "topic": "Use S1 dissipative (delta=12) + Radau primary integrator", "status": "Proposed new design"},
+    {"id": "DD-05", "topic": "Include S2 oscillatory high-frequency regime with scaled library & WF-refined", "status": "Open decision requiring approval"},
+    {"id": "DD-06", "topic": "Implement generalized M!=5 binary cost polynomial / DiagonalGate", "status": "Not currently supported by the implementation"},
+    {"id": "DD-07", "topic": "Replace O(2^M) StatePreparation with structured O(M) W_M / DW staircase prep", "status": "Open decision requiring approval"},
+    {"id": "DD-08", "topic": "Switch Q>=16 Aer simulations from density_matrix to statevector/MPS trajectories", "status": "Open decision requiring approval"},
+    {"id": "DD-09", "topic": "Exclude zero-invalid-state M=8,16 binary contrasts from F1 feasibility family; evaluate in F2", "status": "Proposed new design"},
+    {"id": "DD-10", "topic": "Explore nominal depth p=3 outside F1/F2 confirmatory families", "status": "Proposed new design"},
+    {"id": "DD-11", "topic": "Use n=30 sequence groups for M=12,16 and n=24 disjoint for M=8", "status": "Open decision requiring approval"},
+    {"id": "DD-12", "topic": "Scope future QPU campaign to M=5 multi-instance (std + stiff) with unmitigated vs DD+twirling arms", "status": "Open decision requiring approval"}
+  ]
+}
